@@ -1,0 +1,444 @@
+// Shadow Chinese — L1 web demo. Plain ES module, no build step.
+const $ = (s, el = document) => el.querySelector(s);
+const view = $('#view');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const HAN = /[一-鿿]/;
+const ICON = {
+  star: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>',
+  flame: '<svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-6.8 0-4.4-3.6-6.7-4.4-11.2-2.6 1.6-4.1 4.2-3.9 7-1.3-.6-2.2-1.9-2.4-3.4C6.6 9.4 5 12 5 15.2 5 19.2 8 22 12 22z"/></svg>',
+  speaker: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+  stop: '<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
+  lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  book: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg>',
+  parent: '<svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.6 1.1-4.6 3.5-4.6S21.5 17.4 21.5 20"/></svg>',
+};
+const starRow = (n, max = 3) => `<span class="stars" aria-label="${n} of ${max} stars">${Array.from({ length: max }, (_, i) => `<span class="${i < n ? 'on' : ''}">${ICON.star}</span>`).join('')}</span>`;
+const tzg = (c, cls = '') => `<span class="tzg ${cls}"><span>${esc(c)}</span></span>`;
+
+/* ---------- state ---------- */
+const KEY = 'shadowchinese.v1';
+const today = () => new Date().toLocaleDateString('en-CA');
+const blank = () => ({ settings: { pinyin: true, goal: 2, rate: 0.8, meaning: false }, done: {}, days: {}, learned: [], misses: {}, streak: { n: 0, last: '' } });
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = blank(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } };
+const dayRec = (d = today()) => (S.days[d] ||= { lessons: 0, secs: 0, scores: [] });
+
+/* ---------- course ---------- */
+const C = await (await fetch('data/course.json')).json();
+const lessonById = Object.fromEntries(C.lessons.map(L => [L.id, L]));
+const charPy = Object.fromEntries(C.chars.map(c => [c.c, c.py]));
+for (const L of C.lessons) for (const ln of L.lines) {
+  const py = ln.py.split(' '); let k = 0;
+  ln.tokens = [...ln.zh].map(ch => HAN.test(ch) ? { c: ch, py: py[k++] } : { c: ch });
+  for (const t of ln.tokens) if (t.py && !charPy[t.c]) charPy[t.c] = t.py;
+}
+
+/* ---------- sound: speech (placeholder until real recordings) + effects ---------- */
+let actx = null;
+const audioCtx = () => { actx ||= new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; };
+function chime(ok) {
+  try {
+    const ctx = audioCtx(), t = ctx.currentTime;
+    (ok ? [660, 990] : [220, 180]).forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = ok ? 'triangle' : 'sawtooth'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + i * 0.11); g.gain.exponentialRampToValueAtTime(ok ? 0.25 : 0.08, t + i * 0.11 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.11 + 0.25);
+      o.connect(g).connect(ctx.destination); o.start(t + i * 0.11); o.stop(t + i * 0.11 + 0.3);
+    });
+  } catch (e) { /* no audio */ }
+}
+let zhVoice = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices().filter(v => /^zh(-|_)?(CN|Hans)?/i.test(v.lang) && !/HK|TW|yue/i.test(v.lang));
+  zhVoice = vs.find(v => /Xiaoxiao|Tingting|Ting-Ting|Google 普通话|普通话|Mandarin/i.test(v.name)) || vs.find(v => /zh.CN/i.test(v.lang)) || vs[0] || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, rate = S.settings.rate) {
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) { toast('This browser cannot play speech'); return res(); }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN'; if (zhVoice) u.voice = zhVoice; u.rate = rate;
+    const done = () => { clearTimeout(tm); res(); };
+    const tm = setTimeout(done, 2500 + text.length * 450 / rate);
+    u.onend = done; u.onerror = done;
+    speechSynthesis.speak(u);
+  });
+}
+
+/* ---------- speech recognition (on-device, open-source) ---------- */
+let worker = null, asrState = 'idle', asrWaiters = [], reqId = 0;
+const pending = new Map();
+function asrInit(onProgress) {
+  if (asrState === 'ready') return Promise.resolve();
+  return new Promise((res, rej) => {
+    asrWaiters.push({ res, rej, onProgress });
+    if (asrState === 'loading') return;
+    asrState = 'loading';
+    worker = new Worker(new URL('./asr-worker.js', import.meta.url), { type: 'module' });
+    worker.onmessage = e => {
+      const m = e.data;
+      if (m.type === 'progress') asrWaiters.forEach(w => w.onProgress && w.onProgress(m.value));
+      else if (m.type === 'ready') { asrState = 'ready'; asrWaiters.forEach(w => w.res()); asrWaiters = []; }
+      else if (m.type === 'result') { pending.get(m.id)?.res(m); pending.delete(m.id); }
+      else if (m.type === 'error') {
+        if (pending.has(m.id)) { pending.get(m.id).rej(new Error(m.message)); pending.delete(m.id); }
+        else { asrState = 'idle'; worker.terminate(); worker = null; asrWaiters.forEach(w => w.rej(new Error(m.message))); asrWaiters = []; }
+      }
+    };
+    worker.onerror = e => { asrState = 'idle'; asrWaiters.forEach(w => w.rej(new Error(e.message || 'Speech engine failed to start'))); asrWaiters = []; };
+    worker.postMessage({ type: 'init' });
+  });
+}
+function recognize(samples, sampleRate) {
+  const id = ++reqId;
+  return new Promise((res, rej) => { pending.set(id, { res, rej }); worker.postMessage({ type: 'recognize', id, samples, sampleRate }, [samples.buffer]); });
+}
+
+// Record until the child stops talking (or taps stop). Mic is released after each take (keeps iOS playback loud).
+let recording = null;
+async function record({ maxSecs, onLevel }) {
+  const ctx = audioCtx();
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  const src = ctx.createMediaStreamSource(stream);
+  const proc = ctx.createScriptProcessor(4096, 1, 1);
+  const mute = ctx.createGain(); mute.gain.value = 0;
+  const chunks = []; let n = 0, floor = 0.01, speech = false, lastVoice = 0, t0 = ctx.currentTime;
+  return new Promise(resolve => {
+    const finish = (why) => {
+      if (!recording) return; recording = null;
+      proc.disconnect(); src.disconnect(); mute.disconnect(); stream.getTracks().forEach(t => t.stop());
+      const out = new Float32Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
+      resolve({ samples: out, sampleRate: ctx.sampleRate, heard: speech, why });
+    };
+    recording = { stop: () => finish('tap') };
+    proc.onaudioprocess = e => {
+      const d = e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d)); n += d.length;
+      let s = 0; for (let i = 0; i < d.length; i++) s += d[i] * d[i];
+      const rms = Math.sqrt(s / d.length), t = ctx.currentTime - t0;
+      if (t < 0.35) floor = Math.max(floor, rms);
+      const thr = Math.max(0.02, floor * 2.5);
+      if (rms > thr) { speech = true; lastVoice = t; }
+      onLevel && onLevel(Math.min(1, rms / (thr * 4)));
+      if (speech && t - lastVoice > 1.1) finish('silence');
+      else if (!speech && t > 7) finish('nothing');
+      else if (t > maxSecs) finish('max');
+    };
+    src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+  });
+}
+
+/* ---------- scoring: align recognized text with the target, character by character ---------- */
+const DIG = { 0: '零', 1: '一', 2: '二', 3: '三', 4: '四', 5: '五', 6: '六', 7: '七', 8: '八', 9: '九' };
+const toneless = p => p.normalize('NFD').replace(/[̀-ͯ]/g, '').replace('ü', 'v');
+function cost(target, py, got) {
+  if (got === target) return 0;
+  const r = C.readings[got] || [];
+  if (r.includes(py)) return 0.15;                                     // homophone: the engine wrote a different character for the same sound
+  if (r.some(x => toneless(x) === toneless(py))) return 0.5;          // right syllable, other tone (or engine guessed)
+  return 1;
+}
+function score(tokens, text) {
+  const T = tokens.filter(t => t.py);
+  const R = [...text.replace(/10/g, '十').replace(/\d/g, d => DIG[d])].filter(c => HAN.test(c));
+  const n = T.length, m = R.length;
+  const D = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => i + j));
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 0.6, D[i - 1][j - 1] + cost(T[i - 1].c, T[i - 1].py, R[j - 1]));
+  const marks = new Array(n).fill('miss');
+  for (let i = n, j = m; i > 0;) {
+    if (j > 0 && D[i][j] === D[i - 1][j - 1] + cost(T[i - 1].c, T[i - 1].py, R[j - 1])) {
+      const c = cost(T[i - 1].c, T[i - 1].py, R[j - 1]); marks[i - 1] = c <= 0.15 ? 'good' : c <= 0.5 ? 'ok' : 'miss'; i--; j--;
+    } else if (j > 0 && D[i][j] === D[i][j - 1] + 0.6) j--;
+    else i--;
+  }
+  const pts = marks.reduce((a, k) => a + (k === 'good' ? 1 : k === 'ok' ? 0.5 : 0), 0);
+  const pct = n ? Math.round(pts / n * 100) : 0;
+  return { marks, pct, stars: pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0 };
+}
+
+/* ---------- small UI helpers ---------- */
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
+function zhHtml(tokens, marks) {
+  let k = 0;
+  return `<span class="zh">${tokens.map(t => t.py
+    ? `<span class="c ${marks ? marks[k++] : ''}"><i>${esc(t.py)}</i><b>${esc(t.c)}</b></span>`
+    : `<span class="p">${esc(t.c)}</span>`).join('')}</span>`;
+}
+const totalStars = () => Object.values(S.done).reduce((a, d) => a + (d.stars || 0), 0);
+function renderStats() {
+  $('#stats').innerHTML = `<span class="stat" title="Day streak">${ICON.flame}${S.streak.n}</span><span class="stat" title="Stars">${ICON.star}${totalStars()}</span>`;
+}
+function setPy() { document.body.classList.toggle('nopy', !S.settings.pinyin); }
+function go(hash) { location.hash = hash; }
+
+/* ---------- home ---------- */
+function home() {
+  const d = dayRec(), goal = S.settings.goal, pct = Math.min(1, d.lessons / goal);
+  const lit = new Set(S.learned);
+  const units = C.units.map(u => {
+    const ls = C.lessons.filter(L => L.unit === u.n);
+    return `<section class="card unit ${ls.length ? '' : 'locked'}">
+      <div class="unit-head"><h2>Unit ${u.n}</h2><span class="sub">${u.chars.filter(c => lit.has(c)).length}/${u.chars.length} characters</span></div>
+      <div class="chips" aria-hidden="true">${u.chars.map(c => `<span class="${lit.has(c) ? 'lit' : ''}">${esc(c)}</span>`).join('')}</div>
+      ${ls.length ? ls.map(L => `<button class="lesson" data-go="#lesson-${L.id}">
+          ${tzg(L.title[0])}<span class="t"><b>${esc(L.title)}</b><small>Lesson ${esc(L.id)} · ${esc(L.en)}</small></span>${starRow(S.done[L.id]?.stars || 0)}
+        </button>`).join('') : `<p class="sub">${ICON.lock} Coming soon</p>`}
+    </section>`;
+  }).join('');
+  const next = C.lessons.find(L => !S.done[L.id]) || C.lessons[0];
+  view.innerHTML = `
+    <section class="hero">
+      <div><p class="kicker">Level 1</p><h1>${d.lessons >= goal ? 'Goal done today. Nice!' : 'Ready to read?'}</h1>
+      <p class="sub">${d.lessons} of ${goal} lessons today · ${S.learned.length} characters collected</p></div>
+      <div class="ring" role="img" aria-label="Daily goal ${d.lessons} of ${goal}">
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" stroke="var(--line)" stroke-width="5"/>
+        <circle cx="18" cy="18" r="15.5" stroke="var(--red)" stroke-width="5" stroke-dasharray="${(pct * 97.4).toFixed(1)} 97.4"/></svg>
+        <b><span><strong>${d.lessons}/${goal}</strong>today</span></b></div>
+    </section>
+    <button class="btn wide" style="margin-top:16px" data-go="#lesson-${next.id}">${S.done[next.id] ? 'Practise' : 'Start'} lesson ${esc(next.id)}: ${esc(next.title)}</button>
+    <div class="navrow"><button class="btn ghost" data-go="#chars">${ICON.book} Characters</button><button class="btn ghost" data-go="#parent">${ICON.parent} Parents</button></div>
+    ${units}
+    <p class="note" style="margin-top:20px">Demo version: voices are computer-generated for now; real recordings are coming.</p>`;
+}
+
+/* ---------- lesson player ---------- */
+function lesson(id) {
+  const L = lessonById[id]; if (!L) return go('#home');
+  const started = Date.now();
+  const st = { step: 0, lineIdx: 0, best: L.lines.map(() => null), quizRight: 0, quizTotal: 0, qRight: false };
+  const STEPS = ['meet', 'listen', 'shadow', 'check', 'question', 'done'];
+  const head = (title, sub) => `<div class="steps">${STEPS.slice(0, 5).map((_, i) => `<i class="${i < st.step ? 'done' : i === st.step ? 'now' : ''}"></i>`).join('')}</div>
+    <p class="kicker">Lesson ${esc(L.id)} · ${esc(L.title)}</p><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}`;
+  const next = () => { st.step++; render(); };
+  const render = () => { window.speechSynthesis?.cancel(); ({ meet, listen, shadow, check, question, done })[STEPS[st.step]](); view.focus(); };
+
+  function meet() {
+    view.innerHTML = head('Meet the characters', 'Tap a character to hear it.') +
+      `<div class="meet">${L.newChars.map(([c, w]) => `<button data-c="${esc(c)}" data-w="${esc(w)}">${tzg(c)}<small>${esc(charPy[c] || '')}</small></button>`).join('')}</div>
+       <button class="btn wide" id="nx">Next: listen</button>`;
+    view.querySelectorAll('.meet button').forEach(b => b.onclick = () => speak(b.dataset.w === b.dataset.c ? b.dataset.c : `${b.dataset.c}，${b.dataset.w}的${b.dataset.c}`));
+    $('#nx').onclick = next;
+  }
+
+  function lineHtml(ln, i) {
+    const sp = C.speakers[ln.s];
+    return `<button class="line" data-i="${i}"><span class="who" style="background:${sp.color}">${esc(sp.name[0])}</span>
+      <span>${zhHtml(ln.tokens)}${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}</span></button>`;
+  }
+  function listen() {
+    let playing = false;
+    view.innerHTML = head('Listen first', 'Hear the whole story. Tap any line to hear it again.') +
+      `<div class="toggles"><button class="pill" id="pyT" aria-pressed="${S.settings.pinyin}">Pinyin</button><button class="pill" id="enT" aria-pressed="${S.settings.meaning}">Meaning</button></div>
+       <div class="dialog">${L.lines.map(lineHtml).join('')}</div>
+       <div class="row"><button class="btn ghost" id="all">${ICON.speaker} Play all</button><button class="btn" id="nx">Next: shadow</button></div>`;
+    const lines = [...view.querySelectorAll('.line')];
+    const mark = i => lines.forEach((l, k) => l.classList.toggle('playing', k === i));
+    lines.forEach(l => l.onclick = async () => { playing = false; mark(+l.dataset.i); await speak(L.lines[l.dataset.i].zh); mark(-1); });
+    $('#all').onclick = async () => { playing = true; for (let i = 0; i < L.lines.length && playing; i++) { mark(i); await speak(L.lines[i].zh); } mark(-1); playing = false; };
+    $('#pyT').onclick = () => { S.settings.pinyin = !S.settings.pinyin; save(); setPy(); $('#pyT').setAttribute('aria-pressed', S.settings.pinyin); };
+    $('#enT').onclick = () => { S.settings.meaning = !S.settings.meaning; save(); listen(); };
+    $('#nx').onclick = () => { playing = false; next(); };
+  }
+
+  function shadow() {
+    const i = st.lineIdx, ln = L.lines[i], b = st.best[i];
+    view.innerHTML = head('Shadow it', 'Listen, then say it just like that.') +
+      `<section class="card shadow-card">
+        <div class="lineno">Line ${i + 1} of ${L.lines.length} · ${esc(C.speakers[ln.s].name)}</div>
+        <div id="txt">${zhHtml(ln.tokens, b?.marks)}</div>
+        ${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}
+        <div class="score" id="sc">${b ? `<strong>${b.pct}%</strong>${starRow(b.stars)}` : ''}</div>
+        <button class="mic" id="mic" aria-label="Record"><span class="lvl"></span>${ICON.mic}</button>
+        <p class="hint" id="hint">Tap the mic and read the line.</p>
+        <div class="progress" id="pg" hidden><i></i></div>
+        <div class="row"><button class="btn ghost" id="say">${ICON.speaker} Listen</button><button class="btn" id="nx" ${b ? '' : 'disabled'}>${i + 1 < L.lines.length ? 'Next line' : 'Next: check'}</button></div>
+        <p style="margin:12px 0 0"><button class="pill" id="skip">Can't record now? Skip</button></p>
+      </section>`;
+    const mic = $('#mic'), hint = $('#hint');
+    const say = () => speak(ln.zh);
+    $('#say').onclick = say;
+    const advance = () => { if (st.lineIdx + 1 < L.lines.length) { st.lineIdx++; shadow(); } else next(); };
+    $('#nx').onclick = advance;
+    $('#skip').onclick = () => { if (recording) recording.stop(); st.best[i] ||= { pct: 0, stars: 0, marks: null, skipped: true }; advance(); };
+    mic.onclick = async () => {
+      if (recording) { recording.stop(); return; }
+      audioCtx(); window.speechSynthesis?.cancel();
+      try {
+        if (asrState !== 'ready') {
+          $('#pg').hidden = false; hint.textContent = 'Getting the listening robot ready (first time only)…';
+          await asrInit(v => { $('#pg i').style.width = (v * 100).toFixed(0) + '%'; });
+          $('#pg').hidden = true;
+        }
+      } catch (e) { $('#pg').hidden = true; hint.textContent = 'The speech checker could not start: ' + e.message; return; }
+      let take;
+      try {
+        mic.classList.add('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.stop}`; hint.textContent = 'Listening… read the line now.';
+        take = await record({ maxSecs: 3 + ln.tokens.length * 0.6, onLevel: v => mic.style.setProperty('--l', 1 + v * 0.35) });
+      } catch (e) {
+        hint.textContent = e.name === 'NotAllowedError' ? 'Microphone is blocked. Ask a parent to allow it in the browser settings.' : 'No microphone found: ' + e.message;
+        mic.classList.remove('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.mic}`; return;
+      }
+      mic.classList.remove('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.mic}`;
+      if (!take.heard) { hint.textContent = "I couldn't hear you. Try a little louder!"; return; }
+      hint.textContent = 'Checking…';
+      let r;
+      try { r = await recognize(take.samples, take.sampleRate); } catch (e) { hint.textContent = 'Checking failed: ' + e.message; return; }
+      const res = score(ln.tokens, r.text);
+      if (!st.best[i] || res.pct >= st.best[i].pct) st.best[i] = res;
+      $('#txt').innerHTML = zhHtml(ln.tokens, res.marks);
+      $('#sc').innerHTML = `<strong class="pop">${res.pct}%</strong><span class="pop">${starRow(res.stars)}</span>`;
+      chime(res.stars >= 2);
+      const missed = ln.tokens.filter(t => t.py).filter((t, k) => res.marks[k] === 'miss').map(t => t.c);
+      missed.forEach(c => S.misses[c] = (S.misses[c] || 0) + 1); save();
+      hint.textContent = res.stars === 3 ? 'Perfect shadowing!' : res.stars === 2 ? 'Great! Red characters need another try.' :
+        res.stars === 1 ? 'Good start. Listen again, then copy it.' : 'Listen once more and try again.';
+      $('#nx').disabled = false;
+    };
+    if (!b) say();
+  }
+
+  function check() {
+    const pool = C.units.filter(u => u.n <= L.unit).flatMap(u => u.chars);
+    const targets = [...L.newChars].sort(() => Math.random() - 0.5).slice(0, 5);
+    let k = 0;
+    const round = () => {
+      if (k >= targets.length) return next();
+      const [c, w] = targets[k];
+      const py = charPy[c];
+      const others = pool.filter(x => x !== c && toneless(charPy[x] || '') !== toneless(py || '')).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [c, ...others].sort(() => Math.random() - 0.5);
+      const cue = w === c ? c : `${c}，${w}的${c}`;
+      view.innerHTML = head('Character check', `Tap the character you hear. (${k + 1} of ${targets.length})`) +
+        `<div class="quiz">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>
+         <button class="btn ghost wide" id="again">${ICON.speaker} Hear it again</button>`;
+      let locked = false;
+      $('#again').onclick = () => speak(cue);
+      view.querySelectorAll('.quiz button').forEach(b => b.onclick = () => {
+        if (locked) return; locked = true; st.quizTotal++;
+        const ok = b.dataset.o === c;
+        b.classList.add(ok ? 'right' : 'wrong'); chime(ok);
+        if (ok) st.quizRight++; else { S.misses[c] = (S.misses[c] || 0) + 1; view.querySelector(`[data-o="${c}"]`).classList.add('right'); }
+        setTimeout(() => { k++; round(); }, ok ? 700 : 1500);
+      });
+      speak(cue);
+    };
+    round();
+  }
+
+  function question() {
+    const q = L.question;
+    view.innerHTML = head('Think about it', esc(q.q)) +
+      `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${HAN.test(o) ? `<span class="zh">${esc(o)}</span>` : esc(o)}</button>`).join('')}</div>`;
+    view.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const ok = +b.dataset.i === q.answer;
+      b.classList.add(ok ? 'right' : 'wrong'); chime(ok);
+      if (ok) { if (!st.qTries) st.qRight = true; setTimeout(next, 900); }
+      else { st.qTries = (st.qTries || 0) + 1; toast('Not quite. Try again!'); }
+    });
+  }
+
+  function done() {
+    const lines = st.best.map(b => b?.pct ?? 0);
+    const shadowPct = Math.round(lines.reduce((a, b) => a + b, 0) / lines.length);
+    const quizPct = st.quizTotal ? Math.round(st.quizRight / st.quizTotal * 100) : 0;
+    const total = Math.round(shadowPct * 0.6 + quizPct * 0.3 + (st.qRight ? 10 : 0));
+    const stars = total >= 85 ? 3 : total >= 60 ? 2 : 1;
+    const prev = S.done[L.id];
+    S.done[L.id] = { stars: Math.max(stars, prev?.stars || 0), best: Math.max(total, prev?.best || 0), last: total, ts: Date.now() };
+    const newOnes = L.newChars.map(([c]) => c).filter(c => !S.learned.includes(c));
+    S.learned.push(...newOnes);
+    const d = dayRec(); d.lessons++; d.secs += Math.round((Date.now() - started) / 1000); d.scores.push(shadowPct);
+    const t = today();
+    if (S.streak.last !== t) {
+      const y = new Date(Date.now() - 864e5).toLocaleDateString('en-CA');
+      S.streak.n = S.streak.last === y ? S.streak.n + 1 : 1; S.streak.last = t;
+    }
+    save(); renderStats(); chime(true);
+    const nextL = C.lessons[C.lessons.indexOf(L) + 1];
+    view.innerHTML = `<section class="card done">
+      <p class="kicker">Lesson ${esc(L.id)} complete</p>
+      <div class="big pop">${total}</div>
+      <span class="pop">${starRow(stars)}</span>
+      <p class="sub">Shadowing ${shadowPct}% · Character check ${st.quizRight}/${st.quizTotal}</p>
+      ${newOnes.length ? `<h2>New characters collected</h2><div class="collected">${newOnes.map(c => tzg(c)).join('')}</div>` : '<p>All these characters were already in your collection. Practice makes perfect!</p>'}
+      <p class="sub">${S.streak.n}-day streak · ${dayRec().lessons}/${S.settings.goal} lessons today</p>
+      <div class="row" style="margin-top:14px"><button class="btn ghost" data-go="#home">Home</button>
+      ${nextL ? `<button class="btn" data-go="#lesson-${nextL.id}">Next lesson</button>` : ''}</div></section>`;
+  }
+
+  st.step = 0; render();
+}
+
+/* ---------- character collection ---------- */
+function chars() {
+  const lit = new Set(S.learned);
+  view.innerHTML = `<p class="kicker">Level 1</p><h1>My characters</h1><p class="sub">${lit.size} of ${C.chars.length} collected. Tap one to hear it.</p>
+    ${C.units.map(u => `<h2>Unit ${u.n}</h2><div class="book">${u.chars.map(c => `<button class="${lit.has(c) ? '' : 'off'}" data-c="${esc(c)}" aria-label="${esc(c)}">${tzg(c)}</button>`).join('')}</div>`).join('')}`;
+  view.querySelectorAll('.book button').forEach(b => b.onclick = () => { speak(b.dataset.c); toast(`${b.dataset.c}  ${charPy[b.dataset.c] || ''}`); });
+}
+
+/* ---------- parents ---------- */
+let parentOk = false;
+function parent() {
+  if (!parentOk) {
+    const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+    view.innerHTML = `<h1>For parents</h1><p class="sub">Please answer to continue.</p>
+      <form class="card gate" id="g" style="margin-top:14px"><label for="ga" style="font-weight:800;font-size:22px">What is ${a} × ${b}?</label>
+      <input id="ga" inputmode="numeric" autocomplete="off" style="margin:12px 0"><button class="btn wide">Continue</button></form>`;
+    $('#g').onsubmit = e => { e.preventDefault(); if (+$('#ga').value === a * b) { parentOk = true; parent(); } else { toast('That is not right.'); go('#home'); } };
+    return;
+  }
+  const days = [...Array(7)].map((_, i) => new Date(Date.now() - (6 - i) * 864e5).toLocaleDateString('en-CA'));
+  const recs = days.map(d => S.days[d] || { lessons: 0, secs: 0, scores: [] });
+  const maxL = Math.max(S.settings.goal, ...recs.map(r => r.lessons));
+  const allScores = recs.flatMap(r => r.scores);
+  const avg = allScores.length ? Math.round(allScores.reduce((a, b) => a + b, 0) / allScores.length) : '–';
+  const weak = Object.entries(S.misses).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([c]) => c);
+  const mins = Math.round(recs.reduce((a, r) => a + r.secs, 0) / 60);
+  view.innerHTML = `<h1>Parent report</h1><p class="sub">The last 7 days on this device.</p>
+    <div class="kpis"><div><b>${recs.reduce((a, r) => a + r.lessons, 0)}</b><small>lessons</small></div><div><b>${mins}</b><small>minutes</small></div><div><b>${avg}${avg === '–' ? '' : '%'}</b><small>avg shadowing</small></div></div>
+    <section class="card"><div class="bars">${recs.map((r, i) => `<div class="bar"><span>${new Date(days[i] + 'T12:00').toLocaleDateString('en', { weekday: 'short' })}</span><div><i style="width:${(r.lessons / maxL * 100).toFixed(0)}%"></i></div><span>${r.lessons} · ${Math.round(r.secs / 60)} min</span></div>`).join('')}</div></section>
+    <h2>Characters collected: ${S.learned.length} / ${C.chars.length}</h2>
+    <h2>Needs practice</h2><p class="${weak.length ? 'weak' : 'sub'}">${weak.length ? esc(weak.join('')) : 'Nothing yet — complete a lesson first.'}</p>
+    <h2>Settings</h2>
+    <section class="card">
+      <div class="field"><span><b>Daily goal</b><br><span class="sub">Lessons per day</span></span>
+        <select id="goal">${[1, 2, 3, 4].map(n => `<option ${n === S.settings.goal ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="field"><span><b>Show pinyin</b><br><span class="sub">Turn off when your child is ready</span></span>
+        <button class="switch" id="py" role="switch" aria-checked="${S.settings.pinyin}" aria-label="Show pinyin"></button></div>
+      <div class="field"><span><b>Show English meaning</b></span>
+        <button class="switch" id="mn" role="switch" aria-checked="${S.settings.meaning}" aria-label="Show English meaning"></button></div>
+      <div class="field"><span><b>Voice speed</b></span>
+        <select id="rate"><option value="0.65" ${S.settings.rate < 0.7 ? 'selected' : ''}>Slow</option><option value="0.8" ${S.settings.rate >= 0.7 && S.settings.rate < 0.9 ? 'selected' : ''}>Normal</option><option value="1" ${S.settings.rate >= 0.9 ? 'selected' : ''}>Natural</option></select></div>
+      <div class="field"><span><b>Reset progress</b><br><span class="sub">Clears stars, streak and report</span></span><button class="pill" id="reset">Reset</button></div>
+    </section>
+    <p class="note">Speech checking runs on this device with an open-source engine (sherpa-onnx). Audio is never uploaded. It checks whether each character was read; it cannot yet judge tones precisely.</p>`;
+  $('#goal').onchange = e => { S.settings.goal = +e.target.value; save(); };
+  $('#rate').onchange = e => { S.settings.rate = +e.target.value; save(); speak('你好'); };
+  $('#py').onclick = e => { S.settings.pinyin = !S.settings.pinyin; save(); setPy(); e.currentTarget.setAttribute('aria-checked', S.settings.pinyin); };
+  $('#mn').onclick = e => { S.settings.meaning = !S.settings.meaning; save(); e.currentTarget.setAttribute('aria-checked', S.settings.meaning); };
+  $('#reset').onclick = e => {
+    if (e.currentTarget.dataset.sure) { S = blank(); save(); renderStats(); setPy(); toast('Progress cleared'); parent(); }
+    else { e.currentTarget.dataset.sure = 1; e.currentTarget.textContent = 'Tap again to confirm'; }
+  };
+}
+
+/* ---------- router ---------- */
+function route() {
+  if (recording) recording.stop();
+  const h = location.hash.slice(1) || 'home';
+  $('#backBtn').hidden = h === 'home';
+  if (h.startsWith('lesson-')) lesson(h.slice(7));
+  else if (h === 'chars') chars();
+  else if (h === 'parent') parent();
+  else home();
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+$('#backBtn').onclick = () => go('#home');
+window.addEventListener('hashchange', route);
+setPy(); renderStats(); route();
