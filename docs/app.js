@@ -143,20 +143,24 @@ function cost(target, py, got) {
 }
 function score(tokens, text) {
   const T = tokens.filter(t => t.py);
-  const R = [...text.replace(/10/g, '十').replace(/\d/g, d => DIG[d])].filter(c => HAN.test(c));
+  const inLine = new Set(T.map(t => t.c));
+  const R = [...text.replace(/10/g, '十').replace(/\d/g, d => DIG[d])]
+    .filter(c => HAN.test(c) && (inLine.has(c) || !'嗯呃额哦噢唔'.includes(c)));   // ignore hesitation sounds
   const n = T.length, m = R.length;
   const D = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => i + j));
   for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
     D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 0.6, D[i - 1][j - 1] + cost(T[i - 1].c, T[i - 1].py, R[j - 1]));
   const marks = new Array(n).fill('miss');
-  for (let i = n, j = m; i > 0;) {
+  let extra = 0;                                                        // characters said that are not in the line
+  for (let i = n, j = m; i > 0 || j > 0;) {
+    if (i === 0) { extra++; j--; continue; }
     if (j > 0 && D[i][j] === D[i - 1][j - 1] + cost(T[i - 1].c, T[i - 1].py, R[j - 1])) {
       const c = cost(T[i - 1].c, T[i - 1].py, R[j - 1]); marks[i - 1] = c <= 0.15 ? 'good' : c <= 0.5 ? 'ok' : 'miss'; i--; j--;
-    } else if (j > 0 && D[i][j] === D[i][j - 1] + 0.6) j--;
+    } else if (j > 0 && D[i][j] === D[i][j - 1] + 0.6) { extra++; j--; }
     else i--;
   }
   const pts = marks.reduce((a, k) => a + (k === 'good' ? 1 : k === 'ok' ? 0.5 : 0), 0);
-  const pct = n ? Math.round(pts / n * 100) : 0;
+  const pct = n ? Math.round(pts / (n + 0.5 * extra) * 100) : 0;     // saying lots of other words lowers the score
   return { marks, pct, stars: pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0 };
 }
 
@@ -287,6 +291,7 @@ function lesson(id) {
       hint.textContent = 'Checking…';
       let r;
       try { r = await recognize(take.samples, take.sampleRate); } catch (e) { hint.textContent = 'Checking failed: ' + e.message; return; }
+      console.info('[asr]', JSON.stringify(r.text), r.ms + 'ms');
       const res = score(ln.tokens, r.text);
       if (!st.best[i] || res.pct >= st.best[i].pct) st.best[i] = res;
       $('#txt').innerHTML = zhHtml(ln.tokens, res.marks);

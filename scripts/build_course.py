@@ -51,7 +51,7 @@ for line in open(a.dict, encoding='utf-8'):
     line = line.strip().rstrip(',')
     if line.startswith('{'):
         d = json.loads(line)
-        readings[d['char']] = d['pinyin']
+        readings[d['char']] = [p.replace('\u0261', 'g') for p in d['pinyin']]  # data uses U+0261 'ɡ' for g
 for ch in chars:
     readings.setdefault(ch['c'], [ch['py']])
 
