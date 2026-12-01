@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download voice model</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#2b1b3d}
+button{font:700 18px system-ui;padding:14px 22px;border:0;border-radius:14px;background:#e8503a;color:#fff;cursor:pointer}
+button[disabled]{opacity:.5}
+progress{width:100%;height:18px}
+code{background:#f4eef8;padding:2px 6px;border-radius:6px}
+#log{white-space:pre-wrap;font:14px/1.4 ui-monospace,monospace;color:#6b5d7a}
+</style>
+</head>
+<body>
+<h1>Download the Chinese voice model</h1>
+<p>Packs every file of the open-source voice model <code>csukuangfj/vits-zh-hf-fanchen-C</code> (about 125 MB, Apache-2.0) from Hugging Face into one zip.
+Save it as <code>shadowchinese\tts\vits-zh-hf-fanchen-C.zip</code>.</p>
+<p><button id="go">Download zip</button></p>
+<progress id="pg" max="1" value="0" hidden></progress>
+<div id="log"></div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+{
+  const REPO = 'csukuangfj/vits-zh-hf-fanchen-C';
+  const log = t => { document.getElementById('log').textContent += t + '\n'; };
+  document.getElementById('go').onclick = async (e) => {
+    const btn = e.currentTarget; btn.disabled = true;
+    const pg = document.getElementById('pg'); pg.hidden = false;
+    try {
+      const tree = await (await fetch(`https://huggingface.co/api/models/${REPO}/tree/main?recursive=1`)).json();
+      const files = tree.filter(f => f.type === 'file' && !f.path.startsWith('.'));
+      const total = files.reduce((a, f) => a + f.size, 0); let got = 0;
+      const zip = new JSZip();
+      for (const f of files) {
+        const res = await fetch(`https://huggingface.co/${REPO}/resolve/main/${f.path}`);
+        if (!res.ok) throw new Error(`${f.path}: HTTP ${res.status}`);
+        const reader = res.body.getReader(); const parts = [];
+        for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; pg.value = got / total; }
+        zip.file('vits-zh-hf-fanchen-C/' + f.path, new Blob(parts));
+        log('✓ ' + f.path);
+      }
+      log('Packing zip…');
+      const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vits-zh-hf-fanchen-C.zip'; a.click();
+      log('Done. Check your Downloads folder.');
+    } catch (err) { log('Failed: ' + err.message); btn.disabled = false; }
+  };
+}
+</script>
+</body>
+</html>

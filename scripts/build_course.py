@@ -7,7 +7,7 @@ Inputs:
                            used to judge homophones when scoring speech)
 Checks: every lesson character is taught in its unit or earlier; pinyin count matches.
 """
-import csv, json, re, sys, argparse, unicodedata
+import csv, json, re, sys, argparse, unicodedata, hashlib, os
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--dict', required=True)
@@ -58,6 +58,18 @@ for ch in chars:
 if errors:
     print('\n'.join(errors)); sys.exit(1)
 
+# Everything the app says aloud. Clip file name = first 12 hex chars of sha1(text) + .mp3
+def cue(c, w): return c if w == c else f'{c}，{w}的{c}'
+texts = []
+for L in src['lessons']:
+    texts += [ln['zh'] for ln in L['lines']]
+    texts += [cue(c, w) for c, w in L['newChars']]
+texts += [ch['c'] for ch in chars] + ['你好']
+texts = list(dict.fromkeys(texts))
+clip = lambda t: hashlib.sha1(t.encode('utf-8')).hexdigest()[:12] + '.mp3'
+json.dump([{'text': t, 'file': clip(t)} for t in texts], open(f'{R}/course/speech_texts.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+audio = {t: clip(t) for t in texts if os.path.exists(f'{R}/docs/audio/{clip(t)}')}
+
 out = {
     'level': 1,
     'speakers': src['speakers'],
@@ -65,7 +77,8 @@ out = {
     'chars': chars,
     'lessons': src['lessons'],
     'readings': readings,
+    'audio': audio,
 }
 json.dump(out, open(f'{R}/docs/data/course.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print('ok:', len(src['lessons']), 'lessons;', len(readings), 'readings;',
+print('ok:', len(src['lessons']), 'lessons;', len(readings), 'readings;', f'{len(audio)}/{len(texts)} clips;',
       {L['id']: ''.join(c for c, _ in L['newChars']) for L in src['lessons']})

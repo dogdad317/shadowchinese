@@ -56,10 +56,32 @@ function pickVoice() {
   zhVoice = vs.find(v => /Xiaoxiao|Tingting|Ting-Ting|Google 普通话|普通话|Mandarin/i.test(v.name)) || vs.find(v => /zh.CN/i.test(v.lang)) || vs[0] || null;
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function speak(text, rate = S.settings.rate) {
+// Clips: course.json "audio" maps the exact spoken text to a file in audio/ (real recordings or pre-made voice).
+// Files play in every browser (WeChat included); the browser's own speech is only a fallback.
+const AUDIO = C.audio || {};
+const player = new Audio();
+const FILE_RATE = r => r < 0.7 ? 0.8 : r < 0.9 ? 0.92 : 1;
+let unlocked = false;
+document.addEventListener('pointerdown', () => {   // iOS: an audio element must first play inside a tap
+  if (unlocked) return; unlocked = true;
+  player.src = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=='; player.play().catch(() => {});
+}, true);
+function stopSound() { player.pause(); window.speechSynthesis?.cancel(); }
+function playFile(src, rate) {
   return new Promise(res => {
-    if (!('speechSynthesis' in window)) { toast('This browser cannot play speech'); return res(); }
-    speechSynthesis.cancel();
+    stopSound();
+    player.src = src; player.playbackRate = FILE_RATE(rate); player.preservesPitch = true;
+    const done = () => { clearTimeout(tm); player.onended = player.onerror = null; res(); };
+    const tm = setTimeout(done, 20000);
+    player.onended = done; player.onerror = done;
+    player.play().catch(done);
+  });
+}
+function speak(text, rate = S.settings.rate) {
+  if (AUDIO[text]) return playFile('audio/' + AUDIO[text], rate);
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) { toast('Sound for this is not ready yet'); return res(); }
+    stopSound();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-CN'; if (zhVoice) u.voice = zhVoice; u.rate = rate;
     const done = () => { clearTimeout(tm); res(); };
@@ -218,7 +240,7 @@ function lesson(id) {
   const head = (title, sub) => `<div class="steps">${STEPS.slice(0, 5).map((_, i) => `<i class="${i < st.step ? 'done' : i === st.step ? 'now' : ''}"></i>`).join('')}</div>
     <p class="kicker">Lesson ${esc(L.id)} · ${esc(L.title)}</p><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}`;
   const next = () => { st.step++; render(); };
-  const render = () => { window.speechSynthesis?.cancel(); ({ meet, listen, shadow, check, question, done })[STEPS[st.step]](); view.focus(); };
+  const render = () => { stopSound(); ({ meet, listen, shadow, check, question, done })[STEPS[st.step]](); view.focus(); };
 
   function meet() {
     view.innerHTML = head('Meet the characters', 'Tap a character to hear it.') +
@@ -270,7 +292,7 @@ function lesson(id) {
     $('#skip').onclick = () => { if (recording) recording.stop(); st.best[i] ||= { pct: 0, stars: 0, marks: null, skipped: true }; advance(); };
     mic.onclick = async () => {
       if (recording) { recording.stop(); return; }
-      audioCtx(); window.speechSynthesis?.cancel();
+      audioCtx(); stopSound();
       try {
         if (asrState !== 'ready') {
           $('#pg').hidden = false; hint.textContent = 'Getting the listening robot ready (first time only)…';
@@ -435,6 +457,7 @@ function parent() {
 /* ---------- router ---------- */
 function route() {
   if (recording) recording.stop();
+  stopSound();
   const h = location.hash.slice(1) || 'home';
   $('#backBtn').hidden = h === 'home';
   if (h.startsWith('lesson-')) lesson(h.slice(7));
