@@ -381,61 +381,61 @@
         "front": [
           {
             "type": "apple",
-            "x": 300,
+            "x": 400,
             "y": 452,
             "size": 1
           },
           {
             "type": "apple",
-            "x": 336,
+            "x": 434,
             "y": 452,
             "size": 1
           },
           {
             "type": "apple",
-            "x": 372,
+            "x": 468,
             "y": 452,
             "size": 1
           },
           {
             "type": "apple",
-            "x": 408,
+            "x": 502,
             "y": 452,
             "size": 1
           },
           {
             "type": "apple",
-            "x": 444,
+            "x": 536,
             "y": 452,
             "size": 1
           },
           {
             "type": "apple",
-            "x": 318,
+            "x": 417,
             "y": 478,
             "size": 1
           },
           {
             "type": "apple",
-            "x": 354,
+            "x": 451,
             "y": 478,
             "size": 1
           },
           {
             "type": "apple",
-            "x": 390,
+            "x": 485,
             "y": 478,
             "size": 1
           },
           {
             "type": "apple",
-            "x": 426,
+            "x": 519,
             "y": 478,
             "size": 1
           },
           {
             "type": "apple",
-            "x": 462,
+            "x": 553,
             "y": 478,
             "size": 1
           }
@@ -443,14 +443,14 @@
         "people": [
           {
             "who": "leo",
-            "x": 250,
+            "x": 330,
             "facing": 1,
             "pose": "cheer",
             "mood": "grin"
           },
           {
             "who": "mom",
-            "x": 560,
+            "x": 620,
             "facing": -1,
             "pose": "idle",
             "mood": "surprise"

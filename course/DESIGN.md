@@ -38,3 +38,16 @@
 - 跟读评分：开源 sherpa-onnx（WebAssembly）+ 26 MB 中文流式 CTC 模型，手机本地运行，录音不上传。
   评分 = 识别文字与原文逐字对齐；同音字算对，同音节不同调算半对。**目前不能精确判断声调。**
 - 正式版：Flutter（iOS + Android），沿用 sherpa-onnx。
+
+## 情景图（2026-12-04）
+- 画风 A：扁平矢量。所有图由 docs/scene-kit.js 的同一套部件组合：角色（Mia、Leo、Mom、Dad）× 动作（idle point reach hips wave cheer hold）× 表情（happy grin pout surprise think），背景（park home school kitchen street），道具（watermelon apple phone heart ball book cake flower table cat）。角色永远一致。
+- 每课的 scene 写在 course/L1_lessons.json；管理员在 app 里 Edit picture（场景编辑器）拖动、调整后保存，同时写回 course/L1_lessons.json 和 docs/data/course.json。
+
+## 管理员模式
+- GitHub 细粒度令牌登录（只限本仓库，Contents + Actions 读写），令牌只存在该设备。
+- 每段声音有小扳手：生成 3 个新版本（可"读成"同音字、可换声音）挑选，或浏览器录音替换；改过的片段记录在 docs/data/audio-overrides.json，整课/全部重新生成时会保留。
+- 每个生字必须有例词（构建检查），提示音由 build_course.py 统一生成。
+
+## 首页与占位
+- 专题短课（春节、中秋节、好吃的、动物、运动）：仅占位。
+- 水平测试：新学员显示入口占位；在 L2 内容完成后实现。

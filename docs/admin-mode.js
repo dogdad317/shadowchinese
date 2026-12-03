@@ -91,6 +91,20 @@ export function adminHomeHtml() {
   </section>`;
 }
 
+/* ---------- lesson pictures ---------- */
+// The scene lives in two files: course/L1_lessons.json (source) and docs/data/course.json (what the app loads).
+export async function saveScene(lessonId, scene) {
+  const edit = async (path, indent) => {
+    const f = await getFile(path); if (!f) throw new Error(path + ' not found');
+    const data = JSON.parse(new TextDecoder().decode(f.bytes));
+    const L = data.lessons.find(x => x.id === lessonId); if (!L) throw new Error('Lesson ' + lessonId + ' not found');
+    L.scene = scene;
+    await putFile(path, new TextEncoder().encode(JSON.stringify(data, null, indent) + (indent ? '\n' : '')), `Picture for lesson ${lessonId}`);
+  };
+  await edit('course/L1_lessons.json', 2);
+  await edit('docs/data/course.json', 0);
+}
+
 /* ---------- per-lesson audio ---------- */
 export async function regenerateLesson(id) {
   await dispatch('voice.yml', { lesson: id });

@@ -30,7 +30,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const dayRec = (d = today()) => (S.days[d] ||= { lessons: 0, secs: 0, scores: [] });
 
 /* ---------- course ---------- */
-const { renderScene } = await import('./scene-kit.js' + new URL(import.meta.url).search);
+const { renderScene, KIT } = await import('./scene-kit.js' + new URL(import.meta.url).search);
 const C = await (await fetch('data/course.json', { cache: 'no-cache' })).json();   // always revalidate (cheap ETag check)
 let OVR = {}; const LOCAL = {};                  // per-clip fixes made in admin mode (version stamps / this device's fresh copy)
 try { OVR = await (await fetch('data/audio-overrides.json', { cache: 'no-cache' })).json(); } catch (e) { /* none yet */ }
@@ -278,7 +278,8 @@ const TOPICS = [
 ];
 let mapOpen = false;
 const adminLessonTools = L => ADM.isAdmin() ? `<div class="admin-tools"><span class="badge">Admin</span>
-  <button class="mini-btn" data-lessonaudio="${esc(L.id)}">Regenerate audio</button></div>` : '';
+  <button class="mini-btn" data-lessonaudio="${esc(L.id)}">Regenerate audio</button>
+  <button class="mini-btn" data-go="#scene-${esc(L.id)}">Edit picture</button></div>` : '';
 function home() {
   const d = dayRec(), goal = S.settings.goal, pct = Math.min(100, Math.round(d.lessons / goal * 100));
   const lit = new Set(S.learned);
@@ -650,6 +651,11 @@ ADM.init({
   setOverride: (k, v, bytes) => { OVR[k] = v; LOCAL[k] = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' })); },
   record: opts => record(opts), isRecording: () => !!recording, stopRecording: () => recording && recording.stop(),
 });
+async function sceneEditor(L) {
+  const { openSceneEditor } = await import('./scene-editor.js' + new URL(import.meta.url).search);
+  openSceneEditor({ view, lesson: L, renderScene, KIT, style: C.artStyle || 'flat', toast, back: () => history.back(),
+    save: async sc => { await ADM.saveScene(L.id, sc); L.scene = sc; } });
+}
 function adminPage() {
   if (ADM.isAdmin()) {
     view.innerHTML = ADM.adminHomeHtml();
@@ -675,6 +681,7 @@ function route() {
   else if (h === 'chars') chars();
   else if (h === 'parent') parent();
   else if (h === 'admin') adminPage();
+  else if (h.startsWith('scene-') && ADM.isAdmin() && lessonById[h.slice(6)]) sceneEditor(lessonById[h.slice(6)]);
   else home();
   window.scrollTo(0, 0);
 }
