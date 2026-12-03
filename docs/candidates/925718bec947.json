@@ -1,0 +1,23 @@
+{
+ "key": "啊",
+ "target": "925718bec947.mp3",
+ "text": "啊",
+ "sayAs": "啊",
+ "voice": 185,
+ "nonce": "zgarlcer",
+ "created": 1796329051,
+ "candidates": [
+  {
+   "file": "925718bec947-1.mp3",
+   "soundError": 0.0
+  },
+  {
+   "file": "925718bec947-2.mp3",
+   "soundError": 0.0
+  },
+  {
+   "file": "925718bec947-3.mp3",
+   "soundError": 0.0
+  }
+ ]
+}
