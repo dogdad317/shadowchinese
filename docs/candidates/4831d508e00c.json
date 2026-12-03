@@ -1,0 +1,23 @@
+{
+ "key": "啊，来啊的啊",
+ "target": "4831d508e00c.mp3",
+ "text": "啊，来啊的啊",
+ "sayAs": "啊，来啊的啊",
+ "voice": 185,
+ "nonce": "md3jxy2e",
+ "created": 1796330927,
+ "candidates": [
+  {
+   "file": "4831d508e00c-1.mp3",
+   "soundError": 0.4
+  },
+  {
+   "file": "4831d508e00c-2.mp3",
+   "soundError": 0.4
+  },
+  {
+   "file": "4831d508e00c-3.mp3",
+   "soundError": 0.4
+  }
+ ]
+}
