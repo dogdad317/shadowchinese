@@ -94,7 +94,10 @@ h2{font-size:21px;margin:22px 0 8px}
 .meet button.playing small{color:var(--red);font-weight:800}
 .dialog{display:grid;gap:10px;margin:14px 0}
 .line{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;text-align:left;padding:10px;border-radius:16px;background:var(--paper);box-shadow:0 2px 0 var(--line);width:100%}
-.line.playing{outline:3px solid var(--star)}
+.line{transition:transform .15s,box-shadow .15s}
+.line.playing{transform:scale(1.03);box-shadow:0 0 0 3px var(--star),0 0 0 8px color-mix(in srgb,var(--star) 45%,transparent)}
+.line.playing .zh b,.line.playing .zh .p,.line.playing .zh .c i{color:var(--red)}
+.line.playing .zh .c i{font-weight:800}
 .who{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
 .zh{display:flex;flex-wrap:wrap;align-items:flex-end;font:600 28px/1.2 var(--hz)}
 .zh .c{display:inline-grid;justify-items:center;padding:0 1px}

@@ -291,18 +291,34 @@ function lesson(id) {
       <span>${zhHtml(ln.tokens)}${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}</span></button>`;
   }
   function listen() {
-    let playing = false;
     view.innerHTML = head('Listen first', 'Hear the whole story. Tap any line to hear it again.') +
       `<div class="toggles"><button class="pill" id="pyT" aria-pressed="${S.settings.pinyin}">Pinyin</button><button class="pill" id="enT" aria-pressed="${S.settings.meaning}">Meaning</button></div>
        <div class="dialog">${L.lines.map(lineHtml).join('')}</div>
        <div class="row"><button class="btn ghost" id="all">${ICON.speaker} Play all</button><button class="btn" id="nx">Next: shadow</button></div>`;
     const lines = [...view.querySelectorAll('.line')];
-    const mark = i => lines.forEach((l, k) => l.classList.toggle('playing', k === i));
-    lines.forEach(l => l.onclick = async () => { playing = false; mark(+l.dataset.i); await speakLine(L.lines[l.dataset.i]); mark(-1); });
-    $('#all').onclick = async () => { playing = true; for (let i = 0; i < L.lines.length && playing; i++) { mark(i); await speakLine(L.lines[i]); } mark(-1); playing = false; };
+    let run = 0;                                                         // same behaviour as "Meet the characters"
+    const mark = l => lines.forEach(x => x.classList.toggle('playing', x === l));
+    const allBtn = $('#all');
+    const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; if (!on) delete allBtn.dataset.on; };
+    const say = async (l, my) => {
+      mark(l); l.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      await speakLine(L.lines[l.dataset.i]);
+      if (run === my) mark(null);
+    };
+    lines.forEach(l => l.onclick = () => { const my = ++run; setAll(false); say(l, my); });
+    allBtn.onclick = async () => {
+      if (allBtn.dataset.on) { run++; setAll(false); stopSound(); mark(null); return; }
+      const my = ++run; allBtn.dataset.on = 1; setAll(true);
+      for (const l of lines) {
+        if (run !== my) return;
+        await say(l, my);
+        await new Promise(r => setTimeout(r, 350));
+      }
+      if (run === my) { setAll(false); mark(null); }
+    };
     $('#pyT').onclick = () => { S.settings.pinyin = !S.settings.pinyin; save(); setPy(); $('#pyT').setAttribute('aria-pressed', S.settings.pinyin); };
-    $('#enT').onclick = () => { S.settings.meaning = !S.settings.meaning; save(); listen(); };
-    $('#nx').onclick = () => { playing = false; next(); };
+    $('#enT').onclick = () => { run++; S.settings.meaning = !S.settings.meaning; save(); listen(); };
+    $('#nx').onclick = () => { run++; next(); };
   }
 
   function shadow() {
