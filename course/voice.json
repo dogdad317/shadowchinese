@@ -3,10 +3,10 @@
  "voices": {
   "mia": 185,
   "leo": 183,
-  "mom": 185,
+  "mom": 184,
   "narrator": 185
  },
- "version": "v1796268932",
- "avgSoundError": 0.035,
+ "version": "v1796269580",
+ "avgSoundError": 0.05,
  "fallbacks": []
 }
