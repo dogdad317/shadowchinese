@@ -1,0 +1,62 @@
+name: Fix one clip
+
+# Started from the app's admin mode (Fix sound → Make new versions). Writes candidate takes to
+# docs/candidates/ for the admin to audition; the chosen one is copied into docs/audio/ by the app.
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: 'Clip key, e.g. leo|不要，我要大的！'
+        required: true
+      say_as:
+        description: 'Text the voice should read instead (optional, e.g. a homophone)'
+        required: false
+      voice:
+        description: 'Voice number 0–186 (optional; default = the role''s voice)'
+        required: false
+      nonce:
+        description: 'Request id from the app'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KEY: ${{ inputs.key }}
+      SAY_AS: ${{ inputs.say_as }}
+      VOICE: ${{ inputs.voice }}
+      NONCE: ${{ inputs.nonce }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements-tts.txt
+      - name: Install tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q -r scripts/requirements-tts.txt
+      - uses: actions/cache@v4
+        with:
+          path: tts-model
+          key: vits-zh-hf-fanchen-C-v1
+      - name: Download voice model (open source, Apache-2.0)
+        run: '[ -f tts-model/lexicon.txt ] || python -c "from huggingface_hub import snapshot_download; snapshot_download(''csukuangfj/vits-zh-hf-fanchen-C'', local_dir=''tts-model'')"'
+      - name: Make 3 takes
+        run: python scripts/make_clip.py tts-model --key "$KEY" --say-as "$SAY_AS" --voice "$VOICE" --n 3 --nonce "$NONCE"
+      - name: Save candidates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/candidates
+          git commit -m "Candidate takes for one clip" || { echo "No changes"; exit 0; }
+          git pull --rebase -q && git push

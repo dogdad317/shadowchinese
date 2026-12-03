@@ -61,14 +61,14 @@ if errors:
 # Everything the app says aloud. Lesson lines are spoken by their character (role = mia/leo/mom, key "role|text");
 # character cues and single characters by the narrator (key = text). Clip file = sha1(key)[:12] + .mp3
 def cue(c, w): return c if w == c else f'{c}，{w}的{c}'
-items = []
+items, used_in = [], {}
 for L in src['lessons']:
-    items += [(ln['s'], f"{ln['s']}|{ln['zh']}", ln['zh']) for ln in L['lines']]
-    items += [('narrator', cue(c, w), cue(c, w)) for c, w in L['newChars']]
+    for k in [(ln['s'], f"{ln['s']}|{ln['zh']}", ln['zh']) for ln in L['lines']] + [('narrator', cue(c, w), cue(c, w)) for c, w in L['newChars']]:
+        items.append(k); used_in.setdefault(k[1], []).append(L['id'])
 items += [('narrator', ch['c'], ch['c']) for ch in chars] + [('narrator', '你好', '你好')]
 items = list({k: (r, k, t) for r, k, t in items}.values())
 clip = lambda k: hashlib.sha1(k.encode('utf-8')).hexdigest()[:12] + '.mp3'
-json.dump([{'role': r, 'key': k, 'text': t, 'file': clip(k)} for r, k, t in items],
+json.dump([{'role': r, 'key': k, 'text': t, 'file': clip(k), 'lessons': sorted(set(used_in.get(k, [])))} for r, k, t in items],
           open(f'{R}/course/speech_texts.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 texts = [k for _, k, _ in items]
 audio = {t: clip(t) for t in texts if os.path.exists(f'{R}/docs/audio/{clip(t)}')}

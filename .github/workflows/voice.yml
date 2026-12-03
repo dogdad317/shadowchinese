@@ -1,6 +1,6 @@
 name: Generate voice clips
 
-# Started from the admin page (docs/admin/): Actions → "Generate voice clips" → Run workflow → voice number.
+# Started from the app's admin mode or the admin page. Blank voice boxes keep the current voice.
 on:
   workflow_dispatch:
     inputs:
@@ -16,12 +16,15 @@ on:
       narrator:
         description: 'Narrator voice (characters and hints) — blank keeps the current one'
         required: false
+      lesson:
+        description: 'Only this lesson, e.g. 1-2 — blank = every clip'
+        required: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: voice-clips
+  group: repo-writes
   cancel-in-progress: false
 
 jobs:
@@ -33,25 +36,33 @@ jobs:
       MIA: ${{ inputs.mia }}
       MOM: ${{ inputs.mom }}
       NARRATOR: ${{ inputs.narrator }}
+      LESSON: ${{ inputs.lesson }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements-tts.txt
       - name: Install tools
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          pip install -q sherpa-onnx pypinyin numpy huggingface_hub
+          pip install -q -r scripts/requirements-tts.txt
+      - uses: actions/cache@v4
+        with:
+          path: tts-model
+          key: vits-zh-hf-fanchen-C-v1
       - name: Download voice model (open source, Apache-2.0)
-        run: python -c "from huggingface_hub import snapshot_download; snapshot_download('csukuangfj/vits-zh-hf-fanchen-C', local_dir='tts-model')"
-      - name: Generate all clips
+        run: '[ -f tts-model/lexicon.txt ] || python -c "from huggingface_hub import snapshot_download; snapshot_download(''csukuangfj/vits-zh-hf-fanchen-C'', local_dir=''tts-model'')"'
+      - name: Generate clips
         run: |
+          if [ -n "$LESSON" ] && ! [[ "$LESSON" =~ ^[0-9]+-[0-9]+$ ]]; then echo "Lesson must look like 1-2"; exit 1; fi
           V="leo=${LEO// /},mia=${MIA// /},mom=${MOM// /},narrator=${NARRATOR// /}"
-          python scripts/make_tts.py tts-model --voices "$V"
+          python scripts/make_tts.py tts-model --voices "$V" --lesson "$LESSON"
       - name: Save to the repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/audio course/voice.json docs/data/course.json
-          git commit -m "Voice clips regenerated (see course/voice.json)" || { echo "No changes"; exit 0; }
-          git push
+          git commit -m "Voice clips regenerated${LESSON:+ for lesson $LESSON} (see course/voice.json)" || { echo "No changes"; exit 0; }
+          git pull --rebase -q && git push

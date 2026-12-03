@@ -32,6 +32,9 @@ const dayRec = (d = today()) => (S.days[d] ||= { lessons: 0, secs: 0, scores: []
 /* ---------- course ---------- */
 const { renderScene } = await import('./scene-kit.js' + new URL(import.meta.url).search);
 const C = await (await fetch('data/course.json', { cache: 'no-cache' })).json();   // always revalidate (cheap ETag check)
+let OVR = {}; const LOCAL = {};                  // per-clip fixes made in admin mode (version stamps / this device's fresh copy)
+try { OVR = await (await fetch('data/audio-overrides.json', { cache: 'no-cache' })).json(); } catch (e) { /* none yet */ }
+const ADM = await import('./admin-mode.js' + new URL(import.meta.url).search);
 const sceneSvg = L => L.scene ? renderScene(L.scene, C.artStyle || 'flat') : '';
 const lessonById = Object.fromEntries(C.lessons.map(L => [L.id, L]));
 const charPy = Object.fromEntries(C.chars.map(c => [c.c, c.py]));
@@ -70,6 +73,9 @@ const AVATAR = {
     <path d="M15 64c2-8 8.5-11 17-11s15 3 17 11z" fill="#ffc9d6"/></svg>`,
 };
 const speakerByName = Object.fromEntries(Object.entries(C.speakers).map(([k, v]) => [v.name, k]));
+const WRENCH = '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
+const fixBtn = (key, text, role = 'narrator') => ADM.isAdmin()
+  ? `<span class="fix" role="button" tabindex="0" data-fix="${esc(key)}" data-text="${esc(text)}" data-role="${esc(role)}" aria-label="Fix this sound">${WRENCH}</span>` : '';
 const who = (k, cls = '') => `<span class="who ${cls}">${AVATAR[k] || ''}<small>${esc(C.speakers[k]?.name || k)}</small></span>`;
 
 /* ---------- sound: speech (placeholder until real recordings) + effects ---------- */
@@ -114,7 +120,8 @@ function playFile(src, rate) {
     player.play().catch(done);
   });
 }
-const clipUrl = k => 'audio/' + AUDIO[k] + (C.audioVersion ? '?v=' + C.audioVersion : '');
+const clipUrl = k => LOCAL[k] || ('audio/' + AUDIO[k] + '?v=' + (OVR[k] || C.audioVersion || '1'));
+const speakKey = (k, text) => AUDIO[k] ? playFile(clipUrl(k), S.settings.rate) : speak(text || k);
 const speakLine = (ln, rate) => AUDIO[`${ln.s}|${ln.zh}`] ? playFile(clipUrl(`${ln.s}|${ln.zh}`), rate ?? S.settings.rate) : speak(ln.zh, rate);
 function speak(text, rate = S.settings.rate) {
   if (AUDIO[text]) return playFile(clipUrl(text), rate);
@@ -258,7 +265,7 @@ function zhHtml(tokens, marks) {
 }
 const totalStars = () => Object.values(S.done).reduce((a, d) => a + (d.stars || 0), 0);
 function renderStats() {
-  $('#stats').innerHTML = `<span class="stat" title="Day streak">${ICON.flame}${S.streak.n}</span><span class="stat" title="Stars">${ICON.star}${totalStars()}</span>`;
+  $('#stats').innerHTML = (ADM.isAdmin() ? '<a class="admin-badge" href="#admin">Admin</a>' : '') + `<span class="stat" title="Day streak">${ICON.flame}${S.streak.n}</span><span class="stat" title="Stars">${ICON.star}${totalStars()}</span>`;
 }
 function setPy() { document.body.classList.toggle('nopy', !S.settings.pinyin); }
 function go(hash) { location.hash = hash; }
@@ -270,6 +277,8 @@ const TOPICS = [
   { zh: '好吃的', en: 'Yummy food', c: '#e39400' }, { zh: '动物', en: 'Animal facts', c: '#17946a' }, { zh: '运动', en: 'Sports', c: '#2f6fe4' },
 ];
 let mapOpen = false;
+const adminLessonTools = L => ADM.isAdmin() ? `<div class="admin-tools"><span class="badge">Admin</span>
+  <button class="mini-btn" data-lessonaudio="${esc(L.id)}">Regenerate audio</button></div>` : '';
 function home() {
   const d = dayRec(), goal = S.settings.goal, pct = Math.min(100, Math.round(d.lessons / goal * 100));
   const lit = new Set(S.learned);
@@ -282,7 +291,7 @@ function home() {
       <div class="chips" aria-hidden="true">${u.chars.map(c => `<span class="${lit.has(c) ? 'lit' : ''}">${esc(c)}</span>`).join('')}</div>
       ${ls.length ? ls.map(L => `<button class="lesson ${L === next ? 'is-next' : ''}" data-go="#lesson-${L.id}">
           ${tzg(L.title[0])}<span class="t"><b>${esc(L.title)}</b><small>Lesson ${esc(L.id)} · ${esc(L.en)}</small></span>${starRow(S.done[L.id]?.stars || 0)}
-        </button>`).join('') : `<p class="sub soon-line">${ICON.lock} Coming soon</p>`}
+        </button>${adminLessonTools(L)}`).join('') : `<p class="sub soon-line">${ICON.lock} Coming soon</p>`}
     </section>`;
   }).join('');
   view.innerHTML = `
@@ -298,6 +307,7 @@ function home() {
         <ul class="meta"><li><b>${next.newChars.length}</b> new characters</li><li><b>${next.lines.length}</b> lines</li><li>about <b>10</b> min</li></ul>
         ${prev ? `<p class="prev">Best so far ${starRow(prev.stars)}</p>` : ''}
         <button class="btn wide big" data-go="#lesson-${next.id}">${prev ? 'Practise again' : 'Start lesson'}</button>
+        ${adminLessonTools(next)}
       </div>
     </article>
     ${S.learned.length ? '' : `<button class="placement" id="placeT">${ICON.target}<span><b>Already know some characters?</b><small>Find your level · coming soon</small></span></button>`}
@@ -332,7 +342,7 @@ function lesson(id) {
   function meet() {
     view.innerHTML = head('Meet the characters', 'Tap a character to hear it.') +
       `<div class="tools"><button class="pill playall" id="all">${ICON.speaker} Play all</button></div>
-       <div class="meet">${L.newChars.map(([c, w]) => `<button data-c="${esc(c)}" data-w="${esc(w)}">${tzg(c)}<small>${esc(charPy[c] || '')}</small></button>`).join('')}</div>
+       <div class="meet">${L.newChars.map(([c, w]) => `<button data-c="${esc(c)}" data-w="${esc(w)}">${tzg(c)}<small>${esc(charPy[c] || '')}</small>${fixBtn(w === c ? c : `${c}，${w}的${c}`, w === c ? c : `${c}，${w}的${c}`)}</button>`).join('')}</div>
        ${bar('Next: listen')}`;
     const cards = [...view.querySelectorAll('.meet button')];
     const cueOf = b => b.dataset.w === b.dataset.c ? b.dataset.c : `${b.dataset.c}，${b.dataset.w}的${b.dataset.c}`;
@@ -361,7 +371,7 @@ function lesson(id) {
 
   function lineHtml(ln, i) {
     const sp = C.speakers[ln.s];
-    return `<button class="line" data-i="${i}">${who(ln.s)}
+    return `<button class="line" data-i="${i}">${fixBtn(`${ln.s}|${ln.zh}`, ln.zh, ln.s)}${who(ln.s)}
       <span>${zhHtml(ln.tokens)}${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}</span></button>`;
   }
   function listen() {
@@ -401,7 +411,7 @@ function lesson(id) {
     const i = st.lineIdx, ln = L.lines[i], b = st.best[i];
     view.innerHTML = head('Shadow it', 'Listen, then say it just like that.') +
       `<section class="card shadow-card">
-        <div class="lineno">${who(ln.s, 'inline')}<span>Line ${i + 1} of ${L.lines.length}</span></div>
+        <div class="lineno">${who(ln.s, 'inline')}<span>Line ${i + 1} of ${L.lines.length}</span>${fixBtn(`${ln.s}|${ln.zh}`, ln.zh, ln.s)}</div>
         <div id="txt">${zhHtml(ln.tokens, b?.marks)}</div>
         ${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}
         <div class="score" id="sc">${b ? `<strong>${b.pct}%</strong>${starRow(b.stars)}` : ''}</div>
@@ -565,7 +575,7 @@ function lesson(id) {
 function chars() {
   const lit = new Set(S.learned);
   view.innerHTML = `<p class="kicker">Level 1</p><h1>My characters</h1><p class="sub">${lit.size} of ${C.chars.length} collected. Tap one to hear it.</p>
-    ${C.units.map(u => `<h2>Unit ${u.n}</h2><div class="book">${u.chars.map(c => `<button class="${lit.has(c) ? '' : 'off'}" data-c="${esc(c)}" aria-label="${esc(c)}">${tzg(c)}</button>`).join('')}</div>`).join('')}`;
+    ${C.units.map(u => `<h2>Unit ${u.n}</h2><div class="book">${u.chars.map(c => `<button class="${lit.has(c) ? '' : 'off'}" data-c="${esc(c)}" aria-label="${esc(c)}">${tzg(c)}${fixBtn(c, c)}</button>`).join('')}</div>`).join('')}`;
   view.querySelectorAll('.book button').forEach(b => b.onclick = () => { speak(b.dataset.c); toast(`${b.dataset.c}  ${charPy[b.dataset.c] || ''}`); });
 }
 
@@ -605,6 +615,7 @@ function parent() {
       <div class="field"><span><b>Microphone check</b><br><span class="sub" id="micRes">Say "我们去看看吧" after tapping.</span></span><button class="pill" id="micT">Test</button></div>
       <div class="field"><span><b>Reset progress</b><br><span class="sub">Clears stars, streak and report</span></span><button class="pill" id="reset">Reset</button></div>
     </section>
+    <p class="note left"><a href="#admin">${ADM.isAdmin() ? 'Admin mode (signed in)' : 'Admin sign-in (course owner)'}</a></p>
     <p class="note">Speech checking runs on this device with an open-source engine (sherpa-onnx). Audio is never uploaded. It checks whether each character was read; it cannot yet judge tones precisely.</p>`;
   $('#micT').onclick = async e => {
     const b = e.currentTarget, out = $('#micRes');
@@ -631,6 +642,29 @@ function parent() {
   };
 }
 
+/* ---------- admin ---------- */
+ADM.init({
+  toast, speakKey,
+  clipInfo: k => AUDIO[k] ? { file: AUDIO[k] } : null,
+  voiceOf: role => (C.voices || {})[role] ?? '',
+  setOverride: (k, v, bytes) => { OVR[k] = v; LOCAL[k] = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' })); },
+  record: opts => record(opts), isRecording: () => !!recording, stopRecording: () => recording && recording.stop(),
+});
+function adminPage() {
+  if (ADM.isAdmin()) {
+    view.innerHTML = ADM.adminHomeHtml();
+    $('#signOut').onclick = () => { ADM.signOut(); renderStats(); toast('Signed out'); go('#home'); };
+    return;
+  }
+  view.innerHTML = ADM.signInHtml();
+  $('#adminForm').onsubmit = async e => {
+    e.preventDefault();
+    const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Checking…';
+    try { await ADM.signIn($('#tok').value); renderStats(); toast('Admin mode is on'); adminPage(); }
+    catch (err) { toast(err.status === 401 ? 'That token is not valid.' : err.message); b.disabled = false; b.textContent = 'Sign in'; }
+  };
+}
+
 /* ---------- router ---------- */
 function route() {
   if (recording) recording.stop();
@@ -640,9 +674,16 @@ function route() {
   if (h.startsWith('lesson-')) lesson(h.slice(7));
   else if (h === 'chars') chars();
   else if (h === 'parent') parent();
+  else if (h === 'admin') adminPage();
   else home();
   window.scrollTo(0, 0);
 }
+document.addEventListener('click', e => {           // admin actions: capture phase, so the card/line underneath does not also react
+  const f = e.target.closest('[data-fix]');
+  if (f) { e.stopPropagation(); e.preventDefault(); stopSound(); ADM.openFix({ key: f.dataset.fix, text: f.dataset.text, role: f.dataset.role }); return; }
+  const la = e.target.closest('[data-lessonaudio]');
+  if (la) { e.stopPropagation(); e.preventDefault(); la.disabled = true; ADM.regenerateLesson(la.dataset.lessonaudio).catch(err => { toast('Could not start: ' + err.message); la.disabled = false; }); }
+}, true);
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
 $('#backBtn').onclick = () => go('#home');
 window.addEventListener('hashchange', route);

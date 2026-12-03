@@ -3,2142 +3,2631 @@
 "role": "mia",
 "key": "mia|这是我的。",
 "text": "这是我的。",
-"file": "ee5048b67f36.mp3"
+"file": "ee5048b67f36.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "leo",
 "key": "leo|那是你的。",
 "text": "那是你的。",
-"file": "f5f600deba02.mp3"
+"file": "f5f600deba02.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "mia",
 "key": "mia|这个大的是我的！",
 "text": "这个大的是我的！",
-"file": "0424e402de28.mp3"
+"file": "0424e402de28.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "mia",
 "key": "mia|那个小的是你的。",
 "text": "那个小的是你的。",
-"file": "1dd0f7c18434.mp3"
+"file": "1dd0f7c18434.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "leo",
 "key": "leo|不要，我要大的！",
 "text": "不要，我要大的！",
-"file": "65480518af5c.mp3"
+"file": "65480518af5c.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "mia",
 "key": "mia|好吧，大的是你的。",
 "text": "好吧，大的是你的。",
-"file": "929f700cfa0f.mp3"
+"file": "929f700cfa0f.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "这，这个的这",
 "text": "这，这个的这",
-"file": "aa1c10a74bce.mp3"
+"file": "aa1c10a74bce.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "是，是不是的是",
 "text": "是，是不是的是",
-"file": "fa4cb5f29da3.mp3"
+"file": "fa4cb5f29da3.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "我，我们的我",
 "text": "我，我们的我",
-"file": "cbdf3fd2ed87.mp3"
+"file": "cbdf3fd2ed87.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "的",
 "text": "的",
-"file": "0746bd624955.mp3"
+"file": "0746bd624955.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "那，那个的那",
 "text": "那，那个的那",
-"file": "2d35f77755ab.mp3"
+"file": "2d35f77755ab.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "你，你好的你",
 "text": "你，你好的你",
-"file": "053dc7f4c8e0.mp3"
+"file": "053dc7f4c8e0.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "个",
 "text": "个",
-"file": "f7b2a6ee68ec.mp3"
+"file": "f7b2a6ee68ec.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "大，大小的大",
 "text": "大，大小的大",
-"file": "a7a5af935210.mp3"
+"file": "a7a5af935210.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "小，大小的小",
 "text": "小，大小的小",
-"file": "6fb4a32c1aa4.mp3"
+"file": "6fb4a32c1aa4.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "不",
 "text": "不",
-"file": "8fa7401e9077.mp3"
+"file": "8fa7401e9077.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "要，要不要的要",
 "text": "要，要不要的要",
-"file": "45fb1cebc687.mp3"
+"file": "45fb1cebc687.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "好，你好的好",
 "text": "好，你好的好",
-"file": "25da4768fdd6.mp3"
+"file": "25da4768fdd6.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "narrator",
 "key": "吧",
 "text": "吧",
-"file": "01afc04c9ad6.mp3"
+"file": "01afc04c9ad6.mp3",
+"lessons": [
+"1-1"
+]
 },
 {
 "role": "mia",
 "key": "mia|我们去看看吧！",
 "text": "我们去看看吧！",
-"file": "415e160ecaf4.mp3"
+"file": "415e160ecaf4.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "leo",
 "key": "leo|我不去。",
 "text": "我不去。",
-"file": "29f8b5a27613.mp3"
+"file": "29f8b5a27613.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "mia",
 "key": "mia|你不去，我就不去了。",
 "text": "你不去，我就不去了。",
-"file": "c4395338f822.mp3"
+"file": "c4395338f822.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "leo",
 "key": "leo|好吧，好吧，我去。",
 "text": "好吧，好吧，我去。",
-"file": "16f4bf62c010.mp3"
+"file": "16f4bf62c010.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "mia",
 "key": "mia|来啊！我们去看看。",
 "text": "来啊！我们去看看。",
-"file": "22de6bd363e4.mp3"
+"file": "22de6bd363e4.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "narrator",
 "key": "们，我们的们",
 "text": "们，我们的们",
-"file": "3654ea49c007.mp3"
+"file": "3654ea49c007.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "narrator",
 "key": "去，去不去的去",
 "text": "去，去不去的去",
-"file": "83915496abf7.mp3"
+"file": "83915496abf7.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "narrator",
 "key": "看，看看的看",
 "text": "看，看看的看",
-"file": "0e96eaf543d2.mp3"
+"file": "0e96eaf543d2.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "narrator",
 "key": "就，就是的就",
 "text": "就，就是的就",
-"file": "53b7894350fc.mp3"
+"file": "53b7894350fc.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "narrator",
 "key": "了，好了的了",
 "text": "了，好了的了",
-"file": "de60c9f3a20c.mp3"
+"file": "de60c9f3a20c.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "narrator",
 "key": "来，来啊的来",
 "text": "来，来啊的来",
-"file": "9db93d526d63.mp3"
+"file": "9db93d526d63.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "narrator",
 "key": "啊",
 "text": "啊",
-"file": "925718bec947.mp3"
+"file": "925718bec947.mp3",
+"lessons": [
+"1-2"
+]
 },
 {
 "role": "leo",
 "key": "leo|妈妈，你看，我有十个！",
 "text": "妈妈，你看，我有十个！",
-"file": "c58073139097.mp3"
+"file": "c58073139097.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "mom",
 "key": "mom|十个？真的吗？",
 "text": "十个？真的吗？",
-"file": "9138b4169771.mp3"
+"file": "9138b4169771.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "leo",
 "key": "leo|真的！",
 "text": "真的！",
-"file": "6d17d4f4068e.mp3"
+"file": "6d17d4f4068e.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "leo",
 "key": "leo|一、二、三、四、五，六、七、八、九、十！",
 "text": "一、二、三、四、五，六、七、八、九、十！",
-"file": "5a5e3a149ea0.mp3"
+"file": "5a5e3a149ea0.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "mom",
 "key": "mom|对，你说对了！",
 "text": "对，你说对了！",
-"file": "4667ba9b66a0.mp3"
+"file": "4667ba9b66a0.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "妈，妈妈的妈",
 "text": "妈，妈妈的妈",
-"file": "1473217a2410.mp3"
+"file": "1473217a2410.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "有",
 "text": "有",
-"file": "fbd5b75066a6.mp3"
+"file": "fbd5b75066a6.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "十，十个的十",
 "text": "十，十个的十",
-"file": "508f50fb2b9f.mp3"
+"file": "508f50fb2b9f.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "真，真的的真",
 "text": "真，真的的真",
-"file": "639df8bcc1f1.mp3"
+"file": "639df8bcc1f1.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "吗",
 "text": "吗",
-"file": "8c49e4b3edb7.mp3"
+"file": "8c49e4b3edb7.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "一",
 "text": "一",
-"file": "d274eee8a175.mp3"
+"file": "d274eee8a175.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "二，一二三的二",
 "text": "二，一二三的二",
-"file": "0452772df274.mp3"
+"file": "0452772df274.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "三，一二三的三",
 "text": "三，一二三的三",
-"file": "9cf99bc009bf.mp3"
+"file": "9cf99bc009bf.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "四，四五六的四",
 "text": "四，四五六的四",
-"file": "d8246a18b8ae.mp3"
+"file": "d8246a18b8ae.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "五，四五六的五",
 "text": "五，四五六的五",
-"file": "0dce67ae44d9.mp3"
+"file": "0dce67ae44d9.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "六，四五六的六",
 "text": "六，四五六的六",
-"file": "da97fccb8abb.mp3"
+"file": "da97fccb8abb.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "七，七八九的七",
 "text": "七，七八九的七",
-"file": "c16804a46055.mp3"
+"file": "c16804a46055.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "八，七八九的八",
 "text": "八，七八九的八",
-"file": "21a4dab5cc3f.mp3"
+"file": "21a4dab5cc3f.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "九，七八九的九",
 "text": "九，七八九的九",
-"file": "58ac00eece16.mp3"
+"file": "58ac00eece16.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "对，对了的对",
 "text": "对，对了的对",
-"file": "7e3e9611ac2d.mp3"
+"file": "7e3e9611ac2d.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "narrator",
 "key": "说，说话的说",
 "text": "说，说话的说",
-"file": "0db4ffa27189.mp3"
+"file": "0db4ffa27189.mp3",
+"lessons": [
+"2-1"
+]
 },
 {
 "role": "mia",
 "key": "mia|妈妈，爸爸呢？",
 "text": "妈妈，爸爸呢？",
-"file": "7860a549f51c.mp3"
+"file": "7860a549f51c.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "mom",
 "key": "mom|他还没来呢。",
 "text": "他还没来呢。",
-"file": "ae85a41e84af.mp3"
+"file": "ae85a41e84af.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "mia",
 "key": "mia|他说什么了吗？",
 "text": "他说什么了吗？",
-"file": "9cc57db5a111.mp3"
+"file": "9cc57db5a111.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "mom",
 "key": "mom|他说：“我想你们！”",
 "text": "他说：“我想你们！”",
-"file": "3f0b3edd9709.mp3"
+"file": "3f0b3edd9709.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "mia",
 "key": "mia|我们都想他。",
 "text": "我们都想他。",
-"file": "73f636e13a48.mp3"
+"file": "73f636e13a48.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "narrator",
 "key": "爸，爸爸的爸",
 "text": "爸，爸爸的爸",
-"file": "0a58b7bd3f3e.mp3"
+"file": "0a58b7bd3f3e.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "narrator",
 "key": "呢，你呢的呢",
 "text": "呢，你呢的呢",
-"file": "01682705314c.mp3"
+"file": "01682705314c.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "narrator",
 "key": "他，他们的他",
 "text": "他，他们的他",
-"file": "9cd57532090d.mp3"
+"file": "9cd57532090d.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "narrator",
 "key": "还，还有的还",
 "text": "还，还有的还",
-"file": "ccac3357e39a.mp3"
+"file": "ccac3357e39a.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "narrator",
 "key": "没",
 "text": "没",
-"file": "ca0bc5e27c65.mp3"
+"file": "ca0bc5e27c65.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "narrator",
 "key": "什，什么的什",
 "text": "什，什么的什",
-"file": "ccfd3934c701.mp3"
+"file": "ccfd3934c701.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "narrator",
 "key": "么",
 "text": "么",
-"file": "902c4b264f7b.mp3"
+"file": "902c4b264f7b.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "narrator",
 "key": "想，想你的想",
 "text": "想，想你的想",
-"file": "a2310b9023de.mp3"
+"file": "a2310b9023de.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "narrator",
 "key": "都，都是的都",
 "text": "都，都是的都",
-"file": "65df3bf15ef6.mp3"
+"file": "65df3bf15ef6.mp3",
+"lessons": [
+"2-2"
+]
 },
 {
 "role": "narrator",
 "key": "我",
 "text": "我",
-"file": "34f201bc507e.mp3"
+"file": "34f201bc507e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "你",
 "text": "你",
-"file": "5630b886f9cd.mp3"
+"file": "5630b886f9cd.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "了",
 "text": "了",
-"file": "a5933e2a9e71.mp3"
+"file": "a5933e2a9e71.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "是",
 "text": "是",
-"file": "30160a21b92a.mp3"
+"file": "30160a21b92a.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "们",
 "text": "们",
-"file": "91c76e0b5a82.mp3"
+"file": "91c76e0b5a82.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "这",
 "text": "这",
-"file": "542523173c3e.mp3"
+"file": "542523173c3e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "好",
 "text": "好",
-"file": "27e4fe4c3fe2.mp3"
+"file": "27e4fe4c3fe2.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "来",
 "text": "来",
-"file": "4b1d6193e498.mp3"
+"file": "4b1d6193e498.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "要",
 "text": "要",
-"file": "93e27107a133.mp3"
+"file": "93e27107a133.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "在",
 "text": "在",
-"file": "686b703f41f3.mp3"
+"file": "686b703f41f3.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "就",
 "text": "就",
-"file": "cc4858af41b5.mp3"
+"file": "cc4858af41b5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "他",
 "text": "他",
-"file": "e31b569a0f1d.mp3"
+"file": "e31b569a0f1d.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "小",
 "text": "小",
-"file": "922517cc7363.mp3"
+"file": "922517cc7363.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "到",
 "text": "到",
-"file": "792bbe6e08f5.mp3"
+"file": "792bbe6e08f5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "大",
 "text": "大",
-"file": "0889c349726f.mp3"
+"file": "0889c349726f.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "那",
 "text": "那",
-"file": "327049aa3738.mp3"
+"file": "327049aa3738.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "看",
 "text": "看",
-"file": "5f386ebdbb5c.mp3"
+"file": "5f386ebdbb5c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "可",
 "text": "可",
-"file": "cdb1d49b8e77.mp3"
+"file": "cdb1d49b8e77.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "去",
 "text": "去",
-"file": "033fd274f014.mp3"
+"file": "033fd274f014.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "子",
 "text": "子",
-"file": "219e08c96026.mp3"
+"file": "219e08c96026.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "会",
 "text": "会",
-"file": "577cfff2988c.mp3"
+"file": "577cfff2988c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "二",
 "text": "二",
-"file": "1d5639f716b6.mp3"
+"file": "1d5639f716b6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "三",
 "text": "三",
-"file": "49ddb069d5b8.mp3"
+"file": "49ddb069d5b8.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "四",
 "text": "四",
-"file": "4f88740b3480.mp3"
+"file": "4f88740b3480.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "五",
 "text": "五",
-"file": "8f07f53d63e1.mp3"
+"file": "8f07f53d63e1.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "六",
 "text": "六",
-"file": "3d72c724e03b.mp3"
+"file": "3d72c724e03b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "七",
 "text": "七",
-"file": "7db1eeb5c374.mp3"
+"file": "7db1eeb5c374.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "八",
 "text": "八",
-"file": "2142fb62fd47.mp3"
+"file": "2142fb62fd47.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "九",
 "text": "九",
-"file": "27a2b9f17bea.mp3"
+"file": "27a2b9f17bea.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "十",
 "text": "十",
-"file": "aa107f05b677.mp3"
+"file": "aa107f05b677.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "什",
 "text": "什",
-"file": "6f017db727c8.mp3"
+"file": "6f017db727c8.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "人",
 "text": "人",
-"file": "4912771a4216.mp3"
+"file": "4912771a4216.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "说",
 "text": "说",
-"file": "be3058692f12.mp3"
+"file": "be3058692f12.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "上",
 "text": "上",
-"file": "b967ce841ad5.mp3"
+"file": "b967ce841ad5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "还",
 "text": "还",
-"file": "08819c1294b1.mp3"
+"file": "08819c1294b1.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "呢",
 "text": "呢",
-"file": "dcf66dcd6087.mp3"
+"file": "dcf66dcd6087.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "儿",
 "text": "儿",
-"file": "06af8ec0f409.mp3"
+"file": "06af8ec0f409.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "快",
 "text": "快",
-"file": "e6e99d0e57a6.mp3"
+"file": "e6e99d0e57a6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "真",
 "text": "真",
-"file": "e756c6ef2a8e.mp3"
+"file": "e756c6ef2a8e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "里",
 "text": "里",
-"file": "c5a8f40bc028.mp3"
+"file": "c5a8f40bc028.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "妈",
 "text": "妈",
-"file": "e3918a99aa05.mp3"
+"file": "e3918a99aa05.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "能",
 "text": "能",
-"file": "7321380d3c7e.mp3"
+"file": "7321380d3c7e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "天",
 "text": "天",
-"file": "c3304d1e49e3.mp3"
+"file": "c3304d1e49e3.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "都",
 "text": "都",
-"file": "d51dd8d130ce.mp3"
+"file": "d51dd8d130ce.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "想",
 "text": "想",
-"file": "a48f3ad06d5e.mp3"
+"file": "a48f3ad06d5e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "以",
 "text": "以",
-"file": "c855b53e5580.mp3"
+"file": "c855b53e5580.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "爸",
 "text": "爸",
-"file": "a732e56e22fb.mp3"
+"file": "a732e56e22fb.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "下",
 "text": "下",
-"file": "a6caf2effb1c.mp3"
+"file": "a6caf2effb1c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "对",
 "text": "对",
-"file": "02b83ec7ccc3.mp3"
+"file": "02b83ec7ccc3.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "呀",
 "text": "呀",
-"file": "4cbb90725428.mp3"
+"file": "4cbb90725428.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "日",
 "text": "日",
-"file": "15917f3b3261.mp3"
+"file": "15917f3b3261.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "月",
 "text": "月",
-"file": "d9b59879f3b8.mp3"
+"file": "d9b59879f3b8.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "年",
 "text": "年",
-"file": "6f14c2641c25.mp3"
+"file": "6f14c2641c25.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "也",
 "text": "也",
-"file": "db73d8577b4b.mp3"
+"file": "db73d8577b4b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "怎",
 "text": "怎",
-"file": "0448a9d839fb.mp3"
+"file": "0448a9d839fb.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "过",
 "text": "过",
-"file": "e19e218cd9c6.mp3"
+"file": "e19e218cd9c6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "很",
 "text": "很",
-"file": "74a04cc4bf3a.mp3"
+"file": "74a04cc4bf3a.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "得",
 "text": "得",
-"file": "9c52fb11c883.mp3"
+"file": "9c52fb11c883.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "样",
 "text": "样",
-"file": "e7a0cc5d37c7.mp3"
+"file": "e7a0cc5d37c7.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "家",
 "text": "家",
-"file": "7de8177ce74b.mp3"
+"file": "7de8177ce74b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "把",
 "text": "把",
-"file": "b3ba7814f41e.mp3"
+"file": "b3ba7814f41e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "给",
 "text": "给",
-"file": "4047e3ddec85.mp3"
+"file": "4047e3ddec85.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "道",
 "text": "道",
-"file": "a33670427c5d.mp3"
+"file": "a33670427c5d.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "出",
 "text": "出",
-"file": "69e859b290b2.mp3"
+"file": "69e859b290b2.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "谢",
 "text": "谢",
-"file": "b27c6fd4c5d9.mp3"
+"file": "b27c6fd4c5d9.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "太",
 "text": "太",
-"file": "d2ff8f7020f4.mp3"
+"file": "d2ff8f7020f4.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "起",
 "text": "起",
-"file": "29195326fd13.mp3"
+"file": "29195326fd13.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "点",
 "text": "点",
-"file": "1d59ea7cbbee.mp3"
+"file": "1d59ea7cbbee.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "事",
 "text": "事",
-"file": "aae488416289.mp3"
+"file": "aae488416289.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "为",
 "text": "为",
-"file": "b7a385ec00d6.mp3"
+"file": "b7a385ec00d6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "马",
 "text": "马",
-"file": "7d39044ed698.mp3"
+"file": "7d39044ed698.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "多",
 "text": "多",
-"file": "451b1366afa6.mp3"
+"file": "451b1366afa6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "走",
 "text": "走",
-"file": "0851681d6802.mp3"
+"file": "0851681d6802.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "做",
 "text": "做",
-"file": "715fb2c0eff5.mp3"
+"file": "715fb2c0eff5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "现",
 "text": "现",
-"file": "e22afee11247.mp3"
+"file": "e22afee11247.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "知",
 "text": "知",
-"file": "c52468204805.mp3"
+"file": "c52468204805.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "只",
 "text": "只",
-"file": "462f338ef88d.mp3"
+"file": "462f338ef88d.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "头",
 "text": "头",
-"file": "f366635ad280.mp3"
+"file": "f366635ad280.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "回",
 "text": "回",
-"file": "5b722ab4152c.mp3"
+"file": "5b722ab4152c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "图",
 "text": "图",
-"file": "611a65004d83.mp3"
+"file": "611a65004d83.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "姐",
 "text": "姐",
-"file": "a151a2677510.mp3"
+"file": "a151a2677510.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "妹",
 "text": "妹",
-"file": "28f894973975.mp3"
+"file": "28f894973975.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "弟",
 "text": "弟",
-"file": "276330ed9702.mp3"
+"file": "276330ed9702.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "哥",
 "text": "哥",
-"file": "cdfd26daa23a.mp3"
+"file": "cdfd26daa23a.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "心",
 "text": "心",
-"file": "481e547b1aa5.mp3"
+"file": "481e547b1aa5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "吃",
 "text": "吃",
-"file": "a10d4d5a63e6.mp3"
+"file": "a10d4d5a63e6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "别",
 "text": "别",
-"file": "f162f3278f48.mp3"
+"file": "f162f3278f48.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "找",
 "text": "找",
-"file": "76aac2ff5fb0.mp3"
+"file": "76aac2ff5fb0.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "开",
 "text": "开",
-"file": "b4217093bce3.mp3"
+"file": "b4217093bce3.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "帮",
 "text": "帮",
-"file": "703a81e2e23c.mp3"
+"file": "703a81e2e23c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "让",
 "text": "让",
-"file": "c0fec6a717bc.mp3"
+"file": "c0fec6a717bc.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "再",
 "text": "再",
-"file": "95fd8be0d991.mp3"
+"file": "95fd8be0d991.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "用",
 "text": "用",
-"file": "61410653c6e9.mp3"
+"file": "61410653c6e9.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "老",
 "text": "老",
-"file": "4b6e3ccb72b2.mp3"
+"file": "4b6e3ccb72b2.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "时",
 "text": "时",
-"file": "a34801ad9c10.mp3"
+"file": "a34801ad9c10.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "生",
 "text": "生",
-"file": "3eb31f888c66.mp3"
+"file": "3eb31f888c66.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "定",
 "text": "定",
-"file": "3f917904f97a.mp3"
+"file": "3f917904f97a.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "着",
 "text": "着",
-"file": "cceb350d8ed5.mp3"
+"file": "cceb350d8ed5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "和",
 "text": "和",
-"file": "9a3eb340971f.mp3"
+"file": "9a3eb340971f.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "最",
 "text": "最",
-"file": "dfa685b3855d.mp3"
+"file": "dfa685b3855d.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "然",
 "text": "然",
-"file": "4e4ea6363b51.mp3"
+"file": "4e4ea6363b51.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "长",
 "text": "长",
-"file": "d98a0a68afcd.mp3"
+"file": "d98a0a68afcd.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "跟",
 "text": "跟",
-"file": "af6921838761.mp3"
+"file": "af6921838761.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "宝",
 "text": "宝",
-"file": "5cb2f5b86ff1.mp3"
+"file": "5cb2f5b86ff1.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "队",
 "text": "队",
-"file": "1b16962366f1.mp3"
+"file": "1b16962366f1.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "果",
 "text": "果",
-"file": "d62c08d357e1.mp3"
+"file": "d62c08d357e1.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "见",
 "text": "见",
-"file": "d65fa821b050.mp3"
+"file": "d65fa821b050.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "行",
 "text": "行",
-"file": "2a2b777ae485.mp3"
+"file": "2a2b777ae485.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "等",
 "text": "等",
-"file": "3d3e17a162e7.mp3"
+"file": "3d3e17a162e7.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "玩",
 "text": "玩",
-"file": "d0ae305f3b3f.mp3"
+"file": "d0ae305f3b3f.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "学",
 "text": "学",
-"file": "7c7a06f0ea59.mp3"
+"file": "7c7a06f0ea59.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "校",
 "text": "校",
-"file": "5118ad88e3db.mp3"
+"file": "5118ad88e3db.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "中",
 "text": "中",
-"file": "0869071c92c0.mp3"
+"file": "0869071c92c0.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "文",
 "text": "文",
-"file": "1d56b27a5e87.mp3"
+"file": "1d56b27a5e87.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "字",
 "text": "字",
-"file": "582c50066c2c.mp3"
+"file": "582c50066c2c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "百",
 "text": "百",
-"file": "501367f95368.mp3"
+"file": "501367f95368.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "哪",
 "text": "哪",
-"file": "cd963c6bfd83.mp3"
+"file": "cd963c6bfd83.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "动",
 "text": "动",
-"file": "b30de51667af.mp3"
+"file": "b30de51667af.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "些",
 "text": "些",
-"file": "468cbbc2c4f4.mp3"
+"file": "468cbbc2c4f4.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "才",
 "text": "才",
-"file": "b27790d8cdf7.mp3"
+"file": "b27790d8cdf7.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "飞",
 "text": "飞",
-"file": "322b8afdf9f2.mp3"
+"file": "322b8afdf9f2.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "西",
 "text": "西",
-"file": "2f64b5a67e10.mp3"
+"file": "2f64b5a67e10.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "后",
 "text": "后",
-"file": "7b55d5a1d45c.mp3"
+"file": "7b55d5a1d45c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "面",
 "text": "面",
-"file": "4dfa006d756d.mp3"
+"file": "4dfa006d756d.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "意",
 "text": "意",
-"file": "9d197986e049.mp3"
+"file": "9d197986e049.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "地",
 "text": "地",
-"file": "ede5b1e64059.mp3"
+"file": "ede5b1e64059.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "该",
 "text": "该",
-"file": "d695ca5b2cd2.mp3"
+"file": "d695ca5b2cd2.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "友",
 "text": "友",
-"file": "6cca7a3ec067.mp3"
+"file": "6cca7a3ec067.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "成",
 "text": "成",
-"file": "bb3578629d93.mp3"
+"file": "bb3578629d93.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "欢",
 "text": "欢",
-"file": "7be144783c8a.mp3"
+"file": "7be144783c8a.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "听",
 "text": "听",
-"file": "1e358ba2b73b.mp3"
+"file": "1e358ba2b73b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "发",
 "text": "发",
-"file": "b089c8f1559e.mp3"
+"file": "b089c8f1559e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "海",
 "text": "海",
-"file": "b188c5e30da5.mp3"
+"file": "b188c5e30da5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "狗",
 "text": "狗",
-"file": "2fcbe72fbfe8.mp3"
+"file": "2fcbe72fbfe8.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "像",
 "text": "像",
-"file": "344bc5902c13.mp3"
+"file": "344bc5902c13.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "明",
 "text": "明",
-"file": "fca811d4f027.mp3"
+"file": "fca811d4f027.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "爷",
 "text": "爷",
-"file": "7bedcf1b9c02.mp3"
+"file": "7bedcf1b9c02.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "力",
 "text": "力",
-"file": "a81c2ab80e37.mp3"
+"file": "a81c2ab80e37.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "打",
 "text": "打",
-"file": "6919d5be906e.mp3"
+"file": "6919d5be906e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "朋",
 "text": "朋",
-"file": "01fd270dc700.mp3"
+"file": "01fd270dc700.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "又",
 "text": "又",
-"file": "4c2b677cfdc7.mp3"
+"file": "4c2b677cfdc7.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "当",
 "text": "当",
-"file": "ab440c8ee491.mp3"
+"file": "ab440c8ee491.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "救",
 "text": "救",
-"file": "2055c45ab7e5.mp3"
+"file": "2055c45ab7e5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "叫",
 "text": "叫",
-"file": "793f8679d7b0.mp3"
+"file": "793f8679d7b0.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "办",
 "text": "办",
-"file": "719055b5009d.mp3"
+"file": "719055b5009d.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "奇",
 "text": "奇",
-"file": "c2379799d54f.mp3"
+"file": "c2379799d54f.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "法",
 "text": "法",
-"file": "67be11d8f056.mp3"
+"file": "67be11d8f056.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "先",
 "text": "先",
-"file": "82d45ef2106f.mp3"
+"file": "82d45ef2106f.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "自",
 "text": "自",
-"file": "c8c0555ddcbb.mp3"
+"file": "c8c0555ddcbb.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "休",
 "text": "休",
-"file": "0afbe7b539e1.mp3"
+"file": "0afbe7b539e1.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "如",
 "text": "如",
-"file": "76ce4f023854.mp3"
+"file": "76ce4f023854.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "东",
 "text": "东",
-"file": "520b46a5cd19.mp3"
+"file": "520b46a5cd19.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "所",
 "text": "所",
-"file": "adbaff5fee5c.mp3"
+"file": "adbaff5fee5c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "错",
 "text": "错",
-"file": "cc73bb0b7e72.mp3"
+"file": "cc73bb0b7e72.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "话",
 "text": "话",
-"file": "9160ee4e8743.mp3"
+"file": "9160ee4e8743.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "喜",
 "text": "喜",
-"file": "d21b4e3093be.mp3"
+"file": "d21b4e3093be.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "水",
 "text": "水",
-"file": "8ffbf192934a.mp3"
+"file": "8ffbf192934a.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "今",
 "text": "今",
-"file": "d2130d70a08e.mp3"
+"file": "d2130d70a08e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "乐",
 "text": "乐",
-"file": "8eaf856b163b.mp3"
+"file": "8eaf856b163b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "经",
 "text": "经",
-"file": "7cd8fab441ee.mp3"
+"file": "7cd8fab441ee.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "爱",
 "text": "爱",
-"file": "7b8ef4b58a33.mp3"
+"file": "7b8ef4b58a33.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "谁",
 "text": "谁",
-"file": "f0ef38a88390.mp3"
+"file": "f0ef38a88390.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "放",
 "text": "放",
-"file": "6967b59e3d63.mp3"
+"file": "6967b59e3d63.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "住",
 "text": "住",
-"file": "80b84acecf51.mp3"
+"file": "80b84acecf51.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "干",
 "text": "干",
-"file": "4b8bc6a1971d.mp3"
+"file": "4b8bc6a1971d.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "手",
 "text": "手",
-"file": "c08a56997a21.mp3"
+"file": "c08a56997a21.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "气",
 "text": "气",
-"file": "b08d2c770a33.mp3"
+"file": "b08d2c770a33.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "它",
 "text": "它",
-"file": "1969106a8ffb.mp3"
+"file": "1969106a8ffb.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "比",
 "text": "比",
-"file": "6810afd44d59.mp3"
+"file": "6810afd44d59.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "问",
 "text": "问",
-"file": "be9cb728a5cc.mp3"
+"file": "be9cb728a5cc.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "车",
 "text": "车",
-"file": "7c852e1d837c.mp3"
+"file": "7c852e1d837c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "孩",
 "text": "孩",
-"file": "5ac69ad69681.mp3"
+"file": "5ac69ad69681.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "师",
 "text": "师",
-"file": "021a21d909af.mp3"
+"file": "021a21d909af.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "机",
 "text": "机",
-"file": "0d73d884a9f3.mp3"
+"file": "0d73d884a9f3.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "应",
 "text": "应",
-"file": "b3480eb01b72.mp3"
+"file": "b3480eb01b72.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "觉",
 "text": "觉",
-"file": "35dc32236f8e.mp3"
+"file": "35dc32236f8e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "但",
 "text": "但",
-"file": "2ef5469df503.mp3"
+"file": "2ef5469df503.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "已",
 "text": "已",
-"file": "4232e87944c4.mp3"
+"file": "4232e87944c4.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "次",
 "text": "次",
-"file": "5e5b8169eee6.mp3"
+"file": "5e5b8169eee6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "前",
 "text": "前",
-"file": "073d8528405e.mp3"
+"file": "073d8528405e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "请",
 "text": "请",
-"file": "18f5d6e11ca7.mp3"
+"file": "18f5d6e11ca7.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "物",
 "text": "物",
-"file": "bea55d0635be.mp3"
+"file": "bea55d0635be.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "拿",
 "text": "拿",
-"file": "748adc7ea108.mp3"
+"file": "748adc7ea108.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "主",
 "text": "主",
-"file": "fbf71355e95c.mp3"
+"file": "fbf71355e95c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "鱼",
 "text": "鱼",
-"file": "92468fdf7c34.mp3"
+"file": "92468fdf7c34.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "带",
 "text": "带",
-"file": "35d40b6e6f67.mp3"
+"file": "35d40b6e6f67.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "全",
 "text": "全",
-"file": "32a6d731e2c5.mp3"
+"file": "32a6d731e2c5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "变",
 "text": "变",
-"file": "d58a8d812424.mp3"
+"file": "d58a8d812424.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "方",
 "text": "方",
-"file": "2e9c5afd29ff.mp3"
+"file": "2e9c5afd29ff.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "被",
 "text": "被",
-"file": "db81ac091be1.mp3"
+"file": "db81ac091be1.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "跑",
 "text": "跑",
-"file": "15160b8ab8f9.mp3"
+"file": "15160b8ab8f9.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "从",
 "text": "从",
-"file": "8ab977960a69.mp3"
+"file": "8ab977960a69.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "候",
 "text": "候",
-"file": "5c225d2da26d.mp3"
+"file": "5c225d2da26d.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "棒",
 "text": "棒",
-"file": "3b88cce536d1.mp3"
+"file": "3b88cce536d1.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "准",
 "text": "准",
-"file": "37cb27a33baa.mp3"
+"file": "37cb27a33baa.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "怪",
 "text": "怪",
-"file": "7bc1e4b27e80.mp3"
+"file": "7bc1e4b27e80.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "加",
 "text": "加",
-"file": "a3c0639a09ec.mp3"
+"file": "a3c0639a09ec.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "公",
 "text": "公",
-"file": "2eb8ebf6c33c.mp3"
+"file": "2eb8ebf6c33c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "难",
 "text": "难",
-"file": "ed2da64971b6.mp3"
+"file": "ed2da64971b6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "进",
 "text": "进",
-"file": "681ba11d2172.mp3"
+"file": "681ba11d2172.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "边",
 "text": "边",
-"file": "586e4f0ccf87.mp3"
+"file": "586e4f0ccf87.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "送",
 "text": "送",
-"file": "550e7d255d65.mp3"
+"file": "550e7d255d65.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "正",
 "text": "正",
-"file": "b67ca1194c0f.mp3"
+"file": "b67ca1194c0f.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "备",
 "text": "备",
-"file": "663b6e0d7307.mp3"
+"file": "663b6e0d7307.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "己",
 "text": "己",
-"file": "abb769d1e064.mp3"
+"file": "abb769d1e064.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "怕",
 "text": "怕",
-"file": "bc1c58b84b5a.mp3"
+"file": "bc1c58b84b5a.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "特",
 "text": "特",
-"file": "20d7a24045bb.mp3"
+"file": "20d7a24045bb.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "刚",
 "text": "刚",
-"file": "9fa1acaa071f.mp3"
+"file": "9fa1acaa071f.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "需",
 "text": "需",
-"file": "4a676b435809.mp3"
+"file": "4a676b435809.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "高",
 "text": "高",
-"file": "b096b3f5acd6.mp3"
+"file": "b096b3f5acd6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "完",
 "text": "完",
-"file": "08300957760b.mp3"
+"file": "08300957760b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "总",
 "text": "总",
-"file": "6a29aaad6661.mp3"
+"file": "6a29aaad6661.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "底",
 "text": "底",
-"file": "2282a44c4e06.mp3"
+"file": "2282a44c4e06.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "星",
 "text": "星",
-"file": "92ae747cc7a6.mp3"
+"file": "92ae747cc7a6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "作",
 "text": "作",
-"file": "e8555020c4b3.mp3"
+"file": "e8555020c4b3.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "两",
 "text": "两",
-"file": "aaaf4cd73842.mp3"
+"file": "aaaf4cd73842.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "超",
 "text": "超",
-"file": "51708ecb5d07.mp3"
+"file": "51708ecb5d07.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "情",
 "text": "情",
-"file": "1b09cd3da091.mp3"
+"file": "1b09cd3da091.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "告",
 "text": "告",
-"file": "0303a79fb4c3.mp3"
+"file": "0303a79fb4c3.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "花",
 "text": "花",
-"file": "9be4611e164b.mp3"
+"file": "9be4611e164b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "常",
 "text": "常",
-"file": "e25eac0e11fc.mp3"
+"file": "e25eac0e11fc.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "实",
 "text": "实",
-"file": "0f84beea8ef8.mp3"
+"file": "0f84beea8ef8.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "之",
 "text": "之",
-"file": "4ac353639b77.mp3"
+"file": "4ac353639b77.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "王",
 "text": "王",
-"file": "c7b16c7c468c.mp3"
+"file": "c7b16c7c468c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "间",
 "text": "间",
-"file": "01b221aaefee.mp3"
+"file": "01b221aaefee.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "因",
 "text": "因",
-"file": "7a87cd74fa6a.mp3"
+"file": "7a87cd74fa6a.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "龙",
 "text": "龙",
-"file": "075e4194fa8f.mp3"
+"file": "075e4194fa8f.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "毛",
 "text": "毛",
-"file": "f749203bd901.mp3"
+"file": "f749203bd901.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "球",
 "text": "球",
-"file": "f2af96b8678b.mp3"
+"file": "f2af96b8678b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "安",
 "text": "安",
-"file": "3dfa9ea3c4ee.mp3"
+"file": "3dfa9ea3c4ee.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "身",
 "text": "身",
-"file": "44a60d99966c.mp3"
+"file": "44a60d99966c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "路",
 "text": "路",
-"file": "de80bdbd702a.mp3"
+"file": "de80bdbd702a.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "美",
 "text": "美",
-"file": "88583a5ba07c.mp3"
+"file": "88583a5ba07c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "而",
 "text": "而",
-"file": "fca82746e870.mp3"
+"file": "fca82746e870.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "原",
 "text": "原",
-"file": "fe70d21c8113.mp3"
+"file": "fe70d21c8113.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "跳",
 "text": "跳",
-"file": "8449cf0cf425.mp3"
+"file": "8449cf0cf425.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "害",
 "text": "害",
-"file": "8ffbe70704e4.mp3"
+"file": "8ffbe70704e4.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "蛋",
 "text": "蛋",
-"file": "76e6aa5322bf.mp3"
+"file": "76e6aa5322bf.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "集",
 "text": "集",
-"file": "2e5f0bf2c0a7.mp3"
+"file": "2e5f0bf2c0a7.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "新",
 "text": "新",
-"file": "7b8a6bebd307.mp3"
+"file": "7b8a6bebd307.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "题",
 "text": "题",
-"file": "c9d6c8a34855.mp3"
+"file": "c9d6c8a34855.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "忙",
 "text": "忙",
-"file": "cc5c537e83ac.mp3"
+"file": "cc5c537e83ac.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "您",
 "text": "您",
-"file": "7a424449a320.mp3"
+"file": "7a424449a320.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "色",
 "text": "色",
-"file": "1391f4a4c627.mp3"
+"file": "1391f4a4c627.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "种",
 "text": "种",
-"file": "f09a897c5cc2.mp3"
+"file": "f09a897c5cc2.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "位",
 "text": "位",
-"file": "74c77a8ab028.mp3"
+"file": "74c77a8ab028.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "无",
 "text": "无",
-"file": "72077749f794.mp3"
+"file": "72077749f794.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "丽",
 "text": "丽",
-"file": "83563dbf1f2b.mp3"
+"file": "83563dbf1f2b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "本",
 "text": "本",
-"file": "d3cc0cab9c63.mp3"
+"file": "d3cc0cab9c63.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "非",
 "text": "非",
-"file": "748eed1c9629.mp3"
+"file": "748eed1c9629.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "她",
 "text": "她",
-"file": "7f2fa5ddbee2.mp3"
+"file": "7f2fa5ddbee2.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "包",
 "text": "包",
-"file": "7e396634c6ce.mp3"
+"file": "7e396634c6ce.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "抓",
 "text": "抓",
-"file": "21e65d70122b.mp3"
+"file": "21e65d70122b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "信",
 "text": "信",
-"file": "6c71e31e2aad.mp3"
+"file": "6c71e31e2aad.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "拉",
 "text": "拉",
-"file": "d6cd1c8761b6.mp3"
+"file": "d6cd1c8761b6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "关",
 "text": "关",
-"file": "a3332f1c9467.mp3"
+"file": "a3332f1c9467.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "亮",
 "text": "亮",
-"file": "caf3447b27cc.mp3"
+"file": "caf3447b27cc.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "掉",
 "text": "掉",
-"file": "dd73235331a6.mp3"
+"file": "dd73235331a6.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "早",
 "text": "早",
-"file": "13a8589339d9.mp3"
+"file": "13a8589339d9.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "国",
 "text": "国",
-"file": "f4bba5643a36.mp3"
+"file": "f4bba5643a36.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "白",
 "text": "白",
-"file": "4a1ae3cda4be.mp3"
+"file": "4a1ae3cda4be.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "赶",
 "text": "赶",
-"file": "fee6158044db.mp3"
+"file": "fee6158044db.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "钱",
 "text": "钱",
-"file": "db4be6187513.mp3"
+"file": "db4be6187513.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "算",
 "text": "算",
-"file": "2ae146c3a807.mp3"
+"file": "2ae146c3a807.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "始",
 "text": "始",
-"file": "81d3c496f5dc.mp3"
+"file": "81d3c496f5dc.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "每",
 "text": "每",
-"file": "7757f7570e60.mp3"
+"file": "7757f7570e60.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "熊",
 "text": "熊",
-"file": "74512a43789a.mp3"
+"file": "74512a43789a.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "风",
 "text": "风",
-"file": "534418ad36f9.mp3"
+"file": "534418ad36f9.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "记",
 "text": "记",
-"file": "ebaf99b3334f.mp3"
+"file": "ebaf99b3334f.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "分",
 "text": "分",
-"file": "0d7416e2e222.mp3"
+"file": "0d7416e2e222.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "门",
 "text": "门",
-"file": "57b3e1356285.mp3"
+"file": "57b3e1356285.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "命",
 "text": "命",
-"file": "1b5782ecf0f5.mp3"
+"file": "1b5782ecf0f5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "将",
 "text": "将",
-"file": "4170cd50639e.mp3"
+"file": "4170cd50639e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "神",
 "text": "神",
-"file": "87a94db45b3b.mp3"
+"file": "87a94db45b3b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "死",
 "text": "死",
-"file": "2c2a46075fa0.mp3"
+"file": "2c2a46075fa0.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "船",
 "text": "船",
-"file": "2eaf3458232b.mp3"
+"file": "2eaf3458232b.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "树",
 "text": "树",
-"file": "78039feab96e.mp3"
+"file": "78039feab96e.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "米",
 "text": "米",
-"file": "ee7f305751a5.mp3"
+"file": "ee7f305751a5.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "游",
 "text": "游",
-"file": "666e80f7ce43.mp3"
+"file": "666e80f7ce43.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "画",
 "text": "画",
-"file": "9e7879e6200f.mp3"
+"file": "9e7879e6200f.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "光",
 "text": "光",
-"file": "5ae567c880da.mp3"
+"file": "5ae567c880da.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "其",
 "text": "其",
-"file": "4e999b2c263c.mp3"
+"file": "4e999b2c263c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "级",
 "text": "级",
-"file": "27e4026a54c2.mp3"
+"file": "27e4026a54c2.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "接",
 "text": "接",
-"file": "e3bfe44b315d.mp3"
+"file": "e3bfe44b315d.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "声",
 "text": "声",
-"file": "7e4d6c40d01d.mp3"
+"file": "7e4d6c40d01d.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "猪",
 "text": "猪",
-"file": "3e2d3914a7d3.mp3"
+"file": "3e2d3914a7d3.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "晚",
 "text": "晚",
-"file": "7c0f7ec05047.mp3"
+"file": "7c0f7ec05047.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "试",
 "text": "试",
-"file": "14c40b82e02c.mp3"
+"file": "14c40b82e02c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "诉",
 "text": "诉",
-"file": "78d3c505451c.mp3"
+"file": "78d3c505451c.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "睡",
 "text": "睡",
-"file": "c14905ca86df.mp3"
+"file": "c14905ca86df.mp3",
+"lessons": []
 },
 {
 "role": "narrator",
 "key": "你好",
 "text": "你好",
-"file": "440ee0853ad1.mp3"
+"file": "440ee0853ad1.mp3",
+"lessons": []
 }
 ]
