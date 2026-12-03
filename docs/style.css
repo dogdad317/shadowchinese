@@ -127,6 +127,10 @@ h2{font-size:21px;margin:22px 0 8px}
 .quiz button{border-radius:12px}
 .quiz .tzg{width:100%;font-size:clamp(56px,18vw,84px)}
 .quiz button.right .tzg{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}
+.tries{display:flex;align-items:center;gap:6px;color:var(--sub);font-weight:700;margin:0}
+.tries i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.tries i.on{background:var(--red)}
+.quiz button[disabled]{opacity:.45;cursor:default}
 .quiz button.wrong .tzg{border-color:var(--miss);animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .opts{display:grid;gap:10px;margin:16px 0}

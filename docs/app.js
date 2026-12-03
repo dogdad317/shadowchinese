@@ -249,7 +249,7 @@ function home() {
 function lesson(id) {
   const L = lessonById[id]; if (!L) return go('#home');
   const started = Date.now();
-  const st = { step: 0, lineIdx: 0, best: L.lines.map(() => null), quizRight: 0, quizTotal: 0, qRight: false };
+  const st = { step: 0, lineIdx: 0, best: L.lines.map(() => null), quizRight: 0, quizTotal: 0, quizPts: 0, qRight: false };
   const STEPS = ['meet', 'listen', 'shadow', 'check', 'question', 'done'];
   const head = (title, sub) => `<div class="steps">${STEPS.slice(0, 5).map((_, i) => `<i class="${i < st.step ? 'done' : i === st.step ? 'now' : ''}"></i>`).join('')}</div>
     <p class="kicker">Lesson ${esc(L.id)} · ${esc(L.title)}</p><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}`;
@@ -362,17 +362,38 @@ function lesson(id) {
       const others = pool.filter(x => x !== c && toneless(charPy[x] || '') !== toneless(py || '')).sort(() => Math.random() - 0.5).slice(0, 3);
       const opts = [c, ...others].sort(() => Math.random() - 0.5);
       const cue = w === c ? c : `${c}，${w}的${c}`;
+      const TRIES = 3, PTS = [1, 0.5, 0.25];          // points for getting it right on try 1 / 2 / 3; 0 after 3 misses
       view.innerHTML = head('Character check', `Tap the character you hear. (${k + 1} of ${targets.length})`) +
-        `<div class="quiz">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>
+        `<p class="tries" id="tries"></p>
+         <div class="quiz">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>
          <button class="btn ghost wide" id="again">${ICON.speaker} Hear it again</button>`;
-      let locked = false;
+      let tries = 0, locked = false;
+      const showTries = () => { $('#tries').innerHTML = `Tries left: ${Array.from({ length: TRIES }, (_, i) => `<i class="${i < TRIES - tries ? 'on' : ''}"></i>`).join('')}`; };
+      showTries();
       $('#again').onclick = () => speak(cue);
       view.querySelectorAll('.quiz button').forEach(b => b.onclick = () => {
-        if (locked) return; locked = true; st.quizTotal++;
+        if (locked || b.disabled) return;
         const ok = b.dataset.o === c;
-        b.classList.add(ok ? 'right' : 'wrong'); chime(ok);
-        if (ok) st.quizRight++; else { S.misses[c] = (S.misses[c] || 0) + 1; view.querySelector(`[data-o="${c}"]`).classList.add('right'); }
-        setTimeout(() => { k++; round(); }, ok ? 700 : 1500);
+        tries++; chime(ok);
+        if (ok) {
+          locked = true; b.classList.add('right');
+          st.quizTotal++; st.quizPts += PTS[tries - 1]; if (tries === 1) st.quizRight++;
+          toast(tries === 1 ? 'Right first time!' : 'Got it!');
+          setTimeout(() => { k++; round(); }, 800);
+          return;
+        }
+        b.classList.add('wrong'); b.disabled = true;
+        if (tries === 1) S.misses[c] = (S.misses[c] || 0) + 1;
+        showTries();
+        if (tries >= TRIES) {
+          locked = true; st.quizTotal++;
+          view.querySelector(`[data-o="${c}"]`).classList.add('right');
+          toast(`It was ${c} (${py || ''})`);
+          speak(cue); setTimeout(() => { k++; round(); }, 2200);          // don't depend on the audio 'ended' event
+        } else {
+          toast(`Not this one. ${TRIES - tries} ${TRIES - tries === 1 ? 'try' : 'tries'} left`);
+          setTimeout(() => speak(cue), 500);
+        }
       });
       speak(cue);
     };
@@ -394,7 +415,7 @@ function lesson(id) {
   function done() {
     const lines = st.best.map(b => b?.pct ?? 0);
     const shadowPct = Math.round(lines.reduce((a, b) => a + b, 0) / lines.length);
-    const quizPct = st.quizTotal ? Math.round(st.quizRight / st.quizTotal * 100) : 0;
+    const quizPct = st.quizTotal ? Math.round(st.quizPts / st.quizTotal * 100) : 0;
     const total = Math.round(shadowPct * 0.6 + quizPct * 0.3 + (st.qRight ? 10 : 0));
     const stars = total >= 85 ? 3 : total >= 60 ? 2 : 1;
     const prev = S.done[L.id];
@@ -413,7 +434,7 @@ function lesson(id) {
       <p class="kicker">Lesson ${esc(L.id)} complete</p>
       <div class="big pop">${total}</div>
       <span class="pop">${starRow(stars)}</span>
-      <p class="sub">Shadowing ${shadowPct}% · Character check ${st.quizRight}/${st.quizTotal}</p>
+      <p class="sub">Shadowing ${shadowPct}% · Character check ${quizPct}% (${st.quizRight} of ${st.quizTotal} right first time)</p>
       ${newOnes.length ? `<h2>New characters collected</h2><div class="collected">${newOnes.map(c => tzg(c)).join('')}</div>` : '<p>All these characters were already in your collection. Practice makes perfect!</p>'}
       <p class="sub">${S.streak.n}-day streak · ${dayRec().lessons}/${S.settings.goal} lessons today</p>
       <div class="row" style="margin-top:14px"><button class="btn ghost" data-go="#home">Home</button>
