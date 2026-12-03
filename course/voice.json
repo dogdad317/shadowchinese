@@ -1,1 +1,6 @@
-{"model": "vits-zh-hf-fanchen-C", "speaker": 114, "version": "114-initial", "avgSoundError": 0.053}
+{
+ "model": "vits-zh-hf-fanchen-C",
+ "speaker": 114,
+ "version": "114-1796266266",
+ "avgSoundError": 0.055
+}
