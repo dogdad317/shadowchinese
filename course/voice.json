@@ -1,6 +1,12 @@
 {
  "model": "vits-zh-hf-fanchen-C",
- "speaker": 114,
- "version": "114-1796266266",
- "avgSoundError": 0.055
+ "voices": {
+  "mia": 185,
+  "leo": 183,
+  "mom": 185,
+  "narrator": 185
+ },
+ "version": "v1796268932",
+ "avgSoundError": 0.035,
+ "fallbacks": []
 }
