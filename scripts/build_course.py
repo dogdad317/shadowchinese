@@ -10,7 +10,7 @@ Checks: every lesson character is taught in its unit or earlier; pinyin count ma
 import csv, json, re, sys, argparse, unicodedata, hashlib, os
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--dict', required=True)
+ap.add_argument('--dict', default='course/char_common_base.json', help='chinese-dictionary char_common_base.json (MIT)')
 ap.add_argument('--root', default='.')
 a = ap.parse_args()
 R = a.root

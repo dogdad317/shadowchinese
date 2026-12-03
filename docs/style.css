@@ -318,3 +318,29 @@ h2{font-size:21px;margin:22px 0 8px}
 .ed-sec{color:var(--sub)}
 .admin-key{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:36px;height:36px;display:grid;place-items:center;color:var(--line);opacity:.7}
 .admin-key svg{width:20px;height:20px}
+
+/* lesson editor (admin) */
+.le-sec{margin:12px 0}
+.le-sec h2{margin:0 0 8px}
+.le-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.le-line,.le-sec{display:grid;gap:8px}
+.le-line{margin:10px 0;border:2px solid transparent}
+.le-line.bad{border-color:var(--miss)}
+.le-line label,.le-sec label,.le-py label{display:grid;gap:4px;font-size:13px;font-weight:800;color:var(--sub)}
+.le-line input,.le-sec input:not([type=radio]){font:inherit;font-size:17px;min-height:44px;border-radius:10px;border:2px solid var(--line);padding:0 10px;background:var(--paper);color:var(--ink);width:100%}
+.le-line input[data-f=zh],.le-sec input[data-t=title]{font-family:var(--hz);font-size:22px}
+.le-top{display:flex;gap:6px;align-items:center}
+.le-top select{font:inherit;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.le-n{flex:1;color:var(--sub);font-weight:700;font-size:14px}
+.le-py{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.le-hint{font:600 17px var(--hz);color:var(--ink);letter-spacing:2px}
+.le-hint b,.poly{color:#b0442a;text-decoration:underline dotted}
+.le-err{color:var(--miss);font-weight:700;font-size:14px;margin:0}
+.le-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.le-words label{grid-template-columns:auto 1fr;align-items:center}
+.le-c{font:600 26px var(--hz);color:var(--ink)}
+.le-opt{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.le-opt input[type=radio]{width:24px;height:24px;accent-color:var(--good)}
+.le-errs{background:color-mix(in srgb,var(--miss) 10%,var(--paper));border:2px solid var(--miss);border-radius:14px;padding:10px 14px;margin:12px 0}
+.le-errs ul{margin:6px 0 0;padding-left:18px}
+.le-confirm{white-space:pre-wrap;font:15px/1.5 var(--en),var(--hz);background:var(--bg);border-radius:12px;padding:10px}

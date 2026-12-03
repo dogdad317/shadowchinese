@@ -8,7 +8,8 @@ const REPO = location.hostname.endsWith('.github.io') ? (location.pathname.split
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 let token = null;
 try { token = localStorage.getItem(TOKEN_KEY); } catch (e) { /* storage blocked */ }
-let app = null;                                   // helpers handed over by app.js
+let app = null;
+const sheetAudio = new Audio();                                   // helpers handed over by app.js
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const isAdmin = () => !!token;
@@ -84,7 +85,7 @@ export function signInHtml() {
 export function adminHomeHtml() {
   return `<h1>Admin</h1><p class="sub">Signed in to <b>${esc(OWNER)}/${esc(REPO)}</b> on this device.</p>
   <section class="card" style="margin-top:14px">
-    <p>Use the <b>wrench</b> button next to any sound to fix it. In the course map each lesson has <b>Regenerate audio</b>.</p>
+    <p>Use the <b>wrench</b> button next to any sound to fix it. Each lesson (home card and course map) has <b>Edit lesson</b> and <b>Edit picture</b>.</p>
     <p><a href="admin/" target="_blank" rel="noopener">Choose voices for Leo, Mia, Mom and the narrator</a> ·
        <a href="${repoUrl}/actions" target="_blank" rel="noopener">Jobs on GitHub</a></p>
     <button class="btn ghost" id="signOut">Sign out on this device</button>
@@ -105,10 +106,33 @@ export async function saveScene(lessonId, scene) {
   await edit('docs/data/course.json', 0);
 }
 
-/* ---------- per-lesson audio ---------- */
-export async function regenerateLesson(id) {
-  await dispatch('voice.yml', { lesson: id });
-  app.toast(`Lesson ${id}: new audio is being made (about 3 min).`);
+/* ---------- lesson text (lesson editor) ---------- */
+export async function saveLessonAndRebuild(lesson) {
+  const path = 'course/L1_lessons.json';
+  const f = await getFile(path); if (!f) throw new Error(path + ' not found');
+  const data = JSON.parse(new TextDecoder().decode(f.bytes));
+  const i = data.lessons.findIndex(x => x.id === lesson.id); if (i < 0) throw new Error('Lesson not found');
+  data.lessons[i] = lesson;
+  await putFile(path, new TextEncoder().encode(JSON.stringify(data, null, 2) + '\n'), `Lesson ${lesson.id} edited in the app`);
+  const nonce = Math.random().toString(36).slice(2, 10);
+  await dispatch('rebuild.yml', { nonce });
+  return nonce;
+}
+export async function waitRebuild(nonce, onTick) {
+  const t0 = Date.now();
+  for (;;) {
+    onTick && onTick();
+    try {
+      const f = await getFile('docs/data/rebuild-status.json');
+      if (f) { const st = JSON.parse(new TextDecoder().decode(f.bytes)); if (st.nonce === nonce) return { ok: st.ok, error: st.error || '', newClips: st.newClips || [] }; }
+    } catch (e) { /* keep waiting */ }
+    if (Date.now() - t0 > 12 * 60e3) throw new Error('No result after 12 minutes. Check the job on GitHub.');
+    await new Promise(r => setTimeout(r, 6000));
+  }
+}
+export async function playRepoAudio(file) {
+  const f = await getFile('docs/audio/' + file);
+  if (f) playBytes(f.bytes);
 }
 
 /* ---------- fix one clip ---------- */
@@ -143,8 +167,8 @@ async function toMp3(samples, sr) {
   const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
   return out;
 }
-let sheetAudio = new Audio();
-const playBytes = bytes => { sheetAudio.pause(); sheetAudio.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' })); sheetAudio.play().catch(() => {}); };
+
+function playBytes(bytes) { sheetAudio.pause(); sheetAudio.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' })); sheetAudio.play().catch(() => {}); }
 
 export function openFix({ key, text, role }) {
   const item = app.clipInfo(key);

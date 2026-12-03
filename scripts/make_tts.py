@@ -18,6 +18,7 @@ ap.add_argument('--voices', default='')
 ap.add_argument('--lesson', default='')
 ap.add_argument('--takes', type=int, default=3)
 ap.add_argument('--missing', action='store_true', help='only clips that have no file yet')
+ap.add_argument('--report', default='', help='write the list of generated clips to this JSON file')
 ap.add_argument('--include-fixed', action='store_true', help='also redo clips fixed by hand in admin mode')
 a = ap.parse_args()
 T.A.takes = a.takes
@@ -35,7 +36,10 @@ if a.missing: items = [i for i in items if not os.path.exists(ROOT + 'docs/audio
 skipped = [i['text'] for i in items if i['key'] in fixed and not a.include_fixed]
 items = [i for i in items if a.include_fixed or i['key'] not in fixed]          # keep the admin's hand fixes
 if skipped: print('kept hand-fixed clips:', skipped, flush=True)
-if not items: print('Nothing to do.'); raise SystemExit(0)
+if not items:
+    print('Nothing to do.')
+    if a.report: json.dump([], open(a.report, 'w'))
+    raise SystemExit(0)
 errs, fallbacks = [], []
 for it in items:
     sid = voices[it['role']]
@@ -50,6 +54,7 @@ for it in items:
     T.encode(x, sr, ROOT + 'docs/audio/' + it['file'])
     print(f"{e:.2f} {it['role']}:{sid} {it['text']}", flush=True)
 
+if a.report: json.dump([{'key': i['key'], 'text': i['text'], 'role': i['role'], 'file': i['file']} for i in items], open(a.report, 'w', encoding='utf-8'), ensure_ascii=False)
 version = 'v' + str(int(time.time()))
 avg = round(sum(errs) / max(1, len(errs)), 3)
 json.dump({'model': 'vits-zh-hf-fanchen-C', 'voices': voices, 'version': version, 'avgSoundError': avg, 'fallbacks': fallbacks,

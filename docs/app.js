@@ -278,7 +278,7 @@ const TOPICS = [
 ];
 let mapOpen = false;
 const adminLessonTools = L => ADM.isAdmin() ? `<div class="admin-tools"><span class="badge">Admin</span>
-  <button class="mini-btn" data-lessonaudio="${esc(L.id)}">Regenerate audio</button>
+  <button class="mini-btn" data-go="#edit-${esc(L.id)}">Edit lesson</button>
   <button class="mini-btn" data-go="#scene-${esc(L.id)}">Edit picture</button></div>` : '';
 function home() {
   const d = dayRec(), goal = S.settings.goal, pct = Math.min(100, Math.round(d.lessons / goal * 100));
@@ -651,6 +651,10 @@ ADM.init({
   setOverride: (k, v, bytes) => { OVR[k] = v; LOCAL[k] = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' })); },
   record: opts => record(opts), isRecording: () => !!recording, stopRecording: () => recording && recording.stop(),
 });
+async function lessonEditor(id) {
+  const { openLessonEditor } = await import('./lesson-editor.js' + new URL(import.meta.url).search);
+  openLessonEditor({ view, C, lessonId: id, overrides: OVR, adm: ADM, toast, back: () => history.back() });
+}
 async function sceneEditor(L) {
   const { openSceneEditor } = await import('./scene-editor.js' + new URL(import.meta.url).search);
   openSceneEditor({ view, lesson: L, renderScene, KIT, style: C.artStyle || 'flat', toast, back: () => history.back(),
@@ -681,6 +685,7 @@ function route() {
   else if (h === 'chars') chars();
   else if (h === 'parent') parent();
   else if (h === 'admin') adminPage();
+  else if (h.startsWith('edit-') && ADM.isAdmin() && lessonById[h.slice(5)]) lessonEditor(h.slice(5));
   else if (h.startsWith('scene-') && ADM.isAdmin() && lessonById[h.slice(6)]) sceneEditor(lessonById[h.slice(6)]);
   else home();
   window.scrollTo(0, 0);
@@ -688,8 +693,6 @@ function route() {
 document.addEventListener('click', e => {           // admin actions: capture phase, so the card/line underneath does not also react
   const f = e.target.closest('[data-fix]');
   if (f) { e.stopPropagation(); e.preventDefault(); stopSound(); ADM.openFix({ key: f.dataset.fix, text: f.dataset.text, role: f.dataset.role }); return; }
-  const la = e.target.closest('[data-lessonaudio]');
-  if (la) { e.stopPropagation(); e.preventDefault(); la.disabled = true; ADM.regenerateLesson(la.dataset.lessonaudio).catch(err => { toast('Could not start: ' + err.message); la.disabled = false; }); }
 }, true);
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
 $('#backBtn').onclick = () => go('#home');
