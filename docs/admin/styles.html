@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Art style samples</title>
+<style>body{margin:0;padding:20px;font:16px/1.5 system-ui,sans-serif;background:#f7f3f9;color:#2b1b3d}h1{margin:0 0 4px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 26px}
+figure{margin:0;background:#fff;border-radius:14px;padding:8px;box-shadow:0 2px 0 #e7ddee}figure svg{width:100%;height:auto;display:block;border-radius:8px}figcaption{font-weight:700;padding:6px 4px 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}</style></head>
+<body><h1>Art style samples</h1><p>Same scenes, same characters, three styles: A flat · B outlined storybook · C soft shading.</p>
+<div id="out"></div>
+<script type="module">
+import { renderScene } from '../scene-kit.js';
+const scenes = [
+  { title: '1-1 这是我的', spec: { bg: 'park', props: [{ type: 'watermelon', x: 360, y: 452, size: 1.25 }, { type: 'watermelon', x: 455, y: 452, size: 0.55 }],
+    people: [{ who: 'mia', x: 220, facing: 1, pose: 'point', mood: 'grin' }, { who: 'leo', x: 600, facing: -1, pose: 'reach', mood: 'pout' }] } },
+  { title: '2-2 爸爸呢？', spec: { bg: 'home', people: [{ who: 'mia', x: 300, facing: 1, pose: 'idle', mood: 'think' }, { who: 'mom', x: 500, facing: -1, pose: 'hold', mood: 'happy' }],
+    front: [{ type: 'phone', x: 452, y: 300, size: 1 }, { type: 'heart', x: 420, y: 200, size: 1.2 }] } },
+];
+const styles = [['flat', 'A · Flat'], ['outline', 'B · Outlined storybook'], ['soft', 'C · Soft shading']];
+document.getElementById('out').innerHTML = scenes.map(s => `<h2>${s.title}</h2><div class="grid">${styles.map(([k, n]) => `<figure>${renderScene(s.spec, k)}<figcaption>${n}</figcaption></figure>`).join('')}</div>`).join('');
+</script></body></html>

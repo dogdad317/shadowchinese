@@ -1,59 +1,545 @@
 {
   "level": 1,
   "speakers": {
-    "mia": {"name": "Mia", "color": "#e8503a"},
-    "leo": {"name": "Leo", "color": "#2f6fe4"},
-    "mom": {"name": "Mom", "color": "#8a4fd8"}
+    "mia": {
+      "name": "Mia",
+      "color": "#e8503a"
+    },
+    "leo": {
+      "name": "Leo",
+      "color": "#2f6fe4"
+    },
+    "mom": {
+      "name": "Mom",
+      "color": "#8a4fd8"
+    }
   },
   "lessons": [
     {
-      "id": "1-1", "unit": 1, "title": "这是我的", "titlePinyin": "zhè shì wǒ de", "en": "That's mine!",
+      "id": "1-1",
+      "unit": 1,
+      "title": "这是我的",
+      "titlePinyin": "zhè shì wǒ de",
+      "en": "That's mine!",
       "lines": [
-        {"s": "mia", "zh": "这是我的。", "py": "zhè shì wǒ de", "en": "This is mine."},
-        {"s": "leo", "zh": "那是你的。", "py": "nà shì nǐ de", "en": "That one is yours."},
-        {"s": "mia", "zh": "这个大的是我的！", "py": "zhè ge dà de shì wǒ de", "en": "This big one is mine!"},
-        {"s": "mia", "zh": "那个小的是你的。", "py": "nà ge xiǎo de shì nǐ de", "en": "That small one is yours."},
-        {"s": "leo", "zh": "不要，我要大的！", "py": "bú yào wǒ yào dà de", "en": "No way, I want the big one!"},
-        {"s": "mia", "zh": "好吧，大的是你的。", "py": "hǎo ba dà de shì nǐ de", "en": "OK, the big one is yours."}
+        {
+          "s": "mia",
+          "zh": "这是我的。",
+          "py": "zhè shì wǒ de",
+          "en": "This is mine."
+        },
+        {
+          "s": "leo",
+          "zh": "那是你的。",
+          "py": "nà shì nǐ de",
+          "en": "That one is yours."
+        },
+        {
+          "s": "mia",
+          "zh": "这个大的是我的！",
+          "py": "zhè ge dà de shì wǒ de",
+          "en": "This big one is mine!"
+        },
+        {
+          "s": "mia",
+          "zh": "那个小的是你的。",
+          "py": "nà ge xiǎo de shì nǐ de",
+          "en": "That small one is yours."
+        },
+        {
+          "s": "leo",
+          "zh": "不要，我要大的！",
+          "py": "bú yào wǒ yào dà de",
+          "en": "No way, I want the big one!"
+        },
+        {
+          "s": "mia",
+          "zh": "好吧，大的是你的。",
+          "py": "hǎo ba dà de shì nǐ de",
+          "en": "OK, the big one is yours."
+        }
       ],
-      "newChars": [["这","这个"],["是","是不是"],["我","我们"],["你","你好"],["大","大小"],["小","大小"],["要","要不要"],["好","你好"],["那","那个"]],
-      "question": {"q": "Who gets the big one in the end?", "options": ["Mia", "Leo"], "answer": 1}
+      "newChars": [
+        [
+          "这",
+          "这个"
+        ],
+        [
+          "是",
+          "是不是"
+        ],
+        [
+          "我",
+          "我们"
+        ],
+        [
+          "你",
+          "你好"
+        ],
+        [
+          "大",
+          "大小"
+        ],
+        [
+          "小",
+          "大小"
+        ],
+        [
+          "要",
+          "要不要"
+        ],
+        [
+          "好",
+          "你好"
+        ],
+        [
+          "那",
+          "那个"
+        ]
+      ],
+      "question": {
+        "q": "Who gets the big one in the end?",
+        "options": [
+          "Mia",
+          "Leo"
+        ],
+        "answer": 1
+      },
+      "scene": {
+        "bg": "park",
+        "alt": "Mia and Leo both want the big slice of watermelon",
+        "props": [
+          {
+            "type": "watermelon",
+            "x": 360,
+            "y": 452,
+            "size": 1.25
+          },
+          {
+            "type": "watermelon",
+            "x": 455,
+            "y": 452,
+            "size": 0.55
+          }
+        ],
+        "people": [
+          {
+            "who": "mia",
+            "x": 220,
+            "facing": 1,
+            "pose": "point",
+            "mood": "grin"
+          },
+          {
+            "who": "leo",
+            "x": 600,
+            "facing": -1,
+            "pose": "reach",
+            "mood": "pout"
+          }
+        ]
+      }
     },
     {
-      "id": "1-2", "unit": 1, "title": "去不去", "titlePinyin": "qù bú qù", "en": "Going or not?",
+      "id": "1-2",
+      "unit": 1,
+      "title": "去不去",
+      "titlePinyin": "qù bú qù",
+      "en": "Going or not?",
       "lines": [
-        {"s": "mia", "zh": "我们去看看吧！", "py": "wǒ men qù kàn kan ba", "en": "Let's go and have a look!"},
-        {"s": "leo", "zh": "我不去。", "py": "wǒ bú qù", "en": "I'm not going."},
-        {"s": "mia", "zh": "你不去，我就不去了。", "py": "nǐ bú qù wǒ jiù bú qù le", "en": "If you don't go, I won't go either."},
-        {"s": "leo", "zh": "好吧，好吧，我去。", "py": "hǎo ba hǎo ba wǒ qù", "en": "Fine, fine, I'll go."},
-        {"s": "mia", "zh": "来啊！我们去看看。", "py": "lái a wǒ men qù kàn kan", "en": "Come on! Let's go and see."}
+        {
+          "s": "mia",
+          "zh": "我们去看看吧！",
+          "py": "wǒ men qù kàn kan ba",
+          "en": "Let's go and have a look!"
+        },
+        {
+          "s": "leo",
+          "zh": "我不去。",
+          "py": "wǒ bú qù",
+          "en": "I'm not going."
+        },
+        {
+          "s": "mia",
+          "zh": "你不去，我就不去了。",
+          "py": "nǐ bú qù wǒ jiù bú qù le",
+          "en": "If you don't go, I won't go either."
+        },
+        {
+          "s": "leo",
+          "zh": "好吧，好吧，我去。",
+          "py": "hǎo ba hǎo ba wǒ qù",
+          "en": "Fine, fine, I'll go."
+        },
+        {
+          "s": "mia",
+          "zh": "来啊！我们去看看。",
+          "py": "lái a wǒ men qù kàn kan",
+          "en": "Come on! Let's go and see."
+        }
       ],
-      "newChars": [["去","去不去"],["看","看看"],["不","不要"],["们","我们"],["来","来啊"],["就","就是"],["吧","好吧"],["了","好了"]],
-      "question": {"q": "Who didn't want to go at first?", "options": ["Mia", "Leo"], "answer": 1}
+      "newChars": [
+        [
+          "去",
+          "去不去"
+        ],
+        [
+          "看",
+          "看看"
+        ],
+        [
+          "不",
+          "不要"
+        ],
+        [
+          "们",
+          "我们"
+        ],
+        [
+          "来",
+          "来啊"
+        ],
+        [
+          "就",
+          "就是"
+        ],
+        [
+          "吧",
+          "好吧"
+        ],
+        [
+          "了",
+          "好了"
+        ]
+      ],
+      "question": {
+        "q": "Who didn't want to go at first?",
+        "options": [
+          "Mia",
+          "Leo"
+        ],
+        "answer": 1
+      },
+      "scene": {
+        "bg": "park",
+        "alt": "Mia wants to go and look; Leo does not want to go",
+        "people": [
+          {
+            "who": "mia",
+            "x": 300,
+            "facing": 1,
+            "pose": "wave",
+            "mood": "grin"
+          },
+          {
+            "who": "leo",
+            "x": 520,
+            "facing": -1,
+            "pose": "hips",
+            "mood": "pout"
+          }
+        ]
+      }
     },
     {
-      "id": "2-1", "unit": 2, "title": "我有十个", "titlePinyin": "wǒ yǒu shí gè", "en": "I have ten!",
+      "id": "2-1",
+      "unit": 2,
+      "title": "我有十个",
+      "titlePinyin": "wǒ yǒu shí gè",
+      "en": "I have ten!",
       "lines": [
-        {"s": "leo", "zh": "妈妈，你看，我有十个！", "py": "mā ma nǐ kàn wǒ yǒu shí gè", "en": "Mom, look, I have ten!"},
-        {"s": "mom", "zh": "十个？真的吗？", "py": "shí gè zhēn de ma", "en": "Ten? Really?"},
-        {"s": "leo", "zh": "真的！", "py": "zhēn de", "en": "Really!"},
-        {"s": "leo", "zh": "一、二、三、四、五，六、七、八、九、十！", "py": "yī èr sān sì wǔ liù qī bā jiǔ shí", "en": "One, two, three, four, five, six, seven, eight, nine, ten!"},
-        {"s": "mom", "zh": "对，你说对了！", "py": "duì nǐ shuō duì le", "en": "Yes, you're right!"}
+        {
+          "s": "leo",
+          "zh": "妈妈，你看，我有十个！",
+          "py": "mā ma nǐ kàn wǒ yǒu shí gè",
+          "en": "Mom, look, I have ten!"
+        },
+        {
+          "s": "mom",
+          "zh": "十个？真的吗？",
+          "py": "shí gè zhēn de ma",
+          "en": "Ten? Really?"
+        },
+        {
+          "s": "leo",
+          "zh": "真的！",
+          "py": "zhēn de",
+          "en": "Really!"
+        },
+        {
+          "s": "leo",
+          "zh": "一、二、三、四、五，六、七、八、九、十！",
+          "py": "yī èr sān sì wǔ liù qī bā jiǔ shí",
+          "en": "One, two, three, four, five, six, seven, eight, nine, ten!"
+        },
+        {
+          "s": "mom",
+          "zh": "对，你说对了！",
+          "py": "duì nǐ shuō duì le",
+          "en": "Yes, you're right!"
+        }
       ],
-      "newChars": [["二","一二三"],["三","一二三"],["四","四五六"],["五","四五六"],["六","四五六"],["七","七八九"],["八","七八九"],["九","七八九"],["十","十个"],["妈","妈妈"],["真","真的"],["对","对了"],["说","说话"]],
-      "question": {"q": "How many does Leo have?", "options": ["五个", "九个", "十个"], "answer": 2}
+      "newChars": [
+        [
+          "二",
+          "一二三"
+        ],
+        [
+          "三",
+          "一二三"
+        ],
+        [
+          "四",
+          "四五六"
+        ],
+        [
+          "五",
+          "四五六"
+        ],
+        [
+          "六",
+          "四五六"
+        ],
+        [
+          "七",
+          "七八九"
+        ],
+        [
+          "八",
+          "七八九"
+        ],
+        [
+          "九",
+          "七八九"
+        ],
+        [
+          "十",
+          "十个"
+        ],
+        [
+          "妈",
+          "妈妈"
+        ],
+        [
+          "真",
+          "真的"
+        ],
+        [
+          "对",
+          "对了"
+        ],
+        [
+          "说",
+          "说话"
+        ]
+      ],
+      "question": {
+        "q": "How many does Leo have?",
+        "options": [
+          "五个",
+          "九个",
+          "十个"
+        ],
+        "answer": 2
+      },
+      "scene": {
+        "bg": "home",
+        "alt": "Leo shows Mom his ten apples",
+        "front": [
+          {
+            "type": "apple",
+            "x": 300,
+            "y": 452,
+            "size": 1
+          },
+          {
+            "type": "apple",
+            "x": 336,
+            "y": 452,
+            "size": 1
+          },
+          {
+            "type": "apple",
+            "x": 372,
+            "y": 452,
+            "size": 1
+          },
+          {
+            "type": "apple",
+            "x": 408,
+            "y": 452,
+            "size": 1
+          },
+          {
+            "type": "apple",
+            "x": 444,
+            "y": 452,
+            "size": 1
+          },
+          {
+            "type": "apple",
+            "x": 318,
+            "y": 478,
+            "size": 1
+          },
+          {
+            "type": "apple",
+            "x": 354,
+            "y": 478,
+            "size": 1
+          },
+          {
+            "type": "apple",
+            "x": 390,
+            "y": 478,
+            "size": 1
+          },
+          {
+            "type": "apple",
+            "x": 426,
+            "y": 478,
+            "size": 1
+          },
+          {
+            "type": "apple",
+            "x": 462,
+            "y": 478,
+            "size": 1
+          }
+        ],
+        "people": [
+          {
+            "who": "leo",
+            "x": 250,
+            "facing": 1,
+            "pose": "cheer",
+            "mood": "grin"
+          },
+          {
+            "who": "mom",
+            "x": 560,
+            "facing": -1,
+            "pose": "idle",
+            "mood": "surprise"
+          }
+        ]
+      }
     },
     {
-      "id": "2-2", "unit": 2, "title": "爸爸呢？", "titlePinyin": "bà ba ne", "en": "Where's Dad?",
+      "id": "2-2",
+      "unit": 2,
+      "title": "爸爸呢？",
+      "titlePinyin": "bà ba ne",
+      "en": "Where's Dad?",
       "lines": [
-        {"s": "mia", "zh": "妈妈，爸爸呢？", "py": "mā ma bà ba ne", "en": "Mom, where's Dad?"},
-        {"s": "mom", "zh": "他还没来呢。", "py": "tā hái méi lái ne", "en": "He hasn't come yet."},
-        {"s": "mia", "zh": "他说什么了吗？", "py": "tā shuō shén me le ma", "en": "Did he say anything?"},
-        {"s": "mom", "zh": "他说：“我想你们！”", "py": "tā shuō wǒ xiǎng nǐ men", "en": "He said, \"I miss you!\""},
-        {"s": "mia", "zh": "我们都想他。", "py": "wǒ men dōu xiǎng tā", "en": "We all miss him."}
+        {
+          "s": "mia",
+          "zh": "妈妈，爸爸呢？",
+          "py": "mā ma bà ba ne",
+          "en": "Mom, where's Dad?"
+        },
+        {
+          "s": "mom",
+          "zh": "他还没来呢。",
+          "py": "tā hái méi lái ne",
+          "en": "He hasn't come yet."
+        },
+        {
+          "s": "mia",
+          "zh": "他说什么了吗？",
+          "py": "tā shuō shén me le ma",
+          "en": "Did he say anything?"
+        },
+        {
+          "s": "mom",
+          "zh": "他说：“我想你们！”",
+          "py": "tā shuō wǒ xiǎng nǐ men",
+          "en": "He said, \"I miss you!\""
+        },
+        {
+          "s": "mia",
+          "zh": "我们都想他。",
+          "py": "wǒ men dōu xiǎng tā",
+          "en": "We all miss him."
+        }
       ],
-      "newChars": [["爸","爸爸"],["呢","你呢"],["还","还有"],["什","什么"],["吗","好吗"],["想","想你"],["都","都是"],["他","他们"]],
-      "question": {"q": "What did Dad say?", "options": ["\"I miss you!\"", "\"I'm not coming.\"", "\"Let's go and see.\""], "answer": 0}
+      "newChars": [
+        [
+          "爸",
+          "爸爸"
+        ],
+        [
+          "呢",
+          "你呢"
+        ],
+        [
+          "还",
+          "还有"
+        ],
+        [
+          "什",
+          "什么"
+        ],
+        [
+          "吗",
+          "好吗"
+        ],
+        [
+          "想",
+          "想你"
+        ],
+        [
+          "都",
+          "都是"
+        ],
+        [
+          "他",
+          "他们"
+        ]
+      ],
+      "question": {
+        "q": "What did Dad say?",
+        "options": [
+          "\"I miss you!\"",
+          "\"I'm not coming.\"",
+          "\"Let's go and see.\""
+        ],
+        "answer": 0
+      },
+      "scene": {
+        "bg": "home",
+        "alt": "Mia asks Mom where Dad is; Mom shows his message",
+        "people": [
+          {
+            "who": "mia",
+            "x": 300,
+            "facing": 1,
+            "pose": "idle",
+            "mood": "think"
+          },
+          {
+            "who": "mom",
+            "x": 500,
+            "facing": -1,
+            "pose": "hold",
+            "mood": "happy"
+          }
+        ],
+        "front": [
+          {
+            "type": "phone",
+            "x": 452,
+            "y": 300,
+            "size": 1
+          },
+          {
+            "type": "heart",
+            "x": 420,
+            "y": 200,
+            "size": 1.2
+          }
+        ]
+      }
     }
   ]
 }

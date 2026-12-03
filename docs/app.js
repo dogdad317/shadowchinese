@@ -10,6 +10,9 @@ const ICON = {
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
   stop: '<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
   replay: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
+  map: '<svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+  chev: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+  target: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
   lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   book: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg>',
   parent: '<svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.6 1.1-4.6 3.5-4.6S21.5 17.4 21.5 20"/></svg>',
@@ -27,7 +30,9 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const dayRec = (d = today()) => (S.days[d] ||= { lessons: 0, secs: 0, scores: [] });
 
 /* ---------- course ---------- */
+const { renderScene } = await import('./scene-kit.js' + new URL(import.meta.url).search);
 const C = await (await fetch('data/course.json', { cache: 'no-cache' })).json();   // always revalidate (cheap ETag check)
+const sceneSvg = L => L.scene ? renderScene(L.scene, C.artStyle || 'flat') : '';
 const lessonById = Object.fromEntries(C.lessons.map(L => [L.id, L]));
 const charPy = Object.fromEntries(C.chars.map(c => [c.c, c.py]));
 for (const L of C.lessons) for (const ln of L.lines) {
@@ -259,33 +264,57 @@ function setPy() { document.body.classList.toggle('nopy', !S.settings.pinyin); }
 function go(hash) { location.hash = hash; }
 
 /* ---------- home ---------- */
+// Recommended short topic lessons outside the main course: placeholders until content exists.
+const TOPICS = [
+  { zh: '春节', en: 'Chinese New Year', c: '#e8503a' }, { zh: '中秋节', en: 'Mid-Autumn Festival', c: '#8a4fd8' },
+  { zh: '好吃的', en: 'Yummy food', c: '#e39400' }, { zh: '动物', en: 'Animal facts', c: '#17946a' }, { zh: '运动', en: 'Sports', c: '#2f6fe4' },
+];
+let mapOpen = false;
 function home() {
-  const d = dayRec(), goal = S.settings.goal, pct = Math.min(1, d.lessons / goal);
+  const d = dayRec(), goal = S.settings.goal, pct = Math.min(100, Math.round(d.lessons / goal * 100));
   const lit = new Set(S.learned);
+  const next = C.lessons.find(L => !S.done[L.id]) || C.lessons[0];
+  const prev = S.done[next.id];
   const units = C.units.map(u => {
     const ls = C.lessons.filter(L => L.unit === u.n);
     return `<section class="card unit ${ls.length ? '' : 'locked'}">
       <div class="unit-head"><h2>Unit ${u.n}</h2><span class="sub">${u.chars.filter(c => lit.has(c)).length}/${u.chars.length} characters</span></div>
       <div class="chips" aria-hidden="true">${u.chars.map(c => `<span class="${lit.has(c) ? 'lit' : ''}">${esc(c)}</span>`).join('')}</div>
-      ${ls.length ? ls.map(L => `<button class="lesson" data-go="#lesson-${L.id}">
+      ${ls.length ? ls.map(L => `<button class="lesson ${L === next ? 'is-next' : ''}" data-go="#lesson-${L.id}">
           ${tzg(L.title[0])}<span class="t"><b>${esc(L.title)}</b><small>Lesson ${esc(L.id)} · ${esc(L.en)}</small></span>${starRow(S.done[L.id]?.stars || 0)}
-        </button>`).join('') : `<p class="sub">${ICON.lock} Coming soon</p>`}
+        </button>`).join('') : `<p class="sub soon-line">${ICON.lock} Coming soon</p>`}
     </section>`;
   }).join('');
-  const next = C.lessons.find(L => !S.done[L.id]) || C.lessons[0];
   view.innerHTML = `
-    <section class="hero">
-      <div><p class="kicker">Level 1</p><h1>${d.lessons >= goal ? 'Goal done today. Nice!' : 'Ready to read?'}</h1>
-      <p class="sub">${d.lessons} of ${goal} lessons today · ${S.learned.length} characters collected</p></div>
-      <div class="ring" role="img" aria-label="Daily goal ${d.lessons} of ${goal}">
-        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" stroke="var(--line)" stroke-width="5"/>
-        <circle cx="18" cy="18" r="15.5" stroke="var(--red)" stroke-width="5" stroke-dasharray="${(pct * 97.4).toFixed(1)} 97.4"/></svg>
-        <b><span><strong>${d.lessons}/${goal}</strong>today</span></b></div>
+    <div class="today" role="img" aria-label="Today ${d.lessons} of ${goal} lessons">
+      <span>Today</span><div class="bar"><i style="width:${pct}%"></i></div><b>${d.lessons}/${goal}</b>
+    </div>
+    <article class="hero-card">
+      <div class="scene" data-go="#lesson-${next.id}">${sceneSvg(next)}</div>
+      <div class="hc-body">
+        <p class="kicker">Level 1 · Unit ${next.unit} · Lesson ${esc(next.id)}</p>
+        <h1 class="hz-title"><small>${esc(next.titlePinyin || '')}</small>${esc(next.title)}</h1>
+        <p class="en-title">${esc(next.en)}</p>
+        <ul class="meta"><li><b>${next.newChars.length}</b> new characters</li><li><b>${next.lines.length}</b> lines</li><li>about <b>10</b> min</li></ul>
+        ${prev ? `<p class="prev">Best so far ${starRow(prev.stars)}</p>` : ''}
+        <button class="btn wide big" data-go="#lesson-${next.id}">${prev ? 'Practise again' : 'Start lesson'}</button>
+      </div>
+    </article>
+    ${S.learned.length ? '' : `<button class="placement" id="placeT">${ICON.target}<span><b>Already know some characters?</b><small>Find your level · coming soon</small></span></button>`}
+    <section class="explore" aria-label="Short lessons">
+      <div class="sec-head"><h2>Short lessons</h2><span class="soon">Coming soon</span></div>
+      <div class="hscroll">${TOPICS.map(t => `<button class="topic" style="--tc:${t.c}" data-soon="1"><b>${esc(t.zh)}</b><small>${esc(t.en)}</small>${ICON.lock}</button>`).join('')}</div>
     </section>
-    <button class="btn wide" style="margin-top:16px" data-go="#lesson-${next.id}">${S.done[next.id] ? 'Practise' : 'Start'} lesson ${esc(next.id)}: ${esc(next.title)}</button>
-    <div class="navrow"><button class="btn ghost" data-go="#chars">${ICON.book} Characters</button><button class="btn ghost" data-go="#parent">${ICON.parent} Parents</button></div>
-    ${units}
-    <p class="note" style="margin-top:20px">Demo version: voices are computer-generated for now; real recordings are coming.</p>`;
+    <nav class="subnav" aria-label="More">
+      <button class="subtile" id="mapT" aria-expanded="${mapOpen}">${ICON.map}<span>Course map</span>${ICON.chev}</button>
+      <button class="subtile" data-go="#chars">${ICON.book}<span>Characters <small>${lit.size}</small></span></button>
+      <button class="subtile" data-go="#parent">${ICON.parent}<span>Parents</span></button>
+    </nav>
+    <div id="map" ${mapOpen ? '' : 'hidden'}>${units}</div>
+    <p class="note">Demo version: voices are computer-generated for now.</p>`;
+  $('#mapT').onclick = e => { mapOpen = !mapOpen; e.currentTarget.setAttribute('aria-expanded', mapOpen); $('#map').hidden = !mapOpen; if (mapOpen) $('#map').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  view.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => toast('Short lessons are coming soon!'));
+  $('#placeT')?.addEventListener('click', () => toast('The placement test is coming soon!'));
 }
 
 /* ---------- lesson player ---------- */
@@ -295,20 +324,22 @@ function lesson(id) {
   const st = { step: 0, lineIdx: 0, best: L.lines.map(() => null), quizRight: 0, quizTotal: 0, quizPts: 0, qRight: false };
   const STEPS = ['meet', 'listen', 'shadow', 'check', 'question', 'done'];
   const head = (title, sub) => `<div class="steps">${STEPS.slice(0, 5).map((_, i) => `<i class="${i < st.step ? 'done' : i === st.step ? 'now' : ''}"></i>`).join('')}</div>
-    <p class="kicker">Lesson ${esc(L.id)} · ${esc(L.title)}</p><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}`;
+    <p class="kicker">Lesson ${esc(L.id)} · ${esc(L.title)}</p><h1 class="step-title">${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}`;
+  const bar = (label, attrs = '') => `<div class="actionbar"><button class="btn wide big" id="nx" ${attrs}>${label}</button></div>`;
   const next = () => { st.step++; render(); };
-  const render = () => { stopSound(); ({ meet, listen, shadow, check, question, done })[STEPS[st.step]](); view.focus(); };
+  const render = () => { stopSound(); ({ meet, listen, shadow, check, question, done })[STEPS[st.step]](); view.focus(); window.scrollTo(0, 0); };
 
   function meet() {
-    view.innerHTML = head('Meet the characters', 'Tap a character to hear it, or play them all.') +
-      `<div class="meet">${L.newChars.map(([c, w]) => `<button data-c="${esc(c)}" data-w="${esc(w)}">${tzg(c)}<small>${esc(charPy[c] || '')}</small></button>`).join('')}</div>
-       <div class="row"><button class="btn ghost" id="all">${ICON.speaker} Play all</button><button class="btn" id="nx">Next: listen</button></div>`;
+    view.innerHTML = head('Meet the characters', 'Tap a character to hear it.') +
+      `<div class="tools"><button class="pill playall" id="all">${ICON.speaker} Play all</button></div>
+       <div class="meet">${L.newChars.map(([c, w]) => `<button data-c="${esc(c)}" data-w="${esc(w)}">${tzg(c)}<small>${esc(charPy[c] || '')}</small></button>`).join('')}</div>
+       ${bar('Next: listen')}`;
     const cards = [...view.querySelectorAll('.meet button')];
     const cueOf = b => b.dataset.w === b.dataset.c ? b.dataset.c : `${b.dataset.c}，${b.dataset.w}的${b.dataset.c}`;
     let run = 0;                                                         // bumping it cancels a running "Play all"
     const mark = b => cards.forEach(x => x.classList.toggle('playing', x === b));
     const allBtn = $('#all');
-    const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; };
+    const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; allBtn.classList.toggle('on', on); };
     const say = async (b, my) => {
       mark(b); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       await speak(cueOf(b));
@@ -334,15 +365,17 @@ function lesson(id) {
       <span>${zhHtml(ln.tokens)}${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}</span></button>`;
   }
   function listen() {
-    view.innerHTML = head('Listen first', 'Hear the whole story. Tap any line to hear it again.') +
-      `<div class="toggles"><button class="pill" id="pyT" aria-pressed="${S.settings.pinyin}">Pinyin</button><button class="pill" id="enT" aria-pressed="${S.settings.meaning}">Meaning</button></div>
+    view.innerHTML = head('Listen first', 'Look at the picture, then hear the story. Tap a line to hear it again.') +
+      `${L.scene ? `<div class="scene small">${sceneSvg(L)}</div>` : ''}
+       <div class="tools"><button class="pill playall" id="all">${ICON.speaker} Play all</button>
+         <span class="toggles"><button class="mini" id="pyT" aria-pressed="${S.settings.pinyin}">Pinyin</button><button class="mini" id="enT" aria-pressed="${S.settings.meaning}">Meaning</button></span></div>
        <div class="dialog">${L.lines.map(lineHtml).join('')}</div>
-       <div class="row"><button class="btn ghost" id="all">${ICON.speaker} Play all</button><button class="btn" id="nx">Next: shadow</button></div>`;
+       ${bar('Next: shadow')}`;
     const lines = [...view.querySelectorAll('.line')];
     let run = 0;                                                         // same behaviour as "Meet the characters"
     const mark = l => lines.forEach(x => x.classList.toggle('playing', x === l));
     const allBtn = $('#all');
-    const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; if (!on) delete allBtn.dataset.on; };
+    const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; allBtn.classList.toggle('on', on); if (!on) delete allBtn.dataset.on; };
     const say = async (l, my) => {
       mark(l); l.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       await speakLine(L.lines[l.dataset.i]);
@@ -373,19 +406,22 @@ function lesson(id) {
         ${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}
         <div class="score" id="sc">${b ? `<strong>${b.pct}%</strong>${starRow(b.stars)}` : ''}</div>
         <p class="heard" id="heard"></p>
-        <button class="mic" id="mic" aria-label="Record"><span class="lvl"></span>${ICON.mic}</button>
+        <div class="controls">
+          <button class="round" id="say" aria-label="Listen to the line">${ICON.speaker}<small>Listen</small></button>
+          <button class="mic" id="mic" aria-label="Record"><span class="lvl"></span>${ICON.mic}</button>
+          <button class="round" id="me" disabled aria-label="Hear my voice">${ICON.replay}<small>My voice</small></button>
+        </div>
         <p class="hint" id="hint">Tap the mic and read the line.</p>
         <div class="progress" id="pg" hidden><i></i></div>
-        <div class="row"><button class="btn ghost" id="say">${ICON.speaker} Listen</button><button class="btn ghost" id="me" disabled>${ICON.replay} My voice</button></div>
-        <div class="row" style="margin-top:10px"><button class="btn wide" id="nx" ${b ? '' : 'disabled'}>${i + 1 < L.lines.length ? 'Next line' : 'Next: check'}</button></div>
-        <p style="margin:12px 0 0"><button class="pill" id="skip">Can't record now? Skip</button></p>
-      </section>`;
+      </section>
+      <p class="skip-line"><button class="link" id="skip">Can't record now? Skip this line</button></p>
+      ${bar(i + 1 < L.lines.length ? 'Next line' : 'Next: check', b ? '' : 'disabled')}`;
     const mic = $('#mic'), hint = $('#hint');
     const say = () => speakLine(ln);
     let lastTake = null;
     $('#say').onclick = say;
     $('#me').onclick = () => lastTake && playTake(lastTake);
-    const advance = () => { if (st.lineIdx + 1 < L.lines.length) { st.lineIdx++; shadow(); } else next(); };
+    const advance = () => { if (st.lineIdx + 1 < L.lines.length) { st.lineIdx++; shadow(); window.scrollTo(0, 0); } else next(); };
     $('#nx').onclick = advance;
     $('#skip').onclick = () => { if (recording) recording.stop(); st.best[i] ||= { pct: 0, stars: 0, marks: null, skipped: true }; advance(); };
     mic.onclick = async () => {
@@ -444,9 +480,8 @@ function lesson(id) {
       const cue = w === c ? c : `${c}，${w}的${c}`;
       const TRIES = 3, PTS = [1, 0.5, 0.25];          // points for getting it right on try 1 / 2 / 3; 0 after 3 misses
       view.innerHTML = head('Character check', `Tap the character you hear. (${k + 1} of ${targets.length})`) +
-        `<p class="tries" id="tries"></p>
-         <div class="quiz">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>
-         <button class="btn ghost wide" id="again">${ICON.speaker} Hear it again</button>`;
+        `<div class="hearrow"><button class="round big" id="again" aria-label="Hear it again">${ICON.speaker}<small>Hear again</small></button><p class="tries" id="tries"></p></div>
+         <div class="quiz">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>`;
       let tries = 0, locked = false;
       const showTries = () => { $('#tries').innerHTML = `Tries left: ${Array.from({ length: TRIES }, (_, i) => `<i class="${i < TRIES - tries ? 'on' : ''}"></i>`).join('')}`; };
       showTries();
@@ -518,8 +553,9 @@ function lesson(id) {
       <p class="sub">Shadowing ${shadowPct}% · Character check ${quizPct}% (${st.quizRight} of ${st.quizTotal} right first time)</p>
       ${newOnes.length ? `<h2>New characters collected</h2><div class="collected">${newOnes.map(c => tzg(c)).join('')}</div>` : '<p>All these characters were already in your collection. Practice makes perfect!</p>'}
       <p class="sub">${S.streak.n}-day streak · ${dayRec().lessons}/${S.settings.goal} lessons today</p>
-      <div class="row" style="margin-top:14px"><button class="btn ghost" data-go="#home">Home</button>
-      ${nextL ? `<button class="btn" data-go="#lesson-${nextL.id}">Next lesson</button>` : ''}</div></section>`;
+      </section>
+      <div class="actionbar">${nextL ? `<button class="btn wide big" data-go="#lesson-${nextL.id}">Next lesson: ${esc(nextL.title)}</button>` : `<button class="btn wide big" data-go="#home">Back to home</button>`}
+        ${nextL ? '<button class="link" data-go="#home">Back to home</button>' : ''}</div>`;
   }
 
   st.step = 0; render();
