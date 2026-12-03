@@ -151,14 +151,14 @@
             "x": 274,
             "facing": 1,
             "pose": "hips",
-            "mood": "surprise"
+            "mood": "happy"
           },
           {
             "who": "leo",
             "x": 552,
             "facing": -1,
             "pose": "hold",
-            "mood": "pout"
+            "mood": "grin"
           }
         ]
       }
