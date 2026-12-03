@@ -2,14 +2,12 @@
  "model": "vits-zh-hf-fanchen-C",
  "voices": {
   "mia": 185,
-  "leo": 58,
+  "leo": 183,
   "mom": 184,
-  "narrator": 183
+  "narrator": 185
  },
- "version": "v1796333738",
- "avgSoundError": 0.063,
- "fallbacks": [
-  "鱼 (narrator 183 → 114)"
- ],
+ "version": "v1796334778",
+ "avgSoundError": 0.047,
+ "fallbacks": [],
  "lastRun": "all"
 }
