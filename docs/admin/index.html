@@ -33,8 +33,15 @@ h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:4px 0 6px}
 h2{font-size:20px;margin:0 0 8px}
 .sub{color:var(--sub);margin:0}
 .panel{background:var(--paper);border-radius:18px;padding:18px;box-shadow:0 2px 0 var(--line);margin:16px 0}
-.apply{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
-.big{font-size:56px;font-weight:800;line-height:1;color:var(--red);min-width:90px;text-align:center}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 10px}
+.role{background:var(--bg);border-radius:14px;padding:10px;text-align:center}
+.role b{display:block;font-size:30px;line-height:1.1}
+.role.changed b{color:var(--red)}
+.role small{color:var(--sub);font-size:13px;display:block}
+.picker{grid-column:1/4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.picker button{min-height:40px;border:0;border-radius:10px;background:var(--bg);font-weight:700;font-size:14px}
+.picker button.on{background:var(--red);color:#fff}
+.tags{font-size:12px;font-weight:700;color:var(--good)}
 ol{margin:6px 0 0;padding-left:22px}
 ol li{margin:4px 0}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;box-shadow:0 3px 0 var(--red2);text-decoration:none}
@@ -63,10 +70,8 @@ ol li{margin:4px 0}
 .meter div{height:8px;border-radius:9px;background:var(--bg)}
 .meter i{display:block;height:100%;border-radius:9px;background:var(--red)}
 .meter span:last-child{text-align:right;white-space:nowrap}
-.v .pick{grid-column:1/4;margin-top:6px;min-height:40px;border:0;border-radius:10px;background:var(--bg);font-weight:700}
-.v.sel .pick{background:var(--red);color:#fff}
 .note{font-size:14px;color:var(--sub)}
-@media(max-width:600px){.apply{grid-template-columns:1fr}.big{text-align:left}}
+@media(max-width:600px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -76,21 +81,20 @@ ol li{margin:4px 0}
   <h1>Choose the app's voice</h1>
   <p class="sub" id="intro">Loading voices…</p>
 
-  <section class="panel apply" aria-live="polite">
-    <div class="big" id="selNum">–</div>
-    <div>
-      <h2 id="selTitle">Pick a voice below</h2>
-      <ol>
-        <li>Open the generator on GitHub (sign in as the repository owner).</li>
-        <li>Click <b>Run workflow</b>, type the voice number, press the green <b>Run workflow</b>.</li>
-        <li>Wait about 10 minutes. The app updates itself; reload it on your phone.</li>
-      </ol>
-      <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" id="ghLink" target="_blank" rel="noopener">Open the generator</a>
-        <button class="btn ghost" id="copy" disabled>Copy voice number</button>
-      </p>
-      <p class="status" id="status">Checking the last run…</p>
-    </div>
+  <section class="panel" aria-live="polite">
+    <h2>Who speaks with which voice</h2>
+    <div class="roles" id="roles"></div>
+    <ol>
+      <li>Tap <b>Use for…</b> on a voice card and choose a role. Changed roles turn red.</li>
+      <li>Open the generator on GitHub (sign in as the repository owner) and click <b>Run workflow</b>.</li>
+      <li>Type the red numbers into the matching boxes (leave the others blank), then press the green <b>Run workflow</b>.</li>
+      <li>Wait about 3 minutes. The app updates itself; reload it on your phone.</li>
+    </ol>
+    <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" id="ghLink" target="_blank" rel="noopener">Open the generator</a>
+      <button class="btn ghost" id="reset">Undo changes</button>
+    </p>
+    <p class="status" id="status">Checking the last run…</p>
   </section>
 
   <div class="tools">
@@ -116,7 +120,8 @@ ol li{margin:4px 0}
   const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
   let favs = new Set(); try { favs = new Set(JSON.parse(localStorage.getItem('sc.admin.favs') || '[]')); } catch (e) {}
   const saveFavs = () => { try { localStorage.setItem('sc.admin.favs', JSON.stringify([...favs])); } catch (e) {} };
-  let V = [], cur = null, sel = null, band = 'all', favOnly = false;
+  const ROLES = [['leo', 'Leo', 'boy'], ['mia', 'Mia', 'girl'], ['mom', 'Mom', 'mother'], ['narrator', 'Narrator', 'characters & hints']];
+  let V = [], cur = {}, plan = {}, band = 'all', favOnly = false;
   const audio = new Audio(); let playing = null;
   const bandOf = p => p >= 210 ? 'high' : p >= 150 ? 'mid' : 'low';
   const bandName = { high: 'Higher', mid: 'Middle', low: 'Lower' };
@@ -126,21 +131,19 @@ ol li{margin:4px 0}
     const list = V.filter(v => (band === 'all' || bandOf(v.pitch) === band) && (!favOnly || favs.has(v.id)))
       .sort((a, b) => sort === 'id' ? a.id - b.id : sort === 'pitch' ? b.pitch - a.pitch : b.clarity - a.clarity || a.id - b.id);
     $('#grid').innerHTML = list.map(v => `
-      <article class="v ${v.id === cur ? 'cur' : ''} ${v.id === sel ? 'sel' : ''}" data-id="${v.id}">
+      <article class="v ${Object.values(cur).includes(v.id) ? 'cur' : ''} ${Object.values(plan).includes(v.id) ? 'sel' : ''}" data-id="${v.id}">
         <button class="play ${playing === v.id ? 'on' : ''}" aria-label="Play voice ${v.id}">${playing === v.id ? PAUSE : PLAY}</button>
-        <span class="n">#${v.id}<small>${v.id === cur ? 'in use' : bandName[bandOf(v.pitch)]}</small></span>
+        <span class="n">#${v.id}<small>${bandName[bandOf(v.pitch)]}</small><br><span class="tags">${ROLES.filter(([r]) => plan[r] === v.id).map(([, n]) => n).join(' · ')}</span></span>
         <button class="fav" aria-pressed="${favs.has(v.id)}" aria-label="Shortlist voice ${v.id}">${STAR}</button>
         <div class="meters">
           <div class="meter"><span>Pitch</span><div><i style="width:${Math.min(100, Math.max(5, (v.pitch - 80) / 2.6)).toFixed(0)}%"></i></div><span>${v.pitch} Hz</span></div>
           <div class="meter"><span>Clarity</span><div><i style="width:${(v.clarity * 100).toFixed(0)}%;background:var(--good)"></i></div><span>${Math.round(v.clarity * 100)}%</span></div>
         </div>
-        <button class="pick">${v.id === sel ? 'Selected' : 'Use this voice'}</button>
+        <div class="picker">${ROLES.map(([r, n]) => `<button data-role="${r}" class="${plan[r] === v.id ? 'on' : ''}" aria-pressed="${plan[r] === v.id}">${n}</button>`).join('')}</div>
       </article>`).join('') || '<p class="sub">No voices match. Try another filter.</p>';
   }
-  function select(id) {
-    sel = id; $('#selNum').textContent = '#' + id; $('#copy').disabled = false;
-    $('#selTitle').textContent = id === cur ? `Voice ${id} is already in use` : `Apply voice ${id} to the whole app`;
-    render();
+  function renderRoles() {
+    $('#roles').innerHTML = ROLES.map(([r, n, d]) => `<div class="role ${plan[r] !== cur[r] ? 'changed' : ''}"><small>${n}</small><b>#${plan[r] ?? '–'}</b><small>${plan[r] !== cur[r] ? 'was #' + (cur[r] ?? '–') : d}</small></div>`).join('');
   }
   $('#grid').addEventListener('click', e => {
     const card = e.target.closest('.v'); if (!card) return;
@@ -150,7 +153,7 @@ ol li{margin:4px 0}
       else { audio.src = `voices/${id}.mp3`; audio.play().catch(() => {}); playing = id; }
       render();
     } else if (e.target.closest('.fav')) { favs.has(id) ? favs.delete(id) : favs.add(id); saveFavs(); render(); }
-    else if (e.target.closest('.pick')) select(id);
+    else if (e.target.closest('[data-role]')) { plan[e.target.closest('[data-role]').dataset.role] = id; renderRoles(); render(); }
   });
   audio.onended = () => { playing = null; render(); };
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
@@ -158,9 +161,7 @@ ol li{margin:4px 0}
   });
   $('#favOnly').onclick = e => { favOnly = !favOnly; e.currentTarget.setAttribute('aria-pressed', favOnly); render(); };
   $('#sort').onchange = render;
-  $('#copy').onclick = async () => {
-    try { await navigator.clipboard.writeText(String(sel)); $('#copy').textContent = 'Copied ' + sel; } catch (e) { $('#copy').textContent = 'Voice ' + sel; }
-  };
+  $('#reset').onclick = () => { plan = { ...cur }; renderRoles(); render(); };
 
   async function lastRun() {
     try {
@@ -177,10 +178,10 @@ ol li{margin:4px 0}
 
   Promise.all([fetch('voices/voices.json').then(r => r.json()), fetch('../data/course.json', { cache: 'no-store' }).then(r => r.json())])
     .then(([vj, course]) => {
-      V = vj.voices; cur = course.voice ?? null;
-      $('#intro').innerHTML = `${V.length} voices from the open-source model <b>${esc(vj.model)}</b>. Each sample says “${esc(vj.text)}”. Star the ones you like, then compare your shortlist.`;
+      V = vj.voices; cur = course.voices || (course.voice != null ? { leo: course.voice, mia: course.voice, mom: course.voice, narrator: course.voice } : {}); plan = { ...cur };
+      $('#intro').innerHTML = `${V.length} voices from the open-source model <b>${esc(vj.model)}</b>. Each sample says “${esc(vj.text)}”. Star the ones you like, compare your shortlist, then give each role a voice.`;
       $('#foot').textContent = 'Pitch is measured from the sample. Higher/Middle/Lower are rough bands, not labels for gender or age. Clarity = how much of the sample the app’s own speech checker understood.';
-      if (cur != null) select(cur); else render();
+      renderRoles(); render();
     })
     .catch(e => { $('#intro').textContent = 'Could not load voices: ' + e.message; });
   lastRun();

@@ -58,16 +58,19 @@ for ch in chars:
 if errors:
     print('\n'.join(errors)); sys.exit(1)
 
-# Everything the app says aloud. Clip file name = first 12 hex chars of sha1(text) + .mp3
+# Everything the app says aloud. Lesson lines are spoken by their character (role = mia/leo/mom, key "role|text");
+# character cues and single characters by the narrator (key = text). Clip file = sha1(key)[:12] + .mp3
 def cue(c, w): return c if w == c else f'{c}，{w}的{c}'
-texts = []
+items = []
 for L in src['lessons']:
-    texts += [ln['zh'] for ln in L['lines']]
-    texts += [cue(c, w) for c, w in L['newChars']]
-texts += [ch['c'] for ch in chars] + ['你好']
-texts = list(dict.fromkeys(texts))
-clip = lambda t: hashlib.sha1(t.encode('utf-8')).hexdigest()[:12] + '.mp3'
-json.dump([{'text': t, 'file': clip(t)} for t in texts], open(f'{R}/course/speech_texts.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    items += [(ln['s'], f"{ln['s']}|{ln['zh']}", ln['zh']) for ln in L['lines']]
+    items += [('narrator', cue(c, w), cue(c, w)) for c, w in L['newChars']]
+items += [('narrator', ch['c'], ch['c']) for ch in chars] + [('narrator', '你好', '你好')]
+items = list({k: (r, k, t) for r, k, t in items}.values())
+clip = lambda k: hashlib.sha1(k.encode('utf-8')).hexdigest()[:12] + '.mp3'
+json.dump([{'role': r, 'key': k, 'text': t, 'file': clip(k)} for r, k, t in items],
+          open(f'{R}/course/speech_texts.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+texts = [k for _, k, _ in items]
 audio = {t: clip(t) for t in texts if os.path.exists(f'{R}/docs/audio/{clip(t)}')}
 
 out = {
@@ -81,7 +84,7 @@ out = {
 }
 if os.path.exists(f'{R}/course/voice.json'):                 # which voice made docs/audio (see make_tts.py)
     v = json.load(open(f'{R}/course/voice.json', encoding='utf-8'))
-    out['audioVersion'] = v['version']; out['voice'] = v['speaker']
+    out['audioVersion'] = v['version']; out['voices'] = v.get('voices') or {r: v.get('speaker') for r in ('mia', 'leo', 'mom', 'narrator')}
 json.dump(out, open(f'{R}/docs/data/course.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('ok:', len(src['lessons']), 'lessons;', len(readings), 'readings;', f'{len(audio)}/{len(texts)} clips;',
       {L['id']: ''.join(c for c, _ in L['newChars']) for L in src['lessons']})

@@ -78,8 +78,10 @@ function playFile(src, rate) {
     player.play().catch(done);
   });
 }
+const clipUrl = k => 'audio/' + AUDIO[k] + (C.audioVersion ? '?v=' + C.audioVersion : '');
+const speakLine = (ln, rate) => AUDIO[`${ln.s}|${ln.zh}`] ? playFile(clipUrl(`${ln.s}|${ln.zh}`), rate ?? S.settings.rate) : speak(ln.zh, rate);
 function speak(text, rate = S.settings.rate) {
-  if (AUDIO[text]) return playFile('audio/' + AUDIO[text] + (C.audioVersion ? '?v=' + C.audioVersion : ''), rate);
+  if (AUDIO[text]) return playFile(clipUrl(text), rate);
   return new Promise(res => {
     if (!('speechSynthesis' in window)) { toast('Sound for this is not ready yet'); return res(); }
     stopSound();
@@ -275,8 +277,8 @@ function lesson(id) {
        <div class="row"><button class="btn ghost" id="all">${ICON.speaker} Play all</button><button class="btn" id="nx">Next: shadow</button></div>`;
     const lines = [...view.querySelectorAll('.line')];
     const mark = i => lines.forEach((l, k) => l.classList.toggle('playing', k === i));
-    lines.forEach(l => l.onclick = async () => { playing = false; mark(+l.dataset.i); await speak(L.lines[l.dataset.i].zh); mark(-1); });
-    $('#all').onclick = async () => { playing = true; for (let i = 0; i < L.lines.length && playing; i++) { mark(i); await speak(L.lines[i].zh); } mark(-1); playing = false; };
+    lines.forEach(l => l.onclick = async () => { playing = false; mark(+l.dataset.i); await speakLine(L.lines[l.dataset.i]); mark(-1); });
+    $('#all').onclick = async () => { playing = true; for (let i = 0; i < L.lines.length && playing; i++) { mark(i); await speakLine(L.lines[i]); } mark(-1); playing = false; };
     $('#pyT').onclick = () => { S.settings.pinyin = !S.settings.pinyin; save(); setPy(); $('#pyT').setAttribute('aria-pressed', S.settings.pinyin); };
     $('#enT').onclick = () => { S.settings.meaning = !S.settings.meaning; save(); listen(); };
     $('#nx').onclick = () => { playing = false; next(); };
@@ -299,7 +301,7 @@ function lesson(id) {
         <p style="margin:12px 0 0"><button class="pill" id="skip">Can't record now? Skip</button></p>
       </section>`;
     const mic = $('#mic'), hint = $('#hint');
-    const say = () => speak(ln.zh);
+    const say = () => speakLine(ln);
     let lastTake = null;
     $('#say').onclick = say;
     $('#me').onclick = () => lastTake && playTake(lastTake);
