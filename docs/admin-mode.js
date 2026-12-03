@@ -96,6 +96,13 @@ export async function saveScene(lessonId, scene) {
   await edit('docs/data/course.json', 0);
 }
 
+/* ---------- badges ---------- */
+// uploads: [{ path: 'docs/badges/x.png', bytes }]
+export async function saveBadges(data, uploads) {
+  for (const u of uploads) await putFile(u.path, u.bytes, 'New badge image');
+  await putFile('docs/data/badges.json', new TextEncoder().encode(JSON.stringify(data, null, 1) + '\n'), 'Badges updated in the app');
+}
+
 /* ---------- lesson text (lesson editor) ---------- */
 export async function saveLessonAndRebuild(lesson) {
   const path = 'course/L1_lessons.json';
@@ -249,7 +256,7 @@ export function openFix({ key, text, role }) {
   };
   $('[data-play]').onclick = () => mp3 && playBytes(mp3);
   $('[data-save]').onclick = async (e) => {
-    e.currentTarget.disabled = true;
-    try { await useBytes(mp3, 'recording'); } catch (err) { status('Saving failed: ' + err.message); e.currentTarget.disabled = false; }
+    const sb = e.currentTarget; sb.disabled = true;
+    try { await useBytes(mp3, 'recording'); } catch (err) { status('Saving failed: ' + err.message); sb.disabled = false; }
   };
 }

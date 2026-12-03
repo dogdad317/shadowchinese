@@ -1,0 +1,93 @@
+{
+ "themes": {
+  "culture": "Chinese culture",
+  "animals": "Cute animals",
+  "space": "Space"
+ },
+ "badges": [
+  {
+   "id": "panda",
+   "name": "Panda",
+   "theme": "culture",
+   "price": 50,
+   "img": "badges/panda.svg"
+  },
+  {
+   "id": "rocket",
+   "name": "Rocket",
+   "theme": "space",
+   "price": 80,
+   "img": "badges/rocket.svg"
+  },
+  {
+   "id": "rabbit",
+   "name": "Bunny",
+   "theme": "animals",
+   "price": 100,
+   "img": "badges/rabbit.svg"
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern",
+   "theme": "culture",
+   "price": 150,
+   "img": "badges/lantern.svg"
+  },
+  {
+   "id": "planet",
+   "name": "Planet",
+   "theme": "space",
+   "price": 200,
+   "img": "badges/planet.svg"
+  },
+  {
+   "id": "fox",
+   "name": "Fox",
+   "theme": "animals",
+   "price": 250,
+   "img": "badges/fox.svg"
+  },
+  {
+   "id": "tangyuan",
+   "name": "Tangyuan",
+   "theme": "culture",
+   "price": 300,
+   "img": "badges/tangyuan.svg"
+  },
+  {
+   "id": "alien",
+   "name": "Alien",
+   "theme": "space",
+   "price": 350,
+   "img": "badges/alien.svg"
+  },
+  {
+   "id": "penguin",
+   "name": "Penguin",
+   "theme": "animals",
+   "price": 400,
+   "img": "badges/penguin.svg"
+  },
+  {
+   "id": "cat",
+   "name": "Kitty",
+   "theme": "animals",
+   "price": 450,
+   "img": "badges/cat.svg"
+  },
+  {
+   "id": "dragon",
+   "name": "Little Dragon",
+   "theme": "culture",
+   "price": 500,
+   "img": "badges/dragon.svg"
+  },
+  {
+   "id": "star",
+   "name": "Shooting Star",
+   "theme": "space",
+   "price": 600,
+   "img": "badges/star.svg"
+  }
+ ]
+}

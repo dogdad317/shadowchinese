@@ -349,3 +349,43 @@ button.admin-badge{border:0;cursor:pointer;font:inherit;font-weight:800;font-siz
 .admin-drop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;display:grid;min-width:250px;background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 10px 30px rgba(20,14,28,.25);overflow:hidden}
 .admin-drop a,.admin-drop button{display:block;text-align:left;padding:12px 14px;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);background:none}
 .admin-drop>*:last-child{border-bottom:0;color:var(--red)}
+
+/* ===== gems, progress planet, badges ===== */
+.stats .stat{color:#fff;text-decoration:none;display:flex;align-items:center;gap:4px;border-radius:10px;padding:2px 4px}
+.stats .stat b{font-weight:700}
+.worn{display:grid;place-items:center;align-self:center}
+.worn img{width:30px;height:30px;display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.2))}
+.gem-fly{position:fixed;z-index:50;width:28px;height:28px;pointer-events:none;will-change:transform}
+.gem-fly svg{width:100%;height:100%;stroke:none;filter:drop-shadow(0 2px 3px rgba(33,150,243,.5))}
+.gem-plus{position:fixed;z-index:51;pointer-events:none;font-weight:800;font-size:22px;color:#1e88e5;text-shadow:0 2px 0 #fff,0 0 8px #fff}
+.planet{margin:12px 0;line-height:0}
+.planet svg{width:100%;height:auto;stroke:none}
+.planet .isle.open,.planet .pd{cursor:pointer}
+.planet .pd{fill:#fff;stroke:#2b1b3d;stroke-width:1.5}
+.planet .pd.done{fill:#ffc21a}
+.planet .pd.next{fill:#e8503a;animation:blink 1.2s infinite}
+.planet .rocket{animation:bob 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+@keyframes bob{50%{transform:translate(0,-6px)}}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 6px}
+.pstats div{background:var(--paper);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.pstats b{display:flex;justify-content:center;align-items:center;gap:4px;font-size:26px;line-height:1.1}
+.pstats b i{font-style:normal;font-size:15px;color:var(--sub)}
+.pstats small{color:var(--sub);font-size:12.5px;line-height:1.2;display:block}
+.gemnum svg{width:22px;height:22px;color:#2196f3}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.bcard{background:var(--paper);border-radius:16px;padding:10px 6px;display:grid;justify-items:center;gap:4px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.bcard img{width:64px;height:64px;filter:grayscale(.7) opacity(.7)}
+.bcard.own img{filter:none}
+.bcard b{font-size:14px;line-height:1.2}
+.bcard small{color:var(--sub);font-size:12px}
+.mini-btn.buy{display:inline-flex;align-items:center;gap:3px}
+.mini-btn.buy svg{width:16px;height:16px}
+.mini-btn.on{background:var(--good);color:#fff}
+.buy-sheet{text-align:center}
+.buy-sheet img{width:110px;height:110px}
+@media (prefers-reduced-motion:reduce){.planet .pd.next,.planet .rocket{animation:none}}
+.bthumb{width:48px;height:48px}
+.ed-row label.price{max-width:110px;min-width:90px}
+.ed-row input{font:inherit;font-size:16px;min-height:40px;border-radius:10px;border:2px solid var(--line);padding:0 8px;background:var(--paper);color:var(--ink);width:100%}
