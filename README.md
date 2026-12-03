@@ -16,6 +16,14 @@
 | `course/DESIGN.md` | 课程与产品设计决定 |
 | `scripts/` | 字表生成、课程数据生成、评分测试 |
 
+## 管理后台：更换示范声音
+
+1. 打开 `https://dogdad317.github.io/shadowchinese/admin/`，试听 187 个开源声音，选定编号。
+2. 打开 GitHub → Actions → **Generate voice clips** → Run workflow → 输入编号。
+3. 约 10 分钟后 357 段音频全部重新生成并自动发布（`.github/workflows/voice.yml` → `scripts/make_tts.py`）。
+
+管理页本身只用于试听，不需要密码；真正改动 app 的那一步必须登录仓库所有者的 GitHub 账号才能执行。
+
 ## 修改课文后
 
 ```bash

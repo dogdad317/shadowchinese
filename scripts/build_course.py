@@ -79,6 +79,9 @@ out = {
     'readings': readings,
     'audio': audio,
 }
+if os.path.exists(f'{R}/course/voice.json'):                 # which voice made docs/audio (see make_tts.py)
+    v = json.load(open(f'{R}/course/voice.json', encoding='utf-8'))
+    out['audioVersion'] = v['version']; out['voice'] = v['speaker']
 json.dump(out, open(f'{R}/docs/data/course.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('ok:', len(src['lessons']), 'lessons;', len(readings), 'readings;', f'{len(audio)}/{len(texts)} clips;',
       {L['id']: ''.join(c for c, _ in L['newChars']) for L in src['lessons']})

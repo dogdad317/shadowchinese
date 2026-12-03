@@ -9,6 +9,7 @@ const ICON = {
   speaker: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
   stop: '<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
+  replay: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
   lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   book: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg>',
   parent: '<svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.6 1.1-4.6 3.5-4.6S21.5 17.4 21.5 20"/></svg>',
@@ -78,7 +79,7 @@ function playFile(src, rate) {
   });
 }
 function speak(text, rate = S.settings.rate) {
-  if (AUDIO[text]) return playFile('audio/' + AUDIO[text], rate);
+  if (AUDIO[text]) return playFile('audio/' + AUDIO[text] + (C.audioVersion ? '?v=' + C.audioVersion : ''), rate);
   return new Promise(res => {
     if (!('speechSynthesis' in window)) { toast('Sound for this is not ready yet'); return res(); }
     stopSound();
@@ -117,7 +118,7 @@ function asrInit(onProgress) {
 }
 function recognize(samples, sampleRate) {
   const id = ++reqId;
-  return new Promise((res, rej) => { pending.set(id, { res, rej }); worker.postMessage({ type: 'recognize', id, samples, sampleRate }, [samples.buffer]); });
+  return new Promise((res, rej) => { pending.set(id, { res, rej }); const copy = samples.slice(); worker.postMessage({ type: 'recognize', id, samples: copy, sampleRate }, [copy.buffer]); });
 }
 
 // Record until the child stops talking (or taps stop). Mic is released after each take (keeps iOS playback loud).
@@ -128,29 +129,40 @@ async function record({ maxSecs, onLevel }) {
   const src = ctx.createMediaStreamSource(stream);
   const proc = ctx.createScriptProcessor(4096, 1, 1);
   const mute = ctx.createGain(); mute.gain.value = 0;
-  const chunks = []; let n = 0, floor = 0.01, speech = false, lastVoice = 0, t0 = ctx.currentTime;
+  const chunks = []; let n = 0, floor = 1, peak = 0, speech = false, lastVoice = 0, t0 = ctx.currentTime;
   return new Promise(resolve => {
     const finish = (why) => {
       if (!recording) return; recording = null;
       proc.disconnect(); src.disconnect(); mute.disconnect(); stream.getTracks().forEach(t => t.stop());
       const out = new Float32Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
-      resolve({ samples: out, sampleRate: ctx.sampleRate, heard: speech, why });
+      resolve({ samples: out, sampleRate: ctx.sampleRate, heard: speech, peak, why });
     };
     recording = { stop: () => finish('tap') };
     proc.onaudioprocess = e => {
       const d = e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d)); n += d.length;
       let s = 0; for (let i = 0; i < d.length; i++) s += d[i] * d[i];
       const rms = Math.sqrt(s / d.length), t = ctx.currentTime - t0;
-      if (t < 0.35) floor = Math.max(floor, rms);
-      const thr = Math.max(0.02, floor * 2.5);
-      if (rms > thr) { speech = true; lastVoice = t; }
+      peak = Math.max(peak, rms);
+      if (t < 0.6) floor = Math.min(floor, rms);            // quietest moment at the start = room noise
+      const thr = Math.max(0.006, floor * 3);               // quiet laptop mics speak at ~0.01–0.03
+      if (rms > thr && t > 0.1) { speech = true; lastVoice = t; }
       onLevel && onLevel(Math.min(1, rms / (thr * 4)));
-      if (speech && t - lastVoice > 1.1) finish('silence');
-      else if (!speech && t > 7) finish('nothing');
+      if (speech && t - lastVoice > 1.2) finish('silence');
+      else if (!speech && t > 8) finish('nothing');
       else if (t > maxSecs) finish('max');
     };
     src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
   });
+}
+
+// Play back the child's own take (quiet mics are boosted so it can be heard).
+let takeSrc = null;
+function playTake(take) {
+  const ctx = audioCtx(); stopSound(); try { takeSrc?.stop(); } catch (e) { /* already stopped */ }
+  let mx = 0; for (let i = 0; i < take.samples.length; i++) mx = Math.max(mx, Math.abs(take.samples[i]));
+  const buf = ctx.createBuffer(1, take.samples.length, take.sampleRate); buf.copyToChannel(take.samples, 0);
+  const g = ctx.createGain(); g.gain.value = mx > 0 ? Math.min(10, 0.9 / mx) : 1;
+  takeSrc = ctx.createBufferSource(); takeSrc.buffer = buf; takeSrc.connect(g).connect(ctx.destination); takeSrc.start();
 }
 
 /* ---------- scoring: align recognized text with the target, character by character ---------- */
@@ -278,15 +290,19 @@ function lesson(id) {
         <div id="txt">${zhHtml(ln.tokens, b?.marks)}</div>
         ${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}
         <div class="score" id="sc">${b ? `<strong>${b.pct}%</strong>${starRow(b.stars)}` : ''}</div>
+        <p class="heard" id="heard"></p>
         <button class="mic" id="mic" aria-label="Record"><span class="lvl"></span>${ICON.mic}</button>
         <p class="hint" id="hint">Tap the mic and read the line.</p>
         <div class="progress" id="pg" hidden><i></i></div>
-        <div class="row"><button class="btn ghost" id="say">${ICON.speaker} Listen</button><button class="btn" id="nx" ${b ? '' : 'disabled'}>${i + 1 < L.lines.length ? 'Next line' : 'Next: check'}</button></div>
+        <div class="row"><button class="btn ghost" id="say">${ICON.speaker} Listen</button><button class="btn ghost" id="me" disabled>${ICON.replay} My voice</button></div>
+        <div class="row" style="margin-top:10px"><button class="btn wide" id="nx" ${b ? '' : 'disabled'}>${i + 1 < L.lines.length ? 'Next line' : 'Next: check'}</button></div>
         <p style="margin:12px 0 0"><button class="pill" id="skip">Can't record now? Skip</button></p>
       </section>`;
     const mic = $('#mic'), hint = $('#hint');
     const say = () => speak(ln.zh);
+    let lastTake = null;
     $('#say').onclick = say;
+    $('#me').onclick = () => lastTake && playTake(lastTake);
     const advance = () => { if (st.lineIdx + 1 < L.lines.length) { st.lineIdx++; shadow(); } else next(); };
     $('#nx').onclick = advance;
     $('#skip').onclick = () => { if (recording) recording.stop(); st.best[i] ||= { pct: 0, stars: 0, marks: null, skipped: true }; advance(); };
@@ -309,11 +325,16 @@ function lesson(id) {
         mic.classList.remove('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.mic}`; return;
       }
       mic.classList.remove('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.mic}`;
-      if (!take.heard) { hint.textContent = "I couldn't hear you. Try a little louder!"; return; }
+      lastTake = take; $('#me').disabled = false;
       hint.textContent = 'Checking…';
       let r;
       try { r = await recognize(take.samples, take.sampleRate); } catch (e) { hint.textContent = 'Checking failed: ' + e.message; return; }
-      console.info('[asr]', JSON.stringify(r.text), r.ms + 'ms');
+      console.info('[asr]', JSON.stringify(r.text), r.ms + 'ms', 'peak', take.peak.toFixed(4), take.why);
+      if (![...r.text].some(c => HAN.test(c) || /\d/.test(c))) {
+        hint.textContent = take.peak < 0.004 ? 'Your microphone sounds very quiet. Tap "My voice" to check, or move closer.' : "I couldn't hear any words. Try again a little louder!";
+        $('#heard').textContent = ''; return;
+      }
+      $('#heard').textContent = 'I heard: ' + r.text;
       const res = score(ln.tokens, r.text);
       if (!st.best[i] || res.pct >= st.best[i].pct) st.best[i] = res;
       $('#txt').innerHTML = zhHtml(ln.tokens, res.marks);
@@ -441,9 +462,25 @@ function parent() {
         <button class="switch" id="mn" role="switch" aria-checked="${S.settings.meaning}" aria-label="Show English meaning"></button></div>
       <div class="field"><span><b>Voice speed</b></span>
         <select id="rate"><option value="0.65" ${S.settings.rate < 0.7 ? 'selected' : ''}>Slow</option><option value="0.8" ${S.settings.rate >= 0.7 && S.settings.rate < 0.9 ? 'selected' : ''}>Normal</option><option value="1" ${S.settings.rate >= 0.9 ? 'selected' : ''}>Natural</option></select></div>
+      <div class="field"><span><b>Microphone check</b><br><span class="sub" id="micRes">Say "我们去看看吧" after tapping.</span></span><button class="pill" id="micT">Test</button></div>
       <div class="field"><span><b>Reset progress</b><br><span class="sub">Clears stars, streak and report</span></span><button class="pill" id="reset">Reset</button></div>
     </section>
     <p class="note">Speech checking runs on this device with an open-source engine (sherpa-onnx). Audio is never uploaded. It checks whether each character was read; it cannot yet judge tones precisely.</p>`;
+  $('#micT').onclick = async e => {
+    const b = e.currentTarget, out = $('#micRes');
+    if (recording) { recording.stop(); return; }
+    audioCtx();
+    try {
+      if (asrState !== 'ready') { out.textContent = 'Loading speech checker…'; await asrInit(v => out.textContent = `Loading speech checker… ${Math.round(v * 100)}%`); }
+      b.textContent = 'Stop'; out.textContent = 'Recording… speak now.';
+      const take = await record({ maxSecs: 6 });
+      b.textContent = 'Test';
+      const r = await recognize(take.samples, take.sampleRate);
+      const lvl = take.peak < 0.004 ? 'very quiet' : take.peak < 0.02 ? 'quiet but OK' : 'good';
+      out.textContent = `Loudness: ${lvl} (${take.peak.toFixed(3)}) · Heard: ${r.text || '(nothing)'} · Playing back…`;
+      playTake(take);
+    } catch (err) { b.textContent = 'Test'; out.textContent = (err.name === 'NotAllowedError' ? 'Microphone permission is blocked.' : 'Problem: ') + (err.message || ''); }
+  };
   $('#goal').onchange = e => { S.settings.goal = +e.target.value; save(); };
   $('#rate').onchange = e => { S.settings.rate = +e.target.value; save(); speak('你好'); };
   $('#py').onclick = e => { S.settings.pinyin = !S.settings.pinyin; save(); setPy(); e.currentTarget.setAttribute('aria-checked', S.settings.pinyin); };
