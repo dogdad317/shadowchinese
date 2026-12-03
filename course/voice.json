@@ -6,8 +6,10 @@
   "mom": 184,
   "narrator": 185
  },
- "version": "v1796330884",
+ "version": "v1796332283",
  "avgSoundError": 0.028,
- "fallbacks": [],
- "lastRun": "1-1"
+ "fallbacks": [
+  "五 (narrator 185 → 114)"
+ ],
+ "lastRun": "all"
 }
