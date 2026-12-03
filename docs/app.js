@@ -342,10 +342,10 @@ function lesson(id) {
   function meet() {
     view.innerHTML = head('Meet the characters', 'Tap a character to hear it.') +
       `<div class="tools"><button class="pill playall" id="all">${ICON.speaker} Play all</button></div>
-       <div class="meet">${L.newChars.map(([c, w]) => `<button data-c="${esc(c)}" data-w="${esc(w)}">${tzg(c)}<small>${esc(charPy[c] || '')}</small>${fixBtn(w === c ? c : `${c}，${w}的${c}`, w === c ? c : `${c}，${w}的${c}`)}</button>`).join('')}</div>
+       <div class="meet">${L.newChars.map(([c, w, h]) => `<button data-c="${esc(c)}" data-h="${esc(h)}">${tzg(c)}<small>${esc(charPy[c] || '')}</small>${fixBtn(h, h)}</button>`).join('')}</div>
        ${bar('Next: listen')}`;
     const cards = [...view.querySelectorAll('.meet button')];
-    const cueOf = b => b.dataset.w === b.dataset.c ? b.dataset.c : `${b.dataset.c}，${b.dataset.w}的${b.dataset.c}`;
+    const cueOf = b => b.dataset.h;                       // spoken hint, made by build_course.py
     let run = 0;                                                         // bumping it cancels a running "Play all"
     const mark = b => cards.forEach(x => x.classList.toggle('playing', x === b));
     const allBtn = $('#all');
@@ -483,11 +483,11 @@ function lesson(id) {
     let k = 0;
     const round = () => {
       if (k >= targets.length) return next();
-      const [c, w] = targets[k];
+      const [c, w, h] = targets[k];
       const py = charPy[c];
       const others = pool.filter(x => x !== c && toneless(charPy[x] || '') !== toneless(py || '')).sort(() => Math.random() - 0.5).slice(0, 3);
       const opts = [c, ...others].sort(() => Math.random() - 0.5);
-      const cue = w === c ? c : `${c}，${w}的${c}`;
+      const cue = h;
       const TRIES = 3, PTS = [1, 0.5, 0.25];          // points for getting it right on try 1 / 2 / 3; 0 after 3 misses
       view.innerHTML = head('Character check', `Tap the character you hear. (${k + 1} of ${targets.length})`) +
         `<div class="hearrow"><button class="round big" id="again" aria-label="Hear it again">${ICON.speaker}<small>Hear again</small></button><p class="tries" id="tries"></p></div>

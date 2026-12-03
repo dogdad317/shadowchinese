@@ -82,9 +82,9 @@
 },
 {
 "role": "narrator",
-"key": "的",
-"text": "的",
-"file": "0746bd624955.mp3",
+"key": "的，我的",
+"text": "的，我的",
+"file": "72c6aaf884b9.mp3",
 "lessons": [
 "1-1"
 ]
@@ -109,9 +109,9 @@
 },
 {
 "role": "narrator",
-"key": "个",
-"text": "个",
-"file": "f7b2a6ee68ec.mp3",
+"key": "个，这个的个",
+"text": "个，这个的个",
+"file": "0e779d2a0514.mp3",
 "lessons": [
 "1-1"
 ]
@@ -136,9 +136,9 @@
 },
 {
 "role": "narrator",
-"key": "不",
-"text": "不",
-"file": "8fa7401e9077.mp3",
+"key": "不，不要的不",
+"text": "不，不要的不",
+"file": "46a730ff584b.mp3",
 "lessons": [
 "1-1"
 ]
@@ -163,9 +163,9 @@
 },
 {
 "role": "narrator",
-"key": "吧",
-"text": "吧",
-"file": "01afc04c9ad6.mp3",
+"key": "吧，好吧的吧",
+"text": "吧，好吧的吧",
+"file": "a42140827103.mp3",
 "lessons": [
 "1-1"
 ]
@@ -271,9 +271,9 @@
 },
 {
 "role": "narrator",
-"key": "啊",
-"text": "啊",
-"file": "925718bec947.mp3",
+"key": "啊，来啊的啊",
+"text": "啊，来啊的啊",
+"file": "4831d508e00c.mp3",
 "lessons": [
 "1-2"
 ]
@@ -334,9 +334,9 @@
 },
 {
 "role": "narrator",
-"key": "有",
-"text": "有",
-"file": "fbd5b75066a6.mp3",
+"key": "有，我有的有",
+"text": "有，我有的有",
+"file": "2ba1c9916631.mp3",
 "lessons": [
 "2-1"
 ]
@@ -361,18 +361,18 @@
 },
 {
 "role": "narrator",
-"key": "吗",
-"text": "吗",
-"file": "8c49e4b3edb7.mp3",
+"key": "吗，真的吗的吗",
+"text": "吗，真的吗的吗",
+"file": "6b3e9b008545.mp3",
 "lessons": [
 "2-1"
 ]
 },
 {
 "role": "narrator",
-"key": "一",
-"text": "一",
-"file": "d274eee8a175.mp3",
+"key": "一，一个的一",
+"text": "一，一个的一",
+"file": "7a0463968f95.mp3",
 "lessons": [
 "2-1"
 ]
@@ -550,9 +550,9 @@
 },
 {
 "role": "narrator",
-"key": "没",
-"text": "没",
-"file": "ca0bc5e27c65.mp3",
+"key": "没，没有的没",
+"text": "没，没有的没",
+"file": "08e11b96c90b.mp3",
 "lessons": [
 "2-2"
 ]
@@ -568,9 +568,9 @@
 },
 {
 "role": "narrator",
-"key": "么",
-"text": "么",
-"file": "902c4b264f7b.mp3",
+"key": "么，什么的么",
+"text": "么，什么的么",
+"file": "b658c271312e.mp3",
 "lessons": [
 "2-2"
 ]
@@ -602,6 +602,13 @@
 },
 {
 "role": "narrator",
+"key": "的",
+"text": "的",
+"file": "0746bd624955.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
 "key": "你",
 "text": "你",
 "file": "5630b886f9cd.mp3",
@@ -623,6 +630,13 @@
 },
 {
 "role": "narrator",
+"key": "不",
+"text": "不",
+"file": "8fa7401e9077.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
 "key": "们",
 "text": "们",
 "file": "91c76e0b5a82.mp3",
@@ -637,6 +651,13 @@
 },
 {
 "role": "narrator",
+"key": "一",
+"text": "一",
+"file": "d274eee8a175.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
 "key": "好",
 "text": "好",
 "file": "27e4fe4c3fe2.mp3",
@@ -644,9 +665,30 @@
 },
 {
 "role": "narrator",
+"key": "啊",
+"text": "啊",
+"file": "925718bec947.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
 "key": "来",
 "text": "来",
 "file": "4b1d6193e498.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "么",
+"text": "么",
+"file": "902c4b264f7b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "有",
+"text": "有",
+"file": "fbd5b75066a6.mp3",
 "lessons": []
 },
 {
@@ -675,6 +717,13 @@
 "key": "他",
 "text": "他",
 "file": "e31b569a0f1d.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "个",
+"text": "个",
+"file": "f7b2a6ee68ec.mp3",
 "lessons": []
 },
 {
@@ -728,9 +777,23 @@
 },
 {
 "role": "narrator",
+"key": "没",
+"text": "没",
+"file": "ca0bc5e27c65.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
 "key": "子",
 "text": "子",
 "file": "219e08c96026.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "吧",
+"text": "吧",
+"file": "01afc04c9ad6.mp3",
 "lessons": []
 },
 {
@@ -920,6 +983,13 @@
 "key": "爸",
 "text": "爸",
 "file": "a732e56e22fb.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "吗",
+"text": "吗",
+"file": "8c49e4b3edb7.mp3",
 "lessons": []
 },
 {

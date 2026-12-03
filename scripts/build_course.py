@@ -41,7 +41,11 @@ for L in src['lessons']:
             if c not in seen and c not in order:
                 order.append(c)
     seen.update(order)
+    for c in order:
+        if c not in cues or cues[c] == c:
+            errors.append(f"{L['id']}: new character {c} needs an example word in newChars (e.g. [\"{c}\", \"...{c}...\"])")
     L['newChars'] = [[c, cues.get(c, c)] for c in order]
+
 
 def strip_tone(p):
     return ''.join(ch for ch in unicodedata.normalize('NFD', p) if unicodedata.category(ch) != 'Mn').replace('ü', 'v')
@@ -60,10 +64,12 @@ if errors:
 
 # Everything the app says aloud. Lesson lines are spoken by their character (role = mia/leo/mom, key "role|text");
 # character cues and single characters by the narrator (key = text). Clip file = sha1(key)[:12] + .mp3
-def cue(c, w): return c if w == c else f'{c}，{w}的{c}'
+def cue(c, w):                          # spoken hint on the Meet card: "这，这个的这"; 的 itself would sound silly
+    return c if w == c else (f'{c}，{w}' if c == '的' else f'{c}，{w}的{c}')
 items, used_in = [], {}
 for L in src['lessons']:
-    for k in [(ln['s'], f"{ln['s']}|{ln['zh']}", ln['zh']) for ln in L['lines']] + [('narrator', cue(c, w), cue(c, w)) for c, w in L['newChars']]:
+    L['newChars'] = [[c, w, cue(c, w)] for c, w, *_ in L['newChars']]
+    for k in [(ln['s'], f"{ln['s']}|{ln['zh']}", ln['zh']) for ln in L['lines']] + [('narrator', h, h) for c, w, h in L['newChars']]:
         items.append(k); used_in.setdefault(k[1], []).append(L['id'])
 items += [('narrator', ch['c'], ch['c']) for ch in chars] + [('narrator', '你好', '你好')]
 items = list({k: (r, k, t) for r, k, t in items}.values())
@@ -81,10 +87,11 @@ out = {
     'lessons': src['lessons'],
     'readings': readings,
     'audio': audio,
+    'artStyle': src.get('artStyle', 'flat'),   # A flat (chosen 2026-12-04) · outline · soft
 }
 if os.path.exists(f'{R}/course/voice.json'):                 # which voice made docs/audio (see make_tts.py)
     v = json.load(open(f'{R}/course/voice.json', encoding='utf-8'))
     out['audioVersion'] = v['version']; out['voices'] = v.get('voices') or {r: v.get('speaker') for r in ('mia', 'leo', 'mom', 'narrator')}
 json.dump(out, open(f'{R}/docs/data/course.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('ok:', len(src['lessons']), 'lessons;', len(readings), 'readings;', f'{len(audio)}/{len(texts)} clips;',
-      {L['id']: ''.join(c for c, _ in L['newChars']) for L in src['lessons']})
+      {L['id']: ''.join(n[0] for n in L['newChars']) for L in src['lessons']})
