@@ -128,30 +128,36 @@
         "props": [
           {
             "type": "watermelon",
-            "x": 360,
-            "y": 452,
+            "x": 370,
+            "y": 418,
             "size": 1.25
           },
           {
             "type": "watermelon",
-            "x": 455,
-            "y": 452,
+            "x": 463,
+            "y": 440,
             "size": 0.55
+          },
+          {
+            "type": "flower",
+            "x": 672,
+            "y": 397,
+            "size": 1
           }
         ],
         "people": [
           {
             "who": "mia",
-            "x": 220,
+            "x": 274,
             "facing": 1,
-            "pose": "point",
-            "mood": "grin"
+            "pose": "hips",
+            "mood": "surprise"
           },
           {
             "who": "leo",
-            "x": 600,
+            "x": 552,
             "facing": -1,
-            "pose": "reach",
+            "pose": "hold",
             "mood": "pout"
           }
         ]
