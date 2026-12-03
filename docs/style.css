@@ -316,3 +316,5 @@ h2{font-size:21px;margin:22px 0 8px}
 .ed-row input[type=range]{width:100%;accent-color:var(--red)}
 .ed-row .iconx{margin-left:auto}
 .ed-sec{color:var(--sub)}
+.admin-key{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:36px;height:36px;display:grid;place-items:center;color:var(--line);opacity:.7}
+.admin-key svg{width:20px;height:20px}

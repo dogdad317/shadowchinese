@@ -322,7 +322,7 @@ function home() {
       <button class="subtile" data-go="#parent">${ICON.parent}<span>Parents</span></button>
     </nav>
     <div id="map" ${mapOpen ? '' : 'hidden'}>${units}</div>
-    <p class="note">Demo version: voices are computer-generated for now.</p>`;
+`;
   $('#mapT').onclick = e => { mapOpen = !mapOpen; e.currentTarget.setAttribute('aria-expanded', mapOpen); $('#map').hidden = !mapOpen; if (mapOpen) $('#map').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   view.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => toast('Short lessons are coming soon!'));
   $('#placeT')?.addEventListener('click', () => toast('The placement test is coming soon!'));
@@ -616,8 +616,8 @@ function parent() {
       <div class="field"><span><b>Microphone check</b><br><span class="sub" id="micRes">Say "我们去看看吧" after tapping.</span></span><button class="pill" id="micT">Test</button></div>
       <div class="field"><span><b>Reset progress</b><br><span class="sub">Clears stars, streak and report</span></span><button class="pill" id="reset">Reset</button></div>
     </section>
-    <p class="note left"><a href="#admin">${ADM.isAdmin() ? 'Admin mode (signed in)' : 'Admin sign-in (course owner)'}</a></p>
-    <p class="note">Speech checking runs on this device with an open-source engine (sherpa-onnx). Audio is never uploaded. It checks whether each character was read; it cannot yet judge tones precisely.</p>`;
+    <p class="note">Audio is never uploaded.</p>
+    <a class="admin-key" href="#admin" aria-label="Admin"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></a>`;
   $('#micT').onclick = async e => {
     const b = e.currentTarget, out = $('#micRes');
     if (recording) { recording.stop(); return; }
