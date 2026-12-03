@@ -344,3 +344,8 @@ h2{font-size:21px;margin:22px 0 8px}
 .le-errs{background:color-mix(in srgb,var(--miss) 10%,var(--paper));border:2px solid var(--miss);border-radius:14px;padding:10px 14px;margin:12px 0}
 .le-errs ul{margin:6px 0 0;padding-left:18px}
 .le-confirm{white-space:pre-wrap;font:15px/1.5 var(--en),var(--hz);background:var(--bg);border-radius:12px;padding:10px}
+.admin-menu{position:relative;align-self:center}
+button.admin-badge{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:13px}
+.admin-drop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;display:grid;min-width:250px;background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 10px 30px rgba(20,14,28,.25);overflow:hidden}
+.admin-drop a,.admin-drop button{display:block;text-align:left;padding:12px 14px;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);background:none}
+.admin-drop>*:last-child{border-bottom:0;color:var(--red)}

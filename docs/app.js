@@ -265,8 +265,19 @@ function zhHtml(tokens, marks) {
 }
 const totalStars = () => Object.values(S.done).reduce((a, d) => a + (d.stars || 0), 0);
 function renderStats() {
-  $('#stats').innerHTML = (ADM.isAdmin() ? '<a class="admin-badge" href="#admin">Admin</a>' : '') + `<span class="stat" title="Day streak">${ICON.flame}${S.streak.n}</span><span class="stat" title="Stars">${ICON.star}${totalStars()}</span>`;
+  $('#stats').innerHTML = (ADM.isAdmin() ? `<span class="admin-menu"><button class="admin-badge" id="admMenu" aria-expanded="false" aria-haspopup="true">Admin ▾</button>
+    <span class="admin-drop" id="admDrop" hidden role="menu">
+      <a role="menuitem" href="admin/" target="_blank" rel="noopener">Choose voices for Leo, Mia, Mom and the narrator</a>
+      <a role="menuitem" href="${ADM.repoUrl}/actions" target="_blank" rel="noopener">Jobs on GitHub</a>
+      <button role="menuitem" id="admOut">Sign out on this device</button></span></span>` : '') + `<span class="stat" title="Day streak">${ICON.flame}${S.streak.n}</span><span class="stat" title="Stars">${ICON.star}${totalStars()}</span>`;
 }
+document.addEventListener('click', e => {           // admin menu in the header
+  const btn = $('#admMenu'), drop = $('#admDrop');
+  if (!btn) return;
+  if (e.target.closest('#admOut')) { ADM.signOut(); renderStats(); toast('Signed out'); route(); return; }
+  const open = e.target.closest('#admMenu') ? drop.hidden : false;
+  drop.hidden = !open; btn.setAttribute('aria-expanded', open);
+});
 function setPy() { document.body.classList.toggle('nopy', !S.settings.pinyin); }
 function go(hash) { location.hash = hash; }
 
@@ -661,16 +672,12 @@ async function sceneEditor(L) {
     save: async sc => { await ADM.saveScene(L.id, sc); L.scene = sc; } });
 }
 function adminPage() {
-  if (ADM.isAdmin()) {
-    view.innerHTML = ADM.adminHomeHtml();
-    $('#signOut').onclick = () => { ADM.signOut(); renderStats(); toast('Signed out'); go('#home'); };
-    return;
-  }
+  if (ADM.isAdmin()) return go('#home');
   view.innerHTML = ADM.signInHtml();
   $('#adminForm').onsubmit = async e => {
     e.preventDefault();
     const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Checking…';
-    try { await ADM.signIn($('#tok').value); renderStats(); toast('Admin mode is on'); adminPage(); }
+    try { await ADM.signIn($('#tok').value); renderStats(); toast('Admin mode is on'); go('#home'); }
     catch (err) { toast(err.status === 401 ? 'That token is not valid.' : err.message); b.disabled = false; b.textContent = 'Sign in'; }
   };
 }

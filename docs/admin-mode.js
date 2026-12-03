@@ -82,16 +82,6 @@ export function signInHtml() {
     <p class="note" style="text-align:left">The token is kept only in this browser on this device and is sent only to GitHub.</p>
   </section>`;
 }
-export function adminHomeHtml() {
-  return `<h1>Admin</h1><p class="sub">Signed in to <b>${esc(OWNER)}/${esc(REPO)}</b> on this device.</p>
-  <section class="card" style="margin-top:14px">
-    <p>Use the <b>wrench</b> button next to any sound to fix it. Each lesson (home card and course map) has <b>Edit lesson</b> and <b>Edit picture</b>.</p>
-    <p><a href="admin/" target="_blank" rel="noopener">Choose voices for Leo, Mia, Mom and the narrator</a> ·
-       <a href="${repoUrl}/actions" target="_blank" rel="noopener">Jobs on GitHub</a></p>
-    <button class="btn ghost" id="signOut">Sign out on this device</button>
-  </section>`;
-}
-
 /* ---------- lesson pictures ---------- */
 // The scene lives in two files: course/L1_lessons.json (source) and docs/data/course.json (what the app loads).
 export async function saveScene(lessonId, scene) {
