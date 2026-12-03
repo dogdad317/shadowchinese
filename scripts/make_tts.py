@@ -72,18 +72,22 @@ def audible(x, sr, n_han):
     return len(x) >= sr * min(0.25 * n_han, 0.6) and float(np.max(np.abs(x))) >= 0.05
 
 def synth(text, sid):
-    """Best take for this voice, or None if the voice cannot say it."""
+    """Best take for this voice, or None if the voice cannot say it.
+    Single characters are often clipped or near-silent ("爱" → 0.1 s); "爱！" comes out clearly."""
     multi = len(HAN.findall(text)) > 1
-    best = None
-    for variant in (text, text + '。'):
+    best, loudest = None, None
+    for variant in (text, text + '！', text + '。'):
         for _ in range(a.takes if multi else 3):
             g = tts.generate(variant, sid=sid, speed=1.0)
             x = np.nan_to_num(np.array(g.samples, dtype=np.float32)); sr = g.sample_rate
+            peak = float(np.max(np.abs(x))) if len(x) else 0.0
+            if len(x) >= 0.15 * sr and (loudest is None or peak > loudest[0]): loudest = (peak, x, sr)
             if not audible(x, sr, len(HAN.findall(text))): continue
             e = sound_err(text, recog(x, sr)) if multi else 0.0
             if best is None or e < best[0]: best = (e, x, sr)
             if e == 0: return best
         if best: return best
+    if loudest and loudest[0] >= 0.02: return (1.0, loudest[1], loudest[2])   # usable but weak: logged as error 1.0
     return None
 
 def encode(x, sr, path):
@@ -102,9 +106,11 @@ errs, fallbacks = [], []
 for it in items:
     sid = voices[it['role']]
     got = synth(it['text'], sid)
-    if got is None:
-        got = synth(it['text'], FALLBACK_VOICE); fallbacks.append(f"{it['text']} ({it['role']} {sid} → {FALLBACK_VOICE})")
-        if got is None: raise SystemExit(f"No voice could say: {it['text']}")
+    if got is None or (got[0] >= 1.0 and sid != FALLBACK_VOICE):
+        alt = synth(it['text'], FALLBACK_VOICE)
+        if alt is not None and (got is None or alt[0] < got[0]):
+            got = alt; fallbacks.append(f"{it['text']} ({it['role']} {sid} → {FALLBACK_VOICE})")
+    if got is None: raise SystemExit(f"No voice could say: {it['text']}")
     e, x, sr = got
     if len(HAN.findall(it['text'])) > 1: errs.append(e)
     encode(x, sr, ROOT + 'docs/audio/' + it['file'])
