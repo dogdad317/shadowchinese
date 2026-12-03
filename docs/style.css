@@ -89,6 +89,9 @@ h2{font-size:21px;margin:22px 0 8px}
 .meet button:active{background:var(--bg)}
 .meet .tzg{width:72px;font-size:46px}
 .meet small{color:var(--sub);font-size:15px}
+.meet button .tzg{transition:transform .15s,box-shadow .15s}
+.meet button.playing .tzg{transform:scale(1.12);border-color:var(--star);box-shadow:0 0 0 5px color-mix(in srgb,var(--star) 45%,transparent);color:var(--red)}
+.meet button.playing small{color:var(--red);font-weight:800}
 .dialog{display:grid;gap:10px;margin:14px 0}
 .line{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;text-align:left;padding:10px;border-radius:16px;background:var(--paper);box-shadow:0 2px 0 var(--line);width:100%}
 .line.playing{outline:3px solid var(--star)}

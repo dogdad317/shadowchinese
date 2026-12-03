@@ -257,11 +257,32 @@ function lesson(id) {
   const render = () => { stopSound(); ({ meet, listen, shadow, check, question, done })[STEPS[st.step]](); view.focus(); };
 
   function meet() {
-    view.innerHTML = head('Meet the characters', 'Tap a character to hear it.') +
+    view.innerHTML = head('Meet the characters', 'Tap a character to hear it, or play them all.') +
       `<div class="meet">${L.newChars.map(([c, w]) => `<button data-c="${esc(c)}" data-w="${esc(w)}">${tzg(c)}<small>${esc(charPy[c] || '')}</small></button>`).join('')}</div>
-       <button class="btn wide" id="nx">Next: listen</button>`;
-    view.querySelectorAll('.meet button').forEach(b => b.onclick = () => speak(b.dataset.w === b.dataset.c ? b.dataset.c : `${b.dataset.c}，${b.dataset.w}的${b.dataset.c}`));
-    $('#nx').onclick = next;
+       <div class="row"><button class="btn ghost" id="all">${ICON.speaker} Play all</button><button class="btn" id="nx">Next: listen</button></div>`;
+    const cards = [...view.querySelectorAll('.meet button')];
+    const cueOf = b => b.dataset.w === b.dataset.c ? b.dataset.c : `${b.dataset.c}，${b.dataset.w}的${b.dataset.c}`;
+    let run = 0;                                                         // bumping it cancels a running "Play all"
+    const mark = b => cards.forEach(x => x.classList.toggle('playing', x === b));
+    const allBtn = $('#all');
+    const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; };
+    const say = async (b, my) => {
+      mark(b); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      await speak(cueOf(b));
+      if (run === my) mark(null);
+    };
+    cards.forEach(b => b.onclick = () => { const my = ++run; setAll(false); say(b, my); });
+    allBtn.onclick = async () => {
+      if (allBtn.dataset.on) { run++; delete allBtn.dataset.on; setAll(false); stopSound(); mark(null); return; }
+      const my = ++run; allBtn.dataset.on = 1; setAll(true);
+      for (const b of cards) {
+        if (run !== my) return;
+        await say(b, my);
+        await new Promise(r => setTimeout(r, 350));
+      }
+      if (run === my) { delete allBtn.dataset.on; setAll(false); mark(null); }
+    };
+    $('#nx').onclick = () => { run++; next(); };
   }
 
   function lineHtml(ln, i) {
