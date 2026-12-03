@@ -98,11 +98,21 @@ h2{font-size:21px;margin:22px 0 8px}
 .line.playing{transform:scale(1.03);box-shadow:0 0 0 3px var(--star),0 0 0 8px color-mix(in srgb,var(--star) 45%,transparent)}
 .line.playing .zh b,.line.playing .zh .p,.line.playing .zh .c i{color:var(--red)}
 .line.playing .zh .c i{font-weight:800}
-.who{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+.who{display:grid;justify-items:center;gap:1px;width:48px}
+.who svg{width:44px;height:44px;display:block;stroke:none}   /* no outline from the global icon style */
+.who small{font-size:12px;font-weight:800;color:var(--sub);line-height:1}
+.who.inline{display:inline-flex;width:auto;gap:6px;align-items:center;vertical-align:middle}
+.who.inline svg{width:30px;height:30px}.who.inline small{font-size:15px;color:var(--ink)}
+.lineno{display:flex;justify-content:center;align-items:center;gap:10px}
+.opts.people{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt .who.big{width:auto;gap:6px;margin:4px auto}
+.opt .who.big svg{width:84px;height:84px}
+.opt .who.big small{font-size:20px;color:var(--ink)}
 .zh{display:flex;flex-wrap:wrap;align-items:flex-end;font:600 28px/1.2 var(--hz)}
-.zh .c{display:inline-grid;justify-items:center;padding:0 1px}
+.zh .c{display:inline-grid;justify-items:center;padding:0 2px;flex:none}                 /* never squeeze: pinyin can be wider than the character */
 .zh .c i{font:500 13px/1.2 var(--en);font-style:normal;color:var(--sub);min-height:15px}
-.zh .p{align-self:flex-end}
+.zh .p{align-self:flex-end;flex:none}
+.zh .g{display:inline-flex;align-items:flex-end;flex:none}
 .en{color:var(--sub);font-size:15px;margin-top:2px}
 .nopy .zh .c i{display:none}
 .toggles{display:flex;gap:8px;flex-wrap:wrap}

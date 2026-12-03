@@ -27,7 +27,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const dayRec = (d = today()) => (S.days[d] ||= { lessons: 0, secs: 0, scores: [] });
 
 /* ---------- course ---------- */
-const C = await (await fetch('data/course.json')).json();
+const C = await (await fetch('data/course.json', { cache: 'no-cache' })).json();   // always revalidate (cheap ETag check)
 const lessonById = Object.fromEntries(C.lessons.map(L => [L.id, L]));
 const charPy = Object.fromEntries(C.chars.map(c => [c.c, c.py]));
 for (const L of C.lessons) for (const ln of L.lines) {
@@ -35,6 +35,37 @@ for (const L of C.lessons) for (const ln of L.lines) {
   ln.tokens = [...ln.zh].map(ch => HAN.test(ch) ? { c: ch, py: py[k++] } : { c: ch });
   for (const t of ln.tokens) if (t.py && !charPy[t.c]) charPy[t.c] = t.py;
 }
+
+
+/* ---------- characters: distinct silhouettes (Mia: two buns · Leo: yellow cap · Mom: top bun, long hair, earrings) ---------- */
+const SKIN = '#ffd9c2', INK = '#2b1b3d';
+const face = (eyesY = 38) => `<circle cx="32" cy="37" r="13.5" fill="${SKIN}"/>
+  <circle cx="26.5" cy="${eyesY}" r="1.9" fill="${INK}"/><circle cx="37.5" cy="${eyesY}" r="1.9" fill="${INK}"/>
+  <circle cx="23" cy="42.5" r="2.4" fill="#ff9a8a" opacity=".7"/><circle cx="41" cy="42.5" r="2.4" fill="#ff9a8a" opacity=".7"/>`;
+const AVATAR = {
+  mia: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#e8503a"/>
+    <circle cx="13" cy="21" r="8.5" fill="${INK}"/><circle cx="51" cy="21" r="8.5" fill="${INK}"/>
+    <path d="M10 15l5 4M54 15l-5 4" stroke="#ffc21a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M16 40a16 17 0 0 1 32 0v3H16z" fill="${INK}"/>${face()}
+    <path d="M18.5 35c1.5-8.5 7-13 13.5-13s12 4.5 13.5 13c-5-1.5-9.5-4.5-11-8.5-3 4.5-9 7.5-16 8.5z" fill="${INK}"/>
+    <path d="M28 44q4 3 8 0" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M15 64c2-8 8.5-11 17-11s15 3 17 11z" fill="#fff"/></svg>`,
+  leo: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2f6fe4"/>
+    <path d="M18.5 36c0-9 6-14 13.5-14s13.5 5 13.5 14z" fill="#6b3b1e"/>${face(39)}
+    <path d="M17 31.5c0-9.5 6.5-15.5 15-15.5s15 6 15 15.5z" fill="#ffc21a"/>
+    <path d="M44 30.5h11.5c2 0 2 2.6 0 3.2L44 34.5z" fill="#e39400"/><circle cx="32" cy="16.5" r="2" fill="#e39400"/>
+    <path d="M26.5 43.5q5.5 4.5 11 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M15 64c2-8 8.5-11 17-11s15 3 17 11z" fill="#17946a"/></svg>`,
+  mom: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#8a4fd8"/>
+    <circle cx="32" cy="12.5" r="7.5" fill="#5a2e1a"/>
+    <path d="M14.5 41c0-14.5 7.5-22 17.5-22s17.5 7.5 17.5 22v12h-35z" fill="#5a2e1a"/>${face()}
+    <path d="M19 34c3-8 8.5-11.5 15-11.5 5.5 0 9.5 3 11.5 9-6.5-.5-13-3-16.5-6.5-2 4-5.5 7-10 9z" fill="#5a2e1a"/>
+    <circle cx="18.3" cy="44" r="2.2" fill="#ffc21a"/><circle cx="45.7" cy="44" r="2.2" fill="#ffc21a"/>
+    <path d="M28 44.5q4 2.5 8 0" stroke="#c93a26" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M15 64c2-8 8.5-11 17-11s15 3 17 11z" fill="#ffc9d6"/></svg>`,
+};
+const speakerByName = Object.fromEntries(Object.entries(C.speakers).map(([k, v]) => [v.name, k]));
+const who = (k, cls = '') => `<span class="who ${cls}">${AVATAR[k] || ''}<small>${esc(C.speakers[k]?.name || k)}</small></span>`;
 
 /* ---------- sound: speech (placeholder until real recordings) + effects ---------- */
 let actx = null;
@@ -103,7 +134,7 @@ function asrInit(onProgress) {
     asrWaiters.push({ res, rej, onProgress });
     if (asrState === 'loading') return;
     asrState = 'loading';
-    worker = new Worker(new URL('./asr-worker.js', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('./asr-worker.js' + new URL(import.meta.url).search, import.meta.url), { type: 'module' });  // same ?v= as app.js
     worker.onmessage = e => {
       const m = e.data;
       if (m.type === 'progress') asrWaiters.forEach(w => w.onProgress && w.onProgress(m.value));
@@ -202,11 +233,23 @@ function score(tokens, text) {
 
 /* ---------- small UI helpers ---------- */
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
+// Characters with pinyin above. Punctuation never starts a line: closing marks stick to the character
+// before them, opening quotes to the character after them.
+const CLOSE = '，。！？；：、”’）》…', OPEN = '“‘（《';
 function zhHtml(tokens, marks) {
   let k = 0;
-  return `<span class="zh">${tokens.map(t => t.py
-    ? `<span class="c ${marks ? marks[k++] : ''}"><i>${esc(t.py)}</i><b>${esc(t.c)}</b></span>`
-    : `<span class="p">${esc(t.c)}</span>`).join('')}</span>`;
+  const groups = [];
+  let pendingOpen = '';
+  for (const t of tokens) {
+    const html = t.py
+      ? `<span class="c ${marks ? marks[k++] : ''}"><i>${esc(t.py)}</i><b>${esc(t.c)}</b></span>`
+      : `<span class="p">${esc(t.c)}</span>`;
+    if (!t.py && OPEN.includes(t.c)) pendingOpen += html;
+    else if (!t.py && CLOSE.includes(t.c) && groups.length) groups[groups.length - 1] += html;
+    else { groups.push(pendingOpen + html); pendingOpen = ''; }
+  }
+  if (pendingOpen) groups.push(pendingOpen);
+  return `<span class="zh">${groups.map(g => `<span class="g">${g}</span>`).join('')}</span>`;
 }
 const totalStars = () => Object.values(S.done).reduce((a, d) => a + (d.stars || 0), 0);
 function renderStats() {
@@ -287,7 +330,7 @@ function lesson(id) {
 
   function lineHtml(ln, i) {
     const sp = C.speakers[ln.s];
-    return `<button class="line" data-i="${i}"><span class="who" style="background:${sp.color}">${esc(sp.name[0])}</span>
+    return `<button class="line" data-i="${i}">${who(ln.s)}
       <span>${zhHtml(ln.tokens)}${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}</span></button>`;
   }
   function listen() {
@@ -325,7 +368,7 @@ function lesson(id) {
     const i = st.lineIdx, ln = L.lines[i], b = st.best[i];
     view.innerHTML = head('Shadow it', 'Listen, then say it just like that.') +
       `<section class="card shadow-card">
-        <div class="lineno">Line ${i + 1} of ${L.lines.length} · ${esc(C.speakers[ln.s].name)}</div>
+        <div class="lineno">${who(ln.s, 'inline')}<span>Line ${i + 1} of ${L.lines.length}</span></div>
         <div id="txt">${zhHtml(ln.tokens, b?.marks)}</div>
         ${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}
         <div class="score" id="sc">${b ? `<strong>${b.pct}%</strong>${starRow(b.stars)}` : ''}</div>
@@ -440,7 +483,8 @@ function lesson(id) {
   function question() {
     const q = L.question;
     view.innerHTML = head('Think about it', esc(q.q)) +
-      `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${HAN.test(o) ? `<span class="zh">${esc(o)}</span>` : esc(o)}</button>`).join('')}</div>`;
+      `<div class="opts ${q.options.every(o => speakerByName[o]) ? 'people' : ''}">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${
+        speakerByName[o] ? who(speakerByName[o], 'big') : HAN.test(o) ? `<span class="zh">${esc(o)}</span>` : esc(o)}</button>`).join('')}</div>`;
     view.querySelectorAll('.opt').forEach(b => b.onclick = () => {
       const ok = +b.dataset.i === q.answer;
       b.classList.add(ok ? 'right' : 'wrong'); chime(ok);
