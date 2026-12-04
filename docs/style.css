@@ -426,8 +426,12 @@ button.admin-badge{border:0;cursor:pointer;font:inherit;font-weight:800;font-siz
 .snd.wrong{background:color-mix(in srgb,var(--miss) 14%,var(--paper));animation:shake .35s}
 .snd .pick{font-size:15px;padding:6px 12px}
 /* read-along highlight */
-.c.hl b{color:var(--red);text-shadow:0 0 10px color-mix(in srgb,var(--star) 70%,transparent)}
-.c b{transition:color .12s}
+/* read-along: the whole line stays dark, only the character being spoken lights up */
+.reading .zh b,.reading.zh b,.line.playing.reading .zh b,.line.playing.reading .zh .p{color:var(--ink)}
+.line.playing.reading .zh .c i{color:var(--sub);font-weight:500}
+.zh .c.hl{background:color-mix(in srgb,var(--star) 55%,transparent);border-radius:10px;box-shadow:0 0 0 3px color-mix(in srgb,var(--star) 55%,transparent)}
+.zh .c.hl b,.reading .zh .c.hl b,.reading.zh .c.hl b,.line.playing.reading .zh .c.hl b{color:var(--red)}
+.zh .c.hl i,.line.playing.reading .zh .c.hl i{color:var(--red);font-weight:800}
 /* cold read: pinyin hidden until asked */
 .hidepy .c i{visibility:hidden}
 .cold .lineno .link{margin-left:auto;font-size:14px}

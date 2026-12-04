@@ -393,7 +393,8 @@ function speakLineHL(ln, box, rate) {
   const cs = box ? [...box.querySelectorAll('.c')] : [];
   if (!cs.length || !AUDIO[`${ln.s}|${ln.zh}`]) return p;
   let on = true, mine = '';
-  const clear = () => cs.forEach(c => c.classList.remove('hl'));
+  const clear = () => { cs.forEach(c => c.classList.remove('hl')); box.classList.remove('reading'); };
+  box.classList.add('reading');
   p.then(() => { on = false; clear(); });
   const tick = () => {
     if (!on) return;
