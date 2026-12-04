@@ -403,3 +403,40 @@ button.admin-badge{border:0;cursor:pointer;font:inherit;font-weight:800;font-siz
 .mt-lines line{stroke:var(--good);stroke-width:4;stroke-linecap:round}
 .center{text-align:center}
 .le-pair{grid-template-columns:1fr auto 1fr auto}
+
+/* meet: one character at a time */
+.mc-count{margin:6px 0 0;color:var(--sub);font-weight:700;text-align:center}
+.meet-card{text-align:center;transition:box-shadow .2s}
+.meet-card.good{box-shadow:0 0 0 3px var(--good)}
+.mc-big{display:grid;justify-items:center;gap:4px;margin:6px 0}
+.tzg.xl{width:120px;font-size:84px}
+.mc-big small{font-size:22px;color:var(--sub);font-weight:700}
+.mc-cue{font-size:26px;margin:4px 0 0;position:relative}
+.mc-done{font-size:22px;font-weight:800;margin:10px 0}
+#go svg{transform:rotate(-90deg)}
+.meet.mini{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+.meet.mini .tzg{width:50px;font-size:32px}.meet.mini small{font-size:12px}
+.meet.mini button.off{opacity:.25}
+/* character question: see it, pick the sound */
+.seechar{display:flex;justify-content:center;margin:10px 0}
+.sounds{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:14px 0}
+.snd{display:grid;justify-items:center;gap:8px;padding:10px;border-radius:16px;background:var(--paper);box-shadow:0 3px 0 var(--line)}
+.snd.sel{box-shadow:0 0 0 3px var(--star),0 3px 0 var(--line)}
+.snd.right{background:color-mix(in srgb,var(--good) 18%,var(--paper));box-shadow:0 3px 0 var(--good)}
+.snd.wrong{background:color-mix(in srgb,var(--miss) 14%,var(--paper));animation:shake .35s}
+.snd .pick{font-size:15px;padding:6px 12px}
+/* read-along highlight */
+.c.hl b{color:var(--red);text-shadow:0 0 10px color-mix(in srgb,var(--star) 70%,transparent)}
+.c b{transition:color .12s}
+/* cold read: pinyin hidden until asked */
+.hidepy .c i{visibility:hidden}
+.cold .lineno .link{margin-left:auto;font-size:14px}
+/* home: daily review */
+.review-card{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--star) 22%,var(--paper));box-shadow:0 3px 0 color-mix(in srgb,var(--star) 60%,var(--line));text-align:left}
+.review-card svg{width:30px;height:30px;flex:none}
+.review-card span{flex:1;display:grid}.review-card b{font-size:19px}.review-card small{color:var(--sub)}
+.review-card>svg:last-child{transform:rotate(-90deg);width:22px}
+.mc-cue{display:flex;justify-content:center;align-items:center;gap:6px;text-align:center}
+#mc .quiz{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#mc .quiz .tzg{font-size:clamp(40px,13vw,64px)}
+.nopy .mc-big small,.nopy .meet small{visibility:hidden}

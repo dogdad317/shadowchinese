@@ -24,10 +24,11 @@ const tzg = (c, cls = '') => `<span class="tzg ${cls}"><span>${esc(c)}</span></s
 /* ---------- state ---------- */
 const KEY = 'shadowchinese.v1';
 const today = () => new Date().toLocaleDateString('en-CA');
-const blank = () => ({ settings: { pinyin: true, goal: 2, rate: 0.8, meaning: false }, done: {}, days: {}, learned: [], misses: {}, streak: { n: 0, last: '', best: 0 },
+const blank = () => ({ settings: { pinyin: true, goal: 2, rate: 0.8, meaning: false, review: 8 }, srs: {}, reviewDay: '', done: {}, days: {}, learned: [], misses: {}, streak: { n: 0, last: '', best: 0 },
   gems: { balance: 0, total: 0 }, badges: { owned: [], worn: null } });
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = blank(); }
+S.settings.review ??= 8; S.srs ||= {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } };
 const dayRec = (d = today()) => (S.days[d] ||= { lessons: 0, secs: 0, scores: [] });
 
@@ -338,6 +339,123 @@ document.addEventListener('click', e => {           // admin menu in the header
 function setPy() { document.body.classList.toggle('nopy', !S.settings.pinyin); }
 function go(hash) { location.hash = hash; }
 
+
+/* ---------- spaced review: each learned character has a box; right answers push it further out ---------- */
+const IVL = [0, 1, 3, 7, 14, 30, 60];                  // days until the next review, by box
+const addDays = n => new Date(Date.now() + n * 864e5).toLocaleDateString('en-CA');
+function srsInit() { for (const c of S.learned) S.srs[c] ||= { box: 1, due: today() }; }
+function srsAdd(c) { S.srs[c] ||= { box: 1, due: addDays(1) }; }
+function srsMark(c, ok) {
+  const r = S.srs[c] ||= { box: 1, due: today() };
+  if (ok) r.box = Math.min(IVL.length - 1, r.box + 1); else { r.box = 1; S.misses[c] = (S.misses[c] || 0) + 1; }
+  r.due = addDays(IVL[r.box]); save();
+}
+const dueChars = () => { srsInit(); return Object.entries(S.srs).filter(([, r]) => r.due <= today()).sort((a, b) => a[1].box - b[1].box || a[1].due.localeCompare(b[1].due)).map(([c]) => c); };
+const needReview = () => S.settings.review > 0 && S.reviewDay !== today() && dueChars().length > 0;
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- one take with the mic: returns the recognition result, or null (the hint says why) ---------- */
+const micHtml = () => `<button class="mic" id="mic" aria-label="Record"><span class="lvl"></span>${ICON.mic}</button>`;
+async function listenOnce({ mic, hint, pg, maxSecs, prompt }) {
+  if (recording) { recording.stop(); return null; }
+  audioCtx(); stopSound();
+  try {
+    if (asrState !== 'ready') {
+      pg.hidden = false; hint.textContent = 'Getting the listening robot ready (first time only)…';
+      await asrInit(v => { pg.querySelector('i').style.width = (v * 100).toFixed(0) + '%'; });
+      pg.hidden = true;
+    }
+  } catch (e) { pg.hidden = true; hint.textContent = 'The speech checker could not start: ' + e.message; return null; }
+  let take;
+  try {
+    mic.classList.add('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.stop}`; hint.textContent = prompt;
+    take = await record({ maxSecs, onLevel: v => mic.style.setProperty('--l', 1 + v * 0.35) });
+  } catch (e) {
+    hint.textContent = e.name === 'NotAllowedError' ? 'Microphone is blocked. Ask a parent to allow it in the browser settings.' : 'No microphone found: ' + e.message;
+    return null;
+  } finally { mic.classList.remove('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.mic}`; }
+  hint.textContent = 'Checking…';
+  try {
+    const r = await recognize(take.samples, take.sampleRate); r.take = take;
+    if (![...r.text].some(c => HAN.test(c) || /\d/.test(c))) {
+      hint.textContent = take.peak < 0.004 ? 'Your microphone sounds very quiet. Move closer and try again.' : "I couldn't hear any words. Try again a little louder!";
+      return null;
+    }
+    return r;
+  } catch (e) { hint.textContent = 'Checking failed: ' + e.message; return null; }
+}
+// did the child say character c? (any homophone the engine wrote counts)
+const saidChar = (c, text) => [...text].some(x => cost(c, charPy[c] || '', x) <= 0.5);
+
+/* ---------- read-along: light up each character while its line plays ---------- */
+function speakLineHL(ln, box, rate) {
+  const p = speakLine(ln, rate);
+  const cs = box ? [...box.querySelectorAll('.c')] : [];
+  if (!cs.length || !AUDIO[`${ln.s}|${ln.zh}`]) return p;
+  let on = true, mine = '';
+  const clear = () => cs.forEach(c => c.classList.remove('hl'));
+  p.then(() => { on = false; clear(); });
+  const tick = () => {
+    if (!on) return;
+    if (!player.paused && player.currentSrc && player.currentTime > 0) {
+      if (!mine) mine = player.currentSrc;
+      if (player.currentSrc !== mine) { on = false; clear(); return; }
+      const d = player.duration;
+      if (isFinite(d) && d > 0) {
+        const lead = Math.min(0.15, d * 0.08), k = Math.floor((player.currentTime - lead) / Math.max(0.1, d - 2 * lead) * cs.length);
+        cs.forEach((c, i) => c.classList.toggle('hl', i === Math.max(0, Math.min(cs.length - 1, k))));
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  return p;
+}
+
+/* ---------- one character question, two directions: hear → pick the character, or see → pick the sound ---------- */
+// host: element to fill; returns a promise of true (right) / false (wrong). One answer only; a wrong one shows the right answer.
+function charQuestion(host, c, dir, pool, { star = true } = {}) {
+  return new Promise(resolve => {
+    const py = charPy[c] || '', cue = (C.lessons.flatMap(L => L.newChars).find(n => n[0] === c) || [])[2] || c;
+    const others = shuffle(pool.filter(x => x !== c && toneless(charPy[x] || '') !== toneless(py) && (dir === 'hear' || AUDIO[x]))).slice(0, dir === 'hear' ? 3 : 2);
+    const opts = shuffle([c, ...others]);
+    const starEl = star ? `<p class="tries qtries" id="qstar">${starRow(1, 1)}</p>` : '';
+    let locked = false;
+    const finish = (ok, el) => {
+      locked = true; chime(ok);
+      if (ok && star) award(host.querySelectorAll('#qstar .stars .on'));
+      setTimeout(() => resolve(ok), ok ? (star ? 1400 : 700) : 2300);
+    };
+    if (dir === 'hear') {
+      host.innerHTML = `${starEl}<div class="hearrow"><button class="round big" id="again" aria-label="Hear it again">${ICON.speaker}<small>Hear again</small></button><p class="sub">Tap the character you hear.</p></div>
+        <div class="quiz">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>`;
+      host.querySelector('#again').onclick = () => speak(cue);
+      host.querySelectorAll('.quiz button').forEach(b => b.onclick = () => {
+        if (locked) return;
+        const ok = b.dataset.o === c;
+        b.classList.add(ok ? 'right' : 'wrong');
+        if (!ok) { host.querySelector(`[data-o="${c}"]`).classList.add('right'); toast(`It was ${c} (${py})`); speak(cue); }
+        finish(ok, b);
+      });
+      speak(cue);
+    } else {
+      host.innerHTML = `${starEl}<div class="seechar">${tzg(c, 'xl')}</div><p class="sub center">Which one says this character? Tap to listen, then choose.</p>
+        <div class="sounds">${opts.map((o, i) => `<div class="snd" data-o="${esc(o)}"><button class="round" data-play aria-label="Sound ${i + 1}">${ICON.speaker}<small>${i + 1}</small></button>
+          <button class="pill pick" data-pick>This one</button></div>`).join('')}</div>`;
+      host.querySelectorAll('.snd').forEach(d => {
+        d.querySelector('[data-play]').onclick = () => { if (!locked) { host.querySelectorAll('.snd').forEach(x => x.classList.toggle('sel', x === d)); speak(d.dataset.o); } };
+        d.querySelector('[data-pick]').onclick = () => {
+          if (locked) return;
+          const ok = d.dataset.o === c;
+          d.classList.add(ok ? 'right' : 'wrong');
+          if (!ok) { host.querySelector(`.snd[data-o="${c}"]`).classList.add('right'); toast(`${c} says ${py}`); speak(c); }
+          finish(ok, d);
+        };
+      });
+    }
+  });
+}
+
 /* ---------- home ---------- */
 // Recommended short topic lessons outside the main course: placeholders until content exists.
 const TOPICS = [
@@ -367,6 +485,7 @@ function home() {
     <div class="today" role="img" aria-label="Today ${d.lessons} of ${goal} lessons">
       <span>Today</span><div class="bar"><i style="width:${pct}%"></i></div><b>${d.lessons}/${goal}</b>
     </div>
+    ${needReview() ? `<button class="review-card" data-go="#review">${ICON.target}<span><b>Daily review</b><small>${Math.min(dueChars().length, S.settings.review)} characters · about 2 min · do this first</small></span>${ICON.chev}</button>` : ''}
     <article class="hero-card">
       <div class="scene" data-go="#lesson-${next.id}">${sceneSvg(next)}</div>
       <div class="hc-body">
@@ -410,34 +529,62 @@ function lesson(id) {
   const next = () => { st.step++; render(); };
   const render = () => { stopSound(); ({ meet, listen, shadow, check, question, done })[STEPS[st.step]](); view.focus(); window.scrollTo(0, 0); };
 
+  // Meet: one character at a time — hear it, say it once (no score, just speaking), and every few characters "find it".
   function meet() {
-    view.innerHTML = head('Meet the characters', 'Tap a character to hear it.') +
-      `<div class="tools"><button class="pill playall" id="all">${ICON.speaker} Play all</button></div>
-       <div class="meet">${L.newChars.map(([c, w, h]) => `<button data-c="${esc(c)}" data-h="${esc(h)}">${tzg(c)}<small>${esc(charPy[c] || '')}</small>${fixBtn(h, h)}</button>`).join('')}</div>
-       ${bar('Next: listen')}`;
-    const cards = [...view.querySelectorAll('.meet button')];
-    const cueOf = b => b.dataset.h;                       // spoken hint, made by build_course.py
-    let run = 0;                                                         // bumping it cancels a running "Play all"
-    const mark = b => cards.forEach(x => x.classList.toggle('playing', x === b));
-    const allBtn = $('#all');
-    const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; allBtn.classList.toggle('on', on); };
-    const say = async (b, my) => {
-      mark(b); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      await speak(cueOf(b));
-      if (run === my) mark(null);
+    const NC = L.newChars, n = NC.length;
+    const G = Math.max(1, Math.floor(n / 4)), groups = [];             // groups of ~4, last one never a single
+    for (let g = 0, at = 0; g < G; g++) { const len = Math.floor(n / G) + (g < n % G ? 1 : 0); groups.push(NC.slice(at, at + len)); at += len; }
+    const seen = new Set();
+    let gi = 0, ci = 0;
+    const grid = () => `<div class="meet mini">${NC.map(([c, w, h]) => `<button data-c="${esc(c)}" data-h="${esc(h)}" class="${seen.has(c) ? '' : 'off'}" ${seen.has(c) ? '' : 'disabled'}>${tzg(c)}<small>${esc(charPy[c] || '')}</small></button>`).join('')}</div>`;
+    const frame = (inner, done) => {
+      view.innerHTML = head('Meet the characters', done ? 'Tap any character to hear it again.' : 'Hear it, then say it.') +
+        `<p class="mc-count">${Math.min(seen.size + (done ? 0 : 1), n)} of ${n}</p><section class="card meet-card" id="mc">${inner}</section>${grid()}${bar('Next: listen', done ? '' : 'disabled')}`;
+      view.querySelectorAll('.meet.mini button').forEach(b => b.onclick = () => speak(b.dataset.h));
+      $('#nx').onclick = () => next();
     };
-    cards.forEach(b => b.onclick = () => { const my = ++run; setAll(false); say(b, my); });
-    allBtn.onclick = async () => {
-      if (allBtn.dataset.on) { run++; delete allBtn.dataset.on; setAll(false); stopSound(); mark(null); return; }
-      const my = ++run; allBtn.dataset.on = 1; setAll(true);
-      for (const b of cards) {
-        if (run !== my) return;
-        await say(b, my);
-        await new Promise(r => setTimeout(r, 350));
-      }
-      if (run === my) { delete allBtn.dataset.on; setAll(false); mark(null); }
+    const show = () => {
+      const [c, w, h] = groups[gi][ci];
+      frame(`<div class="mc-big">${tzg(c, 'xl')}<small>${esc(charPy[c] || '')}</small></div>
+        <p class="mc-cue"><span class="zh">${esc(h)}</span>${fixBtn(h, h)}</p>
+        <p class="heard" id="heard"></p>
+        <div class="controls"><button class="round" id="say" aria-label="Hear it">${ICON.speaker}<small>Hear</small></button>${micHtml()}
+          <button class="round" id="go" aria-label="Next character">${ICON.chev}<small>Next</small></button></div>
+        <p class="hint" id="hint">Now you say it!</p><div class="progress" id="pg" hidden><i></i></div>`);
+      const hint = $('#hint');
+      $('#say').onclick = () => speak(h);
+      $('#mic').onclick = async () => {
+        const r = await listenOnce({ mic: $('#mic'), hint, pg: $('#pg'), maxSecs: 4, prompt: `Listening… say “${h}”` });
+        if (!r) return;
+        $('#heard').textContent = 'I heard: ' + r.text;
+        const ok = saidChar(c, r.text);
+        chime(ok); hint.textContent = ok ? 'Great! You said it.' : 'Good try! Listen once more, or go on.';
+        $('#mc').classList.toggle('good', ok);
+        if (ok) setTimeout(() => { if ($('#go')) $('#go').click(); }, 900);
+      };
+      $('#go').onclick = () => { if (recording) recording.stop(); seen.add(c); ci++; if (ci < groups[gi].length) show(); else findIt(); };
+      speak(h);
     };
-    $('#nx').onclick = () => { run++; next(); };
+    const findIt = () => {
+      const grp = groups[gi], [c, , h] = grp[Math.floor(Math.random() * grp.length)];
+      const after = () => { gi++; ci = 0; if (gi < groups.length) show(); else finished(); };
+      if (grp.length < 2) return after();
+      frame(`<h2 class="center">Find it!</h2><div class="hearrow"><button class="round big" id="again" aria-label="Hear it again">${ICON.speaker}<small>Hear again</small></button></div>
+        <div class="quiz">${shuffle(grp.map(x => x[0])).map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>`);
+      $('#again').onclick = () => speak(h);
+      let locked = false;
+      view.querySelectorAll('#mc .quiz button').forEach(b => b.onclick = () => {
+        if (locked) return; locked = true;
+        const ok = b.dataset.o === c; chime(ok);
+        b.classList.add(ok ? 'right' : 'wrong');
+        if (!ok) { view.querySelector(`#mc [data-o="${c}"]`).classList.add('right'); S.misses[c] = (S.misses[c] || 0) + 1; save(); speak(h); }
+        else toast('You found it!');
+        setTimeout(after, ok ? 900 : 2200);
+      });
+      speak(h);
+    };
+    const finished = () => frame(`<p class="mc-done">You met ${n} new characters!</p>`, true);
+    show();
   }
 
   function lineHtml(ln, i) {
@@ -459,7 +606,7 @@ function lesson(id) {
     const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; allBtn.classList.toggle('on', on); if (!on) delete allBtn.dataset.on; };
     const say = async (l, my) => {
       mark(l); l.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      await speakLine(L.lines[l.dataset.i]);
+      await speakLineHL(L.lines[l.dataset.i], l);
       if (run === my) mark(null);
     };
     lines.forEach(l => l.onclick = () => { const my = ++run; setAll(false); say(l, my); });
@@ -498,7 +645,7 @@ function lesson(id) {
       <p class="skip-line"><button class="link" id="skip">Can't record now? Skip this line</button></p>
       ${bar(i + 1 < L.lines.length ? 'Next line' : 'Next: check', b ? '' : 'disabled')}`;
     const mic = $('#mic'), hint = $('#hint');
-    const say = () => speakLine(ln);
+    const say = () => speakLineHL(ln, $('#txt'));
     let lastTake = null;
     $('#say').onclick = say;
     $('#me').onclick = () => lastTake && playTake(lastTake);
@@ -549,51 +696,23 @@ function lesson(id) {
     if (!b) say();
   }
 
+  // Check: every new character once, both directions mixed; one answer each; a wrong one comes back at the end.
   function check() {
     const pool = C.units.filter(u => u.n <= L.unit).flatMap(u => u.chars);
-    const targets = [...L.newChars].sort(() => Math.random() - 0.5).slice(0, 5);
-    let k = 0;
-    const round = () => {
-      if (k >= targets.length) return next();
-      const [c, w, h] = targets[k];
-      const py = charPy[c];
-      const others = pool.filter(x => x !== c && toneless(charPy[x] || '') !== toneless(py || '')).sort(() => Math.random() - 0.5).slice(0, 3);
-      const opts = [c, ...others].sort(() => Math.random() - 0.5);
-      const cue = h;
-      const TRIES = 3, PTS = [1, 0.5, 0.25];          // points for getting it right on try 1 / 2 / 3; 0 after 3 misses
-      view.innerHTML = head('Character check', `Tap the character you hear. (${k + 1} of ${targets.length})`) +
-        `<div class="hearrow"><button class="round big" id="again" aria-label="Hear it again">${ICON.speaker}<small>Hear again</small></button><p class="tries" id="tries"></p></div>
-         <div class="quiz">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>`;
-      let tries = 0, locked = false;
-      const showTries = () => { $('#tries').innerHTML = `Stars: ${starRow(TRIES - tries)}`; };
-      showTries();
-      $('#again').onclick = () => speak(cue);
-      view.querySelectorAll('.quiz button').forEach(b => b.onclick = () => {
-        if (locked || b.disabled) return;
-        const ok = b.dataset.o === c;
-        tries++; chime(ok);
-        if (ok) {
-          locked = true; b.classList.add('right');
-          st.quizTotal++; st.quizPts += PTS[tries - 1]; if (tries === 1) st.quizRight++;
-          award($('#tries').querySelectorAll('.stars .on'));                                                   // the stars left fly up
-          toast(tries === 1 ? 'Right first time!' : 'Got it!');
-          setTimeout(() => { k++; round(); }, 800 + (TRIES - tries + 1) * 720);
-          return;
-        }
-        b.classList.add('wrong'); b.disabled = true;
-        if (tries === 1) S.misses[c] = (S.misses[c] || 0) + 1;
-        showTries();
-        if (tries >= TRIES) {
-          locked = true; st.quizTotal++;
-          view.querySelector(`[data-o="${c}"]`).classList.add('right');
-          toast(`It was ${c} (${py || ''})`);
-          speak(cue); setTimeout(() => { k++; round(); }, 2200);          // don't depend on the audio 'ended' event
-        } else {
-          toast(`Not this one. ${TRIES - tries} ${TRIES - tries === 1 ? 'try' : 'tries'} left`);
-          setTimeout(() => speak(cue), 500);
-        }
-      });
-      speak(cue);
+    const queue = shuffle(L.newChars.map(n => n[0])).map((c, k) => ({ c, dir: k % 2 && AUDIO[c] ? 'see' : 'hear', again: false }));
+    const total = queue.length;
+    let done = 0;
+    const round = async () => {
+      const it = queue.shift();
+      if (!it) return next();
+      view.innerHTML = head('Character check', `${Math.min(done + 1, total)} of ${total}${it.again ? ' · one more try' : ''}`) + '<div id="cq"></div>';
+      const ok = await charQuestion($('#cq'), it.c, it.dir, pool, { star: !it.again });
+      if (!it.again) {
+        done++; st.quizTotal++;
+        if (ok) { st.quizPts += 1; st.quizRight++; }
+        else { S.misses[it.c] = (S.misses[it.c] || 0) + 1; save(); queue.push({ c: it.c, dir: it.dir === 'see' ? 'hear' : 'see', again: true }); if (!AUDIO[it.c]) queue.at(-1).dir = 'hear'; }
+      } else if (ok) st.quizPts += 0.5;
+      round();
     };
     round();
   }
@@ -669,7 +788,7 @@ function lesson(id) {
     const prev = S.done[L.id];
     S.done[L.id] = { stars: Math.max(stars, prev?.stars || 0), best: Math.max(total, prev?.best || 0), last: total, ts: Date.now() };
     const newOnes = L.newChars.map(([c]) => c).filter(c => !S.learned.includes(c));
-    S.learned.push(...newOnes);
+    S.learned.push(...newOnes); L.newChars.forEach(([c]) => srsAdd(c));
     const d = dayRec(); d.lessons++; d.secs += Math.round((Date.now() - started) / 1000); d.scores.push(shadowPct);
     const t = today();
     if (S.streak.last !== t) {
@@ -695,6 +814,73 @@ function lesson(id) {
 
   preloadClips([...L.newChars.map(n => n[2]), ...L.lines.map(l => `${l.s}|${l.zh}`)].filter(k => AUDIO[k]).map(clipUrl));   // whole lesson, up front
   st.step = 0; render();
+}
+
+
+/* ---------- daily review: due characters (spaced), then read 1–2 old sentences on your own before hearing them ---------- */
+function review(then) {
+  const chars = dueChars().slice(0, S.settings.review || 8);
+  const learned = new Set(S.learned);
+  const pool = S.learned.length >= 6 ? S.learned : C.units[0].chars;
+  const queue = chars.map((c, k) => ({ c, dir: k % 2 && AUDIO[c] ? 'see' : 'hear', again: false }));
+  // sentences from finished lessons that use only learned characters; prefer ones with characters due today
+  const lines = C.lessons.filter(L => S.done[L.id]).flatMap(L => L.lines).filter(l => l.tokens.every(t => !t.py || learned.has(t.c)));
+  const dueSet = new Set(chars);
+  const reads = shuffle(lines).sort((a, b) => b.tokens.filter(t => dueSet.has(t.c)).length - a.tokens.filter(t => dueSet.has(t.c)).length).slice(0, lines.length > 3 ? 2 : 1).filter(Boolean);
+  const total = queue.length + reads.length;
+  let n = 0, right = 0;
+  const headR = sub => `<div class="steps">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('')}</div>
+    <p class="kicker">Daily review · about 2 min</p><h1 class="step-title">Warm-up</h1>${sub ? `<p class="sub">${sub}</p>` : ''}`;
+  const finish = () => {
+    S.reviewDay = today(); save();
+    view.innerHTML = `<section class="card done"><p class="kicker">Review done</p><div class="big pop">${right}/${chars.length}</div>
+      <p class="sub">${chars.length} characters reviewed${reads.length ? ` · ${reads.length} ${reads.length > 1 ? 'sentences' : 'sentence'} read on your own` : ''}.</p>
+      <p class="sub">Characters you missed will come back soon.</p></section>
+      <div class="actionbar"><button class="btn wide big" data-go="#${then || 'home'}">${then && then.startsWith('lesson-') ? 'Start the lesson' : 'Back to home'}</button></div>`;
+    chime(true);
+  };
+  const nextChar = async () => {
+    const it = queue.shift();
+    if (!it) return nextRead();
+    view.innerHTML = headR(it.again ? 'One more try' : 'Do you still know it?') + '<div id="cq"></div>';
+    const ok = await charQuestion($('#cq'), it.c, it.dir, pool, { star: !it.again });
+    if (!it.again) {
+      n++; srsMark(it.c, ok);
+      if (ok) right++; else queue.push({ c: it.c, dir: 'hear', again: true });
+    }
+    nextChar();
+  };
+  const nextRead = () => {
+    const ln = reads.shift();
+    if (!ln) return finish();
+    view.innerHTML = headR('Read it on your own first, then listen.') + `<section class="card shadow-card cold">
+        <div class="lineno">${who(ln.s, 'inline')}<button class="link" id="pyH">Show pinyin</button></div>
+        <div id="txt" class="hidepy">${zhHtml(ln.tokens)}</div>
+        <div class="score" id="sc"></div><p class="heard" id="heard"></p>
+        <div class="controls"><button class="round" id="say" disabled aria-label="Listen">${ICON.speaker}<small>Listen</small></button>${micHtml()}
+          <button class="round" id="go" aria-label="Next">${ICON.chev}<small>Next</small></button></div>
+        <p class="hint" id="hint">Tap the mic and read it. No sound yet!</p><div class="progress" id="pg" hidden><i></i></div></section>`;
+    let helped = false, scored = false;
+    $('#pyH').onclick = () => { helped = true; $('#txt').classList.remove('hidepy'); $('#pyH').remove(); };
+    $('#say').onclick = () => speakLineHL(ln, $('#txt'));
+    $('#go').onclick = () => { if (recording) recording.stop(); n++; nextRead(); };
+    $('#mic').onclick = async () => {
+      const r = await listenOnce({ mic: $('#mic'), hint: $('#hint'), pg: $('#pg'), maxSecs: 3 + ln.tokens.length * 0.6, prompt: 'Listening… read it now.' });
+      if (!r) return;
+      $('#heard').textContent = 'I heard: ' + r.text;
+      const res = score(ln.tokens, r.text);
+      $('#txt').innerHTML = zhHtml(ln.tokens, res.marks); $('#txt').classList.remove('hidepy');
+      $('#sc').innerHTML = `<strong class="pop">${res.pct}%</strong><span class="pop">${starRow(res.stars)}</span>`;
+      chime(res.stars >= 2);
+      if (!scored && res.stars && !helped) { scored = true; setTimeout(() => award($('#sc').querySelectorAll('.stars .on')), 450); }
+      ln.tokens.filter(t => t.py).forEach((t, k) => { if (res.marks[k] === 'miss') srsMark(t.c, false); });
+      $('#hint').textContent = (res.stars >= 2 ? 'Well read! ' : 'Good try! ') + 'Now listen and check.';
+      $('#say').disabled = false;
+      setTimeout(() => speakLineHL(ln, $('#txt')), 700);
+    };
+  };
+  if (!total) { S.reviewDay = today(); save(); return go('#' + (then || 'home')); }
+  nextChar();
 }
 
 /* ---------- character collection ---------- */
@@ -727,11 +913,14 @@ function parent() {
     <div class="kpis"><div><b>${recs.reduce((a, r) => a + r.lessons, 0)}</b><small>lessons</small></div><div><b>${mins}</b><small>minutes</small></div><div><b>${avg}${avg === '–' ? '' : '%'}</b><small>avg shadowing</small></div></div>
     <section class="card"><div class="bars">${recs.map((r, i) => `<div class="bar"><span>${new Date(days[i] + 'T12:00').toLocaleDateString('en', { weekday: 'short' })}</span><div><i style="width:${(r.lessons / maxL * 100).toFixed(0)}%"></i></div><span>${r.lessons} · ${Math.round(r.secs / 60)} min</span></div>`).join('')}</div></section>
     <h2>Characters collected: ${S.learned.length} / ${C.chars.length}</h2>
+    <p class="sub">Due for review today: ${dueChars().length} characters${S.reviewDay === today() ? ' (today’s review done)' : ''}</p>
     <h2>Needs practice</h2><p class="${weak.length ? 'weak' : 'sub'}">${weak.length ? esc(weak.join('')) : 'Nothing yet — complete a lesson first.'}</p>
     <h2>Settings</h2>
     <section class="card">
       <div class="field"><span><b>Daily goal</b><br><span class="sub">Lessons per day</span></span>
         <select id="goal">${[1, 2, 3, 4].map(n => `<option ${n === S.settings.goal ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="field"><span><b>Daily review</b><br><span class="sub">Old characters to review before new lessons</span></span>
+        <select id="rev">${[[0, 'Off'], [5, '5 a day'], [8, '8 a day'], [12, '12 a day']].map(([v, t]) => `<option value="${v}" ${v === S.settings.review ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
       <div class="field"><span><b>Show pinyin</b><br><span class="sub">Turn off when your child is ready</span></span>
         <button class="switch" id="py" role="switch" aria-checked="${S.settings.pinyin}" aria-label="Show pinyin"></button></div>
       <div class="field"><span><b>Show English meaning</b></span>
@@ -759,6 +948,7 @@ function parent() {
     } catch (err) { b.textContent = 'Test'; out.textContent = (err.name === 'NotAllowedError' ? 'Microphone permission is blocked.' : 'Problem: ') + (err.message || ''); }
   };
   $('#goal').onchange = e => { S.settings.goal = +e.target.value; save(); };
+  $('#rev').onchange = e => { S.settings.review = +e.target.value; save(); };
   $('#rate').onchange = e => { S.settings.rate = +e.target.value; save(); speak('你好'); };
   $('#py').onclick = e => { S.settings.pinyin = !S.settings.pinyin; save(); setPy(); e.currentTarget.setAttribute('aria-checked', S.settings.pinyin); };
   $('#mn').onclick = e => { S.settings.meaning = !S.settings.meaning; save(); e.currentTarget.setAttribute('aria-checked', S.settings.meaning); };
@@ -926,12 +1116,15 @@ function adminPage() {
 }
 
 /* ---------- router ---------- */
+const reviewSkip = new Set();         // a lesson link sends you through today's review once
 function route() {
   if (recording) recording.stop();
   stopSound();
   const h = location.hash.slice(1) || 'home';
   $('#backBtn').hidden = h === 'home';
-  if (h.startsWith('lesson-')) lesson(h.slice(7));
+  if (h.startsWith('lesson-') && needReview() && !reviewSkip.has(h)) { reviewSkip.add(h); go('#review/' + h); }
+  else if (h.startsWith('lesson-')) lesson(h.slice(7));
+  else if (h.startsWith('review')) review(h.split('/')[1]);
   else if (h === 'chars') chars();
   else if (h === 'parent') parent();
   else if (h === 'admin') adminPage();
