@@ -144,8 +144,8 @@ h2{font-size:21px;margin:22px 0 8px}
 .quiz .tzg{width:100%;font-size:clamp(56px,18vw,84px)}
 .quiz button.right .tzg{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}
 .tries{display:flex;align-items:center;gap:6px;color:var(--sub);font-weight:700;margin:0}
-.tries i{width:14px;height:14px;border-radius:50%;background:var(--line)}
-.tries i.on{background:var(--red)}
+.tries .stars svg{width:20px;height:20px}
+.qtries{justify-content:center;margin:0 0 10px}
 .quiz button[disabled]{opacity:.45;cursor:default}
 .quiz button.wrong .tzg{border-color:var(--miss);animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -356,7 +356,7 @@ button.admin-badge{border:0;cursor:pointer;font:inherit;font-weight:800;font-siz
 .worn{display:grid;place-items:center;align-self:center}
 .worn img{width:30px;height:30px;display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.2))}
 .gem-fly{position:fixed;z-index:50;width:28px;height:28px;pointer-events:none;will-change:transform}
-.gem-fly svg{width:100%;height:100%;stroke:none;filter:drop-shadow(0 2px 3px rgba(33,150,243,.5))}
+.gem-fly svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(224,161,0,.5))}
 .gem-plus{position:fixed;z-index:51;pointer-events:none;font-weight:800;font-size:22px;color:#1e88e5;text-shadow:0 2px 0 #fff,0 0 8px #fff}
 .planet{margin:12px 0;line-height:0}
 .planet svg{width:100%;height:auto;stroke:none}

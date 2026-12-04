@@ -10,7 +10,7 @@ const ICON = {
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
   stop: '<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
   replay: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
-  gem: '<svg viewBox="0 0 24 24"><path d="M6 3.5h12l4 5.5-10 12L2 9z"/><path d="M2 9h20M9 3.5 12 9l3-5.5M12 21 8.5 9M12 21l3.5-12"/></svg>',
+  gem: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>',   // spendable stars (data still lives in S.gems)
   map: '<svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
   chev: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
   target: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
@@ -270,36 +270,28 @@ function zhHtml(tokens, marks) {
 const badgeById = id => BADGES.badges.find(b => b.id === id);
 const wornBadge = () => { const b = badgeById(S.badges.worn); return b ? `<a class="worn" href="#progress" title="${esc(b.name)}"><img src="${esc(b.img)}" alt="${esc(b.name)} badge"></a>` : ''; };
 
-/* ---------- gems: earned for small learning steps, fly from where they were earned to the counter ---------- */
-const GEM_SVG = '<svg viewBox="0 0 24 24"><path d="M6 3.5h12l4 5.5-10 12L2 9z" fill="#4fc3f7"/><path d="M2 9h20L12 21z" fill="#2196f3"/><path d="M9 3.5 12 9l3-5.5z" fill="#b3e5fc"/><path d="M2 9l4-5.5L9 9zM22 9l-4-5.5L15 9z" fill="#81d4fa"/></svg>';
-function award(n, from) {
-  if (!n) return;
+/* ---------- stars: each earned star flies from the star the child just won to the counter, one at a time ---------- */
+const FLY_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#ffc83d" stroke="#e0a100" stroke-width="1.2"/></svg>';
+function award(srcs) {                     // srcs: the star elements earned; one star each
+  srcs = [...srcs].filter(Boolean); const n = srcs.length; if (!n) return;
   S.gems.balance += n; S.gems.total += n; save();
   const target = $('#gemStat'), num = $('#gemNum');
-  if (!target || !from || !from.isConnected || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (num) num.textContent = S.gems.balance; return; }
-  const a = from.getBoundingClientRect(), t = target.getBoundingClientRect();
-  const sx = a.left + a.width / 2, sy = a.top + Math.min(a.height / 2, 60), tx = t.left + 12, ty = t.top + t.height / 2;
-  const lab = document.createElement('div'); lab.className = 'gem-plus'; lab.textContent = '+' + n;
-  lab.style.left = sx + 'px'; lab.style.top = sy + 'px'; document.body.appendChild(lab);
-  lab.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-110%) scale(1.15)', opacity: 1, offset: .3 }, { transform: 'translate(-50%,-200%) scale(1)', opacity: 0 }],
-    { duration: 1100, easing: 'ease-out' }).onfinish = () => lab.remove();
-  const k = Math.min(6, Math.max(1, Math.ceil(n / 3)));
+  const base = S.gems.balance - n;
+  if (!target || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (num) num.textContent = S.gems.balance; return; }
+  const t = target.getBoundingClientRect(), tx = t.left + 12, ty = t.top + t.height / 2;
   let landed = 0;
-  for (let i = 0; i < k; i++) {
-    const g = document.createElement('div'); g.className = 'gem-fly'; g.innerHTML = GEM_SVG;
-    g.style.left = sx + 'px'; g.style.top = sy + 'px'; document.body.appendChild(g);
-    const jx = (Math.random() - .5) * 70, jy = (Math.random() - .5) * 30 - 40;
+  srcs.forEach((el, i) => setTimeout(() => {
+    const land = () => { landed++; if (num) num.textContent = base + landed; target.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 260 }); ting(); };
+    if (!el.isConnected) return land();
+    const a = el.getBoundingClientRect(), sx = a.left + a.width / 2, sy = a.top + a.height / 2;
+    const g = document.createElement('div'); g.className = 'gem-fly'; g.innerHTML = FLY_SVG;
+    g.style.left = sx + 'px'; g.style.top = sy + 'px'; g.style.width = g.style.height = Math.max(20, a.width) + 'px'; document.body.appendChild(g);
     g.animate([
-      { transform: 'translate(-50%,-50%) scale(.3) rotate(0deg)', opacity: 0 },
-      { transform: `translate(calc(-50% + ${jx}px), calc(-50% + ${jy}px)) scale(1.25) rotate(-20deg)`, opacity: 1, offset: .28 },
-      { transform: `translate(calc(-50% + ${tx - sx}px), calc(-50% + ${ty - sy}px)) scale(.45) rotate(30deg)`, opacity: .95 },
-    ], { duration: 800 + i * 80, delay: i * 70, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' }).onfinish = () => {
-      g.remove(); landed++;
-      if (num) num.textContent = landed === k ? S.gems.balance : S.gems.balance - n + Math.round(n * landed / k);
-      target.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 260 });
-      if (landed === 1) ting();
-    };
-  }
+      { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)' },
+      { transform: 'translate(-50%,-50%) scale(1.5) rotate(-15deg)', offset: .18 },
+      { transform: `translate(calc(-50% + ${tx - sx}px), calc(-50% + ${ty - sy}px)) scale(.6) rotate(200deg)` },
+    ], { duration: 650, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' }).onfinish = () => { g.remove(); land(); };
+  }, i * 720));
 }
 function ting() {
   try {
@@ -317,7 +309,7 @@ function renderStats() {
       <a role="menuitem" href="admin/" target="_blank" rel="noopener">Choose voices for Leo, Mia, Mom and the narrator</a>
       <a role="menuitem" href="#badges-admin">Manage badges</a>
       <a role="menuitem" href="${ADM.repoUrl}/actions" target="_blank" rel="noopener">Jobs on GitHub</a>
-      <button role="menuitem" id="admOut">Sign out on this device</button></span></span>` : '') + wornBadge() + `<a class="stat" href="#progress" title="Day streak">${ICON.flame}${S.streak.n}</a><a class="stat" id="gemStat" href="#progress" title="Gems">${ICON.gem}<b id="gemNum">${S.gems.balance}</b></a>`;
+      <button role="menuitem" id="admOut">Sign out on this device</button></span></span>` : '') + wornBadge() + `<a class="stat" href="#progress" title="Day streak">${ICON.flame}${S.streak.n}</a><a class="stat" id="gemStat" href="#progress" title="Stars">${ICON.gem}<b id="gemNum">${S.gems.balance}</b></a>`;
 }
 document.addEventListener('click', e => {           // admin menu in the header
   const btn = $('#admMenu'), drop = $('#admDrop');
@@ -397,7 +389,6 @@ function lesson(id) {
     <p class="kicker">Lesson ${esc(L.id)} · ${esc(L.title)}</p><h1 class="step-title">${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}`;
   const bar = (label, attrs = '') => `<div class="actionbar"><button class="btn wide big" id="nx" ${attrs}>${label}</button></div>`;
   const got = new Set();                              // anti-farming: each item earns gems once per lesson run
-  const once = (key, n, el) => { if (got.has(key)) return; got.add(key); award(n, el); };
   const shadowTakes = {};
   const next = () => { st.step++; render(); };
   const render = () => { stopSound(); ({ meet, listen, shadow, check, question, done })[STEPS[st.step]](); view.focus(); window.scrollTo(0, 0); };
@@ -415,7 +406,6 @@ function lesson(id) {
     const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; allBtn.classList.toggle('on', on); };
     const say = async (b, my) => {
       mark(b); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      once('c:' + b.dataset.c, 1, b);                    // +1 for hearing a character
       await speak(cueOf(b));
       if (run === my) mark(null);
     };
@@ -452,7 +442,6 @@ function lesson(id) {
     const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; allBtn.classList.toggle('on', on); if (!on) delete allBtn.dataset.on; };
     const say = async (l, my) => {
       mark(l); l.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      once('l:' + l.dataset.i, 3, l);                    // +3 for hearing a sentence
       await speakLine(L.lines[l.dataset.i]);
       if (run === my) mark(null);
     };
@@ -532,8 +521,7 @@ function lesson(id) {
       if (!st.best[i] || res.pct >= st.best[i].pct) st.best[i] = res;
       $('#txt').innerHTML = zhHtml(ln.tokens, res.marks);
       $('#sc').innerHTML = `<strong class="pop">${res.pct}%</strong><span class="pop">${starRow(res.stars)}</span>`;
-      if ((shadowTakes[i] || 0) < 3) { shadowTakes[i] = (shadowTakes[i] || 0) + 1; award(5, $('#mic')); }   // +5 per take (max 3 per line)
-      if (res.stars === 3) setTimeout(() => once('3s:' + i, 5, $('#sc')), 500);                              // +5 bonus for 3 stars
+      if (res.stars && (shadowTakes[i] || 0) < 3) { shadowTakes[i] = (shadowTakes[i] || 0) + 1; setTimeout(() => award($('#sc').querySelectorAll('.stars .on')), 450); }   // the stars shown fly up (max 3 takes per line)
       chime(res.stars >= 2);
       const missed = ln.tokens.filter(t => t.py).filter((t, k) => res.marks[k] === 'miss').map(t => t.c);
       missed.forEach(c => S.misses[c] = (S.misses[c] || 0) + 1); save();
@@ -560,7 +548,7 @@ function lesson(id) {
         `<div class="hearrow"><button class="round big" id="again" aria-label="Hear it again">${ICON.speaker}<small>Hear again</small></button><p class="tries" id="tries"></p></div>
          <div class="quiz">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>`;
       let tries = 0, locked = false;
-      const showTries = () => { $('#tries').innerHTML = `Tries left: ${Array.from({ length: TRIES }, (_, i) => `<i class="${i < TRIES - tries ? 'on' : ''}"></i>`).join('')}`; };
+      const showTries = () => { $('#tries').innerHTML = `Stars: ${starRow(TRIES - tries)}`; };
       showTries();
       $('#again').onclick = () => speak(cue);
       view.querySelectorAll('.quiz button').forEach(b => b.onclick = () => {
@@ -570,9 +558,9 @@ function lesson(id) {
         if (ok) {
           locked = true; b.classList.add('right');
           st.quizTotal++; st.quizPts += PTS[tries - 1]; if (tries === 1) st.quizRight++;
-          award(tries === 1 ? 4 : 2, b);                                                                       // +4 first try, +2 later
+          award($('#tries').querySelectorAll('.stars .on'));                                                   // the stars left fly up
           toast(tries === 1 ? 'Right first time!' : 'Got it!');
-          setTimeout(() => { k++; round(); }, 800);
+          setTimeout(() => { k++; round(); }, 800 + (TRIES - tries + 1) * 720);
           return;
         }
         b.classList.add('wrong'); b.disabled = true;
@@ -595,14 +583,18 @@ function lesson(id) {
 
   function question() {
     const q = L.question;
-    view.innerHTML = head('Think about it', esc(q.q)) +
+    let left = 3, qdone = false;
+    view.innerHTML = head('Think about it', esc(q.q)) + `<p class="tries qtries" id="tries"></p>` +
       `<div class="opts ${q.options.every(o => speakerByName[o]) ? 'people' : ''}">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${
         speakerByName[o] ? who(speakerByName[o], 'big') : HAN.test(o) ? `<span class="zh">${esc(o)}</span>` : esc(o)}</button>`).join('')}</div>`;
+    const showLeft = () => { $('#tries').innerHTML = `Stars: ${starRow(left)}`; };
+    showLeft();
     view.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if (b.classList.contains('wrong') || qdone) return;
       const ok = +b.dataset.i === q.answer;
       b.classList.add(ok ? 'right' : 'wrong'); chime(ok);
-      if (ok) { if (!st.qTries) st.qRight = true; once('q', 3, b); setTimeout(next, 1100); }
-      else { st.qTries = (st.qTries || 0) + 1; toast('Not quite. Try again!'); }
+      if (ok) { qdone = true; if (!st.qTries) st.qRight = true; if (!got.has('q')) { got.add('q'); award($('#tries').querySelectorAll('.stars .on')); } setTimeout(next, 1100 + left * 720); }
+      else { st.qTries = (st.qTries || 0) + 1; left = Math.max(0, left - 1); showLeft(); toast('Not quite. Try again!'); }
     });
   }
 
@@ -636,8 +628,7 @@ function lesson(id) {
       </section>
       <div class="actionbar">${nextL ? `<button class="btn wide big" data-go="#lesson-${nextL.id}">Next lesson: ${esc(nextL.title)}</button>` : `<button class="btn wide big" data-go="#home">Back to home</button>`}
         ${nextL ? '<button class="link" data-go="#home">Back to home</button>' : ''}</div>`;
-    setTimeout(() => award(20, view.querySelector('.done .stars')), 500);                    // +20 lesson complete
-    if (goalJustMet) setTimeout(() => { toast('Daily goal done!'); award(10, view.querySelector('.done .collected') || view.querySelector('.done .stars')); }, 1700);   // +10 daily goal
+    if (goalJustMet) setTimeout(() => toast('Daily goal done!'), 1200);
   }
 
   st.step = 0; render();
@@ -762,14 +753,14 @@ function progress() {
     <div class="planet">${planetSvg(next)}</div>
     <div class="pstats">
       <div><b>${S.streak.n}</b><small>day streak${S.streak.best > S.streak.n ? ` · best ${S.streak.best}` : ''}</small></div>
-      <div><b class="gemnum">${ICON.gem}${S.gems.balance}</b><small>gems to spend · ${S.gems.total} earned</small></div>
+      <div><b class="gemnum">${ICON.gem}${S.gems.balance}</b><small>stars to spend · ${S.gems.total} earned</small></div>
       <div><b>${lessonsDone}<i>/${C.lessons.length}</i></b><small>lessons</small></div>
       <div><b>${unitsDone}<i>/${C.units.length}</i></b><small>units finished</small></div>
       <div><b>${S.learned.length}<i>/${C.chars.length}</i></b><small>characters</small></div>
       <div><b>${S.badges.owned.length}<i>/${BADGES.badges.length}</i></b><small>badges</small></div>
     </div>
     <h2>Badge shop</h2>
-    <p class="sub">Swap gems for badges. Wear one and it shows at the top of the app.</p>
+    <p class="sub">Swap stars for badges. Wear one and it shows at the top of the app.</p>
     <div class="tabs" role="tablist">${Object.entries(themes).map(([k, v]) => `<button role="tab" class="pill ${shopTheme === k ? 'on' : ''}" data-th="${esc(k)}" aria-selected="${shopTheme === k}">${esc(v)}</button>`).join('')}</div>
     <div class="shop">${list.map(b => {
       const own = S.badges.owned.includes(b.id), worn = S.badges.worn === b.id, can = S.gems.balance >= b.price;
@@ -785,7 +776,7 @@ function progress() {
     const b = badgeById(btn.dataset.buy); if (!b || S.gems.balance < b.price) return;
     const w = document.createElement('div'); w.className = 'sheet-wrap';
     w.innerHTML = `<div class="sheet buy-sheet" role="dialog" aria-modal="true"><img src="${esc(b.img)}" alt=""><h2>Get the ${esc(b.name)} badge?</h2>
-      <p class="sub">It costs ${b.price} gems. You have ${S.gems.balance}.</p>
+      <p class="sub">It costs ${b.price} stars. You have ${S.gems.balance}.</p>
       <div class="row"><button class="btn ghost" data-n>Not now</button><button class="btn" data-y>Get it!</button></div></div>`;
     document.body.appendChild(w);
     w.querySelector('[data-n]').onclick = () => w.remove();
