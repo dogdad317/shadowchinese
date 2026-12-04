@@ -113,17 +113,34 @@ document.addEventListener('pointerdown', () => {   // iOS: an audio element must
   if (unlocked) return; unlocked = true;
   player.src = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=='; player.play().catch(() => {});
 }, true);
-function stopSound() { player.pause(); window.speechSynthesis?.cancel(); }
+function stopSound() { playTok++; player.pause(); window.speechSynthesis?.cancel(); }
+// Clips are fetched ahead of time (per step), so "Play all" never waits on the network between items.
+const CLIP_CACHE = new Map();                       // url -> Promise<blob url>
+function preloadClips(urls) {
+  urls.filter(u => u && !u.startsWith('blob:') && !CLIP_CACHE.has(u)).forEach(u => {
+    const p = fetch(u).then(r => r.ok ? r.blob() : Promise.reject()).then(b => URL.createObjectURL(b));
+    p.catch(() => CLIP_CACHE.delete(u)); CLIP_CACHE.set(u, p);
+  });
+}
+async function clipSrc(src) {
+  const p = CLIP_CACHE.get(src); if (!p) return src;
+  try { return await Promise.race([p, new Promise((_, no) => setTimeout(no, 8000))]); } catch { return src; }
+}
 function playFile(src, rate) {
-  return new Promise(res => {
+  return new Promise(async res => {
     stopSound();
+    const tok = ++playTok; src = await clipSrc(src); if (tok !== playTok) return res();
     player.src = src; player.playbackRate = FILE_RATE(rate); player.preservesPitch = true;
-    const done = () => { clearTimeout(tm); player.onended = player.onerror = null; res(); };
-    const tm = setTimeout(done, 20000);
+    let tm;
+    const done = () => { clearTimeout(tm); player.onended = player.onerror = player.onplaying = null; res(); };
+    const arm = ms => { clearTimeout(tm); tm = setTimeout(done, ms); };
+    arm(8000);                                     // nothing started at all
+    player.onplaying = () => { if (isFinite(player.duration)) arm((player.duration - player.currentTime) / player.playbackRate * 1000 + 1500); };   // some phones skip 'ended'
     player.onended = done; player.onerror = done;
     player.play().catch(done);
   });
 }
+let playTok = 0;
 const clipUrl = k => LOCAL[k] || ('audio/' + AUDIO[k] + '?v=' + (OVR[k] || C.audioVersion || '1'));
 const speakKey = (k, text) => AUDIO[k] ? playFile(clipUrl(k), S.settings.rate) : speak(text || k);
 const speakLine = (ln, rate) => AUDIO[`${ln.s}|${ln.zh}`] ? playFile(clipUrl(`${ln.s}|${ln.zh}`), rate ?? S.settings.rate) : speak(ln.zh, rate);
@@ -631,6 +648,7 @@ function lesson(id) {
     if (goalJustMet) setTimeout(() => toast('Daily goal done!'), 1200);
   }
 
+  preloadClips([...L.newChars.map(n => n[2]), ...L.lines.map(l => `${l.s}|${l.zh}`)].filter(k => AUDIO[k]).map(clipUrl));   // whole lesson, up front
   st.step = 0; render();
 }
 
