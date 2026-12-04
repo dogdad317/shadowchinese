@@ -11,7 +11,9 @@ export function openLessonEditor({ view, C, lessonId, overrides, adm, toast, bac
     id: L.id, unit: L.unit, title: L.title, titlePinyin: L.titlePinyin || '', en: L.en || '',
     lines: L.lines.map(l => ({ s: l.s, zh: l.zh, py: l.py, en: l.en || '' })),
     words: Object.fromEntries(L.newChars.map(n => [n[0], n[1]])),
-    question: { q: L.question.q, options: [...L.question.options], answer: L.question.answer },
+    question: { type: L.question.type === 'match' ? 'match' : 'choice', q: L.question.q,
+      options: [...(L.question.options || ['', ''])], answer: L.question.answer ?? -1,
+      pairs: (L.question.pairs || [['Mia', ''], ['Leo', '']]).map(p => [...p]) },
   });
   let ed = clone(orig);
   const citation = Object.fromEntries(C.chars.map(c => [c.c, c.py]));
@@ -62,8 +64,17 @@ export function openLessonEditor({ view, C, lessonId, overrides, adm, toast, bac
     }
     const q = ed.question;
     if (!q.q.trim()) add(null, 'The question is empty.');
-    if (q.options.filter(o => o.trim()).length < 2 || q.options.some(o => !o.trim())) add(null, 'The question needs at least two filled-in answers.');
-    if (!(q.answer >= 0 && q.answer < q.options.length)) add(null, 'Mark the right answer.');
+    if (q.type === 'match') {
+      if (q.pairs.length < 2 || q.pairs.some(p => !p[0].trim() || !p[1].trim())) add(null, 'The match question needs at least two filled-in pairs.');
+      if (new Set(q.pairs.map(p => p[0].trim())).size !== q.pairs.length || new Set(q.pairs.map(p => p[1].trim())).size !== q.pairs.length) add(null, 'The match question has a repeated item.');
+    } else {
+      if (q.options.filter(o => o.trim()).length < 2 || q.options.some(o => !o.trim())) add(null, 'The question needs at least two filled-in answers.');
+      if (!(q.answer >= 0 && q.answer < q.options.length)) add(null, 'Mark the right answer.');
+    }
+    const taught = new Set(C.lessons.slice(0, C.lessons.findIndex(L => L.id === ed.id) + 1).flatMap(L => nc[L.id] || []));
+    const qText = q.type === 'match' ? q.pairs.flat().join('') : q.options.join('');
+    const untaught = [...new Set(hanOf(qText).filter(c => !taught.has(c)))];
+    if (untaught.length) add(null, `The question uses ${untaught.join(' ')}, not taught by the end of this lesson.`);
     return { errs, lineErr, newChars: nc[ed.id] };
   }
 
@@ -93,10 +104,15 @@ export function openLessonEditor({ view, C, lessonId, overrides, adm, toast, bac
       <p class="sub">Shown on “Meet the characters”; the card says e.g. “这，这个的这”.</p>
       <div class="le-words">${newChars.map(c => `<label><b class="le-c">${esc(c)}</b><input data-w="${esc(c)}" value="${esc(ed.words[c] || '')}" placeholder="word with ${esc(c)}"></label>`).join('') || '<p class="sub">No new characters.</p>'}</div></section>
     <section class="card le-sec"><h2>Question</h2>
+      <div class="tabs"><button class="pill ${ed.question.type === 'choice' ? 'on' : ''}" data-qt="choice">Pick one</button><button class="pill ${ed.question.type === 'match' ? 'on' : ''}" data-qt="match">Match pairs</button></div>
       <label>Question (English) <input data-q="q" value="${esc(ed.question.q)}"></label>
-      ${ed.question.options.map((o, k) => `<div class="le-opt"><input type="radio" name="ans" data-ans="${k}" ${ed.question.answer === k ? 'checked' : ''} aria-label="Right answer">
+      ${ed.question.type === 'match' ? `${ed.question.pairs.map((p, k) => `<div class="le-opt le-pair"><input data-pl="${k}" value="${esc(p[0])}" placeholder="Left ${k + 1}" list="leSpk"><span>↔</span>
+        <input data-pr="${k}" value="${esc(p[1])}" placeholder="Right ${k + 1}"><button class="iconx" data-pdel="${k}" aria-label="Remove pair">✕</button></div>`).join('')}
+      <datalist id="leSpk">${Object.values(C.speakers).map(v => `<option value="${esc(v.name)}">`).join('')}</datalist>
+      <button class="pill" data-a="addpair">+ Add a pair</button><p class="note left">Each row is a right pair; the app mixes up the right side. Use this lesson's words. A speaker's name shows as their picture.</p>`
+      : `${ed.question.options.map((o, k) => `<div class="le-opt"><input type="radio" name="ans" data-ans="${k}" ${ed.question.answer === k ? 'checked' : ''} aria-label="Right answer">
         <input data-o="${k}" value="${esc(o)}" placeholder="Answer ${k + 1}"><button class="iconx" data-odel="${k}" aria-label="Remove answer">✕</button></div>`).join('')}
-      <button class="pill" data-a="addopt">+ Add an answer</button><p class="note left">Tick the right answer. A speaker's name (Mia, Leo, Mom) shows as their picture.</p></section>
+      <button class="pill" data-a="addopt">+ Add an answer</button><p class="note left">Tick the right answer. Use this lesson's words. A speaker's name (Mia, Leo, Mom) shows as their picture.</p>`}</section>
     ${errs.length ? `<div class="le-errs"><b>Fix before saving:</b><ul>${errs.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
     <p class="status" id="leStatus"></p><div id="leNew"></div>
     <div class="actionbar"><button class="btn wide big" id="leSave" ${errs.length ? 'disabled' : ''}>Save lesson</button>
@@ -125,7 +141,12 @@ export function openLessonEditor({ view, C, lessonId, overrides, adm, toast, bac
       if (ed.question.answer === k) ed.question.answer = -1; else if (ed.question.answer > k) ed.question.answer--;
       render();
     });
-    view.querySelector('[data-a="addopt"]').onclick = () => { ed.question.options.push(''); render(); };
+    view.querySelector('[data-a="addopt"]')?.addEventListener('click', () => { ed.question.options.push(''); render(); });
+    view.querySelectorAll('[data-qt]').forEach(b => b.onclick = () => { ed.question.type = b.dataset.qt; render(); });
+    view.querySelectorAll('[data-pl],[data-pr]').forEach(i => { const k = +(i.dataset.pl ?? i.dataset.pr), j = i.dataset.pl != null ? 0 : 1;
+      i.oninput = () => { ed.question.pairs[k][j] = i.value; }; i.onchange = render; });
+    view.querySelectorAll('[data-pdel]').forEach(b => b.onclick = () => { ed.question.pairs.splice(+b.dataset.pdel, 1); render(); });
+    view.querySelector('[data-a="addpair"]')?.addEventListener('click', () => { ed.question.pairs.push(['', '']); render(); });
     view.querySelector('#leUndo').onclick = () => { ed = clone(orig); render(); };
     view.querySelector('#leBack').onclick = back;
     view.querySelector('#leSave').onclick = save;
@@ -146,7 +167,9 @@ export function openLessonEditor({ view, C, lessonId, overrides, adm, toast, bac
       id: ed.id, unit: ed.unit, title: ed.title.trim(), titlePinyin: ed.titlePinyin.trim().replace(/\s+/g, ' '), en: ed.en.trim(),
       lines: ed.lines.map(l => ({ s: l.s, zh: l.zh.trim(), py: l.py.trim().replace(/\s+/g, ' '), en: l.en.trim() })),
       newChars: newChars.map(c => [c, ed.words[c].trim()]),
-      question: { q: ed.question.q.trim(), options: ed.question.options.map(o => o.trim()), answer: ed.question.answer },
+      question: ed.question.type === 'match'
+        ? { type: 'match', q: ed.question.q.trim(), pairs: ed.question.pairs.map(p => [p[0].trim(), p[1].trim()]) }
+        : { q: ed.question.q.trim(), options: ed.question.options.map(o => o.trim()), answer: ed.question.answer },
       scene: orig.scene,
     };
     const st = view.querySelector('#leStatus'), btn = view.querySelector('#leSave');

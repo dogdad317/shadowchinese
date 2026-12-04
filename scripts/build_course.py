@@ -41,6 +41,17 @@ for L in src['lessons']:
             if c not in seen and c not in order:
                 order.append(c)
     seen.update(order)
+    q = L.get('question') or {}
+    qtext = q.get('options', []) + [x for pr in q.get('pairs', []) for x in pr]
+    for c in HAN.findall(''.join(qtext)):
+        if c not in seen:
+            errors.append(f"{L['id']} question uses {c}, which is not taught by the end of this lesson")
+    if q.get('type') == 'match':
+        prs = q.get('pairs', [])
+        if len(prs) < 2 or any(len(pr) != 2 or not pr[0].strip() or not pr[1].strip() for pr in prs):
+            errors.append(f"{L['id']} match question needs at least two filled-in pairs")
+        if len({pr[0] for pr in prs}) != len(prs) or len({pr[1] for pr in prs}) != len(prs):
+            errors.append(f"{L['id']} match question has a repeated item")
     for c in order:
         if c not in cues or cues[c] == c:
             errors.append(f"{L['id']}: new character {c} needs an example word in newChars (e.g. [\"{c}\", \"...{c}...\"])")

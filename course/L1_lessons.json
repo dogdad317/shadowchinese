@@ -115,12 +115,18 @@
         ]
       ],
       "question": {
-        "q": "Who gets the big one in the end?",
-        "options": [
-          "Mia",
-          "Leo"
-        ],
-        "answer": 1
+        "type": "match",
+        "q": "Who gets which one in the end?",
+        "pairs": [
+          [
+            "Mia",
+            "小的"
+          ],
+          [
+            "Leo",
+            "大的"
+          ]
+        ]
       },
       "scene": {
         "bg": "park",
@@ -240,12 +246,18 @@
         ]
       ],
       "question": {
-        "q": "Who didn't want to go at first?",
-        "options": [
-          "Mia",
-          "Leo"
-        ],
-        "answer": 1
+        "type": "match",
+        "q": "Who said it?",
+        "pairs": [
+          [
+            "Mia",
+            "我们去看看吧！"
+          ],
+          [
+            "Leo",
+            "我不去。"
+          ]
+        ]
       },
       "scene": {
         "bg": "park",
@@ -547,9 +559,9 @@
       "question": {
         "q": "What did Dad say?",
         "options": [
-          "\"I miss you!\"",
-          "\"I'm not coming.\"",
-          "\"Let's go and see.\""
+          "“我想你们！”",
+          "“他还没来呢。”",
+          "“你说什么？”"
         ],
         "answer": 0
       },

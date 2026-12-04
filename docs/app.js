@@ -599,6 +599,7 @@ function lesson(id) {
   }
 
   function question() {
+    if (L.question.type === 'match') return matchQ();
     const q = L.question;
     let left = 3, qdone = false;
     view.innerHTML = head('Think about it', esc(q.q)) + `<p class="tries qtries" id="tries"></p>` +
@@ -612,6 +613,50 @@ function lesson(id) {
       b.classList.add(ok ? 'right' : 'wrong'); chime(ok);
       if (ok) { qdone = true; if (!st.qTries) st.qRight = true; if (!got.has('q')) { got.add('q'); award($('#tries').querySelectorAll('.stars .on')); } setTimeout(next, 1100 + left * 720); }
       else { st.qTries = (st.qTries || 0) + 1; left = Math.max(0, left - 1); showLeft(); toast('Not quite. Try again!'); }
+    });
+  }
+
+  // Match: tap a picture/word on the left, then its partner on the right (either order). Right pairs get a line.
+  function matchQ() {
+    const q = L.question, P = q.pairs;
+    let left = 3, sel = null, matched = 0;
+    const item = (x, side, k) => `<button class="mt-i ${speakerByName[x] ? 'pic' : ''}" data-side="${side}" data-k="${k}">${
+      speakerByName[x] ? who(speakerByName[x], 'big') : HAN.test(x) ? `<span class="zh">${esc(x)}</span>` : esc(x)}</button>`;
+    let order = P.map((_, k) => k); do order.sort(() => Math.random() - 0.5); while (P.length > 1 && order.every((k, i) => k === i));
+    view.innerHTML = head('Think about it', esc(q.q)) + `<p class="tries qtries" id="tries"></p>
+      <p class="sub center">Tap one on the left, then its match on the right.</p>
+      <div class="match" id="mt"><svg class="mt-lines" aria-hidden="true"></svg>
+        <div class="mt-col">${P.map((p, k) => item(p[0], 'l', k)).join('')}</div>
+        <div class="mt-col">${order.map(k => item(P[k][1], 'r', k)).join('')}</div></div>`;
+    const box = $('#mt'), svg = box.querySelector('svg');
+    const showLeft = () => { $('#tries').innerHTML = `Stars: ${starRow(left)}`; };
+    const el = (side, k) => box.querySelector(`[data-side="${side}"][data-k="${k}"]`);
+    const draw = () => {
+      const r0 = box.getBoundingClientRect(); svg.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
+      svg.innerHTML = [...box.querySelectorAll('[data-side="l"].ok')].map(a => {
+        const b = el('r', a.dataset.k), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        return `<line x1="${ra.right - r0.left}" y1="${ra.top + ra.height / 2 - r0.top}" x2="${rb.left - r0.left}" y2="${rb.top + rb.height / 2 - r0.top}"/>`;
+      }).join('');
+    };
+    addEventListener('resize', draw);
+    showLeft();
+    box.querySelectorAll('.mt-i').forEach(b => b.onclick = () => {
+      if (b.classList.contains('ok')) return;
+      const side = b.dataset.side, k = +b.dataset.k;
+      if (!sel || sel.side === side) { box.querySelectorAll('.mt-i.sel').forEach(x => x.classList.remove('sel')); sel = { side, k }; b.classList.add('sel'); return; }
+      const other = el(sel.side, sel.k); other.classList.remove('sel');
+      if (sel.k === k) {
+        b.classList.add('ok'); other.classList.add('ok'); sel = null; matched++; chime(true); draw();
+        if (matched === P.length) {
+          if (!st.qTries) st.qRight = true;
+          if (!got.has('q')) { got.add('q'); award($('#tries').querySelectorAll('.stars .on')); }
+          setTimeout(() => { removeEventListener('resize', draw); next(); }, 1300 + left * 720);
+        }
+      } else {
+        sel = null; chime(false); st.qTries = (st.qTries || 0) + 1; left = Math.max(0, left - 1); showLeft();
+        [b, other].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); });
+        toast('Not a match. Try again!');
+      }
     });
   }
 
