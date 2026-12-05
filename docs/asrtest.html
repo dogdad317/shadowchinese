@@ -54,8 +54,10 @@ const tl = s => s.replace(/[üǖǘǚǜ]/g, 'v').normalize('NFD').replace(/[\u030
 const target = c => tl(pinyin(c, { toneType: 'none' }));            // the reading being tested
 const readings = ch => new Set((polyphonic(ch, { toneType: 'none', type: 'array' })[0] || []).map(tl));
 const HAN = /[一-鿿]/;
+const DIG = { '0': '零', '1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六', '7': '七', '8': '八', '9': '九', '10': '十' };
 function judge(c, text) {
-  const t = target(c), chars = [...(text || '')].filter(x => HAN.test(x));
+  text = (text || '').replace(/10|\d/g, d => DIG[d]);                 // Google writes 八 as "8"
+  const t = target(c), chars = [...text].filter(x => HAN.test(x));
   if (chars.includes(c)) return 'exact';
   if (chars.some(x => readings(x).has(t))) return 'same-sound';
   return 'wrong';
