@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单字识别测试</title>
+<style>
+  body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#faf7f0;color:#222}
+  main{max-width:720px;margin:0 auto;padding:16px}
+  h1{font-size:22px;margin:4px 0}
+  .note{color:#666;font-size:14px;line-height:1.5}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  button{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:#fff;box-shadow:0 2px 0 #ddd;cursor:pointer}
+  button.primary{background:#e94b3c;color:#fff;box-shadow:0 2px 0 #b5372b}
+  button:disabled{opacity:.45}
+  button.rec{background:#e94b3c;color:#fff}
+  .card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 0 #e6e0d4}
+  .top{display:flex;align-items:center;gap:16px}
+  .big{font-size:72px;line-height:1;min-width:90px;text-align:center}
+  .py{color:#888;font-size:18px}
+  .eng{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:10px}
+  .res{font-size:15px}
+  .ok{color:#1a8f4a;font-weight:700}.bad{color:#c0392b;font-weight:700}.mid{color:#b9770e;font-weight:700}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+  td,th{border-bottom:1px solid #eee;padding:6px;text-align:left}
+  .nav{display:flex;justify-content:space-between;align-items:center}
+  .progress{height:6px;background:#eee;border-radius:3px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:#e94b3c}
+</style>
+</head>
+<body>
+<main>
+  <h1>单字识别测试（真人录音）</h1>
+  <p class="note">每个字请正常读一遍，分别用两种引擎测：<b>A 本地小模型</b>（现在 app 用的）和 <b>B 浏览器自带识别</b>（Android 的 Chrome 用 Google，iPhone 的 Safari 用苹果；需要联网）。
+  判定：识别出的字只要有一个和目标字读音相同（不计声调）就算对。全部测完后点“下载结果”，把文件发给我。</p>
+  <p class="note" id="env"></p>
+  <div class="bar"><label>测试人：<select id="who"><option>大人</option><option>孩子</option></select></label>
+    <label><input type="checkbox" id="auto" checked> 测完一个自动跳下一个</label></div>
+  <div class="progress" id="pg" hidden><i></i></div>
+  <section class="card" id="card"></section>
+  <div class="nav"><button id="prev">← 上一个</button><span id="pos"></span><button id="next">下一个 →</button></div>
+  <h2 style="font-size:18px;margin-top:24px">结果</h2>
+  <div id="sum" class="note"></div>
+  <table id="tbl"></table>
+  <div class="bar"><button class="primary" id="dl">下载结果（含录音）</button><button id="clear">清空重测</button></div>
+</main>
+<script src="vendor/jszip/jszip.min.js"></script>
+<script type="module">
+import { polyphonic, pinyin } from './vendor/pinyin-pro/index.mjs';
+const JSZip = window.JSZip;
+
+const CHARS = '八大爸十四是的那妈个小要说来都吗你我好不'.split('');
+const $ = s => document.querySelector(s);
+const tl = s => s.replace(/[üǖǘǚǜ]/g, 'v').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const target = c => tl(pinyin(c, { toneType: 'none' }));            // the reading being tested
+const readings = ch => new Set((polyphonic(ch, { toneType: 'none', type: 'array' })[0] || []).map(tl));
+const HAN = /[一-鿿]/;
+function judge(c, text) {
+  const t = target(c), chars = [...(text || '')].filter(x => HAN.test(x));
+  if (chars.includes(c)) return 'exact';
+  if (chars.some(x => readings(x).has(t))) return 'same-sound';
+  return 'wrong';
+}
+const KEY = 'shadowchinese.asrtest.v1';
+let R = JSON.parse(localStorage.getItem(KEY) || '{}');               // { "大人|八": {a:{text,verdict}, b:{text,alts,verdict}} }
+const audio = {};                                                     // recordings this session, for download
+const save = () => localStorage.setItem(KEY, JSON.stringify(R));
+let i = 0;
+
+/* ----- engine A: the app's own on-device model (same worker file) ----- */
+let worker = null, ready = null, rid = 0; const pend = new Map();
+function initA() {
+  if (ready) return ready;
+  $('#pg').hidden = false;
+  ready = new Promise((res, rej) => {
+    worker = new Worker(new URL('./asr-worker.js', location.href), { type: 'module' });
+    worker.onmessage = e => { const m = e.data;
+      if (m.type === 'progress') $('#pg i').style.width = (m.value * 100).toFixed(0) + '%';
+      else if (m.type === 'ready') { $('#pg').hidden = true; res(); }
+      else if (m.type === 'result') { pend.get(m.id)(m); pend.delete(m.id); }
+      else if (m.type === 'error') rej(new Error(m.message)); };
+    worker.postMessage({ type: 'init' });
+  });
+  return ready;
+}
+const recognizeA = (samples, sampleRate) => new Promise(res => { const id = ++rid; pend.set(id, res); const c = samples.slice(); worker.postMessage({ type: 'recognize', id, samples: c, sampleRate }, [c.buffer]); });
+let actx = null, stopRec = null;
+async function record() {
+  actx ||= new (window.AudioContext || window.webkitAudioContext)(); await actx.resume();
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  const src = actx.createMediaStreamSource(stream), proc = actx.createScriptProcessor(4096, 1, 1), mute = actx.createGain(); mute.gain.value = 0;
+  const chunks = []; let n = 0, floor = 1, speech = false, last = 0; const t0 = actx.currentTime;
+  return new Promise(resolve => {
+    const fin = () => { if (!stopRec) return; stopRec = null; proc.disconnect(); src.disconnect(); mute.disconnect(); stream.getTracks().forEach(t => t.stop());
+      const out = new Float32Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } resolve({ samples: out, sampleRate: actx.sampleRate }); };
+    stopRec = fin;
+    proc.onaudioprocess = e => { const d = e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d)); n += d.length;
+      let s = 0; for (const v of d) s += v * v; const rms = Math.sqrt(s / d.length), t = actx.currentTime - t0;
+      if (t < 0.5) floor = Math.min(floor, rms); const thr = Math.max(0.006, floor * 3);
+      if (rms > thr && t > 0.1) { speech = true; last = t; }
+      if ((speech && t - last > 1.0) || t > 5) fin(); };
+    src.connect(proc); proc.connect(mute); mute.connect(actx.destination);
+  });
+}
+function wav(samples, sr) {
+  const b = new ArrayBuffer(44 + samples.length * 2), v = new DataView(b), w = (o, s) => [...s].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, samples.length * 2, true);
+  samples.forEach((x, k) => v.setInt16(44 + k * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return new Uint8Array(b);
+}
+
+/* ----- engine B: the browser's built-in speech recognition ----- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function recognizeB() {
+  return new Promise((res, rej) => {
+    const r = new SR(); r.lang = 'zh-CN'; r.interimResults = false; r.continuous = false; r.maxAlternatives = 5;
+    let done = false; const end = v => { if (!done) { done = true; clearTimeout(tm); v instanceof Error ? rej(v) : res(v); } };
+    const tm = setTimeout(() => { try { r.stop(); } catch (e) {} end({ text: '', alts: [] }); }, 7000);
+    r.onresult = e => { const a = [...e.results[0]].map(x => x.transcript); end({ text: a[0] || '', alts: a }); };
+    r.onerror = e => end(e.error === 'no-speech' ? { text: '', alts: [] } : new Error(e.error));
+    r.onend = () => end({ text: '', alts: [] });
+    r.start();
+  });
+}
+
+$('#env').innerHTML = `浏览器自带识别：${SR ? '<span class="ok">可用</span>' : '<span class="bad">这个浏览器不支持</span>（请用 Android 的 Chrome 或 iPhone 的 Safari）'}`;
+
+const tag = v => v === 'exact' ? '<span class="ok">✓ 对</span>' : v === 'same-sound' ? '<span class="ok">✓ 对（同音字）</span>' : v ? '<span class="bad">✗ 不对</span>' : '';
+function show() {
+  const c = CHARS[i], k = $('#who').value + '|' + c, r = R[k] || {};
+  $('#pos').textContent = `${i + 1} / ${CHARS.length}`;
+  $('#card').innerHTML = `<div class="top"><div class="big">${c}</div><div><div class="py">${pinyin(c)}</div><div class="note">读这个字，读一遍就好</div></div></div>
+    <div class="eng">
+      <button id="ba">🎙️ A 本地模型</button><div class="res" id="ra">${r.a ? `听到「${r.a.text || '（没识别出）'}」 ${tag(r.a.verdict)}` : ''}</div>
+      <button id="bb" ${SR ? '' : 'disabled'}>🎙️ B 浏览器识别</button><div class="res" id="rb">${r.b ? `听到「${r.b.text || '（没识别出）'}」 ${tag(r.b.verdict)}${r.b.alts?.length > 1 ? `<br><span class="note">其他候选：${r.b.alts.slice(1).join('、')}</span>` : ''}` : ''}</div>
+    </div>`;
+  $('#ba').onclick = async () => {
+    const btn = $('#ba');
+    if (stopRec) return stopRec();
+    try { $('#ra').textContent = '准备识别模型（第一次要下载约 27 MB）…'; await initA(); } catch (e) { $('#ra').textContent = '模型启动失败：' + e.message; return; }
+    btn.classList.add('rec'); btn.textContent = '⏹ 正在听…读吧'; $('#ra').textContent = '';
+    let take; try { take = await record(); } catch (e) { btn.classList.remove('rec'); btn.textContent = '🎙️ A 本地模型'; $('#ra').textContent = '麦克风不可用：' + e.message; return; }
+    btn.classList.remove('rec'); btn.textContent = '🎙️ A 本地模型'; $('#ra').textContent = '识别中…';
+    const m = await recognizeA(take.samples, take.sampleRate), text = (m.text || '').trim();
+    audio[`${$('#who').value}_${i + 1}_${c}_A.wav`] = wav(take.samples, take.sampleRate);
+    R[k] = { ...(R[k] || {}), a: { text, verdict: judge(c, text) } }; save(); show(); table();
+    if ($('#auto').checked && R[k].b) setTimeout(go(1), 600);
+  };
+  $('#bb').onclick = async () => {
+    const btn = $('#bb'); btn.classList.add('rec'); btn.textContent = '⏹ 正在听…读吧'; $('#rb').textContent = '';
+    try { const r = await recognizeB(); R[k] = { ...(R[k] || {}), b: { ...r, verdict: judge(c, r.text), anyAlt: r.alts.some(a => judge(c, a) !== 'wrong') } }; save(); }
+    catch (e) { $('#rb').textContent = '浏览器识别出错：' + e.message + (e.message === 'network' ? '（需要联网）' : e.message === 'not-allowed' ? '（请允许麦克风）' : ''); btn.classList.remove('rec'); btn.textContent = '🎙️ B 浏览器识别'; return; }
+    show(); table();
+    if ($('#auto').checked && R[k].a) setTimeout(go(1), 600);
+  };
+}
+const go = d => () => { if (stopRec) stopRec(); i = Math.max(0, Math.min(CHARS.length - 1, i + d)); show(); };
+$('#prev').onclick = go(-1); $('#next').onclick = go(1); $('#who').onchange = () => { show(); table(); };
+function table() {
+  const who = $('#who').value, rows = CHARS.map(c => [c, R[who + '|' + c] || {}]);
+  const pct = (eng, f) => { const d = rows.filter(([, r]) => r[eng]); return d.length ? `${d.filter(([, r]) => f(r[eng])).length}/${d.length}（${Math.round(100 * d.filter(([, r]) => f(r[eng])).length / d.length)}%）` : '—'; };
+  $('#sum').innerHTML = `${who}：A 本地模型 认对 <b>${pct('a', x => x.verdict !== 'wrong')}</b>；B 浏览器识别 认对 <b>${pct('b', x => x.verdict !== 'wrong')}</b>（算上其他候选 ${pct('b', x => x.anyAlt)}）`;
+  $('#tbl').innerHTML = `<tr><th>字</th><th>A 本地模型</th><th>B 浏览器识别</th></tr>` + rows.map(([c, r]) =>
+    `<tr><td>${c}</td><td>${r.a ? `${r.a.text || '—'} ${tag(r.a.verdict)}` : ''}</td><td>${r.b ? `${r.b.text || '—'} ${tag(r.b.verdict)}` : ''}</td></tr>`).join('');
+}
+$('#dl').onclick = async () => {
+  const z = new JSZip();
+  z.file('results.json', JSON.stringify({ when: new Date().toISOString(), ua: navigator.userAgent, results: R }, null, 1));
+  for (const [n, b] of Object.entries(audio)) z.file(n, b);
+  const blob = await z.generateAsync({ type: 'blob' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `asrtest-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '')}.zip`; a.click();
+};
+$('#clear').onclick = () => { if (confirm('清空本页所有结果？')) { R = {}; save(); show(); table(); } };
+show(); table();
+</script>
+</body>
+</html>
