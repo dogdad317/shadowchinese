@@ -109,19 +109,16 @@ if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged 
 // Clips: course.json "audio" maps the exact spoken text to a file in audio/ (real recordings or pre-made voice).
 // Files play in every browser (WeChat included); the browser's own speech is only a fallback.
 const AUDIO = C.audio || {};
-// light-tone characters (的 吗 呢 …) are only ever heard inside their word
 const CHAR = Object.fromEntries((C.chars || []).map(x => [x.c, x]));
-for (const x of C.chars || []) if (x.neutral && AUDIO[x.cue]) AUDIO[x.c] = AUDIO[x.cue];
 // a person's recording always wins over synthesis: the whole cue ("大，大小的大") and the character cut from it
 const humanFile = (key, kind) => 'human/h' + [...key].map(ch => ch.codePointAt(0).toString(16)).join('_') + (kind === 'w' ? '-w' : '') + '.mp3';
 const HUMAN_TEXTS = new Set();
 function applyHuman(key, h) {
   HUMAN_TEXTS.add(key); if (h.cue) HUMAN_TEXTS.add(h.cue);
   if (h.cue) { AUDIO[h.cue] = humanFile(key, 'w'); OVR[h.cue] = h.v; }
-  AUDIO[key] = humanFile(key, h.neutral ? 'w' : 'c'); OVR[key] = h.v;
+  AUDIO[key] = humanFile(key, 'c'); OVR[key] = h.v;
 }
 for (const [key, h] of Object.entries(HUMAN)) applyHuman(key, h);
-const isNeutral = c => !!CHAR[c]?.neutral;
 const cueFor = c => HUMAN[c]?.cue || CHAR[c]?.cue || (C.lessons.flatMap(L => L.newChars).find(n => n[0] === c) || [])[2] || c;
 const player = new Audio();
 const FILE_RATE = r => r < 0.7 ? 0.8 : r < 0.9 ? 0.92 : 1;
@@ -434,9 +431,8 @@ function speakLineHL(ln, box, rate) {
 // host: element to fill; returns a promise of true (right) / false (wrong). One answer only; a wrong one shows the right answer.
 function charQuestion(host, c, dir, pool, { star = true } = {}) {
   return new Promise(resolve => {
-    if (dir === 'see' && isNeutral(c)) dir = 'hear';                  // a light-tone character has no sound of its own
     const py = charPy[c] || '', cue = cueFor(c);
-    const others = shuffle(pool.filter(x => x !== c && toneless(charPy[x] || '') !== toneless(py) && (dir === 'hear' || (AUDIO[x] && !isNeutral(x))))).slice(0, dir === 'hear' ? 3 : 2);
+    const others = shuffle(pool.filter(x => x !== c && toneless(charPy[x] || '') !== toneless(py) && (dir === 'hear' || AUDIO[x]))).slice(0, dir === 'hear' ? 3 : 2);
     const opts = shuffle([c, ...others]);
     const starEl = star ? `<p class="tries qtries" id="qstar">${starRow(1, 1)}</p>` : '';
     let locked = false;
@@ -1111,12 +1107,12 @@ const ADMIN_APP = {
   toast, speakKey,
   clipInfo: k => AUDIO[k] ? { file: AUDIO[k], human: HUMAN_TEXTS.has(k), recordKey: Object.keys(HUMAN).find(q => q === k || HUMAN[q].cue === k) } : null,
   human: () => HUMAN, humanFile, recordItems: () => C.record || [],
-  playKey: k => AUDIO[k] ? playFile(clipUrl(k), 1) : speak(k), cueFor, isNeutral,
+  playKey: k => AUDIO[k] ? playFile(clipUrl(k), 1) : speak(k), cueFor,
   setHuman: (key, h, charBytes, wordBytes) => {
     HUMAN[key] = h; applyHuman(key, h);
     const url = b => URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' }));
     if (h.cue) LOCAL[h.cue] = url(wordBytes);
-    LOCAL[key] = h.neutral ? LOCAL[h.cue] : url(charBytes);
+    LOCAL[key] = url(charBytes);
   },
   // ASR check of a recorded cue: share of its characters heard (homophones count) and whether the character itself was heard
   checkPhrase: async (samples, sampleRate, phrase, c) => {

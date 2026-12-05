@@ -99,10 +99,9 @@ if errors:
 
 # Everything the app says aloud. Lesson lines are spoken by their character (role = mia/leo/mom, key "role|text");
 # character cues and single characters by the narrator (key = text). Clip file = sha1(key)[:12] + .mp3
-def cue(c, w, py=None):                 # spoken hint: "这，这个的这"; light-tone characters only inside the word: "好吗"
-    py = py or default_py.get(c, '')
+def cue(c, w, py=None):                 # spoken hint: "这，这个的这" (的 itself: "的，我的", never "我的的的")
     if w == c: return c
-    return w if neutral(py) else f'{c}，{w}的{c}'
+    return f'{c}，{w}' if c == '的' else f'{c}，{w}的{c}'
 def rec_key(c, py): return c if py == default_py.get(c) else f'{c}|{py}'
 def word_for(c, py, lesson_word=None):    # a person's recording > the lesson's word > suggested word
     h = human.get(rec_key(c, py))

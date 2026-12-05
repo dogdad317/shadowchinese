@@ -99,7 +99,8 @@ function playBuf(y, sr) {
 }
 
 /* ---------- the page ---------- */
-const cueText = (c, w, neutral) => neutral ? w : `${c}，${w}的${c}`;
+const cueText = (c, w) => c === '的' ? `${c}，${w}` : `${c}，${w}的${c}`;
+const sayHtml = (c, w) => `Read: <b class="zh">${esc(c)}</b> — short pause — <b class="zh">${esc(cueText(c, w).slice(2))}</b>`;
 export function recordPage(view, app, ADM, startKey) {
   const items = app.recordItems(), H = () => app.human();
   const groups = [...new Set(items.map(i => i.unit))].map(u => ({ unit: u, items: items.filter(i => i.unit === u && !i.lesson) }));
@@ -112,10 +113,9 @@ export function recordPage(view, app, ADM, startKey) {
   pick(cur || firstTodo(groups[gi]));
 
   const render = () => {
-    const g = groups[gi], h = H(), all = items.filter(i => h[i.key]).length, it = cur, cue = cueText(it.c, word, it.neutral);
+    const g = groups[gi], h = H(), all = items.filter(i => h[i.key]).length, it = cur, cue = cueText(it.c, word);
     const readings = items.filter(i => i.c === it.c).length > 1;
-    const say = it.neutral ? `Read the word: <b class="zh">${esc(cue)}</b> (a light-tone character is only said inside its word)`
-                           : `Read: <b class="zh">${esc(it.c)}</b> — short pause — <b class="zh">${esc(word)}的${esc(it.c)}</b>`;
+    const say = sayHtml(it.c, word);
     view.innerHTML = `<p class="kicker">Admin · person-recorded character sounds</p><h1>Record characters</h1>
       <p class="sub">${all} of ${items.length} recorded. A recording is used everywhere the character or its example is played, and is never replaced by voice changes or rebuilds — only by recording it again here.</p>
       <div class="rc-top"><label>Group <select id="rcU">${groups.map((x, i) => `<option value="${i}" ${i === gi ? 'selected' : ''}>${x.unit === 'more' ? 'Other readings' : 'Unit ' + x.unit} (${x.items.filter(q => h[q.key]).length}/${x.items.length})</option>`).join('')}</select></label>
@@ -128,8 +128,8 @@ export function recordPage(view, app, ADM, startKey) {
         <div class="rc-btns">
           <button class="pill" id="rcCur">▶ Current</button>
           <button class="btn" id="rcRec">🎙 Record <kbd>Space</kbd></button>
-          <button class="pill" id="rcPlayW" ${take ? '' : 'disabled'}>▶ New ${it.neutral ? 'word' : 'whole'}</button>
-          ${it.neutral ? '' : `<button class="pill" id="rcPlayC" ${take?.ch ? '' : 'disabled'}>▶ New ${esc(it.c)}</button>`}
+          <button class="pill" id="rcPlayW" ${take ? '' : 'disabled'}>▶ New whole</button>
+          <button class="pill" id="rcPlayC" ${take?.ch ? '' : 'disabled'}>▶ New ${esc(it.c)}</button>
           <button class="btn" id="rcSave" ${take && take.savable && !busy ? '' : 'disabled'}>${take && !take.ok ? 'Save anyway' : 'Save'} <kbd>Enter</kbd></button>
           <button class="pill" id="rcNext">Next <kbd>→</kbd></button>
         </div>
@@ -150,7 +150,7 @@ export function recordPage(view, app, ADM, startKey) {
     if (stopRec) return stopRec();
     if (busy) return;
     if (!word.includes(cur.c)) { hint(`The example word must contain ${cur.c}.`); return; }
-    const btn = view.querySelector('#rcRec'), it = cur, cue = cueText(it.c, word, it.neutral);
+    const btn = view.querySelector('#rcRec'), it = cur, cue = cueText(it.c, word);
     try {
       btn.classList.add('rec'); btn.innerHTML = '⏹ Listening… read it'; take = null;
       ['#rcSave', '#rcPlayW', '#rcPlayC'].forEach(s => { const b = view.querySelector(s); if (b) b.disabled = true; });
@@ -158,14 +158,14 @@ export function recordPage(view, app, ADM, startKey) {
       busy = true; hint('Cleaning and checking…');
       const c = await clean(raw);
       if (!c) { busy = false; render(); hint('No voice found. Try again a little louder.'); return; }
-      const ch = it.neutral ? null : splitFirst(c);
+      const ch = splitFirst(c);
       const [lame, y16] = await Promise.all([ADM.loadLame(), resample(c.y48, 48000, 16000)]);
       const [wMp3, cMp3, chk] = await Promise.all([toMp3(c.y48, lame), ch ? toMp3(ch, lame) : null, app.checkPhrase(y16, 16000, cue, it.c)]);
       const ok = chk.pct >= 0.6 && chk.charOk;
       let msg = `Heard “${chk.text || 'nothing'}” (${Math.round(chk.pct * 100)}% of “${cue}”). `;
-      if (!it.neutral && !ch) msg += 'Could not find the pause after the first character — record again with a clear short pause.';
+      if (!ch) msg += 'Could not find the pause after the first character — record again with a clear short pause.';
       else msg += ok ? `✓ Looks right. ${c.dur.toFixed(2)} s${ch ? `, ${it.c} ${(ch.length / 48000).toFixed(2)} s` : ''}.` : '⚠ That doesn’t sound like the text. Listen, then record again or save anyway.';
-      take = { y48: c.y48, ch, wMp3, cMp3, ok, savable: it.neutral || !!ch, msg, cue, word };
+      take = { y48: c.y48, ch, wMp3, cMp3, ok, savable: !!ch, msg, cue, word };
       busy = false; render(); playBuf(c.y48, 48000);
     } catch (e) {
       busy = false; render();
@@ -185,8 +185,8 @@ export function recordPage(view, app, ADM, startKey) {
   const bind = () => {
     view.querySelector('#rcU').onchange = e => { gi = +e.target.value; go(firstTodo(groups[gi])); };
     view.querySelector('#rcAuto').onchange = e => { auto.next = e.target.checked; };
-    view.querySelector('#rcW').oninput = e => { word = e.target.value.trim(); take = null; const s = view.querySelector('.rc-say'); if (s) s.innerHTML = cur.neutral ? `Read the word: <b class="zh">${esc(word)}</b>` : `Read: <b class="zh">${esc(cur.c)}</b> — short pause — <b class="zh">${esc(word)}的${esc(cur.c)}</b>`; };
-    view.querySelector('#rcCur').onclick = async () => { await app.playKey(H()[cur.key]?.cue || cur.cue); if (!cur.neutral) await app.playKey(cur.key); };
+    view.querySelector('#rcW').oninput = e => { word = e.target.value.trim(); take = null; const s = view.querySelector('.rc-say'); if (s) s.innerHTML = sayHtml(cur.c, word); };
+    view.querySelector('#rcCur').onclick = async () => { await app.playKey(H()[cur.key]?.cue || cur.cue); await app.playKey(cur.key); };
     view.querySelector('#rcRec').onclick = doRecord;
     view.querySelector('#rcPlayW').onclick = () => take && playBuf(take.y48, 48000);
     const pc = view.querySelector('#rcPlayC'); if (pc) pc.onclick = () => take?.ch && playBuf(take.ch, 48000);
