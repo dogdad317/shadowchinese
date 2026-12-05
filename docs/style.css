@@ -444,3 +444,21 @@ button.admin-badge{border:0;cursor:pointer;font:inherit;font-weight:800;font-siz
 #mc .quiz{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #mc .quiz .tzg{font-size:clamp(40px,13vw,64px)}
 .nopy .mc-big small,.nopy .meet small{visibility:hidden}
+/* admin: record characters */
+.rc-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:8px 0}
+.rc-card{text-align:center}
+.rc-char{display:grid;justify-items:center;gap:4px;position:relative}
+.rc-char .zh{font-size:96px;line-height:1.1}
+.rc-char small{color:var(--sub);font-size:18px}
+.rc-src{position:absolute;top:0;right:0;font-size:13px;padding:3px 8px;border-radius:99px;background:var(--line);color:var(--sub)}
+.rc-src.h{background:color-mix(in srgb,var(--good) 25%,var(--paper));color:var(--ink)}
+.rc-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.rc-btns kbd{font-size:11px;opacity:.6;margin-left:4px}
+.rc-btns .rec{background:var(--red);color:#fff;box-shadow:0 0 0 calc((var(--l,0)) * 10px) color-mix(in srgb,var(--red) 30%,transparent)}
+.rc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:12px}
+.rc-grid button{font-size:26px;padding:6px 0;border-radius:10px;background:var(--paper);box-shadow:0 2px 0 var(--line)}
+.rc-grid button.h{background:color-mix(in srgb,var(--good) 22%,var(--paper))}
+.rc-grid button.on{outline:3px solid var(--red)}
+.rc-word{display:block;margin:8px auto 0;max-width:280px}.rc-word input{font-size:20px;text-align:center;width:100%}
+.rc-say{margin:8px 0 0;font-size:17px}.rc-say .zh{font-size:24px}
+.rc-grid small{display:block;font-size:11px}

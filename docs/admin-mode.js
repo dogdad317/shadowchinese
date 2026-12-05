@@ -51,6 +51,32 @@ async function markOverride(key) {                    // tells every browser to 
   await putFile(path, new TextEncoder().encode(JSON.stringify(map, null, 1)), `Audio fixed: ${key}`);
   return map[key];
 }
+/* ---------- several files in ONE commit (Git Data API), retried if someone else commits first ---------- */
+async function commitFiles(files, message) {            // files: [{ path, bytes }]
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const ref = await gh('/git/ref/heads/main');
+    const base = await gh(`/git/commits/${ref.object.sha}`);
+    const blobs = await Promise.all(files.map(f => gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: b64(f.bytes), encoding: 'base64' }) })));
+    const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree: files.map((f, i) => ({ path: f.path, mode: '100644', type: 'blob', sha: blobs[i].sha })) }) });
+    const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: tree.sha, parents: [ref.object.sha] }) });
+    try { await gh('/git/refs/heads/main', { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) }); return commit.sha; }
+    catch (e) { if (e.status !== 422 || attempt === 2) throw e; }   // main moved on: rebuild on top of it
+  }
+}
+// Save one person-recorded reading: the whole cue MP3 (+ the character cut from it) and its entry in human-audio.json, in one commit.
+export async function saveHuman(key, entry, charMp3, wordMp3) {
+  const path = 'docs/data/human-audio.json';
+  const cur = await getFile(path);
+  const map = cur ? JSON.parse(new TextDecoder().decode(cur.bytes) || '{}') : {};
+  const h = { ...entry, v: String(Date.now()) };
+  map[key] = h;
+  const sorted = Object.fromEntries(Object.entries(map).sort());
+  const files = [{ path: 'docs/audio/' + app.humanFile(key, 'w'), bytes: wordMp3 }, { path, bytes: new TextEncoder().encode(JSON.stringify(sorted, null, 1)) }];
+  if (charMp3) files.unshift({ path: 'docs/audio/' + app.humanFile(key, 'c'), bytes: charMp3 });
+  await commitFiles(files, `Recorded: ${entry.cue}`);
+  return h;
+}
+export { loadLame };
 const dispatch = (workflow, inputs) => gh(`/actions/workflows/${workflow}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs }) });
 
 /* ---------- sign in / out ---------- */
@@ -138,7 +164,7 @@ function loadLame() {
   if (lame) return lame;
   lame = new Promise((res, rej) => {
     const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js';
+    s.src = new URL('./vendor/lamejs/lame.min.js', import.meta.url).href;
     s.onload = () => res(window.lamejs); s.onerror = () => rej(new Error('Could not load the MP3 encoder'));
     document.head.appendChild(s);
   });
@@ -170,6 +196,7 @@ function playBytes(bytes) { sheetAudio.pause(); sheetAudio.src = URL.createObjec
 export function openFix({ key, text, role }) {
   const item = app.clipInfo(key);
   if (!item) { app.toast('This sound has no clip file yet.'); return; }
+  if (item.human) { app.toast('This is a person’s recording. Re-record it on the “Record characters” page.'); location.hash = '#record/' + encodeURIComponent(item.recordKey || key); return; }
   const stem = item.file.replace(/\.mp3$/, '');
   const roleVoice = app.voiceOf(role);
   const wrap = document.createElement('div');

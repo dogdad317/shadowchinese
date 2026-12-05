@@ -33,6 +33,14 @@ if os.path.exists(ROOT + 'docs/data/audio-overrides.json'):
     fixed = json.load(open(ROOT + 'docs/data/audio-overrides.json', encoding='utf-8'))
 items = [i for i in all_items if not a.lesson or a.lesson in i.get('lessons', [])]
 if a.missing: items = [i for i in items if not os.path.exists(ROOT + 'docs/audio/' + i['file'])]
+# Human single-character recordings (admin "Record characters" page) are never regenerated, not even with --include-fixed.
+human = {}
+if os.path.exists(ROOT + 'docs/data/human-audio.json'):
+    human = json.load(open(ROOT + 'docs/data/human-audio.json', encoding='utf-8'))
+human_texts = set(human) | {h.get('cue') for h in human.values() if h.get('cue')}   # the character and its whole cue
+kept_human = [i['text'] for i in items if i['key'] in human_texts]
+items = [i for i in items if i['key'] not in human_texts]
+if kept_human: print('kept human recordings:', ' '.join(kept_human), flush=True)
 skipped = [i['text'] for i in items if i['key'] in fixed and not a.include_fixed]
 items = [i for i in items if a.include_fixed or i['key'] not in fixed]          # keep the admin's hand fixes
 if skipped: print('kept hand-fixed clips:', skipped, flush=True)

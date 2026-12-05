@@ -82,9 +82,9 @@
 },
 {
 "role": "narrator",
-"key": "的，我的",
-"text": "的，我的",
-"file": "72c6aaf884b9.mp3",
+"key": "我的",
+"text": "我的",
+"file": "a82c993d7388.mp3",
 "lessons": [
 "1-1"
 ]
@@ -163,9 +163,9 @@
 },
 {
 "role": "narrator",
-"key": "吧，好吧的吧",
-"text": "吧，好吧的吧",
-"file": "a42140827103.mp3",
+"key": "好吧",
+"text": "好吧",
+"file": "4c56bae695b9.mp3",
 "lessons": [
 "1-1"
 ]
@@ -217,9 +217,9 @@
 },
 {
 "role": "narrator",
-"key": "们，我们的们",
-"text": "们，我们的们",
-"file": "3654ea49c007.mp3",
+"key": "我们",
+"text": "我们",
+"file": "080594935974.mp3",
 "lessons": [
 "1-2"
 ]
@@ -253,9 +253,9 @@
 },
 {
 "role": "narrator",
-"key": "了，好了的了",
-"text": "了，好了的了",
-"file": "de60c9f3a20c.mp3",
+"key": "好了",
+"text": "好了",
+"file": "fac14ac62108.mp3",
 "lessons": [
 "1-2"
 ]
@@ -271,9 +271,9 @@
 },
 {
 "role": "narrator",
-"key": "啊，来啊的啊",
-"text": "啊，来啊的啊",
-"file": "4831d508e00c.mp3",
+"key": "来啊",
+"text": "来啊",
+"file": "7f64419dc3f6.mp3",
 "lessons": [
 "1-2"
 ]
@@ -361,9 +361,9 @@
 },
 {
 "role": "narrator",
-"key": "吗，真的吗的吗",
-"text": "吗，真的吗的吗",
-"file": "6b3e9b008545.mp3",
+"key": "真的吗",
+"text": "真的吗",
+"file": "20b3baf56bf6.mp3",
 "lessons": [
 "2-1"
 ]
@@ -523,9 +523,9 @@
 },
 {
 "role": "narrator",
-"key": "呢，你呢的呢",
-"text": "呢，你呢的呢",
-"file": "01682705314c.mp3",
+"key": "你呢",
+"text": "你呢",
+"file": "498838e59de9.mp3",
 "lessons": [
 "2-2"
 ]
@@ -568,9 +568,9 @@
 },
 {
 "role": "narrator",
-"key": "么，什么的么",
-"text": "么，什么的么",
-"file": "b658c271312e.mp3",
+"key": "什么",
+"text": "什么",
+"file": "1d57c0fe68f2.mp3",
 "lessons": [
 "2-2"
 ]
@@ -592,6 +592,1798 @@
 "lessons": [
 "2-2"
 ]
+},
+{
+"role": "narrator",
+"key": "在，现在的在",
+"text": "在，现在的在",
+"file": "f2d5803e2123.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "到，得到的到",
+"text": "到，得到的到",
+"file": "0a1c7651c061.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "可，可以的可",
+"text": "可，可以的可",
+"file": "9431cacdf710.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "孩子",
+"text": "孩子",
+"file": "cc9c0b8ca1e4.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "会，不会的会",
+"text": "会，不会的会",
+"file": "f2673c90844e.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "人，大人的人",
+"text": "人，大人的人",
+"file": "ddb5e95d6b04.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "上，上面的上",
+"text": "上，上面的上",
+"file": "c2b38fee25ac.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "儿，儿子的儿",
+"text": "儿，儿子的儿",
+"file": "895f6c8c402e.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "快，很快的快",
+"text": "快，很快的快",
+"file": "fe2c8b26a3aa.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "里，这里的里",
+"text": "里，这里的里",
+"file": "32613531dbb1.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "能，不能的能",
+"text": "能，不能的能",
+"file": "2cc40a34d598.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "天，今天的天",
+"text": "天，今天的天",
+"file": "853a75d4fa7d.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "以，可以的以",
+"text": "以，可以的以",
+"file": "42d1d51dd623.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "好吗",
+"text": "好吗",
+"file": "9a916229ea0f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "下，下来的下",
+"text": "下，下来的下",
+"file": "0133d1350f9e.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "好呀",
+"text": "好呀",
+"file": "9cc035179274.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "日，日子的日",
+"text": "日，日子的日",
+"file": "27e53d2b56eb.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "月，月亮的月",
+"text": "月，月亮的月",
+"file": "1fd01f0c3edb.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "年，每年的年",
+"text": "年，每年的年",
+"file": "2167dce49efe.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "也，也是的也",
+"text": "也，也是的也",
+"file": "101da34d1f59.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "怎，怎么的怎",
+"text": "怎，怎么的怎",
+"file": "1207bfeab3ec.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "过，过来的过",
+"text": "过，过来的过",
+"file": "fe673eb6ff22.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "很，很多的很",
+"text": "很，很多的很",
+"file": "66653ea6ce35.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "得，得到的得",
+"text": "得，得到的得",
+"file": "d99c3705bd28.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "样，这样的样",
+"text": "样，这样的样",
+"file": "2080909db933.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "家，回家的家",
+"text": "家，回家的家",
+"file": "77470a64ed83.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "把，一把的把",
+"text": "把，一把的把",
+"file": "e102d325c134.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "给，给你的给",
+"text": "给，给你的给",
+"file": "ad5deba01ec6.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "道，知道的道",
+"text": "道，知道的道",
+"file": "655aa5e8f357.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "出，出去的出",
+"text": "出，出去的出",
+"file": "114c0ae0392e.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "谢，谢谢的谢",
+"text": "谢，谢谢的谢",
+"file": "a3188f4f0822.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "太，太大的太",
+"text": "太，太大的太",
+"file": "aea2af719a48.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "起，起来的起",
+"text": "起，起来的起",
+"file": "1624497ef2ec.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "点，一点的点",
+"text": "点，一点的点",
+"file": "3bd283f64488.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "事，有事的事",
+"text": "事，有事的事",
+"file": "b52f3ad23a9a.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "为，因为的为",
+"text": "为，因为的为",
+"file": "c9c8e290f6e6.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "马，小马的马",
+"text": "马，小马的马",
+"file": "ad97f07babb8.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "多，很多的多",
+"text": "多，很多的多",
+"file": "7e8f6d192022.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "走，走路的走",
+"text": "走，走路的走",
+"file": "b44bfab4f54f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "做，做事的做",
+"text": "做，做事的做",
+"file": "9575677e6e8f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "现，现在的现",
+"text": "现，现在的现",
+"file": "3e6d013ee379.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "知，知道的知",
+"text": "知，知道的知",
+"file": "8bf8b93a1b4b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "只，只有的只",
+"text": "只，只有的只",
+"file": "541366cfc33f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "头，大头的头",
+"text": "头，大头的头",
+"file": "74dff8057ced.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "回，回家的回",
+"text": "回，回家的回",
+"file": "f090dea2c7fe.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "图，图画的图",
+"text": "图，图画的图",
+"file": "da56e7f9ba1e.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "姐，姐姐的姐",
+"text": "姐，姐姐的姐",
+"file": "5e80f93ef25c.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "妹，妹妹的妹",
+"text": "妹，妹妹的妹",
+"file": "8662119612e3.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "弟，弟弟的弟",
+"text": "弟，弟弟的弟",
+"file": "77ac4315119a.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "哥，哥哥的哥",
+"text": "哥，哥哥的哥",
+"file": "d684bf56d05f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "心，小心的心",
+"text": "心，小心的心",
+"file": "4673c9ce7871.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "吃，好吃的吃",
+"text": "吃，好吃的吃",
+"file": "b4d3aea2da76.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "别，别人的别",
+"text": "别，别人的别",
+"file": "d1c06ab17f6b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "找，找到的找",
+"text": "找，找到的找",
+"file": "4c15df4a25dc.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "开，开门的开",
+"text": "开，开门的开",
+"file": "4011559205de.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "帮，帮忙的帮",
+"text": "帮，帮忙的帮",
+"file": "1f134effc3c9.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "让，不让的让",
+"text": "让，不让的让",
+"file": "8b320a6c0e30.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "再，不再的再",
+"text": "再，不再的再",
+"file": "bac5e7b95126.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "用，有用的用",
+"text": "用，有用的用",
+"file": "e707e720ee54.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "老，老师的老",
+"text": "老，老师的老",
+"file": "b3188c7ec0f2.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "时，时候的时",
+"text": "时，时候的时",
+"file": "50340433107f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "生，生日的生",
+"text": "生，生日的生",
+"file": "6fba4185fa49.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "定，一定的定",
+"text": "定，一定的定",
+"file": "cd164d5f30fa.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "看着",
+"text": "看着",
+"file": "cfb80879c63f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "和，和你的和",
+"text": "和，和你的和",
+"file": "6b4588e528fa.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "最，最好的最",
+"text": "最，最好的最",
+"file": "f530f778a6e6.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "然，当然的然",
+"text": "然，当然的然",
+"file": "55e44fcb07bf.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "长，长大的长",
+"text": "长，长大的长",
+"file": "624053dd4061.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "跟，跟我的跟",
+"text": "跟，跟我的跟",
+"file": "d9b74ac8199d.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "宝，宝宝的宝",
+"text": "宝，宝宝的宝",
+"file": "c2fe9ee888a1.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "队，排队的队",
+"text": "队，排队的队",
+"file": "ee27475ea7bc.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "果，苹果的果",
+"text": "果，苹果的果",
+"file": "e8a9782a7ba1.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "见，再见的见",
+"text": "见，再见的见",
+"file": "024b4bd39049.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "行，不行的行",
+"text": "行，不行的行",
+"file": "b0cd5d6d65b5.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "等，等等的等",
+"text": "等，等等的等",
+"file": "c90628f53f53.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "玩，好玩的玩",
+"text": "玩，好玩的玩",
+"file": "3bc8051a1613.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "学，上学的学",
+"text": "学，上学的学",
+"file": "ca9912bcad7b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "校，学校的校",
+"text": "校，学校的校",
+"file": "0b29dba79a56.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "中，中国的中",
+"text": "中，中国的中",
+"file": "81cccd8513e4.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "文，中文的文",
+"text": "文，中文的文",
+"file": "e7abc87bf2a4.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "字，写字的字",
+"text": "字，写字的字",
+"file": "e00f6c4abb3b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "百，一百的百",
+"text": "百，一百的百",
+"file": "e340df259853.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "哪，哪里的哪",
+"text": "哪，哪里的哪",
+"file": "151160f28ead.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "动，动物的动",
+"text": "动，动物的动",
+"file": "58d81a4182b7.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "些，一些的些",
+"text": "些，一些的些",
+"file": "d9e19a780ce7.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "才，刚才的才",
+"text": "才，刚才的才",
+"file": "50ea978e4a77.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "飞，飞机的飞",
+"text": "飞，飞机的飞",
+"file": "c4fc024d3f69.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "西，东西的西",
+"text": "西，东西的西",
+"file": "c8546fb171fe.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "后，以后的后",
+"text": "后，以后的后",
+"file": "ed2193a40b95.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "面，外面的面",
+"text": "面，外面的面",
+"file": "6f6dc4c272d9.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "意，意思的意",
+"text": "意，意思的意",
+"file": "ac21428af8e8.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "地，地上的地",
+"text": "地，地上的地",
+"file": "2c866857c86b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "该，应该的该",
+"text": "该，应该的该",
+"file": "eaf5238ff9f4.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "友，朋友的友",
+"text": "友，朋友的友",
+"file": "2435ea48ecb8.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "成，成为的成",
+"text": "成，成为的成",
+"file": "eac5d0fb04a2.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "欢，喜欢的欢",
+"text": "欢，喜欢的欢",
+"file": "bc3b735e05a5.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "听，听话的听",
+"text": "听，听话的听",
+"file": "4d3d4a3f4f28.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "发，发现的发",
+"text": "发，发现的发",
+"file": "70a8ebaac677.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "海，大海的海",
+"text": "海，大海的海",
+"file": "00e8d5ba13ff.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "狗，小狗的狗",
+"text": "狗，小狗的狗",
+"file": "577ca3a9c4a9.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "像，好像的像",
+"text": "像，好像的像",
+"file": "25b7d3c54714.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "明，明天的明",
+"text": "明，明天的明",
+"file": "a4cc8bf4468a.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "爷，爷爷的爷",
+"text": "爷，爷爷的爷",
+"file": "7adda1932578.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "力，力气的力",
+"text": "力，力气的力",
+"file": "dd082c2adbf0.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "打，打开的打",
+"text": "打，打开的打",
+"file": "97f9fc3e151e.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "朋，朋友的朋",
+"text": "朋，朋友的朋",
+"file": "d5de9d7b8dc6.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "又，又来的又",
+"text": "又，又来的又",
+"file": "9107803a3983.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "当，当然的当",
+"text": "当，当然的当",
+"file": "d044993d5c61.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "救，救命的救",
+"text": "救，救命的救",
+"file": "ea18030d6447.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "叫，叫我的叫",
+"text": "叫，叫我的叫",
+"file": "6565980cb939.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "办，办法的办",
+"text": "办，办法的办",
+"file": "acd3e1af6d9f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "奇，奇怪的奇",
+"text": "奇，奇怪的奇",
+"file": "644902d23d15.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "法，办法的法",
+"text": "法，办法的法",
+"file": "b8aa7c4cc8d1.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "先，先生的先",
+"text": "先，先生的先",
+"file": "261453f20a73.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "自，自己的自",
+"text": "自，自己的自",
+"file": "bcde1d26839d.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "休，休息的休",
+"text": "休，休息的休",
+"file": "28d533505409.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "如，如果的如",
+"text": "如，如果的如",
+"file": "d03e77903172.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "东，东西的东",
+"text": "东，东西的东",
+"file": "b8c5315d07f1.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "所，所以的所",
+"text": "所，所以的所",
+"file": "f4cd03d89815.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "错，不错的错",
+"text": "错，不错的错",
+"file": "9ac31106113e.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "话，说话的话",
+"text": "话，说话的话",
+"file": "4357896059c2.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "喜，喜欢的喜",
+"text": "喜，喜欢的喜",
+"file": "b1e4e4a2c7fc.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "水，喝水的水",
+"text": "水，喝水的水",
+"file": "2e8a139d2dcd.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "今，今天的今",
+"text": "今，今天的今",
+"file": "f9fe16a3abee.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "乐，快乐的乐",
+"text": "乐，快乐的乐",
+"file": "b88b17b28dc7.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "经，已经的经",
+"text": "经，已经的经",
+"file": "3ba3214f9839.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "爱，可爱的爱",
+"text": "爱，可爱的爱",
+"file": "3e8b49d5e9ed.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "谁，是谁的谁",
+"text": "谁，是谁的谁",
+"file": "16d1964c740b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "放，放下的放",
+"text": "放，放下的放",
+"file": "4406057923c6.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "住，住在的住",
+"text": "住，住在的住",
+"file": "7d3d47707c22.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "干，干什么的干",
+"text": "干，干什么的干",
+"file": "be0cd3b1209e.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "手，小手的手",
+"text": "手，小手的手",
+"file": "39731d3b2974.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "气，生气的气",
+"text": "气，生气的气",
+"file": "5fbd6b68b497.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "它，它们的它",
+"text": "它，它们的它",
+"file": "62a732ecf3f3.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "比，比较的比",
+"text": "比，比较的比",
+"file": "74bf9ae43fc9.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "问，问题的问",
+"text": "问，问题的问",
+"file": "e9e6621541e8.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "车，汽车的车",
+"text": "车，汽车的车",
+"file": "5f7de3b4192b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "孩，孩子的孩",
+"text": "孩，孩子的孩",
+"file": "8df2fa3f97dc.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "师，老师的师",
+"text": "师，老师的师",
+"file": "58b1269765b7.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "机，飞机的机",
+"text": "机，飞机的机",
+"file": "8c1f855d2233.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "应，应该的应",
+"text": "应，应该的应",
+"file": "19d3a44bb756.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "觉，觉得的觉",
+"text": "觉，觉得的觉",
+"file": "94fb64b815e2.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "但，但是的但",
+"text": "但，但是的但",
+"file": "3808bf27fa64.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "已，已经的已",
+"text": "已，已经的已",
+"file": "e957ff934b92.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "次，一次的次",
+"text": "次，一次的次",
+"file": "69f4fbd6b81d.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "前，以前的前",
+"text": "前，以前的前",
+"file": "912e3c37281b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "请，请问的请",
+"text": "请，请问的请",
+"file": "a898ea4237f2.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "物，动物的物",
+"text": "物，动物的物",
+"file": "56eb1102e0f1.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "拿，拿来的拿",
+"text": "拿，拿来的拿",
+"file": "d31aa1063154.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "主，主人的主",
+"text": "主，主人的主",
+"file": "38b14dc9de9a.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "鱼，小鱼的鱼",
+"text": "鱼，小鱼的鱼",
+"file": "6ff8499f428f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "带，带来的带",
+"text": "带，带来的带",
+"file": "17fd6af0bf1b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "全，全部的全",
+"text": "全，全部的全",
+"file": "2d818edc80c3.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "变，变成的变",
+"text": "变，变成的变",
+"file": "3122d840dda9.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "方，地方的方",
+"text": "方，地方的方",
+"file": "38549f8514dd.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "被，被子的被",
+"text": "被，被子的被",
+"file": "eaa19c390f10.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "跑，跑步的跑",
+"text": "跑，跑步的跑",
+"file": "eeefac07cbc2.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "从，从来的从",
+"text": "从，从来的从",
+"file": "82d09c34fd23.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "候，时候的候",
+"text": "候，时候的候",
+"file": "d2095ddb9367.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "棒，真棒的棒",
+"text": "棒，真棒的棒",
+"file": "8fb5d4423109.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "准，准备的准",
+"text": "准，准备的准",
+"file": "cdc6b243273f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "怪，奇怪的怪",
+"text": "怪，奇怪的怪",
+"file": "a3f2e5a11bf3.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "加，加油的加",
+"text": "加，加油的加",
+"file": "451aa92e3cf8.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "公，公园的公",
+"text": "公，公园的公",
+"file": "df226ed466c3.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "难，难过的难",
+"text": "难，难过的难",
+"file": "6b84307dd73a.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "进，进来的进",
+"text": "进，进来的进",
+"file": "a1bfd4b10aa0.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "边，旁边的边",
+"text": "边，旁边的边",
+"file": "2dacecb498f6.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "送，送给的送",
+"text": "送，送给的送",
+"file": "857d74527223.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "正，正在的正",
+"text": "正，正在的正",
+"file": "0568cc000e16.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "备，准备的备",
+"text": "备，准备的备",
+"file": "fe1358ef6f44.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "己，自己的己",
+"text": "己，自己的己",
+"file": "3f5b1ec6b208.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "怕，害怕的怕",
+"text": "怕，害怕的怕",
+"file": "8a953ef7da31.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "特，特别的特",
+"text": "特，特别的特",
+"file": "02e877853c83.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "刚，刚才的刚",
+"text": "刚，刚才的刚",
+"file": "54ec6f1a9109.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "需，需要的需",
+"text": "需，需要的需",
+"file": "2e557855b279.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "高，高兴的高",
+"text": "高，高兴的高",
+"file": "11839bc3fce5.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "完，完成的完",
+"text": "完，完成的完",
+"file": "2b2fdb95db35.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "总，总是的总",
+"text": "总，总是的总",
+"file": "3ab54d2d9839.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "底，到底的底",
+"text": "底，到底的底",
+"file": "a04e7ec9ec80.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "星，星星的星",
+"text": "星，星星的星",
+"file": "d23c6688cd4b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "作，工作的作",
+"text": "作，工作的作",
+"file": "ea59496095e1.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "两，两个的两",
+"text": "两，两个的两",
+"file": "74f09c0fcb3a.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "超，超人的超",
+"text": "超，超人的超",
+"file": "126597f03898.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "情，事情的情",
+"text": "情，事情的情",
+"file": "6f683c6533c6.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "告，告诉的告",
+"text": "告，告诉的告",
+"file": "5ec48505bd62.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "花，小花的花",
+"text": "花，小花的花",
+"file": "599a420b02d4.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "常，常常的常",
+"text": "常，常常的常",
+"file": "8102d4adaa39.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "实，其实的实",
+"text": "实，其实的实",
+"file": "ce400afe6a73.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "之，之后的之",
+"text": "之，之后的之",
+"file": "e7be54082e13.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "王，国王的王",
+"text": "王，国王的王",
+"file": "3f86871e4bf6.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "间，房间的间",
+"text": "间，房间的间",
+"file": "9875dfcc475d.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "因，因为的因",
+"text": "因，因为的因",
+"file": "287fd567f6a2.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "龙，小龙的龙",
+"text": "龙，小龙的龙",
+"file": "379910c01eab.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "毛，毛衣的毛",
+"text": "毛，毛衣的毛",
+"file": "32d1acc12754.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "球，足球的球",
+"text": "球，足球的球",
+"file": "9a1172d15503.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "安，安全的安",
+"text": "安，安全的安",
+"file": "3c9f056cb42c.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "身，身体的身",
+"text": "身，身体的身",
+"file": "2b4b782dbe23.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "路，马路的路",
+"text": "路，马路的路",
+"file": "a8187de0518f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "美，美丽的美",
+"text": "美，美丽的美",
+"file": "62135d725501.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "而，而且的而",
+"text": "而，而且的而",
+"file": "eb1535f616a6.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "原，原来的原",
+"text": "原，原来的原",
+"file": "fd5fddc66efb.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "跳，跳舞的跳",
+"text": "跳，跳舞的跳",
+"file": "0ea40354d1df.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "害，害怕的害",
+"text": "害，害怕的害",
+"file": "39886cbf3e05.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "蛋，鸡蛋的蛋",
+"text": "蛋，鸡蛋的蛋",
+"file": "7aee03f90dbf.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "集，集合的集",
+"text": "集，集合的集",
+"file": "01f5f3526800.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "新，新年的新",
+"text": "新，新年的新",
+"file": "5d3df8b8a788.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "题，问题的题",
+"text": "题，问题的题",
+"file": "7e1dc4344d0a.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "忙，帮忙的忙",
+"text": "忙，帮忙的忙",
+"file": "1d26919fc83b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "您，您好的您",
+"text": "您，您好的您",
+"file": "094fe1682677.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "色，红色的色",
+"text": "色，红色的色",
+"file": "e4f66fa31bae.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "种，一种的种",
+"text": "种，一种的种",
+"file": "55a01a2ad79e.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "位，一位的位",
+"text": "位，一位的位",
+"file": "f78ba1a97fb5.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "无，无聊的无",
+"text": "无，无聊的无",
+"file": "5018ad0f928b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "丽，美丽的丽",
+"text": "丽，美丽的丽",
+"file": "d52c4c49e518.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "本，本子的本",
+"text": "本，本子的本",
+"file": "d65865fb4db7.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "非，非常的非",
+"text": "非，非常的非",
+"file": "2b3224d0f839.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "她，她们的她",
+"text": "她，她们的她",
+"file": "d3928b387384.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "包，书包的包",
+"text": "包，书包的包",
+"file": "e826b413f238.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "抓，抓住的抓",
+"text": "抓，抓住的抓",
+"file": "1f4619097a23.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "信，写信的信",
+"text": "信，写信的信",
+"file": "477bc2fe34a4.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "拉，拉手的拉",
+"text": "拉，拉手的拉",
+"file": "4811749f3a71.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "关，关门的关",
+"text": "关，关门的关",
+"file": "82564fd167dc.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "亮，月亮的亮",
+"text": "亮，月亮的亮",
+"file": "6db04c5c9d74.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "掉，掉下的掉",
+"text": "掉，掉下的掉",
+"file": "6d81b1ffe539.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "早，早上的早",
+"text": "早，早上的早",
+"file": "8db0857e82d0.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "国，中国的国",
+"text": "国，中国的国",
+"file": "bd636062e153.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "白，白色的白",
+"text": "白，白色的白",
+"file": "ca0f31cab95a.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "赶，赶快的赶",
+"text": "赶，赶快的赶",
+"file": "334f5b0ae14f.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "钱，花钱的钱",
+"text": "钱，花钱的钱",
+"file": "08653f447469.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "算，算了的算",
+"text": "算，算了的算",
+"file": "1f093f9cb227.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "始，开始的始",
+"text": "始，开始的始",
+"file": "d2f594209bba.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "每，每年的每",
+"text": "每，每年的每",
+"file": "0e25f9c5f00e.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "熊，熊猫的熊",
+"text": "熊，熊猫的熊",
+"file": "3973c84e94f3.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "风，大风的风",
+"text": "风，大风的风",
+"file": "50313b7932f7.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "记，记住的记",
+"text": "记，记住的记",
+"file": "93e938e1c617.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "分，分开的分",
+"text": "分，分开的分",
+"file": "be14fbca4b9c.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "门，开门的门",
+"text": "门，开门的门",
+"file": "50254f8e6419.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "命，生命的命",
+"text": "命，生命的命",
+"file": "048425e3329d.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "将，将来的将",
+"text": "将，将来的将",
+"file": "920c9dc1c977.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "神，神仙的神",
+"text": "神，神仙的神",
+"file": "aa3000c35f51.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "死，死了的死",
+"text": "死，死了的死",
+"file": "e6fcadd6101c.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "船，小船的船",
+"text": "船，小船的船",
+"file": "ca684f883647.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "树，大树的树",
+"text": "树，大树的树",
+"file": "7a94aaacfa6d.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "米，大米的米",
+"text": "米，大米的米",
+"file": "592258d4383b.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "游，游戏的游",
+"text": "游，游戏的游",
+"file": "b011d83af29c.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "画，画画的画",
+"text": "画，画画的画",
+"file": "2e99418e7748.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "光，阳光的光",
+"text": "光，阳光的光",
+"file": "5799d721b1e2.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "其，其他的其",
+"text": "其，其他的其",
+"file": "33163b77c688.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "级，年级的级",
+"text": "级，年级的级",
+"file": "f57c398e8336.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "接，接着的接",
+"text": "接，接着的接",
+"file": "d6c3c51d86bf.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "声，声音的声",
+"text": "声，声音的声",
+"file": "47f54f7abd53.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "猪，小猪的猪",
+"text": "猪，小猪的猪",
+"file": "022ced7594fe.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "晚，晚上的晚",
+"text": "晚，晚上的晚",
+"file": "20b2d621ca29.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "试，考试的试",
+"text": "试，考试的试",
+"file": "c14e1dbcb0be.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "诉，告诉的诉",
+"text": "诉，告诉的诉",
+"file": "b05464b37c33.mp3",
+"lessons": []
+},
+{
+"role": "narrator",
+"key": "睡，睡觉的睡",
+"text": "睡，睡觉的睡",
+"file": "ffce6904cad1.mp3",
+"lessons": []
 },
 {
 "role": "narrator",

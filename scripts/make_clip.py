@@ -19,6 +19,11 @@ a = ap.parse_args()
 items = {i['key']: i for i in json.load(open(T.ROOT + 'course/speech_texts.json', encoding='utf-8'))}
 it = items.get(a.key)
 if not it: raise SystemExit(f'Unknown clip key: {a.key}')
+import os
+_hp = T.ROOT + 'docs/data/human-audio.json'
+_h = json.load(open(_hp, encoding='utf-8')) if os.path.exists(_hp) else {}
+if a.key in _h or a.key in {v.get('cue') for v in _h.values()}:
+    raise SystemExit(f'{a.key} has a human recording; re-record it on the admin "Record characters" page instead.')
 voices = T.saved_voices()
 sid = int(a.voice) if a.voice.strip().isdigit() else voices[it['role']]
 if not 0 <= sid <= 186: raise SystemExit('Voice must be 0-186')

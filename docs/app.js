@@ -39,6 +39,8 @@ let BADGES = { themes: {}, badges: [] };
 try { BADGES = await (await fetch('data/badges.json', { cache: 'no-cache' })).json(); } catch (e) { /* none */ }
 let OVR = {}; const LOCAL = {};                  // per-clip fixes made in admin mode (version stamps / this device's fresh copy)
 try { OVR = await (await fetch('data/audio-overrides.json', { cache: 'no-cache' })).json(); } catch (e) { /* none yet */ }
+let HUMAN = {};                         // single characters recorded by a person: { 大: { v } }
+try { HUMAN = await (await fetch('data/human-audio.json', { cache: 'no-cache' })).json(); } catch (e) { /* none yet */ }
 const ADM = await import('./admin-mode.js' + new URL(import.meta.url).search);
 const sceneSvg = L => L.scene ? renderScene(L.scene, C.artStyle || 'flat') : '';
 const lessonById = Object.fromEntries(C.lessons.map(L => [L.id, L]));
@@ -107,6 +109,20 @@ if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged 
 // Clips: course.json "audio" maps the exact spoken text to a file in audio/ (real recordings or pre-made voice).
 // Files play in every browser (WeChat included); the browser's own speech is only a fallback.
 const AUDIO = C.audio || {};
+// light-tone characters (的 吗 呢 …) are only ever heard inside their word
+const CHAR = Object.fromEntries((C.chars || []).map(x => [x.c, x]));
+for (const x of C.chars || []) if (x.neutral && AUDIO[x.cue]) AUDIO[x.c] = AUDIO[x.cue];
+// a person's recording always wins over synthesis: the whole cue ("大，大小的大") and the character cut from it
+const humanFile = (key, kind) => 'human/h' + [...key].map(ch => ch.codePointAt(0).toString(16)).join('_') + (kind === 'w' ? '-w' : '') + '.mp3';
+const HUMAN_TEXTS = new Set();
+function applyHuman(key, h) {
+  HUMAN_TEXTS.add(key); if (h.cue) HUMAN_TEXTS.add(h.cue);
+  if (h.cue) { AUDIO[h.cue] = humanFile(key, 'w'); OVR[h.cue] = h.v; }
+  AUDIO[key] = humanFile(key, h.neutral ? 'w' : 'c'); OVR[key] = h.v;
+}
+for (const [key, h] of Object.entries(HUMAN)) applyHuman(key, h);
+const isNeutral = c => !!CHAR[c]?.neutral;
+const cueFor = c => HUMAN[c]?.cue || CHAR[c]?.cue || (C.lessons.flatMap(L => L.newChars).find(n => n[0] === c) || [])[2] || c;
 const player = new Audio();
 const FILE_RATE = r => r < 0.7 ? 0.8 : r < 0.9 ? 0.92 : 1;
 let unlocked = false;
@@ -325,6 +341,7 @@ function renderStats() {
   $('#stats').innerHTML = (ADM.isAdmin() ? `<span class="admin-menu"><button class="admin-badge" id="admMenu" aria-expanded="false" aria-haspopup="true">Admin ▾</button>
     <span class="admin-drop" id="admDrop" hidden role="menu">
       <a role="menuitem" href="admin/" target="_blank" rel="noopener">Choose voices for Leo, Mia, Mom and the narrator</a>
+      <a role="menuitem" href="#record">Record characters</a>
       <a role="menuitem" href="#badges-admin">Manage badges</a>
       <a role="menuitem" href="${ADM.repoUrl}/actions" target="_blank" rel="noopener">Jobs on GitHub</a>
       <button role="menuitem" id="admOut">Sign out on this device</button></span></span>` : '') + wornBadge() + `<a class="stat" href="#progress" title="Day streak">${ICON.flame}${S.streak.n}</a><a class="stat" id="gemStat" href="#progress" title="Stars">${ICON.gem}<b id="gemNum">${S.gems.balance}</b></a>`;
@@ -417,8 +434,9 @@ function speakLineHL(ln, box, rate) {
 // host: element to fill; returns a promise of true (right) / false (wrong). One answer only; a wrong one shows the right answer.
 function charQuestion(host, c, dir, pool, { star = true } = {}) {
   return new Promise(resolve => {
-    const py = charPy[c] || '', cue = (C.lessons.flatMap(L => L.newChars).find(n => n[0] === c) || [])[2] || c;
-    const others = shuffle(pool.filter(x => x !== c && toneless(charPy[x] || '') !== toneless(py) && (dir === 'hear' || AUDIO[x]))).slice(0, dir === 'hear' ? 3 : 2);
+    if (dir === 'see' && isNeutral(c)) dir = 'hear';                  // a light-tone character has no sound of its own
+    const py = charPy[c] || '', cue = cueFor(c);
+    const others = shuffle(pool.filter(x => x !== c && toneless(charPy[x] || '') !== toneless(py) && (dir === 'hear' || (AUDIO[x] && !isNeutral(x))))).slice(0, dir === 'hear' ? 3 : 2);
     const opts = shuffle([c, ...others]);
     const starEl = star ? `<p class="tries qtries" id="qstar">${starRow(1, 1)}</p>` : '';
     let locked = false;
@@ -532,7 +550,7 @@ function lesson(id) {
 
   // Meet: one character at a time — hear it, say it once (no score, just speaking), and every few characters "find it".
   function meet() {
-    const NC = L.newChars, n = NC.length;
+    const NC = L.newChars.map(x => [x[0], x[1], HUMAN[x[0]]?.cue || x[2]]), n = NC.length;   // a person's cue wins
     const G = Math.max(1, Math.floor(n / 4)), groups = [];             // groups of ~4, last one never a single
     for (let g = 0, at = 0; g < G; g++) { const len = Math.floor(n / G) + (g < n % G ? 1 : 0); groups.push(NC.slice(at, at + len)); at += len; }
     const seen = new Set();
@@ -1089,13 +1107,33 @@ function badgesAdmin() {
 }
 
 /* ---------- admin ---------- */
-ADM.init({
+const ADMIN_APP = {
   toast, speakKey,
-  clipInfo: k => AUDIO[k] ? { file: AUDIO[k] } : null,
+  clipInfo: k => AUDIO[k] ? { file: AUDIO[k], human: HUMAN_TEXTS.has(k), recordKey: Object.keys(HUMAN).find(q => q === k || HUMAN[q].cue === k) } : null,
+  human: () => HUMAN, humanFile, recordItems: () => C.record || [],
+  playKey: k => AUDIO[k] ? playFile(clipUrl(k), 1) : speak(k), cueFor, isNeutral,
+  setHuman: (key, h, charBytes, wordBytes) => {
+    HUMAN[key] = h; applyHuman(key, h);
+    const url = b => URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' }));
+    if (h.cue) LOCAL[h.cue] = url(wordBytes);
+    LOCAL[key] = h.neutral ? LOCAL[h.cue] : url(charBytes);
+  },
+  // ASR check of a recorded cue: share of its characters heard (homophones count) and whether the character itself was heard
+  checkPhrase: async (samples, sampleRate, phrase, c) => {
+    await asrInit(); const r = await recognize(samples, sampleRate);
+    const want = [...phrase].filter(x => HAN.test(x)), heard = [...r.text];
+    let hit = 0; const left = [...heard];
+    for (const w of want) { const k = left.findIndex(x => cost(w, charPy[w] || '', x) <= 0.5); if (k >= 0) { hit++; left.splice(k, 1); } }
+    return { text: r.text, pct: want.length ? hit / want.length : 0, charOk: saidChar(c, r.text) };
+  },
+  // ASR check for a recording of one character: does what was heard contain c (or a homophone)?
+  checkChar: async (samples, sampleRate, c) => { await asrInit(); const r = await recognize(samples, sampleRate); return { text: r.text, ok: saidChar(c, r.text) }; },
+  charPy: c => charPy[c] || '', units: () => C.units,
   voiceOf: role => (C.voices || {})[role] ?? '',
   setOverride: (k, v, bytes) => { OVR[k] = v; LOCAL[k] = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' })); },
   record: opts => record(opts), isRecording: () => !!recording, stopRecording: () => recording && recording.stop(),
-});
+};
+ADM.init(ADMIN_APP);
 async function lessonEditor(id) {
   const { openLessonEditor } = await import('./lesson-editor.js' + new URL(import.meta.url).search);
   openLessonEditor({ view, C, lessonId: id, overrides: OVR, adm: ADM, toast, back: () => history.back() });
@@ -1131,6 +1169,7 @@ function route() {
   else if (h === 'admin') adminPage();
   else if (h === 'progress') progress();
   else if (h === 'badges-admin' && ADM.isAdmin()) badgesAdmin();
+  else if (h.startsWith('record') && ADM.isAdmin()) import('./recorder.js' + new URL(import.meta.url).search).then(m => m.recordPage(view, ADMIN_APP, ADM, decodeURIComponent(h.split('/')[1] || '')));
   else if (h.startsWith('edit-') && ADM.isAdmin() && lessonById[h.slice(5)]) lessonEditor(h.slice(5));
   else if (h.startsWith('scene-') && ADM.isAdmin() && lessonById[h.slice(6)]) sceneEditor(lessonById[h.slice(6)]);
   else home();
