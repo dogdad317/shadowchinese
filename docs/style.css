@@ -462,3 +462,122 @@ button.admin-badge{border:0;cursor:pointer;font:inherit;font-weight:800;font-siz
 .rc-word{display:block;margin:8px auto 0;max-width:280px}.rc-word input{font-size:20px;text-align:center;width:100%}
 .rc-say{margin:8px 0 0;font-size:17px}.rc-say .zh{font-size:24px}
 .rc-grid small{display:block;font-size:11px}
+
+/* ===== compact step header (all screens) ===== */
+.stephead{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.stephead .steps{flex:1;margin:0}
+.stephead .steps i{height:6px}
+.lessontag{font-weight:800;color:var(--red);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+h1.step-title{font-size:24px;margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:0}
+h1.step-title .sub{font-size:15px;font-weight:500;color:var(--sub);margin:0;line-height:1.3}
+.duo-b .mc-count{text-align:left;margin:0 0 6px}
+.qduo .duo-a{text-align:center}
+
+/* ===== landscape: two columns, everything important on one screen ===== */
+@media (orientation:landscape) and (min-width:640px){
+  main{max-width:1120px}
+  .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .duo-b .meet.mini{margin-top:0}
+  /* Listen: picture + buttons on the left, the lines on the right (they scroll inside if they don't fit) */
+  .listen-duo{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .listen-duo .scene.small{margin-top:0}
+  .listen-duo .dialog{max-height:calc(100dvh - var(--chrome,230px));overflow:auto;padding:6px 8px 6px 4px;margin:-6px -8px 0 -4px}
+  /* Shadow: the line and its score on the left, the buttons on the right */
+  .shadow-card{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center;text-align:center}
+  .shadow-card .sc-r{border-left:2px dashed var(--line);padding-left:12px}
+  /* character questions: prompt left, answers right, answer tiles never taller than the screen allows */
+  .qduo{align-items:center}
+  .qduo .quiz{width:min(100%,calc(2 * (100dvh - var(--chrome,230px)) / 2.15));margin:0 auto}
+  .qduo .quiz .tzg{font-size:min(84px,13dvh)}
+  /* home: picture left, lesson right */
+  .hero-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+  .hero-card .scene{display:flex;align-items:center;background:#bfe6ff}
+  .hero-card .scene svg{max-height:calc(100dvh - 170px)}
+  .hero-card .hc-body{display:flex;flex-direction:column;justify-content:center}
+  .match{max-width:720px;margin-left:auto;margin-right:auto}
+}
+/* short landscape screens (phones on their side): smaller bars, tighter spacing */
+@media (orientation:landscape) and (max-height:600px){
+  :root{--chrome:150px}
+  .top{min-height:0;padding-top:4px;padding-bottom:4px}
+  .top .brand{font-size:16px}
+  main{padding:8px 16px 8px}
+  .stephead{margin-bottom:4px}
+  h1.step-title{font-size:19px;margin-bottom:6px}
+  h1.step-title .sub{font-size:13px}
+  .card{padding:10px 14px}
+  .actionbar{margin-top:8px;padding-top:6px;padding-bottom:6px}
+  .actionbar .btn.big{padding-top:8px;padding-bottom:8px;font-size:17px}
+  /* meet */
+  .mc-big{margin:0}
+  .tzg.xl{width:min(120px,24dvh);font-size:min(84px,17dvh)}
+  .mc-big small{font-size:16px}
+  .mc-cue{font-size:20px}
+  .meet-card .controls{margin:0}
+  .meet-card .hint{margin:2px 0 0}
+  #mc .quiz{width:min(100%,46dvh);margin:6px auto}
+  #mc .quiz .tzg{font-size:min(56px,10dvh)}
+  #mc h2{margin:0;font-size:18px}
+  .meet.mini{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+  .meet.mini .tzg{width:42px;font-size:26px}
+  /* listen */
+  .line{padding:6px 8px}
+  .line .zh{font-size:24px}
+  .tools{margin:6px 0}
+  /* shadow */
+  .shadow-card .zh{font-size:min(44px,10dvh);margin:6px 0}
+  .shadow-card .controls .mic{margin:2px 0}
+  /* questions */
+  .qduo .round.big svg,#mc .round.big svg{width:56px;height:56px;padding:14px}
+  .seechar .tzg.xl{width:min(110px,24dvh)}
+  .mt-i{min-height:52px;font-size:17px}
+  .mt-i .zh{font-size:24px}
+  .mt-i.pic .who.big svg{width:44px;height:44px}
+  .match{gap:10px 48px;margin:4px auto 8px}
+  .mt-col{gap:8px}
+  .hero-card .hc-body{padding:12px 16px}
+  .hero-card .hz-title{font-size:30px}
+}
+@media (orientation:landscape) and (min-height:601px){:root{--chrome:230px}}
+/* --- round 2 --- */
+@media (orientation:landscape) and (max-height:600px){
+  :root{--chrome:178px}
+  .actionbar{padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+  .actionbar .btn.big{padding-top:6px;padding-bottom:6px;font-size:16px;min-height:0}
+  .tzg.xl{width:min(110px,19dvh);font-size:min(78px,14dvh)}
+  .mc-big small{font-size:14px;line-height:1.1}
+  .mc-cue{font-size:18px;margin:0}
+  .meet-card .heard{margin:0;font-size:13px}
+  .meet-card .controls{gap:14px}
+  .meet-card .mic,.cold .mic,.shadow-card .mic{width:58px;height:58px}
+  .meet-card .round svg{width:44px;height:44px;padding:11px}
+  .sounds{flex-wrap:nowrap;gap:10px;margin:6px 0}
+  .snd{padding:6px}
+  .seechar{margin:2px 0}
+  .qduo .sub{font-size:13px;margin:2px 0}
+}
+/* portrait: a smaller picture on Listen so most lines are on screen */
+@media (orientation:portrait){
+  .listen-duo .scene.small svg{height:min(26dvh,100%);width:100%}
+  .listen-duo .scene.small{max-height:26dvh}
+}
+@media (orientation:landscape) and (max-height:600px){
+  /* Meet card: the big character on the left, its example and buttons on the right */
+  .meet-card:has(.mc-side){display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+  .meet-card .mc-side{min-width:0}
+  .meet-card .mc-side .controls{gap:10px}
+  .meet-card .mc-side .round{width:52px}
+  /* Find it: title and "hear again" side by side above the tiles */
+  #mc:has(.quiz){display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:0 12px}
+  #mc:has(.quiz) .quiz{grid-column:1/-1}
+  #mc .hearrow{margin:0}
+}
+@media (orientation:portrait){
+  .listen-duo .scene.small svg{max-height:24dvh}
+  .listen-duo .dialog{max-height:calc(100dvh - 24dvh - 345px);min-height:220px;overflow:auto;padding:6px 6px 6px 4px;margin:0 -6px 0 -4px}
+}
+@media (orientation:landscape) and (min-width:640px){
+  /* Listen: keep the Play all / pinyin buttons on screen under the picture */
+  .listen-duo .scene.small svg{max-height:calc(100dvh - var(--chrome,230px) - 56px)}
+  .listen-duo .scene.small{display:flex;justify-content:center;background:#bfe6ff}
+}
