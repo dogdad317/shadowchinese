@@ -581,3 +581,73 @@ h1.step-title .sub{font-size:15px;font-weight:500;color:var(--sub);margin:0;line
   .listen-duo .scene.small svg{max-height:calc(100dvh - var(--chrome,230px) - 56px)}
   .listen-duo .scene.small{display:flex;justify-content:center;background:#bfe6ff}
 }
+
+/* ===== design rule: things to LOOK at on the left (top in portrait); everything to TAP on the right (bottom in portrait) ===== */
+:root{--tile:min(27vw,118px)}
+.meet-duo{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"card" "ops" "list";gap:12px}
+.meet-duo #mc{grid-area:card;margin:0}.meet-duo .mc-ops{grid-area:ops}.meet-duo .mc-list{grid-area:list}
+.mc-ops{display:flex;flex-direction:column;align-items:center;gap:8px}
+.mc-ops:empty{display:none}
+.mc-ops .controls{margin:0}
+.mc-find{text-align:center;padding:10px 0}.mc-find h2{margin:0 0 4px}
+/* answer tiles: square, a fixed size that always fits the screen */
+.quiz.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:auto!important;margin:0 auto}
+.quiz.tiles button{width:var(--tile);flex:none;padding:0}
+.quiz.tiles .tzg{width:100%;font-size:calc(var(--tile) * .58)!important}
+.hearrow{display:flex;justify-content:center;margin:0 0 6px}
+.q-say{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sub);font-size:16px;margin:6px 0}
+.q-say svg{width:44px;height:44px;color:var(--red);opacity:.5}
+/* Listen: the reel of lines */
+.lt-ops{display:flex;flex-direction:column;gap:8px}
+.lt-ops .tools{margin:0}
+.reel{position:relative;overflow:hidden;height:300px;touch-action:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%)}
+.reel-in{transition:transform .55s cubic-bezier(.3,.7,.3,1);will-change:transform;padding:0 4px}
+.reel .line{transition:opacity .45s,transform .45s;margin:6px 0}
+.reel .line.past{opacity:.06;transform:scale(.95)}
+.reel .line.next{opacity:.32}
+.reel .line.cur{opacity:1}
+.reel .line.next:hover{opacity:.6}
+@media (orientation:portrait){
+  .lt-ops{flex-direction:column-reverse}                       /* buttons just above "Next", close to the thumb */
+  .reel{height:max(190px,calc(100dvh - 24dvh - 330px))}
+}
+@media (orientation:landscape) and (min-width:640px){
+  :root{--tile:min(132px,calc((100dvh - var(--chrome,230px) - 110px) / 2.15))}
+  .meet-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"card ops" "list ops";align-items:start;row-gap:12px}
+  .mc-ops{align-self:center;justify-content:center}
+  .listen-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .reel{height:calc(100dvh - var(--chrome,230px) - 58px)}
+  .listen-duo .scene.small svg{max-height:calc(100dvh - var(--chrome,230px))}
+  .qduo .duo-b{display:flex;flex-direction:column;align-items:center}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .meet-card{padding:8px 12px}
+  .mc-find{padding:4px 0}.mc-find h2{font-size:18px}
+  .reel .line{margin:3px 0}
+  .q-say svg{width:32px;height:32px}
+}
+@media (orientation:landscape) and (min-width:640px){
+  .meet-duo{grid-template-rows:auto 1fr}
+  .mc-ops{align-self:start;min-height:var(--mc-h,0)}
+  .meet-duo #mc{min-height:0}
+  .mc-list .meet.mini{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}
+  .mc-list .meet.mini .tzg{width:40px;font-size:24px}
+  .mc-list .meet.mini small{font-size:10px}
+  .mc-list .mc-count{margin:0 0 4px}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .mc-list .meet.mini{grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:3px}
+  .mc-list .meet.mini .tzg{width:32px;font-size:19px}
+  .mc-list .meet.mini small{display:none}
+  .meet-duo{row-gap:6px}
+}
+@media (orientation:portrait){ .reel{height:max(190px,calc(100dvh - 24dvh - 340px))} }
+@media (orientation:landscape) and (min-width:640px){ .mc-ops{justify-content:center} }
+@media (orientation:landscape) and (max-height:600px){
+  :root{--tile:min(72px,calc((100dvh - var(--chrome,178px) - 24px) / 2.25))}
+  .mc-ops:has(.tiles),.qduo .duo-b{flex-direction:row;align-items:center;justify-content:center;gap:10px}
+  .mc-ops .hearrow,.qduo .duo-b .hearrow{margin:0}
+  .mc-ops .tiles,.qduo .duo-b .tiles{max-width:calc(3 * var(--tile) + 20px)}
+}
+@media (orientation:portrait){ .lt-ops{margin-top:6px} }

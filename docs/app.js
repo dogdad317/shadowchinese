@@ -446,8 +446,9 @@ function charQuestion(host, c, dir, pool, { star = true } = {}) {
       setTimeout(() => resolve(ok), ok ? (star ? 1400 : 700) : 2300);
     };
     if (dir === 'hear') {
-      host.innerHTML = `<div class="duo qduo"><div class="duo-a">${starEl}<div class="hearrow"><button class="round big" id="again" aria-label="Hear it again">${ICON.speaker}<small>Hear again</small></button><p class="sub">Tap the character you hear.</p></div></div>
-        <div class="quiz">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div></div>`;
+      host.innerHTML = `<div class="duo qduo"><div class="duo-a">${starEl}<p class="q-say">${ICON.speaker}<span>Listen, then tap the character you hear.</span></p></div>
+        <div class="duo-b"><div class="hearrow"><button class="round big" id="again" aria-label="Hear it again">${ICON.speaker}<small>Hear again</small></button></div>
+        <div class="quiz tiles">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div></div></div>`;
       host.querySelector('#again').onclick = () => speak(cue);
       host.querySelectorAll('.quiz button').forEach(b => b.onclick = () => {
         if (locked) return;
@@ -555,20 +556,22 @@ function lesson(id) {
     const seen = new Set();
     let gi = 0, ci = 0;
     const grid = () => `<div class="meet mini">${NC.map(([c, w, h]) => `<button data-c="${esc(c)}" data-h="${esc(h)}" class="${seen.has(c) ? '' : 'off'}" ${seen.has(c) ? '' : 'disabled'}>${tzg(c)}<small>${esc(charPy[c] || '')}</small></button>`).join('')}</div>`;
-    const frame = (inner, done) => {
+    const frame = (look, ops, done) => {
       view.innerHTML = head('Meet the characters', done ? 'Tap any character to hear it again.' : 'Hear it, then say it.') +
-        `<div class="duo"><section class="card meet-card" id="mc">${inner}</section><div class="duo-b"><p class="mc-count">${Math.min(seen.size + (done ? 0 : 1), n)} of ${n}</p>${grid()}</div></div>${bar('Next: listen', done ? '' : 'disabled')}`;
+        `<div class="duo meet-duo"><section class="card meet-card" id="mc">${look}</section>
+         <div class="mc-ops" id="ops">${ops || ''}</div>
+         <div class="mc-list"><p class="mc-count">${Math.min(seen.size + (done ? 0 : 1), n)} of ${n}</p>${grid()}</div></div>${bar('Next: listen', done ? '' : 'disabled')}`;
       view.querySelectorAll('.meet.mini button').forEach(b => b.onclick = () => speak(b.dataset.h));
+      { const m = $('#mc'), o = $('#ops'); if (m && o) o.style.setProperty('--mc-h', m.offsetHeight + 'px'); }
       $('#nx').onclick = () => next();
     };
     const show = () => {
       const [c, w, h] = groups[gi][ci];
       frame(`<div class="mc-big">${tzg(c, 'xl')}<small>${esc(charPy[c] || '')}</small></div>
         <div class="mc-side"><p class="mc-cue"><span class="zh">${esc(h)}</span>${fixBtn(h, h)}</p>
-        <p class="heard" id="heard"></p>
-        <div class="controls"><button class="round" id="say" aria-label="Hear it">${ICON.speaker}<small>Hear</small></button>${micHtml()}
-          <button class="round" id="go" aria-label="Next character">${ICON.chev}<small>Next</small></button></div>
-        <p class="hint" id="hint">Now you say it!</p><div class="progress" id="pg" hidden><i></i></div></div>`);
+        <p class="heard" id="heard"></p><p class="hint" id="hint">Now you say it!</p></div>`,
+        `<div class="controls"><button class="round" id="say" aria-label="Hear it">${ICON.speaker}<small>Hear</small></button>${micHtml()}
+          <button class="round" id="go" aria-label="Next character">${ICON.chev}<small>Next</small></button></div><div class="progress" id="pg" hidden><i></i></div>`);
       const hint = $('#hint');
       $('#say').onclick = () => speak(h);
       $('#mic').onclick = async () => {
@@ -587,21 +590,22 @@ function lesson(id) {
       const grp = groups[gi], [c, , h] = grp[Math.floor(Math.random() * grp.length)];
       const after = () => { gi++; ci = 0; if (gi < groups.length) show(); else finished(); };
       if (grp.length < 2) return after();
-      frame(`<h2 class="center">Find it!</h2><div class="hearrow"><button class="round big" id="again" aria-label="Hear it again">${ICON.speaker}<small>Hear again</small></button></div>
-        <div class="quiz">${shuffle(grp.map(x => x[0])).map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>`);
+      frame(`<div class="mc-find"><h2>Find it!</h2><p class="sub">Listen, then tap the character you hear.</p></div>`,
+        `<div class="hearrow"><button class="round big" id="again" aria-label="Hear it again">${ICON.speaker}<small>Hear again</small></button></div>
+        <div class="quiz tiles">${shuffle(grp.map(x => x[0])).map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>`);
       $('#again').onclick = () => speak(h);
       let locked = false;
-      view.querySelectorAll('#mc .quiz button').forEach(b => b.onclick = () => {
+      view.querySelectorAll('#ops .quiz button').forEach(b => b.onclick = () => {
         if (locked) return; locked = true;
         const ok = b.dataset.o === c; chime(ok);
         b.classList.add(ok ? 'right' : 'wrong');
-        if (!ok) { view.querySelector(`#mc [data-o="${c}"]`).classList.add('right'); S.misses[c] = (S.misses[c] || 0) + 1; save(); speak(h); }
+        if (!ok) { view.querySelector(`#ops [data-o="${c}"]`).classList.add('right'); S.misses[c] = (S.misses[c] || 0) + 1; save(); speak(h); }
         else toast('You found it!');
         setTimeout(after, ok ? 900 : 2200);
       });
       speak(h);
     };
-    const finished = () => frame(`<p class="mc-done">You met ${n} new characters!</p>`, true);
+    const finished = () => frame(`<p class="mc-done">You met ${n} new characters!</p>`, '', true);
     show();
   }
 
@@ -610,24 +614,35 @@ function lesson(id) {
     return `<button class="line" data-i="${i}">${fixBtn(`${ln.s}|${ln.zh}`, ln.zh, ln.s)}${who(ln.s)}
       <span>${zhHtml(ln.tokens)}${S.settings.meaning ? `<div class="en">${esc(ln.en)}</div>` : ''}</span></button>`;
   }
+  // Listen: the picture to look at; on the right, the buttons and a "reel" of lines —
+  // the line being read sits in the middle, lines still to come wait below (faded), read lines float up and fade out.
   function listen() {
     view.innerHTML = head('Listen first', 'Look at the picture, then hear the story. Tap a line to hear it again.') +
-      `<div class="duo listen-duo"><div class="duo-a">${L.scene ? `<div class="scene small">${sceneSvg(L)}</div>` : ''}
-       <div class="tools"><button class="pill playall" id="all">${ICON.speaker} Play all</button>
+      `<div class="duo listen-duo"><div class="duo-a">${L.scene ? `<div class="scene small">${sceneSvg(L)}</div>` : ''}</div>
+       <div class="duo-b lt-ops"><div class="tools"><button class="pill playall" id="all">${ICON.speaker} Play all</button>
          <span class="toggles"><button class="mini" id="pyT" aria-pressed="${S.settings.pinyin}">Pinyin</button><button class="mini" id="enT" aria-pressed="${S.settings.meaning}">Meaning</button></span></div>
-       </div><div class="dialog">${L.lines.map(lineHtml).join('')}</div></div>
+         <div class="reel" id="reel"><div class="reel-in">${L.lines.map(lineHtml).join('')}</div></div></div></div>
        ${bar('Next: shadow')}`;
-    const lines = [...view.querySelectorAll('.line')];
-    let run = 0;                                                         // same behaviour as "Meet the characters"
+    const lines = [...view.querySelectorAll('.line')], reel = $('#reel'), inner = reel.querySelector('.reel-in');
+    let run = 0, cur = 0;
+    const setCur = i => {                                                 // centre line i; earlier lines go up and fade, later ones wait below
+      cur = Math.max(0, Math.min(lines.length - 1, i));
+      lines.forEach((l, k) => { l.classList.toggle('past', k < cur); l.classList.toggle('cur', k === cur); l.classList.toggle('next', k > cur); });
+      const l = lines[cur];
+      inner.style.transform = `translateY(${Math.round(reel.clientHeight / 2 - (l.offsetTop + l.offsetHeight / 2))}px)`;
+    };
     const mark = l => lines.forEach(x => x.classList.toggle('playing', x === l));
     const allBtn = $('#all');
     const setAll = on => { allBtn.innerHTML = on ? `${ICON.stop} Stop` : `${ICON.speaker} Play all`; allBtn.classList.toggle('on', on); if (!on) delete allBtn.dataset.on; };
     const say = async (l, my) => {
-      mark(l); l.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      setCur(lines.indexOf(l)); mark(l);
       await speakLineHL(L.lines[l.dataset.i], l);
       if (run === my) mark(null);
     };
-    lines.forEach(l => l.onclick = () => { const my = ++run; setAll(false); say(l, my); });
+    lines.forEach((l, k) => l.onclick = async () => {
+      const my = ++run; setAll(false); await say(l, my);
+      if (run === my && k < lines.length - 1) setTimeout(() => { if (run === my) setCur(k + 1); }, 300);   // done: roll the next line up
+    });
     allBtn.onclick = async () => {
       if (allBtn.dataset.on) { run++; setAll(false); stopSound(); mark(null); return; }
       const my = ++run; allBtn.dataset.on = 1; setAll(true);
@@ -638,9 +653,17 @@ function lesson(id) {
       }
       if (run === my) { setAll(false); mark(null); }
     };
-    $('#pyT').onclick = () => { S.settings.pinyin = !S.settings.pinyin; save(); setPy(); $('#pyT').setAttribute('aria-pressed', S.settings.pinyin); };
+    // also roll with the mouse wheel / a swipe on the reel
+    let wheelLock = 0;
+    reel.addEventListener('wheel', e => { e.preventDefault(); if (Date.now() < wheelLock) return; wheelLock = Date.now() + 350; setCur(cur + Math.sign(e.deltaY)); }, { passive: false });
+    let ty = null;
+    reel.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+    reel.addEventListener('touchend', e => { if (ty == null) return; const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 30) setCur(cur + Math.sign(d)); ty = null; });
+    addEventListener('resize', () => setCur(cur));
+    $('#pyT').onclick = () => { S.settings.pinyin = !S.settings.pinyin; save(); setPy(); $('#pyT').setAttribute('aria-pressed', S.settings.pinyin); requestAnimationFrame(() => setCur(cur)); };
     $('#enT').onclick = () => { run++; S.settings.meaning = !S.settings.meaning; save(); listen(); };
     $('#nx').onclick = () => { run++; next(); };
+    inner.style.transition = 'none'; setCur(0); requestAnimationFrame(() => { inner.style.transition = ''; });
   }
 
   function shadow() {
@@ -871,12 +894,13 @@ function review(then) {
     const ln = reads.shift();
     if (!ln) return finish();
     view.innerHTML = headR('Read it on your own first, then listen.') + `<section class="card shadow-card cold">
-        <div class="lineno">${who(ln.s, 'inline')}<button class="link" id="pyH">Show pinyin</button></div>
+        <div class="sc-l"><div class="lineno">${who(ln.s, 'inline')}</div>
         <div id="txt" class="hidepy">${zhHtml(ln.tokens)}</div>
-        <div class="score" id="sc"></div><p class="heard" id="heard"></p>
+        <div class="score" id="sc"></div><p class="heard" id="heard"></p></div>
+        <div class="sc-r"><button class="link" id="pyH">Show pinyin</button>
         <div class="controls"><button class="round" id="say" disabled aria-label="Listen">${ICON.speaker}<small>Listen</small></button>${micHtml()}
           <button class="round" id="go" aria-label="Next">${ICON.chev}<small>Next</small></button></div>
-        <p class="hint" id="hint">Tap the mic and read it. No sound yet!</p><div class="progress" id="pg" hidden><i></i></div></section>`;
+        <p class="hint" id="hint">Tap the mic and read it. No sound yet!</p><div class="progress" id="pg" hidden><i></i></div></div></section>`;
     let helped = false, scored = false;
     $('#pyH').onclick = () => { helped = true; $('#txt').classList.remove('hidepy'); $('#pyH').remove(); };
     $('#say').onclick = () => speakLineHL(ln, $('#txt'));
