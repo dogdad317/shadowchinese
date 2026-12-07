@@ -651,3 +651,116 @@ h1.step-title .sub{font-size:15px;font-weight:500;color:var(--sub);margin:0;line
   .mc-ops .tiles,.qduo .duo-b .tiles{max-width:calc(3 * var(--tile) + 20px)}
 }
 @media (orientation:portrait){ .lt-ops{margin-top:6px} }
+
+/* ===== redesign (first principles, see course/DESIGN.md) ===== */
+/* colours by job: hear = sticker yellow, record = vermilion, my voice = pale yellow */
+.round.listen svg{background:var(--star);color:#2b1b3d}
+.round.mine svg{background:#ffe9a8;color:#2b1b3d}
+.round.go svg{background:var(--bg);transform:rotate(-90deg)}
+.round.huge{width:auto}
+.round.huge svg{width:112px;height:112px;padding:28px;background:var(--star);color:#2b1b3d;box-shadow:0 5px 0 #d9a200}
+.round.huge:active svg{transform:translateY(3px);box-shadow:0 2px 0 #d9a200}
+.round small{font-size:13px}
+.tog{min-width:44px;min-height:40px;padding:0 10px;border-radius:12px;background:var(--paper);box-shadow:0 2px 0 var(--line);font-weight:800;font-size:14px;color:var(--sub)}
+.tog[aria-pressed=true]{background:var(--star);color:#2b1b3d;box-shadow:0 2px 0 #d9a200}
+.toggles{display:flex;gap:6px}
+/* "do this next": a gentle bounce until it is touched */
+.nudge{animation:nudge 1.6s ease-in-out 3}
+@keyframes nudge{0%,60%,100%{transform:none}70%{transform:translateY(-6px) scale(1.04)}80%{transform:none}90%{transform:translateY(-3px)}}
+/* locked: looks quiet; a tap shakes it and says why */
+.locked{opacity:.5;position:relative}
+.btn.locked{filter:grayscale(.6)}
+.shake{animation:shake .35s}
+.why{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--paper);
+  font-size:14px;font-weight:700;padding:6px 12px;border-radius:10px;pointer-events:none;z-index:9;animation:pop .2s}
+/* the star you can win sits above what you look at */
+.qstar{display:flex;justify-content:center;margin:0 0 6px}
+.qstar .stars svg{width:34px;height:34px}
+.q-look{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+/* answer tiles: 2×2 for four, a row for three or fewer */
+.quiz.tiles.n4{display:grid;grid-template-columns:repeat(2,var(--tile));justify-content:center}
+.quiz.tiles button{position:relative}
+.quiz.tiles .py,.snd .py,.book .py{display:block;font-size:15px;font-weight:800;color:var(--good);text-align:center}
+.quiz.tiles .py{position:absolute;left:0;right:0;bottom:-22px}
+/* "which sound?": numbered cards, the one speaking lights up and its bars dance */
+.snd{min-width:84px;padding:12px 14px}
+.snd b{font-size:24px;line-height:1}
+.snd .wave{display:flex;gap:4px;align-items:center;height:26px}
+.snd .wave i{width:5px;height:8px;border-radius:3px;background:var(--sub);opacity:.5}
+.snd.playing{background:color-mix(in srgb,var(--star) 30%,var(--paper));box-shadow:0 0 0 3px var(--star),0 3px 0 var(--line)}
+.snd.playing .wave i{background:#2b1b3d;opacity:1;animation:wave .5s ease-in-out infinite alternate}
+.snd.playing .wave i:nth-child(2){animation-delay:.12s}.snd.playing .wave i:nth-child(3){animation-delay:.24s}.snd.playing .wave i:nth-child(4){animation-delay:.36s}
+@keyframes wave{to{height:24px}}
+/* Meet: a small progress ring in the card's corner */
+.meet-card{position:relative}
+.pring{width:40px;height:40px;transform:rotate(-90deg);stroke-width:4}
+.pring circle{fill:none;stroke:var(--line)}
+.pring circle.on{stroke:var(--good);transition:stroke-dasharray .4s}
+.meet-card>.pring{position:absolute;top:8px;right:8px;width:32px;height:32px}
+.meet-card.find{display:flex;align-items:center;justify-content:center;min-height:200px}
+.mc-all{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 0}
+.mc-all .tzg{width:64px;font-size:42px}
+/* Listen: pinyin / English switches at the reel's corner */
+.lt-ops .tools{flex-wrap:nowrap}
+/* Shadow: line dots, legend, skip in the corner */
+.shadow-card{position:relative}
+.ldots{display:inline-flex;gap:5px;margin-left:8px;vertical-align:middle}
+.ldots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.ldots i.done{background:var(--good)}.ldots i.now{background:var(--red)}
+.legend{display:flex;justify-content:center;gap:14px;font-weight:800;font-size:18px;margin:4px 0 0}
+.legend .good{color:var(--good)}.legend .ok{color:var(--ok)}.legend .miss{color:var(--miss)}
+.skip{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--sub);opacity:.6}
+.skip svg{width:14px;height:14px;transform:rotate(-90deg);margin:-5px 0}
+.skip{grid-auto-flow:column}
+.score .stars svg{width:38px;height:38px}
+/* home: one button */
+.btn.review{background:var(--blue);box-shadow:0 4px 0 #1f4fae}
+.btn svg{width:24px;height:24px}
+.iconbtn.fam{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff;background:rgba(255,255,255,.16)}
+.iconbtn.fam svg{width:26px;height:26px}
+/* for parents */
+.ftiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.ftile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;
+  background:var(--paper);border-radius:18px;padding:16px 18px;box-shadow:0 3px 0 var(--line);min-height:84px}
+.ftile svg{grid-row:1/3;width:36px;height:36px;color:var(--red)}
+.ftile b{font-size:19px}.ftile small{color:var(--sub);font-size:14px;line-height:1.3}
+h1 .count{font-size:18px;color:var(--sub);font-weight:700}
+.book button.say .tzg{animation:pop .3s}
+.nopy .book .py{visibility:hidden}
+table.rep{width:100%;border-collapse:collapse;font-size:15px}
+table.rep th,table.rep td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line)}
+table.rep th{color:var(--sub);font-weight:700;font-size:13px}
+table.rep .stars svg{width:16px;height:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+/* done page */
+.done-ops{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.big-stars .stars svg{width:60px;height:60px}
+.done-meta{display:flex;justify-content:center;gap:22px;font-size:20px}
+.stat-ic{display:inline-flex;align-items:center;gap:6px}
+.stat-ic svg{width:28px;height:28px}
+.stat-ic svg:not(.pring){color:var(--red)}
+.home-btn svg{width:56px;height:56px;padding:14px}
+/* progress page */
+.prog-r .tabs{margin:10px 0 6px}
+@media (orientation:landscape) and (min-width:640px){
+  .done-duo{align-items:center;min-height:calc(100dvh - 150px)}
+  .prog-duo .planet{margin:0}
+  .prog-duo .planet svg{max-height:calc(100dvh - 110px)}
+  .prog-r{max-height:calc(100dvh - 110px);overflow:auto}
+  .qduo{min-height:calc(100dvh - var(--chrome,230px));align-content:center}
+  .qduo .duo-b{justify-content:center}
+}
+@media (orientation:portrait){
+  .done-ops{margin-top:14px}
+  .qduo{display:flex;flex-direction:column;gap:16px}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .round.huge svg{width:84px;height:84px;padding:20px}
+  .qstar .stars svg{width:26px;height:26px}
+  .meet-card.find{min-height:0}
+  .mc-all .tzg{width:48px;font-size:30px}
+  .big-stars .stars svg{width:44px;height:44px}
+  .done-duo{min-height:calc(100dvh - 90px)}
+  .ftile{min-height:64px;padding:10px 14px}
+}
+@media (orientation:landscape) and (min-width:640px){ .reel{height:calc(100dvh - var(--chrome,230px) - 68px)} }
