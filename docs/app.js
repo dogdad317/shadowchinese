@@ -386,8 +386,10 @@ const needReview = () => S.settings.review > 0 && S.reviewDay !== today() && due
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------- compact step header: [progress ········ lesson tag] / [Title  hint] ---------- */
-const stepHead = (states, tag, title, sub) => `<div class="stephead"><div class="steps">${states.map(c => `<i class="${c}"></i>`).join('')}</div><span class="lessontag">${tag}</span></div>
-  <h1 class="step-title">${title}${sub ? ` <span class="sub">${sub}</span>` : ''}</h1>`;
+// Today's tasks stay on top everywhere in a lesson or review; the steps inside are small dots (like Shadow's line dots).
+const todayBar = () => `<div class="today" aria-label="Today"><span>Today</span><div class="steps">${todaySegs().map(c => `<i class="${c}"></i>`).join('')}</div></div>`;
+const stepHead = (states, tag, title, sub) => todayBar() + `<div class="stephead"><h1 class="step-title">${title}${sub ? ` <span class="sub">${sub}</span>` : ''}</h1>
+  <span class="ldots sdots" aria-label="Step ${states.indexOf('now') + 1} of ${states.length}">${states.map(c => `<i class="${c}"></i>`).join('')}</span><span class="lessontag">${tag}</span></div>`;
 
 /* ---------- one take with the mic: returns the recognition result, or null (the hint says why) ---------- */
 const micHtml = () => `<button class="mic" id="mic" aria-label="Record"><span class="lvl"></span>${ICON.mic}</button>`;
@@ -466,7 +468,7 @@ function charQuestion(host, c, dir, pool, { star = true } = {}) {
       el.classList.add(ok ? 'right' : 'wrong');
       const good = host.querySelector(`[data-o="${CSS.escape(c)}"]`); good.classList.add('right'); reveal(good);
       if (ok && star) award(host.querySelectorAll('#qstar .stars .on'));
-      if (!ok) setTimeout(() => dir === 'hear' ? speak(cue) : speak(c), 350);  // show the right one and say it
+      if (!ok) setTimeout(() => speak(cue), 350);  // show the right one and say it
       setTimeout(() => resolve(ok), ok ? (star ? 1400 : 800) : 2400);
     };
     if (dir === 'hear') {
@@ -486,7 +488,7 @@ function charQuestion(host, c, dir, pool, { star = true } = {}) {
         for (const d of cards) {
           if (my !== cycling || !d.isConnected) return;
           cards.forEach(x => x.classList.toggle('playing', x === d));
-          await speakKey(d.dataset.o);
+          await speak(cueFor(d.dataset.o));                               // with its word: 大，大小的大
           await new Promise(r => setTimeout(r, 250));
         }
         if (my === cycling) cards.forEach(x => x.classList.remove('playing'));
@@ -518,11 +520,8 @@ function home() {
   const [label, to] = needReview() ? ['Start review', `#review/lesson-${next.id}`]
     : cur ? ['Continue', `#lesson-${next.id}`] : [prev ? 'Practise again' : 'Start lesson', `#lesson-${next.id}`];
   // Today's tasks as segments (like the lesson steps): review first if there is one today, then the goal lessons.
-  const segs = todaySegs(), doneN = segs.filter(x => x === 'done').length;
   view.innerHTML = `
-    <div class="today" role="img" aria-label="Today: ${doneN} of ${segs.length} tasks done">
-      <span>Today</span><div class="steps">${segs.map(c => `<i class="${c}"></i>`).join('')}</div>
-    </div>
+    ${todayBar()}
     <article class="hero-card">
       <div class="scene" data-go="${to}">${sceneSvg(next)}</div>
       <div class="hc-body">
@@ -603,6 +602,7 @@ function lesson(id, stepArg, subArg) {
     groups.forEach((g, gi) => { g.forEach((_, ci) => P.push({ gi, ci })); if (g.length > 1) P.push({ gi, find: true }); });
     P.push({ all: true });
     const m = st.meet ||= { pos: 0, maxP: 0 };
+    m.said ||= []; m.finds ||= {};                                     // for the summary: characters said right; Find it right first time
     if (m.pos == null) Object.assign(m, { pos: 0, maxP: 0 });           // older saved runs
     m.maxP = Math.min(m.maxP, P.length - 1); m.pos = subPage(Math.min(m.pos, P.length - 1), m.maxP); save();
     const idxOf = p => groups.slice(0, p.gi).reduce((a, g) => a + g.length, 0) + p.ci;
@@ -647,6 +647,7 @@ function lesson(id, stepArg, subArg) {
         const r = await listenOnce({ mic: $('#mic'), hint: { set textContent(t) { if (/blocked|No microphone|could not|failed/.test(t)) toast(t); } }, pg: $('#pg'), maxSecs: 4, prompt: '' });
         if (!r) { nudge($('#mic')); return; }
         const ok = saidChar(c, r.text);
+        if (ok && !m.said.includes(c)) { m.said.push(c); save(); }
         chime(ok); card.classList.toggle('good', ok);
         if (ok) setTimeout(() => { if ($('#go')) $('#go').click(); }, 900);
         else { await speak(h); nudge($('#mic')); }                        // not quite: hear it again, then try
@@ -667,6 +668,7 @@ function lesson(id, stepArg, subArg) {
       view.querySelectorAll('#ops .quiz button').forEach(b => b.onclick = () => {
         if (locked) return; locked = true;
         const ok = b.dataset.o === c; chime(ok);
+        if (!(p.gi in m.finds)) { m.finds[p.gi] = ok; save(); }
         b.classList.add(ok ? 'right' : 'wrong');
         const good = view.querySelector(`#ops [data-o="${CSS.escape(c)}"]`); good.classList.add('right');
         good.insertAdjacentHTML('beforeend', `<small class="py">${esc(charPy[c] || '')}</small>`);
@@ -678,7 +680,13 @@ function lesson(id, stepArg, subArg) {
     // All met: every character on the left; on the right one big button that reads them all, lighting each one.
     const finished = () => {
       frame(`<div class="mc-all">${NC.map(([c, , h]) => `<button data-h="${esc(h)}" aria-label="${esc(c)}">${tzg(c)}<small>${esc(charPy[c] || '')}</small></button>`).join('')}</div>`,
-        `<button class="round huge listen" id="hearAll" aria-label="Hear them all">${ICON.speaker}</button>`, true);
+        `<button class="round huge listen" id="hearAll" aria-label="Hear them all">${ICON.speaker}</button>
+         <h2 class="cheer">${m.said.length >= n / 2 ? 'Great start!' : 'Nice work!'}</h2>
+         <ul class="achv">
+           <li>${ICON.book}<b>${n}</b><small>new characters met</small></li>
+           <li>${ICON.mic}<b>${m.said.length}</b><small>said out loud</small></li>
+           ${Object.keys(m.finds).length ? `<li>${ICON.target}<b>${Object.values(m.finds).filter(Boolean).length}/${Object.keys(m.finds).length}</b><small>found first time</small></li>` : ''}
+         </ul>`, true);
       const btns = [...view.querySelectorAll('.mc-all button')];
       let run = 0;
       const one = async (b, my) => { btns.forEach(x => x.classList.toggle('playing', x === b)); await speak(b.dataset.h); if (run === my) b.classList.remove('playing'); };
@@ -709,11 +717,11 @@ function lesson(id, stepArg, subArg) {
     let run = 0, at = 0;
     const setCur = i => {
       at = Math.max(0, Math.min(lines.length - 1, i));
-      lines.forEach((l, k) => { l.classList.toggle('past', k < at); l.classList.toggle('cur', k === at); l.classList.toggle('next', k > at); });
+      lines.forEach((l, k) => { l.classList.toggle('past', k < at - 1); l.classList.toggle('prev', k === at - 1); l.classList.toggle('cur', k === at); l.classList.toggle('next', k > at); });
       const l = lines[at];
-      // The line being read sits one row above the middle, so more of what comes next shows — but never in the faded top edge.
-      const H = reel.clientHeight, row = l.offsetHeight + 12;
-      const y = Math.min(H / 2, Math.max(H * 0.16 + l.offsetHeight / 2 + 4, H / 2 - row));
+      // Room for exactly one line above (the one just read, faded); in a very short reel the current line wins.
+      const H = reel.clientHeight, prev = lines[at - 1], above = prev ? prev.offsetHeight + 12 : 8;
+      const y = Math.max(l.offsetHeight / 2 + 4, Math.min(above + l.offsetHeight / 2 + 4, H - l.offsetHeight / 2 - 4));
       inner.style.transform = `translateY(${Math.round(y - (l.offsetTop + l.offsetHeight / 2))}px)`;
     };
     const mark = l => lines.forEach(x => x.classList.toggle('playing', x === l));
@@ -811,26 +819,29 @@ function lesson(id, stepArg, subArg) {
   }
 
   // Check: every new character once, both directions mixed; one answer each; a wrong one comes back at the end.
+  // Check: every new character once, both directions mixed; a wrong one comes back at the end.
+  // Each question is a page (Back shows the one before); a question already answered can be tried again but scores nothing.
   function check() {
     const pool = C.units.filter(u => u.n <= L.unit).flatMap(u => u.chars);
-    st.quizRight = 0; st.quizTotal = 0; st.quizPts = 0;
-    const queue = shuffle(L.newChars.map(n => n[0])).map((c, k) => ({ c, dir: k % 2 && AUDIO[c] ? 'see' : 'hear', again: false }));
-    const total = queue.length;
-    let done = 0;
-    const round = async () => {
-      const it = queue.shift();
-      if (!it) { save(); return next(); }
-      view.innerHTML = head('Character check', `${Math.min(done + 1, total)}/${total}`) + '<div id="cq"></div>';
-      const ok = await charQuestion($('#cq'), it.c, it.dir, pool, { star: !it.again });
+    const q = st.chk ||= { items: shuffle(L.newChars.map(n => n[0])).map((c, k) => ({ c, dir: k % 2 && AUDIO[c] ? 'see' : 'hear', again: false })), max: 0, at: 0 };
+    const total = q.items.filter(x => !x.again).length;
+    const k = q.at = subPage(q.at, q.max); save();
+    const it = q.items[k];
+    const firstN = Math.min(total, q.items.slice(0, k + 1).filter(x => !x.again).length);
+    view.innerHTML = head('Character check', `${firstN}/${total}`) + '<div id="cq"></div>';
+    charQuestion($('#cq'), it.c, it.dir, pool, { star: !it.again && it.ok == null }).then(ok => {
       if (!$('#cq')) return;                                              // left the page
-      if (!it.again) {
-        done++; st.quizTotal++;
-        if (ok) { st.quizPts += 1; st.quizRight++; }
-        else { S.misses[it.c] = (S.misses[it.c] || 0) + 1; queue.push({ c: it.c, dir: it.dir === 'see' || !AUDIO[it.c] ? 'hear' : 'see', again: true }); }
-      } else if (ok) st.quizPts += 0.5;
-      save(); round();
-    };
-    round();
+      if (it.ok == null) {
+        it.ok = ok;
+        if (!it.again) {
+          st.quizTotal++;
+          if (ok) { st.quizPts += 1; st.quizRight++; }
+          else { S.misses[it.c] = (S.misses[it.c] || 0) + 1; q.items.push({ c: it.c, dir: it.dir === 'see' || !AUDIO[it.c] ? 'hear' : 'see', again: true }); }
+        } else if (ok) st.quizPts += 0.5;
+      }
+      const n2 = k + 1; q.max = Math.max(q.max, n2); save();
+      if (n2 >= q.items.length) next(); else goSub(n2);
+    });
   }
 
   function question() {
@@ -933,7 +944,7 @@ function lesson(id, stepArg, subArg) {
     const earned = cur.result.earned ??= Math.max(0, S.gems.total - (cur.g0 ?? S.gems.total)); save();
     const nextL = C.lessons[C.lessons.indexOf(L) + 1];
     const row = (ic, big, small) => `<li>${ic}<b>${big}</b><small>${small}</small></li>`;
-    view.innerHTML = `<div class="duo done-duo"><section class="card done">
+    view.innerHTML = todayBar() + `<div class="duo done-duo"><section class="card done">
         <span class="pop big-stars">${starRow(stars)}</span>
         ${newOnes.length ? `<div class="collected">${newOnes.map(c => `<button data-c="${esc(c)}" aria-label="${esc(c)}">${tzg(c)}</button>`).join('')}</div>` : ''}
       </section>
@@ -943,7 +954,6 @@ function lesson(id, stepArg, subArg) {
           ${row(ICON.star, `+${earned}`, 'stars')}
           ${row(ICON.flame, S.streak.n, S.streak.n === 1 ? 'day in a row' : 'days in a row')}
         </ul>
-        <div class="today" aria-label="Today"><span>Today</span><div class="steps">${todaySegs().map(c => `<i class="${c}"></i>`).join('')}</div></div>
         <div class="done-btns"><button class="btn ghost" data-go="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Home</button>
           ${nextL ? `<button class="btn" id="nextL" data-go="#lesson-${nextL.id}">${esc(nextL.title)} ${ICON.chev}</button>` : ''}</div></div></div>`;
     view.querySelectorAll('.collected button').forEach(b => b.onclick = () => speak(cueFor(b.dataset.c)));
@@ -953,71 +963,79 @@ function lesson(id, stepArg, subArg) {
 
 
 /* ---------- daily review: due characters (spaced), then read 1–2 old sentences on your own before hearing them ---------- */
-function review(then) {
-  const chars = dueChars().slice(0, S.settings.review || 8);
-  const learned = new Set(S.learned);
+function review(then, subArg) {
+  then = then || 'home';
+  const base = `#review/${then}`;
+  let R = S.rv;
+  if (!R || R.day !== today()) {
+    const chars = dueChars().slice(0, S.settings.review || 8);
+    const learned = new Set(S.learned), dueSet = new Set(chars);
+    // sentences from finished lessons that use only learned characters; prefer ones with characters due today
+    const lines = C.lessons.filter(L => S.done[L.id]).flatMap(L => L.lines.map((l, li) => ({ l, lid: L.id, li }))).filter(x => x.l.tokens.every(t => !t.py || learned.has(t.c)));
+    const reads = shuffle(lines).sort((a, b) => b.l.tokens.filter(t => dueSet.has(t.c)).length - a.l.tokens.filter(t => dueSet.has(t.c)).length).slice(0, lines.length > 3 ? 2 : 1);
+    R = S.rv = { day: today(), chars, right: 0, max: 0, at: 0,
+      items: [...chars.map((c, k) => ({ t: 'c', c, dir: k % 2 && AUDIO[c] ? 'see' : 'hear', again: false })), ...reads.map(x => ({ t: 'r', lid: x.lid, li: x.li }))] };
+    save();
+  }
   const pool = S.learned.length >= 6 ? S.learned : C.units[0].chars;
-  const queue = chars.map((c, k) => ({ c, dir: k % 2 && AUDIO[c] ? 'see' : 'hear', again: false }));
-  // sentences from finished lessons that use only learned characters; prefer ones with characters due today
-  const lines = C.lessons.filter(L => S.done[L.id]).flatMap(L => L.lines).filter(l => l.tokens.every(t => !t.py || learned.has(t.c)));
-  const dueSet = new Set(chars);
-  const reads = shuffle(lines).sort((a, b) => b.tokens.filter(t => dueSet.has(t.c)).length - a.tokens.filter(t => dueSet.has(t.c)).length).slice(0, lines.length > 3 ? 2 : 1).filter(Boolean);
-  const total = queue.length + reads.length;
-  let n = 0, right = 0;
-  const headR = sub => stepHead(Array.from({ length: total }, (_, i) => i < n ? 'done' : i === n ? 'now' : ''), 'Daily review', 'Warm-up', sub);
-  const toLesson = then && then.startsWith('lesson-');
-  const finish = () => {
+  if (!R.items.length) { S.reviewDay = today(); save(); history.replaceState(history.state, '', '#' + then); return route(); }
+  // Pages: each question, each sentence, then the finish page. Back = the page before.
+  let k = subArg == null ? R.at : Math.max(0, Math.min(subArg, R.max));
+  if (subArg !== k) history.replaceState(history.state, '', `${base}/${k}`);
+  R.at = k; save();
+  const ahead = () => { stopSound(); const n2 = k + 1; R.max = Math.max(R.max, n2); save(); go(`${base}/${n2}`); };
+  const firsts = R.items.filter(x => !x.again), total = firsts.length;
+  const pos = Math.min(total, R.items.slice(0, k + 1).filter(x => !x.again).length);
+  const headR = () => stepHead(firsts.map((_, i) => i < pos - 1 ? 'done' : i === pos - 1 ? 'now' : ''), 'Daily review', 'Warm-up', `${pos}/${total}`);
+  const toLesson = then.startsWith('lesson-');
+  const it = R.items[k];
+  if (!it) {                                                            // finish page
     S.reviewDay = today(); save(); chime(true);
-    view.innerHTML = `<div class="duo done-duo"><section class="card done"><div class="big pop">${right}/${chars.length}</div>
-        <div class="collected">${chars.map(c => `<button data-c="${esc(c)}" aria-label="${esc(c)}">${tzg(c)}</button>`).join('')}</div></section>
-      <div class="done-ops"><button class="btn wide big" id="rvGo" data-go="#${then || 'home'}">${toLesson ? `${esc(lessonById[then.slice(7)]?.title || 'Lesson')} ${ICON.chev}` : 'Home'}</button></div></div>`;
+    view.innerHTML = todayBar() + `<div class="duo done-duo"><section class="card done"><div class="big pop">${R.right}/${R.chars.length}</div>
+        <div class="collected">${R.chars.map(c => `<button data-c="${esc(c)}" aria-label="${esc(c)}">${tzg(c)}</button>`).join('')}</div></section>
+      <div class="done-ops"><button class="btn wide big" id="rvGo" data-go="#${then}">${toLesson ? `${esc(lessonById[then.slice(7)]?.title || 'Lesson')} ${ICON.chev}` : 'Home'}</button></div></div>`;
     view.querySelectorAll('.collected button').forEach(b => b.onclick = () => speak(cueFor(b.dataset.c)));
-    nudge($('#rvGo'));
-  };
-  const nextChar = async () => {
-    const it = queue.shift();
-    if (!it) return nextRead();
-    view.innerHTML = headR(`${Math.min(n + 1, total)}/${total}`) + '<div id="cq"></div>';
-    const ok = await charQuestion($('#cq'), it.c, it.dir, pool, { star: !it.again });
-    if (!$('#cq')) return;
-    if (!it.again) {
-      n++; srsMark(it.c, ok);
-      if (ok) right++; else queue.push({ c: it.c, dir: 'hear', again: true });
-    }
-    nextChar();
-  };
+    return nudge($('#rvGo'));
+  }
+  if (it.t === 'c') {
+    view.innerHTML = headR() + '<div id="cq"></div>';
+    charQuestion($('#cq'), it.c, it.dir, pool, { star: !it.again && it.ok == null }).then(ok => {
+      if (!$('#cq')) return;
+      if (it.ok == null) {
+        it.ok = ok;
+        if (!it.again) { srsMark(it.c, ok); if (ok) R.right++; else R.items.splice(R.items.findIndex(x => x.t === 'r') < 0 ? R.items.length : R.items.findIndex(x => x.t === 'r'), 0, { t: 'c', c: it.c, dir: 'hear', again: true }); }
+      }
+      ahead();
+    });
+    return;
+  }
   // Cold read: read it yourself first (mic), and only then may you hear it.
-  const nextRead = () => {
-    const ln = reads.shift();
-    if (!ln) return finish();
-    view.innerHTML = headR(`${Math.min(n + 1, total)}/${total}`) + `<section class="card shadow-card cold">
-        <div class="sc-l"><div class="lineno">${who(ln.s, 'inline')}<button class="tog" id="pyH" aria-pressed="false" aria-label="Show pinyin">pīn</button></div>
-        <div id="txt" class="hidepy">${zhHtml(ln.tokens)}</div>
-        <div class="score" id="sc"></div></div>
-        <div class="sc-r"><div class="controls">
-          <button class="round listen locked" id="say" aria-disabled="true" data-why="Read it yourself first" aria-label="Listen">${ICON.speaker}<small>Listen</small></button>${micHtml()}
-          <button class="round go" id="go" aria-label="Next">${ICON.chev}<small>Next</small></button></div>
-        <div class="progress" id="pg" hidden><i></i></div></div></section>`;
-    let helped = false, scored = false;
-    $('#pyH').onclick = e => { helped = true; $('#txt').classList.remove('hidepy'); e.currentTarget.setAttribute('aria-pressed', 'true'); };
-    $('#say').onclick = () => { if (!$('#say').classList.contains('locked')) speakLineHL(ln, $('#txt')); };
-    $('#go').onclick = () => { if (recording) recording.stop(); n++; nextRead(); };
-    $('#mic').onclick = async () => {
-      const r = await listenOnce({ mic: $('#mic'), hint: { set textContent(t) { if (/blocked|No microphone|could not|failed/.test(t)) toast(t); } }, pg: $('#pg'), maxSecs: 3 + ln.tokens.length * 0.6, prompt: '' });
-      if (!r) { nudge($('#mic')); return; }
-      const res = score(ln.tokens, r.text);
-      $('#txt').innerHTML = zhHtml(ln.tokens, res.marks); $('#txt').classList.remove('hidepy');
-      $('#sc').innerHTML = `<span class="pop">${starRow(res.stars)}</span>`;
-      chime(res.stars >= 2);
-      if (!scored && res.stars && !helped) { scored = true; setTimeout(() => award($('#sc').querySelectorAll('.stars .on')), 450); }
-      ln.tokens.filter(t => t.py).forEach((t, k) => { if (res.marks[k] === 'miss') srsMark(t.c, false); });
-      unlock($('#say'));
-      setTimeout(() => speakLineHL(ln, $('#txt')).then(() => nudge($('#go'))), 700);
-    };
-    nudge($('#mic'));
+  const ln = lessonById[it.lid]?.lines[it.li]; if (!ln) return ahead();
+  view.innerHTML = headR() + `<section class="card shadow-card cold">
+      <div class="sc-l"><div class="lineno">${who(ln.s, 'inline')}<button class="tog" id="pyH" aria-pressed="false" aria-label="Show pinyin">pīn</button></div>
+      <div id="txt" class="hidepy">${zhHtml(ln.tokens)}</div>
+      <div class="score" id="sc"></div></div>
+      <div class="sc-r"><div class="controls">
+        <button class="round listen locked" id="say" aria-disabled="true" data-why="Read it yourself first" aria-label="Listen">${ICON.speaker}<small>Listen</small></button>${micHtml()}
+        <button class="round go" id="go" aria-label="Next">${ICON.chev}<small>Next</small></button></div>
+      <div class="progress" id="pg" hidden><i></i></div></div></section>`;
+  let helped = false;
+  $('#pyH').onclick = e => { helped = true; $('#txt').classList.remove('hidepy'); e.currentTarget.setAttribute('aria-pressed', 'true'); };
+  $('#say').onclick = () => { if (!$('#say').classList.contains('locked')) speakLineHL(ln, $('#txt')); };
+  $('#go').onclick = () => { if (recording) recording.stop(); ahead(); };
+  $('#mic').onclick = async () => {
+    const r = await listenOnce({ mic: $('#mic'), hint: { set textContent(t) { if (/blocked|No microphone|could not|failed/.test(t)) toast(t); } }, pg: $('#pg'), maxSecs: 3 + ln.tokens.length * 0.6, prompt: '' });
+    if (!r) { nudge($('#mic')); return; }
+    const res = score(ln.tokens, r.text);
+    $('#txt').innerHTML = zhHtml(ln.tokens, res.marks); $('#txt').classList.remove('hidepy');
+    $('#sc').innerHTML = `<span class="pop">${starRow(res.stars)}</span>`;
+    chime(res.stars >= 2);
+    if (!it.scored && res.stars && !helped) { it.scored = true; save(); setTimeout(() => award($('#sc').querySelectorAll('.stars .on')), 450); }
+    ln.tokens.filter(t => t.py).forEach((t, j) => { if (res.marks[j] === 'miss') srsMark(t.c, false); });
+    unlock($('#say'));
+    setTimeout(() => speakLineHL(ln, $('#txt')).then(() => nudge($('#go'))), 700);
   };
-  if (!total) { S.reviewDay = today(); save(); return go('#' + (then || 'home')); }
-  nextChar();
+  nudge($('#mic'));
 }
 
 /* ---------- character collection ---------- */
@@ -1269,7 +1287,7 @@ function route() {
   $('#famBtn').hidden = h !== 'home';
   if (h.startsWith('lesson-') && needReview()) { history.replaceState(history.state, '', '#review/' + h.split('/')[0]); review(h.split('/')[0]); }   // today's review comes first
   else if (h.startsWith('lesson-')) { const [id, step, sub] = h.slice(7).split('/'); lesson(id, step == null ? null : +step, sub == null ? null : +sub); }
-  else if (h.startsWith('review')) review(h.split('/')[1]);
+  else if (h.startsWith('review')) { const [, t, sub] = h.split('/'); review(t, sub == null || sub === '' ? null : +sub); }
   else if (h === 'chars') chars();
   else if (h === 'parent') parent();
   else if (h === 'family') family();

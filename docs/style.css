@@ -815,3 +815,32 @@ table.rep .stars svg{width:16px;height:16px}
   .done-ops{gap:6px}
 }
 #nextL svg{transform:rotate(-90deg)}
+/* lesson / review: today's tasks on top, steps as small dots beside the title */
+.today+.stephead{margin-top:-4px}
+.stephead{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.stephead h1.step-title{margin:0;flex:0 1 auto}
+.sdots{margin-left:0;flex:none}
+.stephead .lessontag{margin-left:auto}
+main>.today,#view>.today{margin:0 0 8px}
+@media (orientation:landscape) and (max-height:600px){ #view>.today{margin:0 0 4px} .today .steps i{height:7px} .stephead{margin-bottom:4px} }
+/* Listen: lines read before are gone; only the one just read stays, faded, above the current line */
+.reel .line.past{opacity:0}
+.reel .line.prev{opacity:.3;transform:scale(.97)}
+/* Meet finished: cheer + summary under the big speaker */
+.mc-ops .cheer{font-size:26px;margin:4px 0 0}
+.mc-ops .achv{width:min(100%,320px)}
+.mc-ops .achv li:nth-child(2) svg{color:var(--red);fill:none}
+@media (orientation:landscape) and (max-height:600px){ .mc-ops .cheer{font-size:20px;margin:0} .mc-ops .round.huge svg{width:64px;height:64px;padding:16px} }
+/* Back: its own round button, clearly apart from the logo */
+#backBtn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;flex:none;margin-right:4px}
+#backBtn svg{width:24px;height:24px;stroke-width:3}
+#backBtn:active{background:rgba(255,255,255,.35)}
+@media (orientation:landscape) and (max-height:600px){ #backBtn{width:34px;height:34px} }
+.reel{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 80%,transparent 100%)}
+@media (orientation:portrait){
+  .mc-all{gap:6px;padding:4px 0}.mc-all .tzg{width:50px;font-size:32px}
+  .mc-ops:has(#hearAll){gap:6px}
+  .mc-ops #hearAll svg{width:72px;height:72px;padding:18px}
+  .mc-ops .cheer{font-size:22px;margin:0}
+  .mc-ops .achv li{padding:4px 12px}.mc-ops .achv b{font-size:19px}
+}
