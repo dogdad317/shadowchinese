@@ -776,3 +776,7 @@ table.rep .stars svg{width:16px;height:16px}
 @media (orientation:portrait){ .think-duo{display:flex;flex-direction:column;gap:14px} .think-duo .qprompt{padding:22px 16px} }
 @media (orientation:landscape) and (max-height:600px){ .qtext{font-size:22px} .qprompt.wide{margin:0 0 6px} .think-duo .qprompt{padding:10px} }
 .think-duo .opts{margin:0}
+/* home: today's tasks as segments — done red, now yellow, not started pale */
+.today{grid-template-columns:auto 1fr}
+.today .steps{margin:0}
+.today .steps i{height:10px}

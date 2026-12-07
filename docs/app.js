@@ -503,16 +503,22 @@ const adminLessonTools = L => ADM.isAdmin() ? `<div class="admin-tools"><span cl
   <button class="mini-btn" data-go="#edit-${esc(L.id)}">Edit lesson</button>
   <button class="mini-btn" data-go="#scene-${esc(L.id)}">Edit picture</button></div>` : '';
 function home() {
-  const d = dayRec(), goal = S.settings.goal, pct = Math.min(100, Math.round(d.lessons / goal * 100));
+  const d = dayRec(), goal = S.settings.goal;
   const cur = S.cur && !S.cur.finished && lessonById[S.cur.id] ? S.cur : null;
   const next = cur ? lessonById[cur.id] : C.lessons.find(L => !S.done[L.id]) || C.lessons[0];
   const prev = S.done[next.id];
   // One big button, and it always says the next thing to do: today's review first, then the lesson.
   const [label, to] = needReview() ? ['Start review', `#review/lesson-${next.id}`]
     : cur ? ['Continue', `#lesson-${next.id}`] : [prev ? 'Practise again' : 'Start lesson', `#lesson-${next.id}`];
+  // Today's tasks as segments (like the lesson steps): review first if there is one today, then the goal lessons.
+  const segs = [];
+  if (S.settings.review > 0 && (needReview() || S.reviewDay === today())) segs.push(needReview() ? '' : 'done');
+  for (let i = 0; i < Math.max(goal, d.lessons); i++) segs.push(i < d.lessons ? 'done' : '');
+  const at = segs.indexOf(''); if (at >= 0) segs[at] = 'now';
+  const doneN = segs.filter(x => x === 'done').length;
   view.innerHTML = `
-    <div class="today" role="img" aria-label="Today ${d.lessons} of ${goal} lessons">
-      <span>Today</span><div class="bar"><i style="width:${pct}%"></i></div><b>${d.lessons}/${goal}</b>
+    <div class="today" role="img" aria-label="Today: ${doneN} of ${segs.length} tasks done">
+      <span>Today</span><div class="steps">${segs.map(c => `<i class="${c}"></i>`).join('')}</div>
     </div>
     <article class="hero-card">
       <div class="scene" data-go="${to}">${sceneSvg(next)}</div>
