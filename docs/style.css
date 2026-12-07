@@ -780,3 +780,38 @@ table.rep .stars svg{width:16px;height:16px}
 .today{grid-template-columns:auto 1fr}
 .today .steps{margin:0}
 .today .steps i{height:10px}
+/* Meet: the lesson's character list, at most two rows, scrolls inside */
+.mc-list .meet.mini{overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;align-content:start;padding:2px}
+.meet.mini button.cur .tzg{border-color:var(--star);box-shadow:0 0 0 3px var(--star)}
+.meet.mini button.cur{opacity:1}
+.mc-list .meet.mini{border-radius:0;min-height:0;padding:2px;font-size:inherit}
+.mc-all button{display:grid;justify-items:center;gap:2px;border-radius:12px;padding:2px}
+.mc-all small{font-size:13px;color:var(--sub);font-weight:700}
+.mc-all button.playing .tzg{transform:scale(1.12);border-color:var(--star);box-shadow:0 0 0 4px color-mix(in srgb,var(--star) 50%,transparent)}
+.mc-all .tzg{transition:transform .15s,box-shadow .15s}
+.nopy .mc-all small{visibility:hidden}
+/* second try: an empty star and a "try again" arrow */
+.qstar.again{align-items:center;gap:4px;color:var(--sub)}
+.qstar.again>svg{width:22px;height:22px}
+.qstar.again .stars span:not(.on) svg{opacity:.6}
+/* done page: cheer + what you achieved, then the two ways on */
+.cheer{margin:0;font-size:34px;color:var(--red);text-align:center}
+.achv{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:min(100%,360px)}
+.achv li{display:grid;grid-template-columns:32px auto 1fr;align-items:center;gap:10px;background:var(--paper);border-radius:14px;padding:8px 14px;box-shadow:0 2px 0 var(--line)}
+.achv li svg{width:28px;height:28px;color:var(--red)}
+.achv li:nth-child(2) svg{color:var(--star);fill:var(--star)}
+.achv b{font-size:24px;line-height:1}
+.achv small{color:var(--sub);font-size:14px;line-height:1.2}
+.done-ops .today{width:min(100%,360px);margin:0}
+.done-btns{display:flex;gap:10px;width:min(100%,360px)}
+.done-btns .btn{flex:1;min-height:52px;padding:0 14px}
+.done-btns .btn.ghost{flex:0 0 auto}
+.done-btns .btn svg{width:22px;height:22px}
+.done-ops{gap:12px}
+@media (orientation:landscape) and (max-height:600px){
+  .cheer{font-size:24px}
+  .achv{gap:4px}.achv li{padding:4px 12px}.achv b{font-size:19px}
+  .done-btns .btn{min-height:42px}
+  .done-ops{gap:6px}
+}
+#nextL svg{transform:rotate(-90deg)}
