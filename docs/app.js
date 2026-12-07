@@ -573,6 +573,7 @@ function lesson(id, stepArg) {
   const STEPS = ['meet', 'listen', 'shadow', 'check', 'question', 'done'];
   const head = (title, sub) => stepHead(STEPS.slice(0, 5).map((_, i) => i < cur.step ? 'done' : i === cur.step ? 'now' : ''), esc(L.title), title, sub);
   const bar = (label, why) => `<div class="actionbar"><button class="btn wide big ${why ? 'locked' : ''}" id="nx" ${why ? `aria-disabled="true" data-why="${esc(why)}"` : ''}>${label}</button></div>`;
+  const qHead = () => head('').replace(/<h1 class="step-title">.*?<\/h1>/s, '');
   const got = new Set(st.got); const gotAdd = k => { got.add(k); st.got = [...got]; save(); };
   const next = () => { stopSound(); const n = cur.step + 1; cur.max = Math.max(cur.max, n); save(); go(`#lesson-${id}/${n}`); };
   ({ meet, listen, shadow, check, question, done })[STEPS[cur.step]](); view.focus();
@@ -783,9 +784,10 @@ function lesson(id, stepArg) {
     if (L.question.type === 'match') return matchQ();
     const q = L.question;
     let left = 3, qdone = false;
-    view.innerHTML = head('Think about it', esc(q.q)) + `<div class="qstar" id="tries"></div>` +
-      `<div class="opts ${q.options.every(o => speakerByName[o]) ? 'people' : ''}">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${
-        speakerByName[o] ? who(speakerByName[o], 'big') : HAN.test(o) ? `<span class="zh">${esc(o)}</span>` : esc(o)}</button>`).join('')}</div>`;
+    // The question is what the child must look at: big, on the left (top in portrait); the answers on the right.
+    view.innerHTML = qHead() + `<div class="duo think-duo"><section class="card qprompt"><div class="qstar" id="tries"></div><h1 class="qtext">${esc(q.q)}</h1></section>
+      <div class="opts ${q.options.every(o => speakerByName[o]) ? 'people' : ''}">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${
+        speakerByName[o] ? who(speakerByName[o], 'big') : HAN.test(o) ? `<span class="zh">${esc(o)}</span>` : esc(o)}</button>`).join('')}</div></div>`;
     const showLeft = () => { $('#tries').innerHTML = starRow(left); };
     showLeft();
     view.querySelectorAll('.opt').forEach(b => b.onclick = () => {
@@ -804,7 +806,7 @@ function lesson(id, stepArg) {
     const item = (x, side, k) => `<button class="mt-i ${speakerByName[x] ? 'pic' : ''}" data-side="${side}" data-k="${k}">${
       speakerByName[x] ? who(speakerByName[x], 'big') : HAN.test(x) ? `<span class="zh">${esc(x)}</span>` : esc(x)}</button>`;
     let order = P.map((_, k) => k); do order.sort(() => Math.random() - 0.5); while (P.length > 1 && order.every((k, i) => k === i));
-    view.innerHTML = head('Think about it', esc(q.q)) + `<div class="qstar" id="tries"></div>
+    view.innerHTML = qHead() + `<section class="qprompt wide"><h1 class="qtext">${esc(q.q)}</h1><div class="qstar" id="tries"></div></section>
       <div class="match" id="mt"><svg class="mt-lines" aria-hidden="true"></svg>
         <div class="mt-col">${P.map((p, k) => item(p[0], 'l', k)).join('')}</div>
         <div class="mt-col">${order.map(k => item(P[k][1], 'r', k)).join('')}</div>

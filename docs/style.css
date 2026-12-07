@@ -764,3 +764,15 @@ table.rep .stars svg{width:16px;height:16px}
   .ftile{min-height:64px;padding:10px 14px}
 }
 @media (orientation:landscape) and (min-width:640px){ .reel{height:calc(100dvh - var(--chrome,230px) - 68px)} }
+/* Think about it: the question is the headline */
+.qprompt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.qtext{margin:0;font-size:clamp(24px,4.2vw,34px);line-height:1.2;font-weight:800;color:var(--ink)}
+.qprompt.wide{flex-direction:row;flex-wrap:wrap;gap:8px 18px;margin:4px 0 14px}
+.qprompt.wide .qstar{margin:0}
+@media (orientation:landscape) and (min-width:640px){
+  .think-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:calc(100dvh - var(--chrome,230px) + 40px)}
+  .think-duo .opts{align-content:center}
+}
+@media (orientation:portrait){ .think-duo{display:flex;flex-direction:column;gap:14px} .think-duo .qprompt{padding:22px 16px} }
+@media (orientation:landscape) and (max-height:600px){ .qtext{font-size:22px} .qprompt.wide{margin:0 0 6px} .think-duo .qprompt{padding:10px} }
+.think-duo .opts{margin:0}
