@@ -12,7 +12,8 @@ Rules (see course/DESIGN.md, "课程计划与学习目标" and "生字节奏"):
   characters, preferring 统编 and HSK words, ordered by spoken frequency. More words per lesson as levels go up.
 - Patterns and grammar: HSK 3.0 grammar outline levels 1–6, in order, once most characters of its examples are known.
   More per lesson as levels go up. "Pattern" = sentence types, fixed / spoken formats; the rest = grammar.
-- Levels: by characters known, about 300 / 640 / 960 / 1280 / 1600 / all — a reference, not a limit.
+- Levels: L1–L6 get equal shares of the learning load (characters, words, patterns, grammar weighted); L1, being long
+  (small steps), is split in two: the starter level L0 + L1.
 """
 import csv, json, math, sys, collections, unicodedata, datetime
 from pathlib import Path
@@ -168,8 +169,10 @@ for L in plan_lessons:
 total = sum(L['load'] for L in plan_lessons); acc = 0
 for L in plan_lessons:
     L['level'] = min(6, 1 + int(acc / total * 6)); acc += L['load']
+first = [L for L in plan_lessons if L['level'] == 1]       # the first level is long (small steps): its first half is the starter level L0
+for L in first[:len(first) // 2]: L['level'] = 0
 u = 0; old_ids = {L['id'] for L in written}
-for lv in range(1, 7):
+for lv in range(0, 7):
     ls = [L for L in plan_lessons if L['level'] == lv]
     per = CFG['lessonsPerUnit']
     k = 0
