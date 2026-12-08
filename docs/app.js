@@ -397,7 +397,7 @@ const MIC_SAY = '我们去看看吧';
 function micCheck({ first = false } = {}) {
   if ($('.mcheck')) return;
   if (recording) recording.stop(); stopSound();
-  const w = document.createElement('div'); w.className = 'sheet-wrap';
+  const w = document.createElement('div'); w.className = 'sheet-wrap mc-wrap';
   w.innerHTML = `<div class="sheet mcheck" role="dialog" aria-modal="true" aria-labelledby="mcT">
     <h2 id="mcT">${first ? 'Let’s get ready' : 'Microphone check'}</h2>
     <div class="mstep" id="mStep1"><span class="mnum">1</span><div><b>Speech checker</b><div class="progress"><i></i></div><small id="mModel">Downloading… (first time only)</small></div></div>

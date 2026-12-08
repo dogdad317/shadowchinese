@@ -883,3 +883,11 @@ main>.today,#view>.today{margin:0 0 8px}
 .mwx{font-size:24px;color:var(--paper);opacity:.7;padding:0 6px}
 @media (orientation:landscape) and (max-height:600px){ .mcheck{gap:8px} .mstep{padding:8px} .mrow .mic{width:56px;height:56px} }
 @media (orientation:landscape) and (max-height:600px){ .mcheck{grid-template-columns:1fr 1fr;padding-top:10px} .mcheck h2,.mcheck .row{grid-column:1/-1} .mcheck h2{font-size:19px} .mcheck .row .btn{min-height:42px} }
+/* mic check: a centred card (not a bottom sheet), sized to the screen */
+.mc-wrap{align-items:center;padding:16px}
+.mc-wrap .mcheck{width:min(560px,100%);border-radius:22px;max-height:calc(100dvh - 32px);box-shadow:0 18px 48px rgba(0,0,0,.3);animation:pop .25s}
+@media (orientation:landscape) and (min-width:900px){ .mc-wrap .mcheck{width:min(780px,100%);grid-template-columns:1fr 1fr} .mc-wrap .mcheck h2,.mc-wrap .mcheck .row{grid-column:1/-1} .mc-wrap .mcheck .row{justify-content:flex-end} .mc-wrap .mcheck .row .btn{flex:0 0 180px} }
+@media (orientation:landscape) and (max-height:600px){ .mc-wrap{padding:8px} .mc-wrap .mcheck{width:min(720px,100%);max-height:calc(100dvh - 16px);padding:12px 14px;gap:8px} }
+@media (orientation:portrait){ .mc-wrap{padding:12px} }
+.mc-wrap .mcheck{align-items:start}
+@media (orientation:portrait){ .mrow{flex-wrap:wrap} .mrow .mres{order:3;flex-basis:100%} }
