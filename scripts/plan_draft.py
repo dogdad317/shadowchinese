@@ -18,8 +18,12 @@ Rules (see course/DESIGN.md, "课程计划与学习目标" and "生字节奏"):
 import csv, json, math, sys, collections, unicodedata, datetime
 from pathlib import Path
 
-M = Path(sys.argv[1] if len(sys.argv) > 1 else '/mnt/user-data/uploads/shadowchinese/metarial')
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+M = Path(args[0] if args else '/mnt/user-data/uploads/shadowchinese/metarial')
 ROOT = Path(__file__).resolve().parent.parent
+_old = ROOT / 'course/plan.json'
+if _old.exists() and json.load(open(_old)).get('savedAt') and '--force' not in sys.argv:
+    sys.exit('course/plan.json has edits saved on the Course plan page; a new draft would throw them away. Use --force to do it anyway.')
 HAN = lambda s: [c for c in s if '一' <= c <= '鿿']
 CFG = {
     'pace': {'start': 4, 'peak': 15, 'end': 10},           # new characters per lesson: first lesson, highest, last lesson

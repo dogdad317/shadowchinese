@@ -1370,7 +1370,7 @@ function route() {
   else if (h === 'admin') adminPage();
   else if (h === 'progress') progress();
   else if (h === 'badges-admin' && ADM.isAdmin()) badgesAdmin();
-  else if (h.startsWith('plan') && ADM.isAdmin()) import('./plan-review.js' + new URL(import.meta.url).search).then(m => m.planPage(view, ADMIN_APP, decodeURIComponent(h.split('/')[1] || '')));
+  else if (h.startsWith('plan') && ADM.isAdmin()) import('./plan-review.js' + new URL(import.meta.url).search).then(m => m.planPage(view, ADMIN_APP, decodeURIComponent(h.split('/')[1] || ''), ADM));
   else if (h.startsWith('record') && ADM.isAdmin()) import('./recorder.js' + new URL(import.meta.url).search).then(m => m.recordPage(view, ADMIN_APP, ADM, decodeURIComponent(h.split('/')[1] || '')));
   else if (h.startsWith('edit-') && ADM.isAdmin() && lessonById[h.slice(5)]) lessonEditor(h.slice(5));
   else if (h.startsWith('scene-') && ADM.isAdmin() && lessonById[h.slice(6)]) sceneEditor(lessonById[h.slice(6)]);

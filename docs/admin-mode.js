@@ -122,6 +122,13 @@ export async function saveScene(lessonId, scene) {
   await edit('docs/data/course.json', 0);
 }
 
+/* ---------- course plan (admin Course plan page) ---------- */
+export async function savePlan(plan, message) {
+  const enc = o => new TextEncoder().encode(o);
+  return commitFiles([{ path: 'course/plan.json', bytes: enc(JSON.stringify(plan, null, 1)) },
+                      { path: 'docs/data/plan.json', bytes: enc(JSON.stringify(plan)) }], message);
+}
+
 /* ---------- badges ---------- */
 // uploads: [{ path: 'docs/badges/x.png', bytes }]
 export async function saveBadges(data, uploads) {
