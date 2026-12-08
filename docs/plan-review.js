@@ -30,6 +30,16 @@ const qformHtml = (T, f) => `<div class="pr-qform card">${(T.fields || []).map((
   const v = f.q[k]; const val = kind === 'list' ? (v || []).join('\n') : kind === 'pairs' ? (v || []).map(p => p.join(' = ')).join('\n') : (v ?? '');
   return `<label>${esc(label)}${kind === 'list' || kind === 'pairs' ? `<textarea data-f="${k}" data-kind="${kind}" rows="4">${esc(val)}</textarea>` : `<input data-f="${k}" data-kind="${kind || 'text'}" value="${esc(val)}">`}</label>`; }).join('')}
   <div class="row"><button class="btn ghost" id="qX">Cancel</button><button class="btn" id="qOk">Apply</button></div></div>`;
+const SPEAKERS = ['mia', 'leo', 'mom', 'dad', 'narrator'];
+const textEditor = T => `<div class="pr-ted card">
+  <div class="pr-tedh"><label>Title <input data-tt="title" value="${esc(T.title)}"></label><label>Pinyin <input data-tt="titlePinyin" value="${esc(T.titlePinyin)}"></label><label>English <input data-tt="en" value="${esc(T.en)}"></label></div>
+  ${T.lines.map((ln, k) => `<div class="pr-tl" data-ln="${k}">
+    <select data-lf="s">${SPEAKERS.map(x => `<option ${x === ln.s ? 'selected' : ''}>${x}</option>`).join('')}</select>
+    <input class="zh" data-lf="zh" value="${esc(ln.zh)}" placeholder="中文">
+    <span class="pr-tlpy"><input data-lf="py" value="${esc(ln.py)}" placeholder="pinyin"><button class="pr-qbtn" data-lauto="${k}" title="Make pinyin from the Chinese">Auto</button></span>
+    <input data-lf="en" value="${esc(ln.en)}" placeholder="English">
+    <span class="pr-tlb"><button class="pr-qbtn" data-lmv="${k}:-1" aria-label="Up">↑</button><button class="pr-qbtn" data-lmv="${k}:1" aria-label="Down">↓</button><button class="pr-qbtn" data-ldel="${k}" aria-label="Remove line">✕</button></span></div>`).join('')}
+  <div class="row"><button class="pill" id="lAdd">+ Line</button><span class="sub">Picture: ${esc(T.scene?.alt || '')}</span></div></div>`;
 const typeOf = e => TYPES[e.type] || { zh: e.zh || e.type, en: e.en || '', fields: [] };
 const qText = (T, q) => (T.fields || []).map(([k, , kind]) => { const v = q[k]; if (v == null || v === '') return '';
   return kind === 'list' ? v.join(' / ') : kind === 'pairs' ? v.map(p => p.join(' = ')).join(' · ') : kind === 'num' ? `✓ ${v}` : v; }).filter(Boolean).join(' — ');
@@ -67,6 +77,7 @@ function derive(P, written) {
       if (notYet.length) out.push(['bad', `The text uses characters not taught by here: ${notYet.join('')}`]);
       const unused = L.chars.map(g => g.c).filter(c => !used.has(c));
       if (unused.length) out.push(['warn', `New characters not in the text: ${unused.join('')}`]);
+      if (L.text.lines.some(ln => !ln.zh || !ln.py || !ln.en)) out.push(['warn', 'A line is missing its Chinese, pinyin or English.']);
       const allText = L.text.lines.map(ln => ln.zh).join('');
       const wUnused = L.words.map(w => w.w).filter(w => !allText.includes(w));
       if (wUnused.length) out.push(['warn', `New words not in the text: ${wUnused.join(' ')}`]);
@@ -160,17 +171,17 @@ export async function planPage(view, app, sub, adm) {
       ${add('patterns', 'Find a pattern or grammar point to move here (name or example)')}
       <h3>Grammar points <small>${L.grammar.length}</small></h3><ul class="pr-g">${items(L.grammar, 'grammar') || '<li class="sub">—</li>'}</ul>
       <h3>Exercises <small>${(L.exercises || []).length} · forms change with the level</small></h3>
-      <ol class="pr-ex-list">${(L.exercises || []).map((e, ei) => { const T = typeOf(e), qs = e.qs || [];
+      <ol class="pr-ex-list">${(L.exercises || []).map((e, ei) => { const T = typeOf(e), qs = e.qs || []; let tg;
         return `<li class="${T.built ? '' : 'todo'}"><b>${esc(T.zh)}</b> <small>${esc(T.en)}</small>${T.built ? '' : '<i class="pr-todo">not in the app yet</i>'}
           ${editing ? `<span class="pr-exbtn"><button data-exmv="${ei}:-1" aria-label="Up">↑</button><button data-exmv="${ei}:1" aria-label="Down">↓</button><button data-exdel="${ei}" aria-label="Remove">✕</button></span>` : ''}
-          ${(e.targets || e.items || []).length ? `<div class="pr-ex-items">${(e.targets || e.items).map(x => `<span class="${HANRE.test(x) && x.length < 6 ? 'zh' : ''}">${esc(x)}</span>`).join('')}</div>` : ''}
+          ${(tg = ['meet', 'check', 'wordBuild'].includes(e.type) ? L.chars.map(g => g.c) : ['wordRead', 'wordMatch', 'fillWord'].includes(e.type) ? L.words.map(w => w.w) : (e.targets || e.items || [])).length ? `<div class="pr-ex-items">${tg.map(x => `<span class="${HANRE.test(x) && x.length < 6 ? 'zh' : ''}">${esc(x)}</span>`).join('')}</div>` : ''}
           ${T.auto ? `<div class="pr-auto">Made by the app from ${esc(T.auto)}.</div>` : `<ol class="pr-qs">${qs.map((q, qi) => `<li><span class="zh">${esc(qText(T, q))}</span>${editing ? ` <button class="pr-qbtn" data-qed="${ei}:${qi}">Edit</button><button class="pr-qbtn" data-qdel="${ei}:${qi}">✕</button>` : ''}</li>`).join('')}</ol>
             ${qs.length ? '' : '<div class="pr-auto">No questions written yet.</div>'}${editing ? `<button class="pill pr-qadd" data-qadd="${ei}">+ Question</button>` : ''}`}
           ${qform && qform.ei === ei ? qformHtml(T, qform) : ''}</li>`; }).join('')}</ol>
       ${editing ? `<div class="pr-add"><select id="exAddT">${Object.entries(TYPES).map(([k, T]) => `<option value="${k}">${esc(T.zh)} · ${esc(T.en)}${T.built ? '' : ' (not in the app yet)'}</option>`).join('')}</select><button class="pill" id="exAdd">Add exercise</button></div>` : ''}
       <h3>Text, picture and question</h3>
       ${L.notes ? `<ul class="pr-notes">${L.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
-      ${L.text ? `<p class="sub">Draft text — <b class="zh">${esc(L.text.title)}</b> ${esc(L.text.titlePinyin)} · ${esc(L.text.en)}</p>
+      ${L.text && editing ? textEditor(L.text) : L.text ? `<p class="sub">Draft text — <b class="zh">${esc(L.text.title)}</b> ${esc(L.text.titlePinyin)} · ${esc(L.text.en)}</p>
         <div class="pr-text"><div class="pr-scene">${app.sceneSvg({ scene: L.text.scene })}</div><p class="sub">${esc(L.text.scene.alt || '')}</p>
         <ol class="pr-lines">${L.text.lines.map(ln => `<li>${app.who(ln.s)}<div><span class="zh">${esc(ln.zh)}</span><small>${esc(ln.py)}</small><small>${esc(ln.en)}</small></div><button class="pr-say" data-say="${esc(ln.zh)}" aria-label="Hear">▶</button></li>`).join('')}</ol></div>`
       : T ? `<p class="sub">Written before this plan (to be rewritten):</p>
@@ -264,6 +275,24 @@ export async function planPage(view, app, sub, adm) {
       if (qform.qi < 0) { e.qs.push(q); change(`${L.id}: ${typeOf(e).zh} question added`); } else { e.qs[qform.qi] = q; change(`${L.id}: ${typeOf(e).zh} question ${qform.qi + 1} edited`); }
       qform = null; redraw();
     });
+  }
+  // ----- text -----
+  if (editing && L && L.text) {
+    const T = L.text;
+    view.querySelectorAll('[data-tt]').forEach(inp => inp.onchange = () => { const k = inp.dataset.tt, v = inp.value.trim(); if (v === T[k]) return; change(`${L.id}: text ${k} → ${v}`); T[k] = v; redraw(); });
+    view.querySelectorAll('.pr-tl [data-lf]').forEach(inp => inp.onchange = () => {
+      const k = +inp.closest('.pr-tl').dataset.ln, f = inp.dataset.lf, v = inp.value.trim(), ln = T.lines[k];
+      if (v === ln[f]) return; change(`${L.id}: line ${k + 1} ${f === 's' ? 'speaker' : f} → ${v}`); ln[f] = v; redraw();
+    });
+    view.querySelectorAll('[data-lauto]').forEach(b => b.onclick = async () => {
+      const k = +b.dataset.lauto, ln = T.lines[k];
+      const { pinyin } = await import('./vendor/pinyin-pro/index.mjs');
+      const py = pinyin(ln.zh.replace(/[^\u4e00-\u9fff]/g, ''), { toneType: 'symbol' });
+      if (py !== ln.py) { change(`${L.id}: line ${k + 1} pinyin → ${py}`); ln.py = py; redraw(); }
+    });
+    view.querySelectorAll('[data-lmv]').forEach(b => b.onclick = () => { const [i, d] = b.dataset.lmv.split(':').map(Number), j = i + d; if (j < 0 || j >= T.lines.length) return; [T.lines[i], T.lines[j]] = [T.lines[j], T.lines[i]]; change(`${L.id}: line ${i + 1} moved ${d < 0 ? 'up' : 'down'}`); redraw(); });
+    view.querySelectorAll('[data-ldel]').forEach(b => b.onclick = () => { const k = +b.dataset.ldel; change(`${L.id}: line ${k + 1} removed (${T.lines[k].zh})`); T.lines.splice(k, 1); redraw(); });
+    view.querySelector('#lAdd').onclick = () => { T.lines.push({ s: T.lines.at(-1)?.s === 'mia' ? 'leo' : 'mia', zh: '', py: '', en: '' }); change(`${L.id}: line ${T.lines.length} added`); redraw(); };
   }
   // ----- save / discard -----
   view.querySelector('#prDiscard')?.addEventListener('click', () => { if (!confirm('Discard all unsaved changes?')) return; DRAFT = clone(PLAN); CHANGES = []; localStorage.removeItem(DKEY); sel = null; redraw(); });

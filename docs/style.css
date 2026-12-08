@@ -969,3 +969,12 @@ main:has(.pr){max-width:1280px}
 .pr-notes{margin:6px 0;padding:8px 12px 8px 26px;border-radius:10px;background:color-mix(in srgb,var(--blue) 10%,var(--paper));font-size:14px}
 .pr-lines li{grid-template-columns:52px 1fr auto}.pr-say{width:32px;height:32px;border-radius:50%;background:var(--star);color:#2b1b3d;font-size:13px}
 .pr-qs .zh{font:inherit;font-size:14px}
+.pr-ted{display:grid;gap:8px;padding:10px;border:2px solid var(--red)}
+.pr-tedh{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.pr-tedh label{display:grid;font-size:12px;font-weight:700;color:var(--sub)}
+.pr-ted input,.pr-ted select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-width:0}
+.pr-ted input.zh{font-size:20px}
+.pr-tl{display:grid;grid-template-columns:90px 1fr;gap:4px 6px;padding:6px;border-radius:10px;background:var(--bg)}
+.pr-tl .pr-tlpy{display:flex;gap:4px}.pr-tl .pr-tlpy input{flex:1}
+.pr-tl>input[data-lf="en"]{grid-column:2}.pr-tlb{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.pr-tl .pr-tlpy{grid-column:2}
+.pr-ted .row{display:flex;gap:10px;align-items:center}
