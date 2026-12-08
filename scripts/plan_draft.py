@@ -162,8 +162,15 @@ for i, L in enumerate(plan_lessons):
                 'ex': (pick['Content'] or '')[:80]}
         (L['patterns'] if pick['Group'] in PAT else L['grammar']).append(item)
 
-for L in plan_lessons:                                    # pinyin for each new character (the most common reading)
-    for g in L['chars']: g['py'] = (base.get(g['c'], {}).get('pinyin') or [''])[0]
+from pypinyin import pinyin as _py, Style as _St
+TBN = {'1a': '一上', '1b': '一下', '2a': '二上', '2b': '二下', '3a': '三上', '3b': '三下'}
+for L in plan_lessons:                                    # pinyin, HSK level and 统编 book for every target
+    for g in L['chars']:
+        g['py'] = (base.get(g['c'], {}).get('pinyin') or [''])[0]
+        if g['c'] in hskc: g['hsk'] = hskc[g['c']]
+        if g['c'] in tb: g['tb'] = TBN[tb[g['c']]]
+    L['words'] = [{'w': w, 'py': ' '.join(x[0] for x in _py(w, style=_St.TONE)), **({'hsk': hskw[w]} if w in hskw else {}), **({'tb': TBN[tbw[w]]} if w in tbw else {})}
+                  for w in L['words']]
 # ---------- levels and units ----------
 W = CFG['load']
 for L in plan_lessons:

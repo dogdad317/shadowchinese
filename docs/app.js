@@ -1328,7 +1328,7 @@ const ADMIN_APP = {
   },
   // ASR check for a recording of one character: does what was heard contain c (or a homophone)?
   checkChar: async (samples, sampleRate, c) => { await asrInit(); const r = await recognize(samples, sampleRate); return { text: r.text, ok: saidChar(c, r.text) }; },
-  charPy: c => charPy[c] || '', units: () => C.units, course: () => C, sceneSvg, speakText: t => speak(t),
+  charPy: c => charPy[c] || '', units: () => C.units, course: () => C, sceneSvg, speakText: t => speak(t), who: (k, cls) => who(k, cls),
   voiceOf: role => (C.voices || {})[role] ?? '',
   setOverride: (k, v, bytes) => { OVR[k] = v; LOCAL[k] = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' })); },
   record: opts => record(opts), isRecording: () => !!recording, stopRecording: () => recording && recording.stop(),
