@@ -163,17 +163,22 @@ PAT = {'句子的类型', '固定格式', '口语格式', '句群', '特殊表�
  
 G = [r for r in csv.DictReader(open(M / 'hsk30-grammar.csv', encoding='utf-8-sig')) if r['Level'] in '123456']
 G.sort(key=lambda r: (int(r['Level']), r['Group'] not in PAT, int(r['No'])))
+import re as _re
+def ready(r, seen):                                     # one of its examples can be said with known characters
+    toks = [t for t in _re.split(r'[、；;，,\s（）()…]+', r['Content'] or '') if HAN(t)]
+    return not toks or any(all(c in seen or c not in pool for c in HAN(t)) for t in toks)   # characters outside the course don't block
+seen = set(); xs = []
+for L in plan_lessons: seen |= {g['c'] for g in L['chars']}; xs.append(len(seen) / T)
+wts = [CFG['grammar']['start'] + (CFG['grammar']['end'] - CFG['grammar']['start']) * x for x in xs]
+scale = len(G) / sum(w for w, L in zip(wts, plan_lessons) if not L['written'])   # spread the whole outline over the course
 gq = list(G); seen = set(); acc = 0.0
 for i, L in enumerate(plan_lessons):
     seen |= {g['c'] for g in L['chars']}
-    x = len(seen) / T
-    acc += CFG['grammar']['start'] + (CFG['grammar']['end'] - CFG['grammar']['start']) * x
     L['patterns'], L['grammar'] = [], []
+    if L['written']: continue                           # lessons already written: targets come from their own text (to review)
+    acc = min(acc + wts[i] * scale, wts[i] * scale + 1)  # no saving up: at most one extra
     while acc >= 1 and gq:
-        pick = None
-        for r in gq[:12]:
-            hs = set(HAN(r['Content'] or r['Details']))
-            if not hs or len(hs & seen) / len(hs) >= 0.6: pick = r; break
+        pick = next((r for r in gq if ready(r, seen)), None)
         if not pick: break
         gq.remove(pick); acc -= 1
         item = {'id': 'G' + pick['No'], 'hsk': pick['Level'], 'name': ' · '.join(x for x in (pick['Category'], pick['Details']) if x),
