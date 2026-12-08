@@ -8,11 +8,22 @@ def load_grammar(M):                                   # HSK 3.0 grammar outline
     G = [r for r in csv.DictReader(open(M / 'hsk30-grammar.csv', encoding='utf-8-sig')) if r['Level'] in '123456']
     return sorted(G, key=lambda r: (int(r['Level']), int(r['No'])))
 
-def item(r): return {'id': 'G' + r['No'], 'hsk': r['Level'], 'name': ' · '.join(x for x in (r['Category'], r['Details']) if x), 'ex': (r['Content'] or '')[:80]}
+def item(r): return {'id': 'G' + r['No'], 'hsk': r['Level'], 'name': ' · '.join(x.strip() for x in (r['Category'], r['Details']) if x.strip()), 'ex': (r['Content'] or '').strip()[:80]}
 
-def ready(r, seen, pool):                              # one of its examples can be said with known characters (others don't block)
-    toks = [t for t in re.split(r'[、；;，,\s（）()…]+', r['Content'] or '') if HAN(t)]
-    return not toks or any(all(c in seen or c not in pool for c in HAN(t)) for t in toks)
+def keys(r):                                           # the characters a pattern / grammar point is about: quoted ones (“是”字句, 用“吗”提问),
+    t = (r['Category'] or '') + ' ' + (r['Details'] or '')   # or the fixed words of a format (还是……吧), else its listed examples
+    q = HAN(''.join(re.findall(r'“([^”]*)”', t)))
+    if q: return set(q)
+    if r['Group'] in ('固定格式', '口语格式'): return set(HAN(r['Category'] or ''))
+    return None
+
+def ready(r, seen, pool, t=1.0):
+    if int(r['Level']) > 1 + t * 6: return False         # HSK level not before its part of the course (HSK 1 from the start … HSK 6 near the end)
+    k = keys(r)
+    if k is not None: return all(c in seen or c not in pool for c in k)
+    toks = [x for x in re.split(r'[、；;，,\s（）()…]+', r['Content'] or '') if HAN(x)]
+    if toks: return any(all(c in seen or c not in pool for c in HAN(x)) for x in toks)   # characters outside the course don't block
+    return t >= int(r['Level']) / 7                      # nothing to read (e.g. 钱数表示法): not before its HSK level's share of the course
 
 def ramp(t, a, b, full): return a + (b - a) * min(1, t / full)
 
@@ -25,11 +36,16 @@ def place_grammar(lessons, G, pool, cfg):
     pq = [r for r in G if r['Group'] in PAT]; gq = [r for r in G if r['Group'] not in PAT]
     sp, sg = len(pq) / sum(wts), len(gq) / sum(wts)
     seen, ap, ag, done_pats = set(), 0.0, 0.0, []
-    take = lambda q: next((r for r in q if ready(r, seen, pool)), None)
     for i, L in enumerate(lessons):
         seen |= {g['c'] for g in L['chars']}
+        new, t = {g['c'] for g in L['chars']}, i / max(1, n - 1)
+        def take(q):                                   # a ready one about this lesson's new characters first, else the next ready one in order
+            rs = [r for r in q[:40] if ready(r, seen, pool, t)]
+            return next((r for r in rs if (keys(r) or set()) & new), rs[0] if rs else next((r for r in q if ready(r, seen, pool, t)), None))
         L['patterns'], L['grammar'] = [], []
-        ap = min(ap + wts[i] * sp, wts[i] * sp + 1); ag = min(ag + wts[i] * sg, wts[i] * sg + 1)
+        ap = min(ap + wts[i] * sp, wts[i] * sp + 1) if ap >= 0 else ap + wts[i] * sp; ag = min(ag + wts[i] * sg, wts[i] * sg + 1)
+        about = [r for r in pq if (keys(r) or set()) & new and ready(r, seen, pool, t)][:1]   # a pattern built on a character met right now
+        for r in about: pq.remove(r); ap -= 1; L['patterns'].append(item(r)); done_pats.append(item(r))
         while ap >= 1 and (r := take(pq)): pq.remove(r); ap -= 1; L['patterns'].append(item(r)); done_pats.append(item(r))
         while ag >= 1 and (r := take(gq)): gq.remove(r); ag -= 1; L['grammar'].append(item(r))
         if not L['patterns'] and done_pats: L['patterns'].append({**done_pats[-1], 'review': True})

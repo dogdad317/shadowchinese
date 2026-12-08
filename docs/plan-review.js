@@ -61,7 +61,17 @@ function derive(P, written) {
     if (noPy.length) out.push(['warn', `No pinyin: ${noPy.join(' ')}`]);
     const noEn = [...L.chars.filter(g => !g.en).map(g => g.c), ...L.words.filter(w => !w.en).map(w => w.w)];
     if (noEn.length) out.push(['warn', `No English: ${noEn.join(' ')}`]);
-    const T = written[L.id];
+    if (L.text) {
+      const used = new Set(L.text.lines.flatMap(ln => [...ln.zh].filter(c => HANRE.test(c))));
+      const notYet = [...used].filter(c => !known[i].has(c));
+      if (notYet.length) out.push(['bad', `The text uses characters not taught by here: ${notYet.join('')}`]);
+      const unused = L.chars.map(g => g.c).filter(c => !used.has(c));
+      if (unused.length) out.push(['warn', `New characters not in the text: ${unused.join('')}`]);
+      const allText = L.text.lines.map(ln => ln.zh).join('');
+      const wUnused = L.words.map(w => w.w).filter(w => !allText.includes(w));
+      if (wUnused.length) out.push(['warn', `New words not in the text: ${wUnused.join(' ')}`]);
+    }
+    const T = L.text ? null : written[L.id];
     if (T) {
       const used = new Set(T.lines.flatMap(ln => ln.tokens.filter(t => t.py).map(t => t.c)));
       const notYet = [...used].filter(c => !known[i].has(c));
@@ -132,7 +142,7 @@ export async function planPage(view, app, sub, adm) {
   };
   const detail = id => {
     const i = idx(id); if (i < 0) return '<p class="sub">Choose a lesson on the left.</p>';
-    const L = Ls[i], T = written[L.id], prev = Ls[i - 1], next = Ls[i + 1];
+    const L = Ls[i], T = L.text ? null : written[L.id], prev = Ls[i - 1], next = Ls[i + 1];
     const on = (kind, k) => sel && sel.kind === kind && sel.k === k ? 'sel' : '';
     const items = (arr, kind) => arr.map((g, k) => `<li class="${on(kind, k)}" data-pick="${kind}" data-k="${k}"><b>${esc(g.name)}</b>${g.review ? ' <i class="pr-rev">practised again</i>' : ''} <small>HSK ${esc(g.hsk)} · ${esc(g.id)}</small>${g.ex ? `<div class="zh pr-ex">${esc(g.ex)}</div>` : ''}</li>`).join('');
     const add = (kind, ph) => editing ? `<div class="pr-add"><input data-add="${kind}" placeholder="${ph}"><button class="pill" data-addgo="${kind}">Add</button></div>` : '';
@@ -159,7 +169,11 @@ export async function planPage(view, app, sub, adm) {
           ${qform && qform.ei === ei ? qformHtml(T, qform) : ''}</li>`; }).join('')}</ol>
       ${editing ? `<div class="pr-add"><select id="exAddT">${Object.entries(TYPES).map(([k, T]) => `<option value="${k}">${esc(T.zh)} · ${esc(T.en)}${T.built ? '' : ' (not in the app yet)'}</option>`).join('')}</select><button class="pill" id="exAdd">Add exercise</button></div>` : ''}
       <h3>Text, picture and question</h3>
-      ${T ? `<p class="sub">Written before this plan (to be rewritten):</p>
+      ${L.notes ? `<ul class="pr-notes">${L.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      ${L.text ? `<p class="sub">Draft text — <b class="zh">${esc(L.text.title)}</b> ${esc(L.text.titlePinyin)} · ${esc(L.text.en)}</p>
+        <div class="pr-text"><div class="pr-scene">${app.sceneSvg({ scene: L.text.scene })}</div><p class="sub">${esc(L.text.scene.alt || '')}</p>
+        <ol class="pr-lines">${L.text.lines.map(ln => `<li>${app.who(ln.s)}<div><span class="zh">${esc(ln.zh)}</span><small>${esc(ln.py)}</small><small>${esc(ln.en)}</small></div><button class="pr-say" data-say="${esc(ln.zh)}" aria-label="Hear">▶</button></li>`).join('')}</ol></div>`
+      : T ? `<p class="sub">Written before this plan (to be rewritten):</p>
         <div class="pr-text"><div class="pr-scene">${app.sceneSvg(T)}</div>
         <ol class="pr-lines">${T.lines.map(ln => `<li>${app.who(ln.s)}<div><span class="zh">${esc(ln.zh)}</span><small>${esc(ln.py || '')}</small><small>${esc(ln.en)}</small></div></li>`).join('')}</ol>
         <div class="pr-q"><b>Question:</b> ${esc(T.question.q)}${T.question.type === 'match'

@@ -966,3 +966,6 @@ main:has(.pr){max-width:1280px}
 .pr-qform input,.pr-qform textarea{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
 .pr-qform .row{display:flex;gap:8px;justify-content:flex-end}.pr-qform .btn{min-height:40px;padding:0 14px;font-size:15px}
 #exAddT{flex:1;font-size:15px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.pr-notes{margin:6px 0;padding:8px 12px 8px 26px;border-radius:10px;background:color-mix(in srgb,var(--blue) 10%,var(--paper));font-size:14px}
+.pr-lines li{grid-template-columns:52px 1fr auto}.pr-say{width:32px;height:32px;border-radius:50%;background:var(--star);color:#2b1b3d;font-size:13px}
+.pr-qs .zh{font:inherit;font-size:14px}
