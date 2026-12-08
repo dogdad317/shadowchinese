@@ -855,3 +855,31 @@ main>.today,#view>.today{margin:0 0 8px}
 .ftab.on{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red2)}
 .ftab.on svg{color:#fff}
 @media (orientation:portrait){ .ftabs{display:grid;grid-template-columns:1fr 1fr} .ftab{justify-content:center;padding:10px 8px;font-size:14px} }
+/* microphone check sheet */
+.mcheck{display:grid;gap:14px}
+.mcheck h2{margin:0}
+.mstep{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:12px;border-radius:16px;background:var(--bg)}
+.mnum{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--line);font-weight:800}
+.mstep.ok .mnum{background:var(--good);color:#fff;font-size:0}.mstep.ok .mnum::before{content:"✓";font-size:18px}
+.mstep.bad .mnum{background:var(--miss);color:#fff}
+.mstep .progress{margin:6px 0 2px}
+.mstep small{color:var(--sub);font-size:14px}
+.mstep.bad small{color:var(--miss)}
+.msay{font-size:24px;margin-left:6px}
+.mrow{display:flex;align-items:center;gap:14px;margin-top:8px}
+.mrow .mic{width:72px;height:72px;margin:0;flex:none}.mrow .mic svg{width:32px;height:32px}
+.mres{flex:1;display:grid;gap:6px}
+.mlevel{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.mlevel i{display:block;height:100%;width:0;background:var(--good);transition:width .08s}
+.mcheck .row{display:flex;gap:10px}.mcheck .row .btn{flex:1}
+.mstat.ok{color:var(--good)}.mstat.bad{color:var(--miss)}
+/* home: until the mic has passed */
+.micbar{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--star) 30%,var(--paper));box-shadow:0 2px 0 var(--line);font-weight:800;text-align:left}
+.micbar span{flex:1}.micbar svg:first-child{color:var(--red)}.micbar svg:last-child{transform:rotate(-90deg)}
+/* trouble prompt */
+.micwarn{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;
+  width:min(560px,calc(100% - 24px));padding:10px 12px;border-radius:16px;background:var(--ink);color:var(--paper);box-shadow:0 8px 24px rgba(0,0,0,.25);animation:pop .25s}
+.micwarn>svg{color:var(--star);flex:none}.micwarn span{flex:1;font-weight:700}
+.micwarn .btn{min-height:40px;padding:0 12px;font-size:15px}
+.mwx{font-size:24px;color:var(--paper);opacity:.7;padding:0 6px}
+@media (orientation:landscape) and (max-height:600px){ .mcheck{gap:8px} .mstep{padding:8px} .mrow .mic{width:56px;height:56px} }
+@media (orientation:landscape) and (max-height:600px){ .mcheck{grid-template-columns:1fr 1fr;padding-top:10px} .mcheck h2,.mcheck .row{grid-column:1/-1} .mcheck h2{font-size:19px} .mcheck .row .btn{min-height:42px} }

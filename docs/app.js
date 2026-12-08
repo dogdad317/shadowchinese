@@ -26,7 +26,7 @@ const tzg = (c, cls = '') => `<span class="tzg ${cls}"><span>${esc(c)}</span></s
 /* ---------- state ---------- */
 const KEY = 'shadowchinese.v1';
 const today = () => new Date().toLocaleDateString('en-CA');
-const blank = () => ({ settings: { pinyin: false, goal: 2, rate: 0.8, meaning: false, review: 8 }, srs: {}, reviewDay: '', done: {}, days: {}, learned: [], misses: {}, streak: { n: 0, last: '', best: 0 },
+const blank = () => ({ mic: { ok: false }, settings: { pinyin: false, goal: 2, rate: 0.8, meaning: false, review: 8 }, srs: {}, reviewDay: '', done: {}, days: {}, learned: [], misses: {}, streak: { n: 0, last: '', best: 0 },
   gems: { balance: 0, total: 0 }, badges: { owned: [], worn: null } });
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = blank(); }
@@ -391,6 +391,76 @@ const todayBar = () => `<div class="today" aria-label="Today"><span>Today</span>
 const stepHead = (states, tag, title, sub) => todayBar() + `<div class="stephead"><h1 class="step-title">${title}${sub ? ` <span class="sub">${sub}</span>` : ''}</h1>
   <span class="ldots sdots" aria-label="Step ${states.indexOf('now') + 1} of ${states.length}">${states.map(c => `<i class="${c}"></i>`).join('')}</span><span class="lessontag">${tag}</span></div>`;
 
+/* ---------- microphone check: speech checker download + a test sentence. Opens by itself the first time on a device,
+   from the home bar until it has passed, from Settings, and when recording keeps going wrong. ---------- */
+const MIC_SAY = '我们去看看吧';
+function micCheck({ first = false } = {}) {
+  if ($('.mcheck')) return;
+  if (recording) recording.stop(); stopSound();
+  const w = document.createElement('div'); w.className = 'sheet-wrap';
+  w.innerHTML = `<div class="sheet mcheck" role="dialog" aria-modal="true" aria-labelledby="mcT">
+    <h2 id="mcT">${first ? 'Let’s get ready' : 'Microphone check'}</h2>
+    <div class="mstep" id="mStep1"><span class="mnum">1</span><div><b>Speech checker</b><div class="progress"><i></i></div><small id="mModel">Downloading… (first time only)</small></div></div>
+    <div class="mstep" id="mStep2"><span class="mnum">2</span><div><b>Tap the mic and say</b> <span class="zh msay">${MIC_SAY}</span>
+      <div class="mrow"><button class="mic" id="mMic" aria-label="Record"><span class="lvl"></span>${ICON.mic}</button>
+        <div class="mres"><div class="mlevel"><i id="mLvl"></i></div><small id="mOut"></small></div>
+        <button class="round mine" id="mMe" disabled aria-label="Hear my voice">${ICON.replay}<small>Me</small></button></div></div></div>
+    <div class="row"><button class="btn ghost" id="mLater">${first ? 'Later' : 'Close'}</button><button class="btn locked" id="mDone" aria-disabled="true" data-why="Do the check first">${first ? 'Start' : 'Done'}</button></div></div>`;
+  document.body.appendChild(w);
+  const q = sel => w.querySelector(sel), out = q('#mOut'), mic = q('#mMic');
+  let ready = asrState === 'ready', take = null;
+  const close = () => { if (recording) recording.stop(); w.remove(); route(); };
+  q('#mLater').onclick = close;
+  q('#mDone').onclick = () => { if (!q('#mDone').classList.contains('locked')) close(); };
+  const model = () => asrInit(v => { q('#mStep1 .progress i').style.width = (v * 100).toFixed(0) + '%'; })
+    .then(() => { ready = true; q('#mStep1').classList.add('ok'); q('#mModel').textContent = 'Ready'; q('#mStep1 .progress i').style.width = '100%'; })
+    .catch(e => { q('#mStep1').classList.add('bad'); q('#mModel').innerHTML = `Could not load: ${esc(e.message)} <button class="pill" id="mRetry">Try again</button>`; q('#mRetry').onclick = model; });
+  if (ready) { q('#mStep1').classList.add('ok'); q('#mModel').textContent = 'Ready'; q('#mStep1 .progress i').style.width = '100%'; } else model();
+  q('#mMe').onclick = () => take && playTake(take);
+  mic.onclick = async () => {
+    if (recording) { recording.stop(); return; }
+    audioCtx(); stopSound();
+    if (!ready) { out.textContent = 'Wait for step 1 to finish…'; return; }
+    out.textContent = 'Listening… say it now.'; w.querySelector('#mStep2').classList.remove('ok', 'bad');
+    try {
+      mic.classList.add('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.stop}`;
+      take = await record({ maxSecs: 5, onLevel: v => { q('#mLvl').style.width = Math.min(100, v * 140).toFixed(0) + '%'; mic.style.setProperty('--l', 1 + v * 0.35); } });
+    } catch (e) {
+      w.querySelector('#mStep2').classList.add('bad');
+      out.textContent = e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it for this site in the browser settings (the lock icon next to the address), then try again.' : 'No microphone found: ' + e.message;
+      return;
+    } finally { mic.classList.remove('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.mic}`; }
+    q('#mMe').disabled = false;
+    out.textContent = 'Checking…';
+    const r = await recognize(take.samples, take.sampleRate).catch(() => ({ text: '' }));
+    const hit = [...new Set(MIC_SAY)].filter(c => r.text.includes(c)).length;
+    const good = take.peak >= 0.004 && hit >= 3;
+    w.querySelector('#mStep2').classList.add(good ? 'ok' : 'bad');
+    out.textContent = good ? `Heard: ${r.text}. Your microphone works!`
+      : take.peak < 0.004 ? 'Very quiet. Move closer to the device, or check that the right microphone is chosen, then try again.'
+      : `Heard: ${r.text || '(nothing)'}. Try again, a little slower and louder.`;
+    chime(good);
+    if (good) { S.mic = { ok: true, ts: Date.now() }; micIssue.n = 0; save(); unlock(q('#mDone')); }
+    playTake(take);
+  };
+  nudge(mic);
+}
+// Recording keeps going wrong → offer the check (once per visit). One silent take alone says nothing.
+function micIssue(kind) {
+  if (kind === 'silent' && ++micIssue.n < 2) return;
+  if (micIssue.shown || $('.mcheck')) return;
+  micIssue.shown = true;
+  const msg = { blocked: 'The microphone is blocked.', engine: 'The speech checker did not start.', silent: 'I can’t hear you well.' }[kind];
+  const c = document.createElement('div'); c.className = 'micwarn'; c.setAttribute('role', 'alert');
+  c.innerHTML = `${ICON.mic}<span>${msg}</span><button class="btn" id="mwGo">Check microphone</button><button class="mwx" aria-label="Close">×</button>`;
+  document.body.appendChild(c);
+  c.querySelector('#mwGo').onclick = () => { c.remove(); micCheck(); };
+  c.querySelector('.mwx').onclick = () => c.remove();
+  setTimeout(() => c.remove(), 15000);
+}
+micIssue.n = 0;
+const micGood = () => { micIssue.n = 0; if (!S.mic?.ok) { S.mic = { ok: true, ts: Date.now() }; save(); } };
+
 /* ---------- one take with the mic: returns the recognition result, or null (the hint says why) ---------- */
 const micHtml = () => `<button class="mic" id="mic" aria-label="Record"><span class="lvl"></span>${ICON.mic}</button>`;
 async function listenOnce({ mic, hint, pg, maxSecs, prompt }) {
@@ -402,23 +472,23 @@ async function listenOnce({ mic, hint, pg, maxSecs, prompt }) {
       await asrInit(v => { pg.querySelector('i').style.width = (v * 100).toFixed(0) + '%'; });
       pg.hidden = true;
     }
-  } catch (e) { pg.hidden = true; hint.textContent = 'The speech checker could not start: ' + e.message; return null; }
+  } catch (e) { pg.hidden = true; hint.textContent = 'The speech checker could not start: ' + e.message; micIssue('engine'); return null; }
   let take;
   try {
     mic.classList.add('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.stop}`; hint.textContent = prompt;
     take = await record({ maxSecs, onLevel: v => mic.style.setProperty('--l', 1 + v * 0.35) });
   } catch (e) {
     hint.textContent = e.name === 'NotAllowedError' ? 'Microphone is blocked. Ask a parent to allow it in the browser settings.' : 'No microphone found: ' + e.message;
-    return null;
+    micIssue('blocked'); return null;
   } finally { mic.classList.remove('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.mic}`; }
   hint.textContent = 'Checking…';
   try {
     const r = await recognize(take.samples, take.sampleRate); r.take = take;
     if (![...r.text].some(c => HAN.test(c) || /\d/.test(c))) {
       hint.textContent = take.peak < 0.004 ? 'Your microphone sounds very quiet. Move closer and try again.' : "I couldn't hear any words. Try again a little louder!";
-      return null;
+      micIssue('silent'); return null;
     }
-    return r;
+    micGood(); return r;
   } catch (e) { hint.textContent = 'Checking failed: ' + e.message; return null; }
 }
 // did the child say character c? (any homophone the engine wrote counts)
@@ -522,6 +592,7 @@ function home() {
   // Today's tasks as segments (like the lesson steps): review first if there is one today, then the goal lessons.
   view.innerHTML = `
     ${todayBar()}
+    ${S.mic?.ok ? '' : `<button class="micbar" id="micBar">${ICON.mic}<span>Set up the microphone</span>${ICON.chev}</button>`}
     <article class="hero-card">
       <div class="scene" data-go="${to}">${sceneSvg(next)}</div>
       <div class="hc-body">
@@ -532,6 +603,7 @@ function home() {
         ${adminLessonTools(next)}
       </div>
     </article>`;
+  $('#micBar')?.addEventListener('click', () => micCheck());
   nudge($('#heroGo'));
 }
 
@@ -798,13 +870,13 @@ function lesson(id, stepArg, subArg) {
       audioCtx(); stopSound();
       try {
         if (asrState !== 'ready') { $('#pg').hidden = false; await asrInit(v => { $('#pg i').style.width = (v * 100).toFixed(0) + '%'; }); $('#pg').hidden = true; }
-      } catch (e) { $('#pg').hidden = true; note('The speech checker could not start: ' + e.message); return; }
+      } catch (e) { $('#pg').hidden = true; micIssue('engine'); return; }
       let take;
       try {
         mic.classList.add('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.stop}`;
         take = await record({ maxSecs: 3 + ln.tokens.length * 0.6, onLevel: v => mic.style.setProperty('--l', 1 + v * 0.35) });
       } catch (e) {
-        note(e.name === 'NotAllowedError' ? 'The microphone is blocked. Ask a parent to allow it in the browser settings.' : 'No microphone found: ' + e.message);
+        micIssue('blocked');
         mic.classList.remove('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.mic}`; return;
       }
       mic.classList.remove('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.mic}`;
@@ -812,7 +884,8 @@ function lesson(id, stepArg, subArg) {
       let r;
       try { r = await recognize(take.samples, take.sampleRate); } catch (e) { note('Checking failed: ' + e.message); return; }
       console.info('[asr]', JSON.stringify(r.text), r.ms + 'ms', 'peak', take.peak.toFixed(4), take.why);
-      if (![...r.text].some(c => HAN.test(c) || /\d/.test(c))) { mic.classList.add('shake'); setTimeout(() => mic.classList.remove('shake'), 500); nudge(mic); return; }   // heard nothing: not the child's fault, try again
+      if (![...r.text].some(c => HAN.test(c) || /\d/.test(c))) { mic.classList.add('shake'); setTimeout(() => mic.classList.remove('shake'), 500); nudge(mic); micIssue('silent'); return; }
+      micGood();   // heard nothing: not the child's fault, try again
       const res = score(ln.tokens, r.text);
       res.heard = r.text;
       if (!st.best[i] || res.pct >= st.best[i].pct) st.best[i] = res;
@@ -1081,8 +1154,10 @@ function parent() {
 
 /* ---------- settings ---------- */
 function settings() {
+  const ms = S.mic?.ok ? ['ok', `Works · checked ${new Date(S.mic.ts).toLocaleDateString()}`] : ['bad', 'Not checked on this device yet'];
   view.innerHTML = `<h1>Settings</h1>
     <section class="card">
+      <div class="field"><span><b>Microphone and speech checker</b><br><span class="sub mstat ${ms[0]}">${ms[1]}</span></span><button class="pill" id="micT">Check</button></div>
       <div class="field"><span><b>Daily goal</b><br><span class="sub">Lessons per day</span></span>
         <select id="goal">${[1, 2, 3, 4].map(n => `<option ${n === S.settings.goal ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       <div class="field"><span><b>Daily review</b><br><span class="sub">Old characters reviewed before the day's first lesson</span></span>
@@ -1093,24 +1168,9 @@ function settings() {
         <button class="switch" id="mn" role="switch" aria-checked="${S.settings.meaning}" aria-label="Show English meaning"></button></div>
       <div class="field"><span><b>Voice speed</b></span>
         <select id="rate"><option value="0.65" ${S.settings.rate < 0.7 ? 'selected' : ''}>Slow</option><option value="0.8" ${S.settings.rate >= 0.7 && S.settings.rate < 0.9 ? 'selected' : ''}>Normal</option><option value="1" ${S.settings.rate >= 0.9 ? 'selected' : ''}>Natural</option></select></div>
-      <div class="field"><span><b>Microphone check</b><br><span class="sub" id="micRes">Say "我们去看看吧" after tapping.</span></span><button class="pill" id="micT">Test</button></div>
       <div class="field"><span><b>Reset progress</b><br><span class="sub">Clears stars, streak and report</span></span><button class="pill" id="reset">Reset</button></div>
     </section>`;
-  $('#micT').onclick = async e => {
-    const b = e.currentTarget, out = $('#micRes');
-    if (recording) { recording.stop(); return; }
-    audioCtx();
-    try {
-      if (asrState !== 'ready') { out.textContent = 'Loading speech checker…'; await asrInit(v => out.textContent = `Loading speech checker… ${Math.round(v * 100)}%`); }
-      b.textContent = 'Stop'; out.textContent = 'Recording… speak now.';
-      const take = await record({ maxSecs: 6 });
-      b.textContent = 'Test';
-      const r = await recognize(take.samples, take.sampleRate);
-      const lvl = take.peak < 0.004 ? 'very quiet' : take.peak < 0.02 ? 'quiet but OK' : 'good';
-      out.textContent = `Loudness: ${lvl} (${take.peak.toFixed(3)}) · Heard: ${r.text || '(nothing)'} · Playing back…`;
-      playTake(take);
-    } catch (err) { b.textContent = 'Test'; out.textContent = (err.name === 'NotAllowedError' ? 'Microphone permission is blocked.' : 'Problem: ') + (err.message || ''); }
-  };
+  $('#micT').onclick = () => micCheck();
   $('#goal').onchange = e => { S.settings.goal = +e.target.value; save(); };
   $('#rev').onchange = e => { S.settings.review = +e.target.value; save(); };
   $('#rate').onchange = e => { S.settings.rate = +e.target.value; save(); speak('你好'); };
@@ -1337,3 +1397,4 @@ $('#backBtn').onclick = () => {
 window.addEventListener('hashchange', () => { markNav(); route(); });
 history.replaceState({ n: 0 }, '');
 setPy(); renderStats(); route();
+if (!S.mic?.ok && !/^#(admin|record|edit-|scene-|badges)/.test(location.hash)) micCheck({ first: true });
