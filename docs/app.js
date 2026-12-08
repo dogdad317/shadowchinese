@@ -536,14 +536,21 @@ function home() {
 }
 
 /* ---------- for parents: one door, four rooms (no gate) ---------- */
-function family() {
-  const tile = (go, ic, t, s) => `<button class="ftile" data-go="${go}">${ic}<b>${t}</b><small>${s}</small></button>`;
-  view.innerHTML = `<h1>For parents</h1><div class="ftiles">
-    ${tile('#parent', ICON.chart, 'Parent report', 'Last 7 days, scores, what needs practice')}
-    ${tile('#lessons', ICON.map, 'All lessons', `${C.lessons.filter(L => S.done[L.id]).length} of ${C.lessons.length} done`)}
-    ${tile('#chars', ICON.book, 'All characters', `${S.learned.length} of ${C.chars.length} collected`)}
-    ${tile('#settings', ICON.gear, 'Settings', 'Goal, review, pinyin, voice, microphone')}</div>
-    <a class="admin-key" href="#admin" aria-label="Admin"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></a>`;
+// For parents: four tabs on one page; Parent report is open first. Switching tabs does not add Back steps.
+const FTABS = [['report', ICON.chart, 'Parent report', () => parent()], ['lessons', ICON.map, 'All lessons', () => lessonsPage()],
+  ['chars', ICON.book, 'All characters', () => chars()], ['settings', ICON.gear, 'Settings', () => settings()]];
+function family(tab = 'report') {
+  const T = FTABS.find(t => t[0] === tab) || FTABS[0];
+  T[3]();                                                                 // the tab's own content, then the tab bar on top
+  view.querySelector('h1')?.remove();
+  view.insertAdjacentHTML('afterbegin', `<h1 class="fam-title">For parents</h1><div class="ftabs" role="tablist">${FTABS.map(([k, ic, name]) =>
+    `<button role="tab" class="ftab ${k === T[0] ? 'on' : ''}" aria-selected="${k === T[0]}" data-tab="${k}">${ic}<span>${name}</span></button>`).join('')}</div>`);
+  view.insertAdjacentHTML('beforeend', `<a class="admin-key" href="#admin" aria-label="Admin"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></a>`);
+  view.querySelectorAll('.ftab').forEach(b => b.onclick = () => {
+    if (b.classList.contains('on')) return;
+    history.replaceState(history.state, '', b.dataset.tab === 'report' ? '#family' : `#family/${b.dataset.tab}`);
+    family(b.dataset.tab); window.scrollTo(0, 0);
+  });
 }
 
 /* ---------- course map (all lessons) ---------- */
@@ -1110,7 +1117,7 @@ function settings() {
   $('#py').onclick = e => { S.settings.pinyin = !S.settings.pinyin; save(); setPy(); e.currentTarget.setAttribute('aria-checked', S.settings.pinyin); };
   $('#mn').onclick = e => { S.settings.meaning = !S.settings.meaning; save(); e.currentTarget.setAttribute('aria-checked', S.settings.meaning); };
   $('#reset').onclick = e => {
-    if (e.currentTarget.dataset.sure) { S = blank(); save(); renderStats(); setPy(); toast('Progress cleared'); settings(); }
+    if (e.currentTarget.dataset.sure) { S = blank(); save(); renderStats(); setPy(); toast('Progress cleared'); family('settings'); }
     else { e.currentTarget.dataset.sure = 1; e.currentTarget.textContent = 'Tap again to confirm'; }
   };
 }
@@ -1293,11 +1300,8 @@ function route() {
   if (h.startsWith('lesson-') && needReview()) { history.replaceState(history.state, '', '#review/' + h.split('/')[0]); review(h.split('/')[0]); }   // today's review comes first
   else if (h.startsWith('lesson-')) { const [id, step, sub] = h.slice(7).split('/'); lesson(id, step == null ? null : +step, sub == null ? null : +sub); }
   else if (h.startsWith('review')) { const [, t, sub] = h.split('/'); review(t, sub == null || sub === '' ? null : +sub); }
-  else if (h === 'chars') chars();
-  else if (h === 'parent') parent();
-  else if (h === 'family') family();
-  else if (h === 'lessons') lessonsPage();
-  else if (h === 'settings') settings();
+  else if (h.startsWith('family')) family(h.split('/')[1]);
+  else if (['parent', 'lessons', 'chars', 'settings'].includes(h)) family(h === 'parent' ? 'report' : h);
   else if (h === 'admin') adminPage();
   else if (h === 'progress') progress();
   else if (h === 'badges-admin' && ADM.isAdmin()) badgesAdmin();
@@ -1322,7 +1326,7 @@ function prevPage(h) {
   if (m) { const [, id, st, sub] = m; if (sub > 0) return `#lesson-${id}/${st}/${sub - 1}`; return +st > 0 ? `#lesson-${id}/${st - 1}` : '#home'; }
   m = h.match(/^#review\/([^/]*)\/(\d+)$/);
   if (m && +m[2] > 0) return `#review/${m[1]}/${m[2] - 1}`;
-  return { '#parent': '#family', '#lessons': '#family', '#chars': '#family', '#settings': '#family' }[h] || '#home';
+  return '#home';
 }
 $('#backBtn').onclick = () => {
   const h0 = location.hash;

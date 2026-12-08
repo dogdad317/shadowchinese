@@ -847,3 +847,11 @@ main>.today,#view>.today{margin:0 0 8px}
 .lessontag{display:grid;justify-items:end;line-height:1.15}
 .lessontag small{font-size:12px;color:var(--sub);font-weight:700}
 .stephead .lessontag{max-width:none;overflow:visible;flex:none}.lessontag small{white-space:nowrap}
+/* For parents: tabs */
+.fam-title{margin:0 0 10px}
+.ftabs{display:flex;gap:8px;margin:0 0 16px;overflow-x:auto;scrollbar-width:none}
+.ftab{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 16px;border-radius:14px;background:var(--paper);box-shadow:0 2px 0 var(--line);font-weight:800;font-size:15px;color:var(--sub)}
+.ftab svg{width:22px;height:22px;color:var(--red)}
+.ftab.on{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red2)}
+.ftab.on svg{color:#fff}
+@media (orientation:portrait){ .ftabs{display:grid;grid-template-columns:1fr 1fr} .ftab{justify-content:center;padding:10px 8px;font-size:14px} }
