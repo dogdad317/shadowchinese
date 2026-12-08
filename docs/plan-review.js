@@ -6,7 +6,34 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const tag = g => `${g.hsk ? `<i class="pr-hsk">HSK ${esc(g.hsk)}</i>` : ''}${g.tb ? `<i class="pr-tb">统编${esc(g.tb)}</i>` : ''}`;
 const HANRE = /[一-鿿]/;
 const DKEY = 'shadowchinese.planDraft';
-let PLAN = null, DRAFT = null, CHANGES = [], filter = 'all', query = '', editing = false, sel = null;
+// Exercise types. auto = made by the app from the lesson's characters / words / text (nothing to write);
+// fields = what one question of this type needs. built = the app can show it today (others can be written now, used later).
+export const TYPES = {
+  meet:         { zh: '认识生字 + 找字', en: 'Meet the characters + Find it', built: true, auto: 'the lesson’s new characters' },
+  check:        { zh: '听音选字 / 看字选读音', en: 'Character check', built: true, auto: 'the lesson’s new characters' },
+  shadow:       { zh: '影子跟读', en: 'Shadow the text', built: true, auto: 'the lesson text' },
+  wordRead:     { zh: '词语认读', en: 'Read the new words', auto: 'the lesson’s new words' },
+  question:     { zh: '理解题（单选）', en: 'Comprehension: pick one', built: true, fields: [['q', 'Question (English)'], ['options', 'Options, one per line', 'list'], ['answer', 'Right option (number)', 'num']] },
+  match:        { zh: '理解题（配对）', en: 'Comprehension: match pairs', built: true, fields: [['q', 'Question (English)'], ['pairs', 'Pairs, one per line: left = right', 'pairs']] },
+  wordMatch:    { zh: '词语配对 / 连线', en: 'Match words (to meanings or words)', fields: [['pairs', 'Pairs, one per line: word = meaning', 'pairs']] },
+  wordBuild:    { zh: '看字说词（组词）', en: 'See a character, say a word with it', fields: [['c', 'Character'], ['answers', 'Accepted words, one per line', 'list']] },
+  fillWord:     { zh: '选词填空', en: 'Pick the word for the gap', fields: [['s', 'Sentence, gap as ＿'], ['options', 'Options, one per line', 'list'], ['answer', 'Right option (number)', 'num']] },
+  reorder:      { zh: '连词成句', en: 'Put the words in order', fields: [['pieces', 'Words in the right order, one per line', 'list']] },
+  connector:    { zh: '选关联词', en: 'Pick the linking words', fields: [['s', 'Sentence, gaps as ＿'], ['options', 'Options, one per line', 'list'], ['answer', 'Right option (number)', 'num']] },
+  makeSentence: { zh: '造句', en: 'Make a sentence with the pattern', fields: [['pattern', 'Pattern, e.g. 因为……所以……'], ['prompt', 'Prompt for the child'], ['sample', 'A good answer']] },
+  fixError:     { zh: '改错', en: 'Find and fix the mistake', fields: [['wrong', 'Sentence with a mistake'], ['right', 'Corrected sentence'], ['why', 'Why (short)']] },
+  sentenceOrder:{ zh: '句子排序', en: 'Put the sentences in order', fields: [['sentences', 'Sentences in the right order, one per line', 'list']] },
+  reading:      { zh: '段落阅读理解', en: 'Reading comprehension', fields: [['q', 'Question'], ['options', 'Options, one per line', 'list'], ['answer', 'Right option (number)', 'num']] },
+  freeTalk:     { zh: '根据主题自由表达', en: 'Talk freely about the topic', fields: [['topic', 'Topic / prompt'], ['hints', 'Helpful words, one per line', 'list']] },
+};
+const qformHtml = (T, f) => `<div class="pr-qform card">${(T.fields || []).map(([k, label, kind]) => {
+  const v = f.q[k]; const val = kind === 'list' ? (v || []).join('\n') : kind === 'pairs' ? (v || []).map(p => p.join(' = ')).join('\n') : (v ?? '');
+  return `<label>${esc(label)}${kind === 'list' || kind === 'pairs' ? `<textarea data-f="${k}" data-kind="${kind}" rows="4">${esc(val)}</textarea>` : `<input data-f="${k}" data-kind="${kind || 'text'}" value="${esc(val)}">`}</label>`; }).join('')}
+  <div class="row"><button class="btn ghost" id="qX">Cancel</button><button class="btn" id="qOk">Apply</button></div></div>`;
+const typeOf = e => TYPES[e.type] || { zh: e.zh || e.type, en: e.en || '', fields: [] };
+const qText = (T, q) => (T.fields || []).map(([k, , kind]) => { const v = q[k]; if (v == null || v === '') return '';
+  return kind === 'list' ? v.join(' / ') : kind === 'pairs' ? v.map(p => p.join(' = ')).join(' · ') : kind === 'num' ? `✓ ${v}` : v; }).filter(Boolean).join(' — ');
+let PLAN = null, DRAFT = null, CHANGES = [], filter = 'all', query = '', editing = false, sel = null, qform = null;   // qform = { ei, qi } (qi = -1: new)
 
 const clone = o => JSON.parse(JSON.stringify(o));
 const keep = () => { try { localStorage.setItem(DKEY, JSON.stringify({ base: PLAN.generated + '|' + (PLAN.savedAt || ''), plan: DRAFT, changes: CHANGES })); } catch (e) { /* full */ } };
@@ -123,8 +150,14 @@ export async function planPage(view, app, sub, adm) {
       ${add('patterns', 'Find a pattern or grammar point to move here (name or example)')}
       <h3>Grammar points <small>${L.grammar.length}</small></h3><ul class="pr-g">${items(L.grammar, 'grammar') || '<li class="sub">—</li>'}</ul>
       <h3>Exercises <small>${(L.exercises || []).length} · forms change with the level</small></h3>
-      <ol class="pr-ex-list">${(L.exercises || []).map(e => `<li class="${e.built ? '' : 'todo'}"><b>${esc(e.zh)}</b> <small>${esc(e.en)}</small>
-        ${e.built ? '' : '<i class="pr-todo">not in the app yet</i>'}<div class="pr-ex-items">${e.items.map(x => `<span class="${HANRE.test(x) && x.length < 6 ? 'zh' : ''}">${esc(x)}</span>`).join('')}</div></li>`).join('')}</ol>
+      <ol class="pr-ex-list">${(L.exercises || []).map((e, ei) => { const T = typeOf(e), qs = e.qs || [];
+        return `<li class="${T.built ? '' : 'todo'}"><b>${esc(T.zh)}</b> <small>${esc(T.en)}</small>${T.built ? '' : '<i class="pr-todo">not in the app yet</i>'}
+          ${editing ? `<span class="pr-exbtn"><button data-exmv="${ei}:-1" aria-label="Up">↑</button><button data-exmv="${ei}:1" aria-label="Down">↓</button><button data-exdel="${ei}" aria-label="Remove">✕</button></span>` : ''}
+          ${(e.targets || e.items || []).length ? `<div class="pr-ex-items">${(e.targets || e.items).map(x => `<span class="${HANRE.test(x) && x.length < 6 ? 'zh' : ''}">${esc(x)}</span>`).join('')}</div>` : ''}
+          ${T.auto ? `<div class="pr-auto">Made by the app from ${esc(T.auto)}.</div>` : `<ol class="pr-qs">${qs.map((q, qi) => `<li><span class="zh">${esc(qText(T, q))}</span>${editing ? ` <button class="pr-qbtn" data-qed="${ei}:${qi}">Edit</button><button class="pr-qbtn" data-qdel="${ei}:${qi}">✕</button>` : ''}</li>`).join('')}</ol>
+            ${qs.length ? '' : '<div class="pr-auto">No questions written yet.</div>'}${editing ? `<button class="pill pr-qadd" data-qadd="${ei}">+ Question</button>` : ''}`}
+          ${qform && qform.ei === ei ? qformHtml(T, qform) : ''}</li>`; }).join('')}</ol>
+      ${editing ? `<div class="pr-add"><select id="exAddT">${Object.entries(TYPES).map(([k, T]) => `<option value="${k}">${esc(T.zh)} · ${esc(T.en)}${T.built ? '' : ' (not in the app yet)'}</option>`).join('')}</select><button class="pill" id="exAdd">Add exercise</button></div>` : ''}
       <h3>Text, picture and question</h3>
       ${T ? `<p class="sub">Written before this plan (to be rewritten):</p>
         <div class="pr-text"><div class="pr-scene">${app.sceneSvg(T)}</div>
@@ -149,9 +182,9 @@ export async function planPage(view, app, sub, adm) {
       <button class="btn ghost" id="prDiscard">Discard</button><button class="btn" id="prReview">Review and save</button></div>` : ''}</div>`;
 
   const L = Ls[idx(sub)];
-  view.querySelectorAll('.pr-row').forEach(b => b.onclick = () => { sel = null; location.hash = '#plan/' + b.dataset.id; });
+  view.querySelectorAll('.pr-row').forEach(b => b.onclick = () => { sel = null; qform = null; location.hash = '#plan/' + b.dataset.id; });
   view.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { filter = b.dataset.lv; redraw(); });
-  view.querySelector('#prEdit').onclick = () => { editing = !editing; sel = null; redraw(); };
+  view.querySelector('#prEdit').onclick = () => { editing = !editing; sel = null; qform = null; redraw(); };
   view.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => { if (!editing) app.speakText(b.dataset.say); }));
   if (editing) view.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { sel = { kind: b.dataset.pick, k: +b.dataset.k }; redraw(); }));
   const q = view.querySelector('#prQ');
@@ -195,6 +228,29 @@ export async function planPage(view, app, sub, adm) {
     }
     redraw();
   });
+  // ----- exercises -----
+  if (editing && L) {
+    const ex = L.exercises ||= [];
+    view.querySelectorAll('[data-exmv]').forEach(b => b.onclick = () => { const [i, d] = b.dataset.exmv.split(':').map(Number), j = i + d; if (j < 0 || j >= ex.length) return; [ex[i], ex[j]] = [ex[j], ex[i]]; change(`${L.id}: exercise ${typeOf(ex[j]).zh} moved ${d < 0 ? 'up' : 'down'}`); qform = null; redraw(); });
+    view.querySelectorAll('[data-exdel]').forEach(b => b.onclick = () => { const e = ex.splice(+b.dataset.exdel, 1)[0]; change(`${L.id}: exercise ${typeOf(e).zh} removed`); qform = null; redraw(); });
+    view.querySelector('#exAdd')?.addEventListener('click', () => { const t = view.querySelector('#exAddT').value; ex.push({ type: t, built: !!TYPES[t].built, qs: [] }); change(`${L.id}: exercise ${TYPES[t].zh} added`); redraw(); });
+    view.querySelectorAll('[data-qadd]').forEach(b => b.onclick = () => { qform = { ei: +b.dataset.qadd, qi: -1, q: {} }; redraw(); });
+    view.querySelectorAll('[data-qed]').forEach(b => b.onclick = () => { const [ei, qi] = b.dataset.qed.split(':').map(Number); qform = { ei, qi, q: clone(ex[ei].qs[qi]) }; redraw(); });
+    view.querySelectorAll('[data-qdel]').forEach(b => b.onclick = () => { const [ei, qi] = b.dataset.qdel.split(':').map(Number); ex[ei].qs.splice(qi, 1); change(`${L.id}: ${typeOf(ex[ei]).zh} question ${qi + 1} removed`); qform = null; redraw(); });
+    view.querySelector('#qX')?.addEventListener('click', () => { qform = null; redraw(); });
+    view.querySelector('#qOk')?.addEventListener('click', () => {
+      const q = {};
+      view.querySelectorAll('.pr-qform [data-f]').forEach(f => {
+        const v = f.value.trim(), kind = f.dataset.kind;
+        q[f.dataset.f] = kind === 'list' ? v.split('\n').map(x => x.trim()).filter(Boolean)
+          : kind === 'pairs' ? v.split('\n').map(x => x.split(/\s*[=＝]\s*/)).filter(p => p[0]).map(p => [p[0].trim(), (p[1] || '').trim()])
+          : kind === 'num' ? (parseInt(v, 10) || null) : v;
+      });
+      const e = ex[qform.ei]; e.qs ||= [];
+      if (qform.qi < 0) { e.qs.push(q); change(`${L.id}: ${typeOf(e).zh} question added`); } else { e.qs[qform.qi] = q; change(`${L.id}: ${typeOf(e).zh} question ${qform.qi + 1} edited`); }
+      qform = null; redraw();
+    });
+  }
   // ----- save / discard -----
   view.querySelector('#prDiscard')?.addEventListener('click', () => { if (!confirm('Discard all unsaved changes?')) return; DRAFT = clone(PLAN); CHANGES = []; localStorage.removeItem(DKEY); sel = null; redraw(); });
   view.querySelector('#prReview')?.addEventListener('click', () => review());

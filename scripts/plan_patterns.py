@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 P = json.load(open(ROOT / 'course/plan.json'))
 pool = {g['c'] for L in P['lessons'] for g in L['chars']}
 plan_lib.place_grammar(P['lessons'], plan_lib.load_grammar(M), pool, P['config']['grammar'])
-for L in P['lessons']: L['exercises'] = plan_lib.exercises(L)
+for L in P['lessons']: L['exercises'] = plan_lib.merge_exercises(L.get('exercises'), plan_lib.exercises(L))
 stats = {}
 for L in P['lessons']:
     v = stats.setdefault(str(L['level']), {'lessons': 0, 'chars': 0, 'words': 0, 'patterns': 0, 'grammar': 0})

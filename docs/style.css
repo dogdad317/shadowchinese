@@ -956,3 +956,13 @@ main:has(.pr){max-width:1280px}
 .pr-review td.chg{color:var(--red);font-weight:800}.pr-review ol{max-height:30vh;overflow:auto;font-size:14px}
 .pr-review .row{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
 .pr-rev{font-style:normal;font-size:11px;font-weight:800;color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--paper));padding:0 6px;border-radius:6px}
+.pr-exbtn{float:right;display:inline-flex;gap:2px}.pr-exbtn button{width:30px;height:30px;border-radius:8px;background:var(--bg);font-weight:800}
+.pr-auto{font-size:13px;color:var(--sub);font-style:italic}
+.pr-qs{margin:4px 0;padding-left:18px;font-size:14px}.pr-qs li{margin:2px 0}
+.pr-qbtn{font-size:12px;padding:1px 8px;border-radius:7px;background:var(--bg);margin-left:4px}
+.pr-qadd{margin-top:4px;font-size:13px}
+.pr-qform{display:grid;gap:6px;margin:6px 0;padding:10px;border:2px solid var(--red)}
+.pr-qform label{display:grid;gap:2px;font-size:13px;font-weight:700;color:var(--sub)}
+.pr-qform input,.pr-qform textarea{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.pr-qform .row{display:flex;gap:8px;justify-content:flex-end}.pr-qform .btn{min-height:40px;padding:0 14px;font-size:15px}
+#exAddT{flex:1;font-size:15px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}

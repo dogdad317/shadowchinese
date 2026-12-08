@@ -42,7 +42,7 @@ def place_grammar(lessons, G, pool, cfg):
 def exercises(L):
     lv, ch, wd = L['level'], [g['c'] for g in L['chars']], [w if isinstance(w, str) else w['w'] for w in L['words']]
     pt, gr = [p['name'] for p in L['patterns']], [g['name'] for g in L['grammar']]
-    E = lambda t, zh, en, items, built=False: {'type': t, 'zh': zh, 'en': en, 'items': items, 'built': built}
+    E = lambda t, zh, en, items, built=False: {'type': t, 'targets': items, 'built': built, 'qs': []}   # names live in the page's type list
     out = []
     if lv <= 2:
         out += [E('meet', '认识生字 + 找字', 'Meet the characters + Find it', ch, True),
@@ -63,4 +63,16 @@ def exercises(L):
         out += [E('sentenceOrder', '句子排序', 'Put the sentences of the passage in order', ['课文']),
                 E('shadow', '段落跟读 / 复述', 'Shadow and retell the passage', ['课文'], True),
                 E('reading', '段落阅读理解', 'Reading comprehension', ['课文']), E('freeTalk', '根据主题自由表达', 'Talk freely about the topic', ['话题'])]
+    return out
+
+def merge_exercises(old, new):
+    """Keep what was written or arranged on the Course plan page: an exercise of the same type keeps its questions and place;
+    only its targets are refreshed. Types added on the page stay; types removed there stay removed (if the lesson was edited)."""
+    if not old or not any(e.get('qs') for e in old): return new          # nothing written on the page yet
+    by = {e['type']: e for e in new}
+    out = []
+    for e in old:
+        e = dict(e); e.pop('items', None); e.pop('zh', None); e.pop('en', None)
+        if e['type'] in by: e['targets'] = by[e['type']]['targets']
+        e.setdefault('qs', []); out.append(e)
     return out
