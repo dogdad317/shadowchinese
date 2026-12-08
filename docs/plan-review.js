@@ -18,7 +18,7 @@ function derive(P, written) {
   Ls.forEach((L, i) => {
     L.chars.forEach(g => { at[g.c] ??= i; seen.add(g.c); });
     L.words.forEach(w => { at['w:' + w.w] ??= i; });
-    [...L.patterns, ...L.grammar].forEach(g => { at['g:' + g.id] ??= i; });
+    [...L.patterns, ...L.grammar].filter(g => !g.review).forEach(g => { at['g:' + g.id] ??= i; });
     known.push(new Set(seen));
   });
   const twice = {};
@@ -46,7 +46,7 @@ function derive(P, written) {
   const stats = {};
   for (const L of Ls) {
     const v = stats[L.level] ||= { lessons: 0, chars: 0, words: 0, patterns: 0, grammar: 0 };
-    v.lessons++; v.chars += L.chars.length; v.words += L.words.length; v.patterns += L.patterns.length; v.grammar += L.grammar.length;
+    v.lessons++; v.chars += L.chars.length; v.words += L.words.length; v.patterns += L.patterns.filter(p => !p.review).length; v.grammar += L.grammar.length;
   }
   return { at, known, checks, stats };
 }
@@ -107,7 +107,7 @@ export async function planPage(view, app, sub, adm) {
     const i = idx(id); if (i < 0) return '<p class="sub">Choose a lesson on the left.</p>';
     const L = Ls[i], T = written[L.id], prev = Ls[i - 1], next = Ls[i + 1];
     const on = (kind, k) => sel && sel.kind === kind && sel.k === k ? 'sel' : '';
-    const items = (arr, kind) => arr.map((g, k) => `<li class="${on(kind, k)}" data-pick="${kind}" data-k="${k}"><b>${esc(g.name)}</b> <small>HSK ${esc(g.hsk)} · ${esc(g.id)}</small>${g.ex ? `<div class="zh pr-ex">${esc(g.ex)}</div>` : ''}</li>`).join('');
+    const items = (arr, kind) => arr.map((g, k) => `<li class="${on(kind, k)}" data-pick="${kind}" data-k="${k}"><b>${esc(g.name)}</b>${g.review ? ' <i class="pr-rev">practised again</i>' : ''} <small>HSK ${esc(g.hsk)} · ${esc(g.id)}</small>${g.ex ? `<div class="zh pr-ex">${esc(g.ex)}</div>` : ''}</li>`).join('');
     const add = (kind, ph) => editing ? `<div class="pr-add"><input data-add="${kind}" placeholder="${ph}"><button class="pill" data-addgo="${kind}">Add</button></div>` : '';
     return `<div class="pr-dh"><h2>${esc(L.id)} <small>Level L${L.level} · Unit ${L.unit}</small></h2>
         <span class="pr-nav">${prev ? `<a href="#plan/${prev.id}" aria-label="Previous lesson">‹</a>` : ''}${next ? `<a href="#plan/${next.id}" aria-label="Next lesson">›</a>` : ''}</span></div>

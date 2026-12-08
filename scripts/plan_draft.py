@@ -17,6 +17,7 @@ Rules (see course/DESIGN.md, "课程计划与学习目标" and "生字节奏"):
 """
 import csv, json, math, sys, collections, unicodedata, datetime
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 M = Path(args[0] if args else '/mnt/user-data/uploads/shadowchinese/metarial')
@@ -143,28 +144,10 @@ for i, L in enumerate(plan_lessons):
     L['words'] = ws
 
 # ---------- patterns and grammar ----------
-PAT = {'句子的类型', '固定格式', '口语格式', '句群', '特殊表达法', '强调的方法', '提问的方法'}
- 
-G = [r for r in csv.DictReader(open(M / 'hsk30-grammar.csv', encoding='utf-8-sig')) if r['Level'] in '123456']
-G.sort(key=lambda r: (int(r['Level']), r['Group'] not in PAT, int(r['No'])))
-import re as _re
-def ready(r, seen):                                     # one of its examples can be said with known characters
-    toks = [t for t in _re.split(r'[、；;，,\s（）()…]+', r['Content'] or '') if HAN(t)]
-    return not toks or any(all(c in seen or c not in pool for c in HAN(t)) for t in toks)   # characters outside the course don't block
-wts = [ramp(L['t'], CFG['grammar']['start'], CFG['grammar']['end'], CFG['grammar']['full']) for L in plan_lessons]
-scale = len(G) / sum(wts)   # spread the whole outline over the course
-gq = list(G); seen = set(); acc = 0.0
-for i, L in enumerate(plan_lessons):
-    seen |= {g['c'] for g in L['chars']}
-    L['patterns'], L['grammar'] = [], []
-    acc = min(acc + wts[i] * scale, wts[i] * scale + 1)  # no saving up: at most one extra
-    while acc >= 1 and gq:
-        pick = next((r for r in gq if ready(r, seen)), None)
-        if not pick: break
-        gq.remove(pick); acc -= 1
-        item = {'id': 'G' + pick['No'], 'hsk': pick['Level'], 'name': ' · '.join(x for x in (pick['Category'], pick['Details']) if x),
-                'ex': (pick['Content'] or '')[:80]}
-        (L['patterns'] if pick['Group'] in PAT else L['grammar']).append(item)
+import plan_lib
+G = plan_lib.load_grammar(M)
+plan_lib.place_grammar(plan_lessons, G, pool, CFG['grammar'])
+gq = []
 
 from pypinyin import pinyin as _py, Style as _St
 # English meanings (and word readings, light tones included) from CC-CEDICT, CC BY-SA 4.0, https://www.mdbg.net/chinese/dictionary?page=cedict
@@ -196,32 +179,7 @@ def english(word, py=None):                           # the entry whose reading 
         good = [re.sub(r'\s*\(CL:[^)]*\)', '', x) for x in good]
         if good: return p, '; '.join(good[:3])[:80]
     return (es[0][0], '') if es else (None, '')
-# Exercises in each lesson: the forms change with the level (course/DESIGN.md "分级差异"). built = the app can do it today.
-def exercises(L):
-    lv, ch, wd = L['level'], [g['c'] for g in L['chars']], [w if isinstance(w, str) else w['w'] for w in L['words']]
-    pt, gr = [p['name'] for p in L['patterns']], [g['name'] for g in L['grammar']]
-    E = lambda t, zh, en, items, built=False: {'type': t, 'zh': zh, 'en': en, 'items': items, 'built': built}
-    out = []
-    if lv <= 2:
-        out += [E('meet', '认识生字 + 找字', 'Meet the characters + Find it', ch, True),
-                E('check', '听音选字 / 看字选读音', 'Character check (hear → pick / see → pick sound)', ch, True)]
-        if lv == 2 and wd: out += [E('wordRead', '词语认读', 'Read the new words', wd), E('wordMatch', '词语配对（词 ↔ 图 / 意思）', 'Match words to pictures or meanings', wd)]
-        out += [E('shadow', '影子跟读（逐句）', 'Shadow every line', ['课文'], True), E('question', '理解题（配对 / 单选）', 'Comprehension (match / pick)', ['课文'], True)]
-    elif lv <= 4:
-        out += [E('meet', '认识生字 + 找字', 'Meet the characters + Find it', ch, True),
-                E('wordBuild', '看字说词（组词）', 'See a character, say a word with it', ch),
-                E('fillWord', '选词填空', 'Pick the word for the gap', wd), E('wordMatch', '词语连线', 'Match words', wd),
-                E('shadow', '短段落跟读', 'Shadow a short passage', ['课文'], True), E('question', '理解题', 'Comprehension', ['课文'], True)]
-        if pt: out.append(E('reorder', '连词成句', 'Put the words in order', pt))
-    else:
-        out += [E('check', '生字快速认读', 'Quick character check', ch, True), E('fillWord', '选词填空', 'Pick the word for the gap', wd)]
-        if pt: out += [E('reorder', '连词成句', 'Put the words in order', pt), E('makeSentence', '造句', 'Make a sentence with the pattern', pt)]
-        if any('复句' in p for p in pt): out.append(E('connector', '选关联词', 'Pick the linking words', [p for p in pt if '复句' in p]))
-        if gr: out.append(E('fixError', '改错', 'Find and fix the mistake', gr))
-        out += [E('sentenceOrder', '句子排序', 'Put the sentences of the passage in order', ['课文']),
-                E('shadow', '段落跟读 / 复述', 'Shadow and retell the passage', ['课文'], True),
-                E('reading', '段落阅读理解', 'Reading comprehension', ['课文']), E('freeTalk', '根据主题自由表达', 'Talk freely about the topic', ['话题'])]
-    return out
+exercises = plan_lib.exercises
 TBN = {'1a': '一上', '1b': '一下', '2a': '二上', '2b': '二下', '3a': '三上', '3b': '三下'}
 for L in plan_lessons:                                    # pinyin, HSK level and 统编 book for every target
     for g in L['chars']:

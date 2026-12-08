@@ -955,3 +955,4 @@ main:has(.pr){max-width:1280px}
 .pr-review table{border-collapse:collapse;width:100%;font-size:14px}.pr-review td,.pr-review th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
 .pr-review td.chg{color:var(--red);font-weight:800}.pr-review ol{max-height:30vh;overflow:auto;font-size:14px}
 .pr-review .row{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.pr-rev{font-style:normal;font-size:11px;font-weight:800;color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--paper));padding:0 6px;border-radius:6px}
