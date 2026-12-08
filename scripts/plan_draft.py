@@ -21,12 +21,13 @@ M = Path(sys.argv[1] if len(sys.argv) > 1 else '/mnt/user-data/uploads/shadowchi
 ROOT = Path(__file__).resolve().parent.parent
 HAN = lambda s: [c for c in s if '一' <= c <= '鿿']
 CFG = {
-    'pace': {'start': 10, 'peak': 20, 'end': 4},          # new characters per lesson at the start, in the middle, at the end
+    'pace': {'start': 4, 'peak': 15, 'end': 10},           # new characters per lesson: first lesson, highest, last lesson
+    'firstLessonsMax': 10,                               # the first 10 lessons: at most this many new characters
     'familyStretch': [0.15, 0.85],                       # share of characters known where families are grouped
-    'levelCuts': [300, 640, 960, 1280, 1600],            # characters known at the end of L1..L5 (reference only)
-    'lessonsPerUnit': {'1': 3, '2': 3, 'default': 4},
-    'words': {'start': 3, 'end': 12},                    # target words per lesson
-    'grammar': {'start': 0.6, 'end': 5.5},               # patterns + grammar points per lesson
+    'words': {'start': 3, 'end': 12, 'full': 0.6},       # target words per lesson; reaches `end` at this place in the course
+    'grammar': {'start': 0.5, 'end': 4, 'full': 0.5},    # patterns + grammar points per lesson (whole HSK 1–6 outline placed)
+    'load': {'char': 1, 'word': 0.5, 'grammar': 2},      # how heavy each target is; levels get equal shares of the total load
+    'lessonsPerUnit': 4,
 }
 
 # ---------- sources ----------
@@ -67,25 +68,17 @@ pool = set(tb) | set(L1) | set(added)
 T = len(pool)
 
 # ---------- characters into lessons ----------
+# Every lesson is planned again (the 4 written ones too: their texts will be rewritten to the new plan).
 written = src['lessons']
-taught = []                                             # [(lesson dict)]
-known = set()
-for L in written:
-    cs = [n[0] for n in L['newChars']]
-    known |= set(cs)
-order = [c for c in L1 if c not in known] + sorted((pool - set(L1) - known), key=lambda c: (c in EXCL, -cf[c], c))
-
-def pace(x):
-    p = CFG['pace']; b = p['start'] + (p['end'] - p['start']) * x
-    return max(2, round(b + (p['peak'] - (p['start'] + p['end']) / 2) * math.sin(math.pi * x)))
-
-lessons = [{'id': L['id'], 'unit': L['unit'], 'written': True, 'title': L['title'],
-            'chars': [{'c': n[0]} for n in L['newChars']]} for L in written]
-known = set(c['c'] for L in lessons for c in L['chars'])
-# finish the written units first (their L1 unit lists), then continue
-unit_of_written = collections.defaultdict(list)
-for L in lessons: unit_of_written[L['unit']].append(L)
-q = list(order)
+order = list(L1) + sorted((pool - set(L1)), key=lambda c: (c in EXCL, -cf[c], c))
+P = CFG['pace']
+def pace_at(t, A):                       # t = place in the course (0 first lesson … 1 last): rises, then settles lower
+    return P['start'] + (P['end'] - P['start']) * t + A * math.sin(math.pi * t)
+A = 0.0                                  # amplitude so that the highest point is about P['peak']
+while max(pace_at(i / 200, A) for i in range(201)) < P['peak']: A += 0.05
+N = 10
+while sum(max(2, round(pace_at(i / (N - 1), A))) for i in range(N)) < T: N += 1
+q = list(order); known = set()
 def take(n, x):
     global q
     lo, hi = CFG['familyStretch']
@@ -110,28 +103,20 @@ def take(n, x):
         pick.append(best[1]); why[best[1]] = best[2]
     q = [c for c in q if c not in pick]
     return [{'c': c, **({'family': why[c]} if why.get(c) else {})} for c in pick]
-
 plan_lessons = []
-u = 1
-while True:
-    ws = unit_of_written.get(u, [])
-    if not ws and not q: break
-    level_known = len(known)
-    lvl = 1 + sum(level_known >= cut for cut in CFG['levelCuts'])
-    per = CFG['lessonsPerUnit'].get(str(lvl), CFG['lessonsPerUnit']['default'])
-    ls = list(ws)
-    k = len(ls)
-    while k < per and q:
-        x = len(known) / T
-        n = pace(x)
-        got = take(n, x)
-        k += 1
-        L = {'id': f'{u}-{k}', 'unit': u, 'written': False, 'chars': got}
-        known |= {g['c'] for g in got}; ls.append(L)
-    for L in ls: L['level'] = lvl
-    plan_lessons += ls
-    u += 1
-    if u > 400: break
+for i in range(N):
+    if not q: break
+    t = i / (N - 1)
+    n = max(2, round(pace_at(t, A)))
+    if i < 10: n = min(n, CFG['firstLessonsMax'])
+    if i == N - 1: n = len(q)
+    got = take(n, len(known) / T)
+    known |= {g['c'] for g in got}
+    plan_lessons.append({'t': round(t, 3), 'written': False, 'chars': got})
+N = len(plan_lessons)
+for i, L in enumerate(plan_lessons): L['t'] = round(i / (N - 1), 3)
+def ramp(t, a, b, full):                 # from a at the start to b at `full`, then flat: higher-level content comes down earlier
+    return a + (b - a) * min(1, t / full)
 
 # ---------- words ----------
 def wscore(w): return math.log1p(wf.get(w, 0)) + (2 if w in tbw else 0) + (1 if w in hskw and hskw[w] in '1234' else 0)
@@ -142,19 +127,13 @@ first = {}
 for i, L in enumerate(plan_lessons):
     for g in L['chars']: first.setdefault(g['c'], i)
 used = set(); seen = set()
-src_words = {L['id']: [n[1] for n in L['newChars']] for L in written}
-N = len(plan_lessons)
 for i, L in enumerate(plan_lessons):
-    x = len(seen | {g['c'] for g in L['chars']}) / T
     seen |= {g['c'] for g in L['chars']}
-    want = round(CFG['words']['start'] + (CFG['words']['end'] - CFG['words']['start']) * x)
+    want = round(ramp(L['t'], CFG['words']['start'], CFG['words']['end'], CFG['words']['full']))
     new = {g['c'] for g in L['chars']}
-    if L['written']:
-        ws = list(dict.fromkeys(w for w in src_words[L['id']] if len(w) > 1 and w not in used))
-    else:
-        ok = [w for w in cands if w not in used and all(c in seen for c in w)]
-        ws = [w for w in ok if any(c in new for c in w)][:want]
-        if len(ws) < want and x > 0.3: ws += [w for w in ok if w not in ws][:want - len(ws)]   # higher up: words of old characters too
+    ok = [w for w in cands if w not in used and all(c in seen for c in w)]
+    ws = [w for w in ok if any(c in new for c in w)][:want]
+    if len(ws) < want and L['t'] > 0.2: ws += [w for w in ok if w not in ws][:want - len(ws)]   # later: words of old characters too
     used |= set(ws)
     L['words'] = ws
 
@@ -167,15 +146,12 @@ import re as _re
 def ready(r, seen):                                     # one of its examples can be said with known characters
     toks = [t for t in _re.split(r'[、；;，,\s（）()…]+', r['Content'] or '') if HAN(t)]
     return not toks or any(all(c in seen or c not in pool for c in HAN(t)) for t in toks)   # characters outside the course don't block
-seen = set(); xs = []
-for L in plan_lessons: seen |= {g['c'] for g in L['chars']}; xs.append(len(seen) / T)
-wts = [CFG['grammar']['start'] + (CFG['grammar']['end'] - CFG['grammar']['start']) * x for x in xs]
-scale = len(G) / sum(w for w, L in zip(wts, plan_lessons) if not L['written'])   # spread the whole outline over the course
+wts = [ramp(L['t'], CFG['grammar']['start'], CFG['grammar']['end'], CFG['grammar']['full']) for L in plan_lessons]
+scale = len(G) / sum(wts)   # spread the whole outline over the course
 gq = list(G); seen = set(); acc = 0.0
 for i, L in enumerate(plan_lessons):
     seen |= {g['c'] for g in L['chars']}
     L['patterns'], L['grammar'] = [], []
-    if L['written']: continue                           # lessons already written: targets come from their own text (to review)
     acc = min(acc + wts[i] * scale, wts[i] * scale + 1)  # no saving up: at most one extra
     while acc >= 1 and gq:
         pick = next((r for r in gq if ready(r, seen)), None)
@@ -184,6 +160,24 @@ for i, L in enumerate(plan_lessons):
         item = {'id': 'G' + pick['No'], 'hsk': pick['Level'], 'name': ' · '.join(x for x in (pick['Category'], pick['Details']) if x),
                 'ex': (pick['Content'] or '')[:80]}
         (L['patterns'] if pick['Group'] in PAT else L['grammar']).append(item)
+
+# ---------- levels and units ----------
+W = CFG['load']
+for L in plan_lessons:
+    L['load'] = round(len(L['chars']) * W['char'] + len(L['words']) * W['word'] + (len(L['patterns']) + len(L['grammar'])) * W['grammar'], 1)
+total = sum(L['load'] for L in plan_lessons); acc = 0
+for L in plan_lessons:
+    L['level'] = min(6, 1 + int(acc / total * 6)); acc += L['load']
+u = 0; old_ids = {L['id'] for L in written}
+for lv in range(1, 7):
+    ls = [L for L in plan_lessons if L['level'] == lv]
+    per = CFG['lessonsPerUnit']
+    k = 0
+    for j, L in enumerate(ls):
+        if j % per == 0 and not (len(ls) - j < per / 2 and j): u += 1; k = 0   # a short tail joins the unit before
+        k += 1; L['unit'] = u; L['id'] = f'{u}-{k}'
+        if L['id'] in old_ids: L['oldText'] = True         # an old text with this id exists: it no longer matches the plan
+plan_lessons = [{'id': L['id'], 'level': L['level'], 'unit': L['unit'], **{k: v for k, v in L.items() if k not in ('id', 'level', 'unit', 'written')}} for L in plan_lessons]
 
 # ---------- write ----------
 levels = collections.defaultdict(lambda: {'lessons': 0, 'chars': 0, 'words': 0, 'patterns': 0, 'grammar': 0})
@@ -198,5 +192,5 @@ out = {'version': 1, 'draft': True, 'generated': datetime.date.today().isoformat
 json.dump(out, open(ROOT / 'course/plan.json', 'w'), ensure_ascii=False, indent=1)
 print(out['sources'])
 for k, v in sorted(levels.items()): print(f'L{k}', v)
-print('lessons', N, 'units', u - 1, '| grammar not placed', len(gq))
+print('lessons', len(plan_lessons), 'units', u, '| grammar not placed', len(gq))
 print('pace', [len(L['chars']) for L in plan_lessons])
