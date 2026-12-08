@@ -90,7 +90,7 @@
    "id": "1-1",
    "level": 0,
    "unit": 1,
-   "t": 0.0,
+   "t": 0,
    "chars": [
     {
      "c": "我",
@@ -114,17 +114,17 @@
      "tb": "一上"
     },
     {
-     "c": "了",
-     "py": "liǎo",
-     "en": "to finish; (used with 得[de2] or 不[bu4] after a verb to express (im)possibility, ",
+     "c": "这",
+     "py": "zhè",
+     "en": "(pronoun) this; these; (bound form) this; the (followed by a noun); (bound form)",
      "hsk": "1",
-     "tb": "一上"
+     "tb": "一下"
     }
    ],
    "words": [],
    "patterns": [],
    "grammar": [],
-   "load": 4.0,
+   "load": 4,
    "oldText": true,
    "exercises": [
     {
@@ -199,11 +199,11 @@
      "tb": "一上"
     },
     {
-     "c": "这",
-     "py": "zhè",
-     "en": "(pronoun) this; these; (bound form) this; the (followed by a noun); (bound form)",
+     "c": "了",
+     "py": "liǎo",
+     "en": "to finish; (used with 得[de2] or 不[bu4] after a verb to express (im)possibility,",
      "hsk": "1",
-     "tb": "一下"
+     "tb": "一上"
     }
    ],
    "words": [
@@ -804,7 +804,7 @@
    ],
    "patterns": [],
    "grammar": [],
-   "load": 7.0,
+   "load": 7,
    "exercises": [
     {
      "type": "meet",
@@ -903,7 +903,7 @@
     }
    ],
    "grammar": [],
-   "load": 7.0,
+   "load": 7,
    "exercises": [
     {
      "type": "meet",
@@ -1035,7 +1035,7 @@
     }
    ],
    "grammar": [],
-   "load": 10.0,
+   "load": 10,
    "exercises": [
     {
      "type": "meet",
@@ -1164,7 +1164,7 @@
    ],
    "patterns": [],
    "grammar": [],
-   "load": 8.0,
+   "load": 8,
    "exercises": [
     {
      "type": "meet",
@@ -1299,7 +1299,7 @@
     }
    ],
    "grammar": [],
-   "load": 10.0,
+   "load": 10,
    "exercises": [
     {
      "type": "meet",
@@ -1432,7 +1432,7 @@
     }
    ],
    "grammar": [],
-   "load": 10.0,
+   "load": 10,
    "exercises": [
     {
      "type": "meet",
@@ -1566,7 +1566,7 @@
     }
    ],
    "grammar": [],
-   "load": 10.0,
+   "load": 10,
    "exercises": [
     {
      "type": "meet",
@@ -1702,7 +1702,7 @@
      "ex": "上、下、里、外、前、后、左、右、东、南、西、北；上边、下边、 里边、外边、前边、后边、左边、右边、东边、南边、西边、北边"
     }
    ],
-   "load": 10.0,
+   "load": 10,
    "exercises": [
     {
      "type": "meet",
@@ -1847,7 +1847,7 @@
      "ex": "会、能"
     }
    ],
-   "load": 11.0,
+   "load": 11,
    "exercises": [
     {
      "type": "meet",
@@ -1994,7 +1994,7 @@
      "ex": "想、要"
     }
    ],
-   "load": 11.0,
+   "load": 11,
    "exercises": [
     {
      "type": "meet",
@@ -2140,7 +2140,7 @@
      "ex": "多、多少、几、哪、哪儿、哪里、哪些、什么、谁、怎么"
     }
    ],
-   "load": 11.0,
+   "load": 11,
    "exercises": [
     {
      "type": "meet",
@@ -3931,7 +3931,7 @@
      "ex": "比"
     }
    ],
-   "load": 14.0,
+   "load": 14,
    "exercises": [
     {
      "type": "meet",
@@ -4116,7 +4116,7 @@
      "ex": "的1、地"
     }
    ],
-   "load": 16.0,
+   "load": 16,
    "exercises": [
     {
      "type": "meet",
@@ -4294,7 +4294,7 @@
      "ex": "了1"
     }
    ],
-   "load": 14.0,
+   "load": 14,
    "exercises": [
     {
      "type": "meet",
@@ -4479,7 +4479,7 @@
      "ex": "吧1、了2、吗、呢"
     }
    ],
-   "load": 16.0,
+   "load": 16,
    "exercises": [
     {
      "type": "meet",
@@ -4664,7 +4664,7 @@
      "ex": ""
     }
    ],
-   "load": 15.0,
+   "load": 15,
    "exercises": [
     {
      "type": "meet",
@@ -4856,7 +4856,7 @@
      "ex": ""
     }
    ],
-   "load": 17.0,
+   "load": 17,
    "exercises": [
     {
      "type": "meet",
@@ -5046,7 +5046,7 @@
      "ex": ""
     }
    ],
-   "load": 17.0,
+   "load": 17,
    "exercises": [
     {
      "type": "meet",
@@ -5232,7 +5232,7 @@
      "ex": "（1）……在/正在+动词 \n（2）……在/正/正在+动词……+呢 \n（3）……呢"
     }
    ],
-   "load": 15.0,
+   "load": 15,
    "exercises": [
     {
      "type": "meet",
@@ -5425,7 +5425,7 @@
     }
    ],
    "grammar": [],
-   "load": 17.0,
+   "load": 17,
    "exercises": [
     {
      "type": "meet",
@@ -5617,7 +5617,7 @@
     }
    ],
    "grammar": [],
-   "load": 17.0,
+   "load": 17,
    "exercises": [
     {
      "type": "meet",
@@ -5816,7 +5816,7 @@
     }
    ],
    "grammar": [],
-   "load": 18.0,
+   "load": 18,
    "exercises": [
     {
      "type": "meet",
@@ -8243,7 +8243,7 @@
      "ex": "动词重叠：AA、A一A、A了A、ABAB"
     }
    ],
-   "load": 20.0,
+   "load": 20,
    "exercises": [
     {
      "type": "meet",
@@ -8502,7 +8502,7 @@
      "ex": "多久、为什么、怎么样、怎样"
     }
    ],
-   "load": 20.0,
+   "load": 20,
    "exercises": [
     {
      "type": "meet",
@@ -8761,7 +8761,7 @@
      "ex": "那么、那样、这么、这样"
     }
    ],
-   "load": 20.0,
+   "load": 20,
    "exercises": [
     {
      "type": "meet",
@@ -9028,7 +9028,7 @@
      "ex": "层、封、件、条、位"
     }
    ],
-   "load": 22.0,
+   "load": 22,
    "exercises": [
     {
      "type": "meet",
@@ -9290,7 +9290,7 @@
      "ex": "分钟、年、天、周"
     }
    ],
-   "load": 21.0,
+   "load": 21,
    "exercises": [
     {
      "type": "meet",
@@ -9556,7 +9556,7 @@
      "ex": "全、一共、只"
     }
    ],
-   "load": 21.0,
+   "load": 21,
    "exercises": [
     {
      "type": "meet",
@@ -9832,7 +9832,7 @@
      "ex": "重新、经常、老、老是、又"
     }
    ],
-   "load": 23.0,
+   "load": 23,
    "exercises": [
     {
      "type": "meet",
@@ -10095,7 +10095,7 @@
      "ex": "故意"
     }
    ],
-   "load": 21.0,
+   "load": 21,
    "exercises": [
     {
      "type": "meet",
@@ -10371,7 +10371,7 @@
      "ex": "当"
     }
    ],
-   "load": 23.0,
+   "load": 23,
    "exercises": [
     {
      "type": "meet",
@@ -10641,7 +10641,7 @@
      "ex": "向1"
     }
    ],
-   "load": 21.0,
+   "load": 21,
    "exercises": [
     {
      "type": "meet",
@@ -10920,7 +10920,7 @@
      "ex": "给"
     }
    ],
-   "load": 23.0,
+   "load": 23,
    "exercises": [
     {
      "type": "meet",
@@ -14418,7 +14418,7 @@
     }
    ],
    "grammar": [],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "meet",
@@ -14722,7 +14722,7 @@
     }
    ],
    "grammar": [],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "meet",
@@ -15026,7 +15026,7 @@
     }
    ],
    "grammar": [],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "meet",
@@ -15336,7 +15336,7 @@
     }
    ],
    "grammar": [],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "meet",
@@ -15656,7 +15656,7 @@
     }
    ],
    "grammar": [],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "meet",
@@ -15982,7 +15982,7 @@
      "ex": ""
     }
    ],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "meet",
@@ -16302,7 +16302,7 @@
      "ex": "需要"
     }
    ],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "meet",
@@ -16617,7 +16617,7 @@
      "ex": "动宾式离合词：帮忙、点头、放假、干杯、见面、结婚、看病、睡觉、洗澡、理发、说话"
     }
    ],
-   "load": 28.0,
+   "load": 28,
    "exercises": [
     {
      "type": "meet",
@@ -16940,7 +16940,7 @@
      "ex": "各、各位、各种、每、任何"
     }
    ],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "meet",
@@ -17249,7 +17249,7 @@
      "ex": "比较、更加、还3、相当"
     }
    ],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "meet",
@@ -17564,7 +17564,7 @@
      "ex": "再2"
     }
    ],
-   "load": 28.0,
+   "load": 28,
    "exercises": [
     {
      "type": "meet",
@@ -21128,7 +21128,7 @@
     }
    ],
    "grammar": [],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -21465,7 +21465,7 @@
     }
    ],
    "grammar": [],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -21807,7 +21807,7 @@
     }
    ],
    "grammar": [],
-   "load": 29.0,
+   "load": 29,
    "exercises": [
     {
      "type": "meet",
@@ -22143,7 +22143,7 @@
      "ex": "其他结构类型2：（1）介宾短语（2）方位短语（3）兼语短语（4）同位短语"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -22466,7 +22466,7 @@
      "ex": "数量补语5（动词+时量补语）：表示动作结束后到某个时间点的间隔时间"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -22803,7 +22803,7 @@
     }
    ],
    "grammar": [],
-   "load": 29.0,
+   "load": 29,
    "exercises": [
     {
      "type": "meet",
@@ -23140,7 +23140,7 @@
     }
    ],
    "grammar": [],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -23480,7 +23480,7 @@
     }
    ],
    "grammar": [],
-   "load": 29.0,
+   "load": 29,
    "exercises": [
     {
      "type": "meet",
@@ -23813,7 +23813,7 @@
     }
    ],
    "grammar": [],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -24151,7 +24151,7 @@
      "ex": "朝"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -24492,7 +24492,7 @@
     }
    ],
    "grammar": [],
-   "load": 29.0,
+   "load": 29,
    "exercises": [
     {
      "type": "meet",
@@ -24827,7 +24827,7 @@
     }
    ],
    "grammar": [],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -25177,7 +25177,7 @@
     }
    ],
    "grammar": [],
-   "load": 29.0,
+   "load": 29,
    "exercises": [
     {
      "type": "meet",
@@ -25517,7 +25517,7 @@
      "ex": "得"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -25844,7 +25844,7 @@
      "ex": "（1）名量词：碗、脸、手、屋子、桌子 \n（2）动量词：刀、针"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -26172,7 +26172,7 @@
      "ex": "一再、再三"
     }
    ],
-   "load": 29.0,
+   "load": 29,
    "exercises": [
     {
      "type": "meet",
@@ -26501,7 +26501,7 @@
      "ex": "几乎、似乎"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -26830,7 +26830,7 @@
      "ex": "对于"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -27159,7 +27159,7 @@
      "ex": "根据"
     }
    ],
-   "load": 29.0,
+   "load": 29,
    "exercises": [
     {
      "type": "meet",
@@ -27490,7 +27490,7 @@
      "ex": "此外、而1、而是、既然、可见、甚至、假如、总之"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -27827,7 +27827,7 @@
      "ex": "用语气助词“了2”表示"
     }
    ],
-   "load": 29.0,
+   "load": 29,
    "exercises": [
     {
      "type": "meet",
@@ -28161,7 +28161,7 @@
      "ex": "数量补语1：动词+动量补语"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "meet",
@@ -28489,7 +28489,7 @@
      "ex": "数量补语2：形容词+数量补语"
     }
    ],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "meet",
@@ -28822,7 +28822,7 @@
      "ex": "结果补语2：动词+到/住/走"
     }
    ],
-   "load": 28.0,
+   "load": 28,
    "exercises": [
     {
      "type": "meet",
@@ -29137,7 +29137,7 @@
      "ex": "程度补语1：形容词/心理动词+得很/极了/死了"
     }
    ],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -29465,7 +29465,7 @@
      "ex": "一A一B"
     }
    ],
-   "load": 28.0,
+   "load": 28,
    "exercises": [
     {
      "type": "check",
@@ -29766,7 +29766,7 @@
      "ex": "说不定"
     }
    ],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -30066,7 +30066,7 @@
      "ex": ""
     }
    ],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -30378,7 +30378,7 @@
      "ex": "趋向补语3 \n表示结果意义（引申用法）：动词+上/出/起/下"
     }
    ],
-   "load": 28.0,
+   "load": 28,
    "exercises": [
     {
      "type": "check",
@@ -30699,7 +30699,7 @@
     }
    ],
    "grammar": [],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -31016,7 +31016,7 @@
     }
    ],
    "grammar": [],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -31338,7 +31338,7 @@
     }
    ],
    "grammar": [],
-   "load": 28.0,
+   "load": 28,
    "exercises": [
     {
      "type": "check",
@@ -31655,7 +31655,7 @@
     }
    ],
    "grammar": [],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -31988,7 +31988,7 @@
     }
    ],
    "grammar": [],
-   "load": 28.0,
+   "load": 28,
    "exercises": [
     {
      "type": "check",
@@ -32321,7 +32321,7 @@
     }
    ],
    "grammar": [],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -32649,7 +32649,7 @@
     }
    ],
    "grammar": [],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -32977,7 +32977,7 @@
     }
    ],
    "grammar": [],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "check",
@@ -33293,7 +33293,7 @@
     }
    ],
    "grammar": [],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "check",
@@ -33599,7 +33599,7 @@
     }
    ],
    "grammar": [],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "check",
@@ -33909,7 +33909,7 @@
     }
    ],
    "grammar": [],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "check",
@@ -34212,7 +34212,7 @@
      "ex": "彼此、如此"
     }
    ],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "check",
@@ -34536,7 +34536,7 @@
      "ex": "不时、将、将要、仍旧、时常、时刻、依旧、一向"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "check",
@@ -34830,7 +34830,7 @@
      "ex": "毕竟、不免、差（一）点儿、倒是、干脆、就4、居然、可2、明明、总算"
     }
    ],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "check",
@@ -35125,7 +35125,7 @@
      "ex": "由2"
     }
    ],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "check",
@@ -35425,7 +35425,7 @@
      "ex": "从而、加上、完了、一旦"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "check",
@@ -35713,7 +35713,7 @@
      "ex": "A着A着"
     }
    ],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "check",
@@ -36002,7 +36002,7 @@
      "ex": "不得了"
     }
    ],
-   "load": 27.0,
+   "load": 27,
    "exercises": [
     {
      "type": "check",
@@ -36282,7 +36282,7 @@
      "ex": "用不着"
     }
    ],
-   "load": 24.0,
+   "load": 24,
    "exercises": [
     {
      "type": "check",
@@ -36561,7 +36561,7 @@
      "ex": "趋向补语4 \n表示时间意义（引申用法） \n（1）表示动作行为的开始：动词+上/起来（2）表示动作行为的持续：动词+下去/下来"
     }
    ],
-   "load": 24.0,
+   "load": 24,
    "exercises": [
     {
      "type": "check",
@@ -36850,7 +36850,7 @@
      "ex": "状态补语2：动词/形容词+得+短语 \n（1）动词/形容词+得+动词短语（2）动词/形容词+得+主谓短语（3）动词/形容词+得+固定短语"
     }
    ],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -37148,7 +37148,7 @@
     }
    ],
    "grammar": [],
-   "load": 24.0,
+   "load": 24,
    "exercises": [
     {
      "type": "check",
@@ -37440,7 +37440,7 @@
     }
    ],
    "grammar": [],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -37741,7 +37741,7 @@
      "ex": "量词重叠：AA"
     }
    ],
-   "load": 24.0,
+   "load": 24,
    "exercises": [
     {
      "type": "check",
@@ -38045,7 +38045,7 @@
     }
    ],
    "grammar": [],
-   "load": 24.0,
+   "load": 24,
    "exercises": [
     {
      "type": "check",
@@ -38353,7 +38353,7 @@
     }
    ],
    "grammar": [],
-   "load": 26.0,
+   "load": 26,
    "exercises": [
     {
      "type": "check",
@@ -38656,7 +38656,7 @@
     }
    ],
    "grammar": [],
-   "load": 24.0,
+   "load": 24,
    "exercises": [
     {
      "type": "check",
@@ -38946,7 +38946,7 @@
     }
    ],
    "grammar": [],
-   "load": 23.0,
+   "load": 23,
    "exercises": [
     {
      "type": "check",
@@ -39230,7 +39230,7 @@
     }
    ],
    "grammar": [],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "check",
@@ -39513,7 +39513,7 @@
     }
    ],
    "grammar": [],
-   "load": 23.0,
+   "load": 23,
    "exercises": [
     {
      "type": "check",
@@ -39798,7 +39798,7 @@
      "ex": ""
     }
    ],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "check",
@@ -40085,7 +40085,7 @@
      "ex": "番、声、趟"
     }
    ],
-   "load": 23.0,
+   "load": 23,
    "exercises": [
     {
      "type": "check",
@@ -40355,7 +40355,7 @@
      "ex": "时时、一时、早晚"
     }
    ],
-   "load": 23.0,
+   "load": 23,
    "exercises": [
     {
      "type": "check",
@@ -40626,7 +40626,7 @@
      "ex": "才3、刚好、偏、恰好"
     }
    ],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "check",
@@ -40897,7 +40897,7 @@
      "ex": "同1、与1"
     }
    ],
-   "load": 23.0,
+   "load": 23,
    "exercises": [
     {
      "type": "check",
@@ -41162,7 +41162,7 @@
      "ex": "据"
     }
    ],
-   "load": 25.0,
+   "load": 25,
    "exercises": [
     {
      "type": "check",
@@ -41418,7 +41418,7 @@
      "ex": "所"
     }
    ],
-   "load": 22.0,
+   "load": 22,
    "exercises": [
     {
      "type": "check",
@@ -41677,7 +41677,7 @@
      "ex": "或A或B"
     }
    ],
-   "load": 22.0,
+   "load": 22,
    "exercises": [
     {
      "type": "check",
@@ -41934,7 +41934,7 @@
      "ex": "不怎么"
     }
    ],
-   "load": 24.0,
+   "load": 24,
    "exercises": [
     {
      "type": "check",
@@ -42186,7 +42186,7 @@
      "ex": "那倒（也）是"
     }
    ],
-   "load": 22.0,
+   "load": 22,
    "exercises": [
     {
      "type": "check",
@@ -42279,7 +42279,7 @@
    "id": "42-4",
    "level": 6,
    "unit": 42,
-   "t": 1.0,
+   "t": 1,
    "chars": [
     {
      "c": "咕",
@@ -42420,7 +42420,7 @@
      "ex": "趋向补语5 \n表示状态意义（引申用法）：动词/形容词+下来/下去/起来/过来"
     }
    ],
-   "load": 20.0,
+   "load": 20,
    "exercises": [
     {
      "type": "check",
@@ -42507,5 +42507,6 @@
    ]
   }
  ],
- "grammarLeft": 0
+ "grammarLeft": 0,
+ "savedAt": "2026-12-08T04:03:31.686Z"
 }
