@@ -1315,7 +1315,21 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
 // Back = one step back (the browser's own history: lesson steps are entries). The logo goes home.
 let navN = 0;
 const markNav = () => { if (history.state?.n == null) history.replaceState({ n: ++navN }, ''); else navN = history.state.n; };   // new entry: one deeper
-$('#backBtn').onclick = () => { if ((history.state?.n || 0) > 0) history.back(); else go('#home'); };
+// The page before this one, worked out from the address (used when the browser has no earlier entry,
+// e.g. the app was opened on this page, or the browser dropped old entries — Chrome keeps only 50).
+function prevPage(h) {
+  let m = h.match(/^#lesson-([\d-]+)\/(\d+)(?:\/(\d+))?$/);
+  if (m) { const [, id, st, sub] = m; if (sub > 0) return `#lesson-${id}/${st}/${sub - 1}`; return +st > 0 ? `#lesson-${id}/${st - 1}` : '#home'; }
+  m = h.match(/^#review\/([^/]*)\/(\d+)$/);
+  if (m && +m[2] > 0) return `#review/${m[1]}/${m[2] - 1}`;
+  return { '#parent': '#family', '#lessons': '#family', '#chars': '#family', '#settings': '#family' }[h] || '#home';
+}
+$('#backBtn').onclick = () => {
+  const h0 = location.hash;
+  const fallback = () => location.replace(prevPage(h0));                // replace, so the browser's own Back keeps working the same way
+  if ((history.state?.n || 0) > 0) { history.back(); setTimeout(() => { if (location.hash === h0) fallback(); }, 400); }
+  else fallback();
+};
 window.addEventListener('hashchange', () => { markNav(); route(); });
 history.replaceState({ n: 0 }, '');
 setPy(); renderStats(); route();
