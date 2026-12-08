@@ -26,7 +26,7 @@ const tzg = (c, cls = '') => `<span class="tzg ${cls}"><span>${esc(c)}</span></s
 /* ---------- state ---------- */
 const KEY = 'shadowchinese.v1';
 const today = () => new Date().toLocaleDateString('en-CA');
-const blank = () => ({ settings: { pinyin: true, goal: 2, rate: 0.8, meaning: false, review: 8 }, srs: {}, reviewDay: '', done: {}, days: {}, learned: [], misses: {}, streak: { n: 0, last: '', best: 0 },
+const blank = () => ({ settings: { pinyin: false, goal: 2, rate: 0.8, meaning: false, review: 8 }, srs: {}, reviewDay: '', done: {}, days: {}, learned: [], misses: {}, streak: { n: 0, last: '', best: 0 },
   gems: { balance: 0, total: 0 }, badges: { owned: [], worn: null } });
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = blank(); }
