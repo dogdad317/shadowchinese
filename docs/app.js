@@ -579,7 +579,8 @@ function lesson(id, stepArg, subArg) {
   const st = cur.st;
   preloadClips([...L.newChars.map(n => n[2]), ...L.lines.map(l => `${l.s}|${l.zh}`)].filter(k => AUDIO[k]).map(clipUrl));
   const STEPS = ['meet', 'listen', 'shadow', 'check', 'question', 'done'];
-  const head = (title, sub) => stepHead(STEPS.slice(0, 5).map((_, i) => i < cur.step ? 'done' : i === cur.step ? 'now' : ''), esc(L.title), title, sub);
+  const [un, ln] = L.id.split('-');
+  const head = (title, sub) => stepHead(STEPS.slice(0, 5).map((_, i) => i < cur.step ? 'done' : i === cur.step ? 'now' : ''), `<small>Unit ${un} · Lesson ${ln}</small>${esc(L.title)}`, title, sub);
   const bar = (label, why) => `<div class="actionbar"><button class="btn wide big ${why ? 'locked' : ''}" id="nx" ${why ? `aria-disabled="true" data-why="${esc(why)}"` : ''}>${label}</button></div>`;
   const qHead = () => head('').replace(/<h1 class="step-title">.*?<\/h1>/s, '');
   const got = new Set(st.got); const gotAdd = k => { got.add(k); st.got = [...got]; save(); };
@@ -599,10 +600,11 @@ function lesson(id, stepArg, subArg) {
     const G = Math.max(1, Math.floor(n / 4)), groups = [];
     for (let g = 0, at = 0; g < G; g++) { const len = Math.floor(n / G) + (g < n % G ? 1 : 0); groups.push(NC.slice(at, at + len)); at += len; }
     const P = [];                                                       // the pages: each character, then "Find it" after each group
-    groups.forEach((g, gi) => { g.forEach((_, ci) => P.push({ gi, ci })); if (g.length > 1) P.push({ gi, find: true }); });
+    // After each group: "Find it" once for every character of the group (each right first try = 1 star).
+    groups.forEach((g, gi) => { g.forEach((_, ci) => P.push({ gi, ci })); if (g.length > 1) g.forEach((_, fi) => P.push({ gi, find: true, fi })); });
     P.push({ all: true });
     const m = st.meet ||= { pos: 0, maxP: 0 };
-    m.said ||= []; m.finds ||= {};                                     // for the summary: characters said right; Find it right first time
+    m.said ||= []; m.finds ||= {}; m.order ||= {};                                     // for the summary: characters said right; Find it right first time
     if (m.pos == null) Object.assign(m, { pos: 0, maxP: 0 });           // older saved runs
     m.maxP = Math.min(m.maxP, P.length - 1); m.pos = subPage(Math.min(m.pos, P.length - 1), m.maxP); save();
     const idxOf = p => groups.slice(0, p.gi).reduce((a, g) => a + g.length, 0) + p.ci;
@@ -656,11 +658,13 @@ function lesson(id, stepArg, subArg) {
       speak(h).then(() => nudge($('#mic')));
     };
     const findIt = p => {
-      const grp = groups[p.gi];
-      const after = () => { if ($('#mc')) ahead(); };
-      const [c, , h] = grp[Math.floor(Math.random() * grp.length)];
+      const grp = groups[p.gi], key = `${p.gi}-${p.fi}`;
+      const order = m.order[p.gi] ||= shuffle(grp.map((_, i) => i)); save();     // every character of the group once, in a fixed random order
+      const [c, , h] = grp[order[p.fi]];
       const opts = shuffle([c, ...shuffle(grp.map(x => x[0]).filter(x => x !== c)).slice(0, 3)]);   // at most 4 choices
-      frame(`<div class="q-look"><button class="round huge listen" id="again" aria-label="Hear it again">${ICON.speaker}</button></div>`,
+      const canWin = !(key in m.finds) && !got.has('f' + c);
+      frame(`<div class="q-look"><div class="qstar ${canWin ? '' : 'again'}" id="qstar">${canWin ? starRow(1, 1) : `${ICON.replay}${starRow(0, 1)}`}</div>
+          <button class="round huge listen" id="again" aria-label="Hear it again">${ICON.speaker}</button></div>`,
         `<div class="quiz tiles n${opts.length}">${opts.map(o => `<button data-o="${esc(o)}" aria-label="${esc(o)}">${tzg(o)}</button>`).join('')}</div>`);
       $('#mc').classList.add('find');
       $('#again').onclick = () => speak(h);
@@ -668,12 +672,13 @@ function lesson(id, stepArg, subArg) {
       view.querySelectorAll('#ops .quiz button').forEach(b => b.onclick = () => {
         if (locked) return; locked = true;
         const ok = b.dataset.o === c; chime(ok);
-        if (!(p.gi in m.finds)) { m.finds[p.gi] = ok; save(); }
+        if (!(key in m.finds)) { m.finds[key] = ok; save(); }
+        if (ok && canWin) { gotAdd('f' + c); award($('#qstar').querySelectorAll('.stars .on')); }
         b.classList.add(ok ? 'right' : 'wrong');
         const good = view.querySelector(`#ops [data-o="${CSS.escape(c)}"]`); good.classList.add('right');
         good.insertAdjacentHTML('beforeend', `<small class="py">${esc(charPy[c] || '')}</small>`);
         if (!ok) { S.misses[c] = (S.misses[c] || 0) + 1; save(); setTimeout(() => speak(h), 300); }
-        setTimeout(after, ok ? 900 : 2200);
+        setTimeout(() => { if ($('#mc')) ahead(); }, ok ? (canWin ? 1400 : 900) : 2200);
       });
       speak(h);
     };

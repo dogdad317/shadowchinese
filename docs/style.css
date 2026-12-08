@@ -844,3 +844,6 @@ main>.today,#view>.today{margin:0 0 8px}
   .mc-ops .cheer{font-size:22px;margin:0}
   .mc-ops .achv li{padding:4px 12px}.mc-ops .achv b{font-size:19px}
 }
+.lessontag{display:grid;justify-items:end;line-height:1.15}
+.lessontag small{font-size:12px;color:var(--sub);font-weight:700}
+.stephead .lessontag{max-width:none;overflow:visible;flex:none}.lessontag small{white-space:nowrap}
