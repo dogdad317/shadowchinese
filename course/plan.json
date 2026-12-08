@@ -38,7 +38,7 @@
   "0": {
    "lessons": 23,
    "chars": 140,
-   "words": 85,
+   "words": 86,
    "patterns": 6,
    "grammar": 10
   },
@@ -119,6 +119,13 @@
      "en": "(pronoun) this; these; (bound form) this; the (followed by a noun); (bound form)",
      "hsk": "1",
      "tb": "一下"
+    },
+    {
+     "c": "是",
+     "py": "shì",
+     "en": "to be (followed by substantives only); correct; right; true; (respectful acknowl",
+     "hsk": "1",
+     "tb": "一上"
     }
    ],
    "words": [],
@@ -248,13 +255,6 @@
    "unit": 1,
    "t": 0.006,
    "chars": [
-    {
-     "c": "是",
-     "py": "shì",
-     "en": "to be (followed by substantives only); correct; right; true; (respectful acknowl",
-     "hsk": "1",
-     "tb": "一上"
-    },
     {
      "c": "不",
      "py": "bù",
@@ -42789,5 +42789,5 @@
   }
  ],
  "grammarLeft": 0,
- "savedAt": "2026-12-08T04:14:12.121537Z"
+ "savedAt": "2026-12-08T04:24:52.790Z"
 }
