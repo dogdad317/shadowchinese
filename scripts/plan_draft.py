@@ -162,6 +162,8 @@ for i, L in enumerate(plan_lessons):
                 'ex': (pick['Content'] or '')[:80]}
         (L['patterns'] if pick['Group'] in PAT else L['grammar']).append(item)
 
+for L in plan_lessons:                                    # pinyin for each new character (the most common reading)
+    for g in L['chars']: g['py'] = (base.get(g['c'], {}).get('pinyin') or [''])[0]
 # ---------- levels and units ----------
 W = CFG['load']
 for L in plan_lessons:
@@ -193,6 +195,7 @@ out = {'version': 1, 'draft': True, 'generated': datetime.date.today().isoformat
        'stats': {str(k): v for k, v in sorted(levels.items())},
        'lessons': plan_lessons, 'grammarLeft': len(gq)}
 json.dump(out, open(ROOT / 'course/plan.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(out, open(ROOT / 'docs/data/plan.json', 'w'), ensure_ascii=False, separators=(',', ':'))   # for the admin Course plan page
 print(out['sources'])
 for k, v in sorted(levels.items()): print(f'L{k}', v)
 print('lessons', len(plan_lessons), 'units', u, '| grammar not placed', len(gq))

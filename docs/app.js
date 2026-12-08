@@ -340,6 +340,7 @@ function renderStats() {
   $('#stats').innerHTML = (ADM.isAdmin() ? `<span class="admin-menu"><button class="admin-badge" id="admMenu" aria-expanded="false" aria-haspopup="true">Admin ▾</button>
     <span class="admin-drop" id="admDrop" hidden role="menu">
       <a role="menuitem" href="admin/" target="_blank" rel="noopener">Choose voices for Leo, Mia, Mom and the narrator</a>
+      <a role="menuitem" href="#plan">Course plan</a>
       <a role="menuitem" href="#record">Record characters</a>
       <a role="menuitem" href="#badges-admin">Manage badges</a>
       <a role="menuitem" href="${ADM.repoUrl}/actions" target="_blank" rel="noopener">Jobs on GitHub</a>
@@ -1327,7 +1328,7 @@ const ADMIN_APP = {
   },
   // ASR check for a recording of one character: does what was heard contain c (or a homophone)?
   checkChar: async (samples, sampleRate, c) => { await asrInit(); const r = await recognize(samples, sampleRate); return { text: r.text, ok: saidChar(c, r.text) }; },
-  charPy: c => charPy[c] || '', units: () => C.units,
+  charPy: c => charPy[c] || '', units: () => C.units, course: () => C, sceneSvg, speakText: t => speak(t),
   voiceOf: role => (C.voices || {})[role] ?? '',
   setOverride: (k, v, bytes) => { OVR[k] = v; LOCAL[k] = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' })); },
   record: opts => record(opts), isRecording: () => !!recording, stopRecording: () => recording && recording.stop(),
@@ -1369,6 +1370,7 @@ function route() {
   else if (h === 'admin') adminPage();
   else if (h === 'progress') progress();
   else if (h === 'badges-admin' && ADM.isAdmin()) badgesAdmin();
+  else if (h.startsWith('plan') && ADM.isAdmin()) import('./plan-review.js' + new URL(import.meta.url).search).then(m => m.planPage(view, ADMIN_APP, decodeURIComponent(h.split('/')[1] || '')));
   else if (h.startsWith('record') && ADM.isAdmin()) import('./recorder.js' + new URL(import.meta.url).search).then(m => m.recordPage(view, ADMIN_APP, ADM, decodeURIComponent(h.split('/')[1] || '')));
   else if (h.startsWith('edit-') && ADM.isAdmin() && lessonById[h.slice(5)]) lessonEditor(h.slice(5));
   else if (h.startsWith('scene-') && ADM.isAdmin() && lessonById[h.slice(6)]) sceneEditor(lessonById[h.slice(6)]);
