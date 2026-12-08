@@ -67,12 +67,15 @@ export async function planPage(view, app, sub) {
         <span class="pr-nav">${prev ? `<a href="#plan/${prev.id}" aria-label="Previous lesson">‹</a>` : ''}${next ? `<a href="#plan/${next.id}" aria-label="Next lesson">›</a>` : ''}</span></div>
       ${allChecks[i].length ? `<ul class="pr-checks">${allChecks[i].map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join('')}</ul>` : '<p class="pr-ok">✓ No problems found</p>'}
       <h3>New characters <small>${L.chars.length}</small></h3>
-      <div class="pr-chargrid">${L.chars.map(g => `<button class="pr-c" data-say="${esc(g.c)}"><span class="zh">${esc(g.c)}</span><small>${esc(g.py || app.charPy(g.c))}</small>${g.family ? `<em>${esc(g.family)}</em>` : ''}<span class="pr-tags">${tag(g)}</span></button>`).join('')}</div>
+      <div class="pr-chargrid">${L.chars.map(g => `<button class="pr-c" data-say="${esc(g.c)}"><span class="zh">${esc(g.c)}</span><small>${esc(g.py || app.charPy(g.c))}</small>${g.en ? `<span class="pr-en">${esc(g.en)}</span>` : ''}${g.family ? `<em>${esc(g.family)}</em>` : ''}<span class="pr-tags">${tag(g)}</span></button>`).join('')}</div>
       <h3>New words <small>${L.words.length}</small></h3>
-      <div class="pr-words">${L.words.map(w => `<button data-say="${esc(w.w)}"><span class="zh">${esc(w.w)}</span><small>${esc(w.py || '')}</small><span class="pr-tags">${tag(w)}</span></button>`).join('') || '<span class="sub">—</span>'}</div>
+      <div class="pr-words">${L.words.map(w => `<button data-say="${esc(w.w)}"><span class="zh">${esc(w.w)}</span><small>${esc(w.py || '')}</small>${w.en ? `<span class="pr-en">${esc(w.en)}</span>` : ''}<span class="pr-tags">${tag(w)}</span></button>`).join('') || '<span class="sub">—</span>'}</div>
       <h3>Sentence patterns <small>${L.patterns.length}</small></h3><ul class="pr-g">${items(L.patterns) || '<li class="sub">—</li>'}</ul>
       <h3>Grammar points <small>${L.grammar.length}</small></h3><ul class="pr-g">${items(L.grammar) || '<li class="sub">—</li>'}</ul>
-      <h3>Text, picture and exercises</h3>
+      <h3>Exercises <small>${(L.exercises || []).length} · forms change with the level</small></h3>
+      <ol class="pr-ex-list">${(L.exercises || []).map(e => `<li class="${e.built ? '' : 'todo'}"><b>${esc(e.zh)}</b> <small>${esc(e.en)}</small>
+        ${e.built ? '' : '<i class="pr-todo">not in the app yet</i>'}<div class="pr-ex-items">${e.items.map(x => `<span class="${/[\u4e00-\u9fff]/.test(x) && x.length < 6 ? 'zh' : ''}">${esc(x)}</span>`).join('')}</div></li>`).join('')}</ol>
+      <h3>Text, picture and question</h3>
       ${T ? `<p class="sub">Written before this plan (to be rewritten):</p>
         <div class="pr-text"><div class="pr-scene">${app.sceneSvg(T)}</div>
         <ol class="pr-lines">${T.lines.map(ln => `<li>${app.who(ln.s)}<div><span class="zh">${esc(ln.zh)}</span><small>${esc(ln.py || '')}</small><small>${esc(ln.en)}</small></div></li>`).join('')}</ol>

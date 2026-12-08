@@ -163,14 +163,74 @@ for i, L in enumerate(plan_lessons):
         (L['patterns'] if pick['Group'] in PAT else L['grammar']).append(item)
 
 from pypinyin import pinyin as _py, Style as _St
+# English meanings (and word readings, light tones included) from CC-CEDICT, CC BY-SA 4.0, https://www.mdbg.net/chinese/dictionary?page=cedict
+ced = collections.defaultdict(list)
+_cz = M / 'cedict_1_0_ts_utf-8_mdbg.zip'
+if _cz.exists():
+    for line in zipfile.ZipFile(_cz).read('cedict_ts.u8').decode('utf8').splitlines():
+        m = re.match(r'(\S+) (\S+) \[([^\]]+)\] /(.*)/$', line)
+        if m: ced[m.group(2)].append((m.group(3), m.group(4).split('/')))
+MARK = {'a': 'āáǎàa', 'e': 'ēéěèe', 'i': 'īíǐìi', 'o': 'ōóǒòo', 'u': 'ūúǔùu', 'ü': 'ǖǘǚǜü'}
+def num2mark(syl):                                     # "dao5" -> "dao", "lu:4" -> "lǜ"
+    syl = syl.replace('u:', 'ü').replace('v', 'ü'); t = syl[-1]
+    if not t.isdigit(): return syl
+    syl, t = syl[:-1], int(t) - 1
+    for v in ('a', 'e', 'ou') if 'ou' in syl else ('a', 'e'):
+        if v[0] in syl: i = syl.index(v[0]); return syl[:i] + MARK[v[0]][t] + syl[i + 1:]
+    for i in range(len(syl) - 1, -1, -1):
+        if syl[i] in MARK: return syl[:i] + MARK[syl[i]][t] + syl[i + 1:]
+    return syl
+def bare_num(p): return re.sub(r'\d', '', p.lower().replace('u:', 'ü'))
+def english(word, py=None):                           # the entry whose reading matches ours, its first senses (no "surname", "variant of", "see")
+    es = [e for e in ced.get(word, []) if not e[0][:1].isupper()] or ced.get(word, [])
+    if py:
+        want = toneless(py).replace(' ', '').lower()
+        es = sorted(es, key=lambda e: bare_num(e[0]).replace(' ', '') != want)
+    for p, senses in es:
+        good = [x for x in senses if x and not re.match(r'(surname|variant of|see |old variant|CL:|abbr\. for|used in)', x)
+                and not re.search(r'slang|vulgar|prostitut|sex|offensive|derog', x, re.I)]   # meanings children shouldn't see
+        good = [re.sub(r'\s*\(CL:[^)]*\)', '', x) for x in good]
+        if good: return p, '; '.join(good[:3])[:80]
+    return (es[0][0], '') if es else (None, '')
+# Exercises in each lesson: the forms change with the level (course/DESIGN.md "分级差异"). built = the app can do it today.
+def exercises(L):
+    lv, ch, wd = L['level'], [g['c'] for g in L['chars']], [w if isinstance(w, str) else w['w'] for w in L['words']]
+    pt, gr = [p['name'] for p in L['patterns']], [g['name'] for g in L['grammar']]
+    E = lambda t, zh, en, items, built=False: {'type': t, 'zh': zh, 'en': en, 'items': items, 'built': built}
+    out = []
+    if lv <= 2:
+        out += [E('meet', '认识生字 + 找字', 'Meet the characters + Find it', ch, True),
+                E('check', '听音选字 / 看字选读音', 'Character check (hear → pick / see → pick sound)', ch, True)]
+        if lv == 2 and wd: out += [E('wordRead', '词语认读', 'Read the new words', wd), E('wordMatch', '词语配对（词 ↔ 图 / 意思）', 'Match words to pictures or meanings', wd)]
+        out += [E('shadow', '影子跟读（逐句）', 'Shadow every line', ['课文'], True), E('question', '理解题（配对 / 单选）', 'Comprehension (match / pick)', ['课文'], True)]
+    elif lv <= 4:
+        out += [E('meet', '认识生字 + 找字', 'Meet the characters + Find it', ch, True),
+                E('wordBuild', '看字说词（组词）', 'See a character, say a word with it', ch),
+                E('fillWord', '选词填空', 'Pick the word for the gap', wd), E('wordMatch', '词语连线', 'Match words', wd),
+                E('shadow', '短段落跟读', 'Shadow a short passage', ['课文'], True), E('question', '理解题', 'Comprehension', ['课文'], True)]
+        if pt: out.append(E('reorder', '连词成句', 'Put the words in order', pt))
+    else:
+        out += [E('check', '生字快速认读', 'Quick character check', ch, True), E('fillWord', '选词填空', 'Pick the word for the gap', wd)]
+        if pt: out += [E('reorder', '连词成句', 'Put the words in order', pt), E('makeSentence', '造句', 'Make a sentence with the pattern', pt)]
+        if any('复句' in p for p in pt): out.append(E('connector', '选关联词', 'Pick the linking words', [p for p in pt if '复句' in p]))
+        if gr: out.append(E('fixError', '改错', 'Find and fix the mistake', gr))
+        out += [E('sentenceOrder', '句子排序', 'Put the sentences of the passage in order', ['课文']),
+                E('shadow', '段落跟读 / 复述', 'Shadow and retell the passage', ['课文'], True),
+                E('reading', '段落阅读理解', 'Reading comprehension', ['课文']), E('freeTalk', '根据主题自由表达', 'Talk freely about the topic', ['话题'])]
+    return out
 TBN = {'1a': '一上', '1b': '一下', '2a': '二上', '2b': '二下', '3a': '三上', '3b': '三下'}
 for L in plan_lessons:                                    # pinyin, HSK level and 统编 book for every target
     for g in L['chars']:
-        g['py'] = (base.get(g['c'], {}).get('pinyin') or [''])[0]
+        g['py'] = (base.get(g['c'], {}).get('pinyin') or [''])[0].replace('ɡ', 'g')
+        g['en'] = english(g['c'], g['py'])[1]
         if g['c'] in hskc: g['hsk'] = hskc[g['c']]
         if g['c'] in tb: g['tb'] = TBN[tb[g['c']]]
-    L['words'] = [{'w': w, 'py': ' '.join(x[0] for x in _py(w, style=_St.TONE)), **({'hsk': hskw[w]} if w in hskw else {}), **({'tb': TBN[tbw[w]]} if w in tbw else {})}
-                  for w in L['words']]
+    def wordinfo(w):
+        guess = ' '.join(x[0] for x in _py(w, style=_St.TONE))
+        p, en = english(w, guess)
+        py = ' '.join(num2mark(x) for x in p.split()) if p else guess      # the dictionary's reading has the light tones
+        return {'w': w, 'py': py, 'en': en, **({'hsk': hskw[w]} if w in hskw else {}), **({'tb': TBN[tbw[w]]} if w in tbw else {})}
+    L['words'] = [wordinfo(w) for w in L['words']]
 # ---------- levels and units ----------
 W = CFG['load']
 for L in plan_lessons:
@@ -189,6 +249,7 @@ for lv in range(0, 7):
         if j % per == 0 and not (len(ls) - j < per / 2 and j): u += 1; k = 0   # a short tail joins the unit before
         k += 1; L['unit'] = u; L['id'] = f'{u}-{k}'
         if L['id'] in old_ids: L['oldText'] = True         # an old text with this id exists: it no longer matches the plan
+for L in plan_lessons: L['exercises'] = exercises(L)
 plan_lessons = [{'id': L['id'], 'level': L['level'], 'unit': L['unit'], **{k: v for k, v in L.items() if k not in ('id', 'level', 'unit', 'written')}} for L in plan_lessons]
 
 # ---------- write ----------
