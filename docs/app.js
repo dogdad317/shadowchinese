@@ -393,7 +393,7 @@ const stepHead = (states, tag, title, sub) => todayBar() + `<div class="stephead
 
 /* ---------- microphone check: speech checker download + a test sentence. Opens by itself the first time on a device,
    from the home bar until it has passed, from Settings, and when recording keeps going wrong. ---------- */
-const MIC_SAY = '我们去看看吧';
+const MIC_SAY = '我们去看看吧', MIC_KEY = 'mia|我们去看看吧！';      // the same line from lesson 1-2, a real recording
 function micCheck({ first = false } = {}) {
   if ($('.mcheck')) return;
   if (recording) recording.stop(); stopSound();
@@ -401,7 +401,9 @@ function micCheck({ first = false } = {}) {
   w.innerHTML = `<div class="sheet mcheck" role="dialog" aria-modal="true" aria-labelledby="mcT">
     <h2 id="mcT">${first ? 'Let’s get ready' : 'Microphone check'}</h2>
     <div class="mstep" id="mStep1"><span class="mnum">1</span><div><b>Speech checker</b><div class="progress"><i></i></div><small id="mModel">Downloading… (first time only)</small></div></div>
-    <div class="mstep" id="mStep2"><span class="mnum">2</span><div><b>Tap the mic and say</b> <span class="zh msay">${MIC_SAY}</span>
+    <div class="mstep" id="mStep2"><span class="mnum">2</span><div><b>Listen, then say it after me</b>
+      <div class="mhear"><button class="round listen" id="mHear" aria-label="Hear it">${ICON.speaker}</button>
+        <span><span class="zh msay">${MIC_SAY}</span><small>wǒmen qù kànkan ba · “Let’s go and see!”</small></span></div>
       <div class="mrow"><button class="mic" id="mMic" aria-label="Record"><span class="lvl"></span>${ICON.mic}</button>
         <div class="mres"><div class="mlevel"><i id="mLvl"></i></div><small id="mOut"></small></div>
         <button class="round mine" id="mMe" disabled aria-label="Hear my voice">${ICON.replay}<small>Me</small></button></div></div></div>
@@ -417,11 +419,13 @@ function micCheck({ first = false } = {}) {
     .catch(e => { q('#mStep1').classList.add('bad'); q('#mModel').innerHTML = `Could not load: ${esc(e.message)} <button class="pill" id="mRetry">Try again</button>`; q('#mRetry').onclick = model; });
   if (ready) { q('#mStep1').classList.add('ok'); q('#mModel').textContent = 'Ready'; q('#mStep1 .progress i').style.width = '100%'; } else model();
   q('#mMe').onclick = () => take && playTake(take);
+  const sayIt = () => speak(AUDIO[MIC_KEY] ? MIC_KEY : MIC_SAY);       // children can't read it yet: they hear it and say it back
+  q('#mHear').onclick = () => { sayIt().then(() => nudge(mic)); };
   mic.onclick = async () => {
     if (recording) { recording.stop(); return; }
     audioCtx(); stopSound();
     if (!ready) { out.textContent = 'Wait for step 1 to finish…'; return; }
-    out.textContent = 'Listening… say it now.'; w.querySelector('#mStep2').classList.remove('ok', 'bad');
+    out.textContent = 'Listening… say: 我们去看看吧'; w.querySelector('#mStep2').classList.remove('ok', 'bad');
     try {
       mic.classList.add('rec'); mic.innerHTML = `<span class="lvl"></span>${ICON.stop}`;
       take = await record({ maxSecs: 5, onLevel: v => { q('#mLvl').style.width = Math.min(100, v * 140).toFixed(0) + '%'; mic.style.setProperty('--l', 1 + v * 0.35); } });
@@ -438,12 +442,12 @@ function micCheck({ first = false } = {}) {
     w.querySelector('#mStep2').classList.add(good ? 'ok' : 'bad');
     out.textContent = good ? `Heard: ${r.text}. Your microphone works!`
       : take.peak < 0.004 ? 'Very quiet. Move closer to the device, or check that the right microphone is chosen, then try again.'
-      : `Heard: ${r.text || '(nothing)'}. Try again, a little slower and louder.`;
+      : `Heard: ${r.text || '(nothing)'}. Tap the yellow button to hear it again, then try once more.`;
     chime(good);
     if (good) { S.mic = { ok: true, ts: Date.now() }; micIssue.n = 0; save(); unlock(q('#mDone')); }
     playTake(take);
   };
-  nudge(mic);
+  nudge(q('#mHear'));
 }
 // Recording keeps going wrong → offer the check (once per visit). One silent take alone says nothing.
 function micIssue(kind) {
