@@ -77,6 +77,8 @@ function derive(P, written) {
     if (noEn.length) out.push(['warn', `No English: ${noEn.join(' ')}`]);
     if (L.text) {
       const all = L.text.lines.flatMap(ln => [...ln.zh].filter(c => HANRE.test(c)));
+      const inTitle = [...(L.text.title || '')].filter(c => HANRE.test(c) && !known[i].has(c) && !(L.text.preview || []).includes(c));
+      if (inTitle.length) out.push(['bad', `The title uses characters not taught by here: ${inTitle.join('')}`]);
       const used = new Set(all), pre = new Set(L.text.preview || []);
       const notYet = [...used].filter(c => !known[i].has(c) && !pre.has(c));
       if (notYet.length) out.push(['bad', `The text uses characters not taught by here: ${notYet.join('')} (mark them as preview characters, at most 2)`]);

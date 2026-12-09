@@ -1848,9 +1848,14 @@
    ],
    "words": [
     {
-     "w": "大人",
-     "py": "dà ren",
-     "en": "adult; grownup; title of respect toward superiors",
+     "w": "上山",
+     "py": "shàng shān",
+     "en": "to go up a mountain"
+    },
+    {
+     "w": "那么",
+     "py": "nà me",
+     "en": "so; that",
      "hsk": "2"
     },
     {
@@ -1858,19 +1863,6 @@
      "py": "shàng qù",
      "en": "to go up",
      "hsk": "3"
-    },
-    {
-     "w": "这么",
-     "py": "zhè me",
-     "en": "this way; like this; (indicating quantity or degree) so; this; such",
-     "hsk": "2"
-    },
-    {
-     "w": "就是",
-     "py": "jiù shì",
-     "en": "exactly; precisely; only; simply; just; (used correlatively with 也[ye3]) even; e",
-     "hsk": "3",
-     "tb": "二下"
     }
    ],
    "patterns": [
@@ -1925,8 +1917,78 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "When will they go up the mountain?",
+       "options": [
+        "Now",
+        "After they eat",
+        "Tomorrow"
+       ],
+       "answer": 2
+      }
+     ]
     }
+   ],
+   "text": {
+    "title": "好大的山",
+    "titlePinyin": "hǎo dà de shān",
+    "en": "What a big mountain",
+    "scene": {
+     "bg": "park",
+     "alt": "A family walk: a big mountain behind, with tiny people walking up it",
+     "props": [],
+     "people": []
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "妈妈，你看那儿！",
+      "py": "mā ma, nǐ kàn nàr",
+      "en": "Mom, look over there!"
+     },
+     {
+      "s": "mom",
+      "zh": "那是山，好大的山。",
+      "py": "nà shì shān, hǎo dà de shān",
+      "en": "That's a mountain, a really big one."
+     },
+     {
+      "s": "leo",
+      "zh": "那么大的山啊！",
+      "py": "nà me dà de shān a",
+      "en": "Such a big mountain!"
+     },
+     {
+      "s": "mom",
+      "zh": "你们看，山上有人。",
+      "py": "nǐ men kàn, shān shàng yǒu rén",
+      "en": "Look, there are people on the mountain."
+     },
+     {
+      "s": "mia",
+      "zh": "人那么小啊！",
+      "py": "rén nà me xiǎo a",
+      "en": "The people look so small!"
+     },
+     {
+      "s": "leo",
+      "zh": "那我们就上去吧！",
+      "py": "nà wǒ men jiù shàng qù ba",
+      "en": "Then let's go up!"
+     },
+     {
+      "s": "mom",
+      "zh": "好，吃了饭就上山。",
+      "py": "hǎo, chī le fàn jiù shàng shān",
+      "en": "OK, we'll go up after we eat."
+     }
+    ],
+    "preview": [],
+    "by": "draft"
+   },
+   "notes": [
+    "Picture needs: a mountain behind the park with tiny people on it (picture is made last)."
    ]
   },
   {
@@ -1935,13 +1997,6 @@
    "unit": 3,
    "t": 0.056,
    "chars": [
-    {
-     "c": "日",
-     "py": "rì",
-     "en": "(bound form) sun; day; day of the month",
-     "hsk": "1",
-     "tb": "一上"
-    },
     {
      "c": "月",
      "py": "yuè",
@@ -1964,45 +2019,32 @@
      "tb": "一上"
     },
     {
-     "c": "可",
-     "py": "kě",
-     "en": "(prefix) can; may; able to; -able; to approve; to permit; to suit",
-     "hsk": "2",
-     "tb": "一上"
-    },
-    {
      "c": "会",
      "py": "huì",
      "en": "can; to have the skill; to know how to; to be likely to; to be sure to; to meet;",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "亮",
+     "py": "liàng",
+     "en": "bright; light; to shine; to flash; loud and clear",
+     "hsk": "2",
+     "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "他们",
-     "py": "tā men",
-     "en": "they; them",
-     "hsk": "1"
-    },
-    {
-     "w": "可是",
-     "py": "kě shì",
-     "en": "but; however; (used for emphasis) indeed",
+     "w": "月亮",
+     "py": "yuè liang",
+     "en": "the moon",
      "hsk": "2",
-     "tb": "二上"
+     "tb": "二下"
     },
     {
-     "w": "一会儿",
-     "py": "yī huì r",
-     "en": "a moment; a while; in a moment",
-     "hsk": "1"
-    },
-    {
-     "w": "看上去",
-     "py": "kàn shang qu",
-     "en": "it would appear; it seems (that)",
-     "hsk": "3"
+     "w": "不会",
+     "py": "bú huì",
+     "en": "will not; cannot"
     }
    ],
    "patterns": [
@@ -2027,12 +2069,11 @@
     {
      "type": "meet",
      "targets": [
-      "日",
       "月",
       "火",
       "他",
-      "可",
-      "会"
+      "会",
+      "亮"
      ],
      "built": true,
      "qs": []
@@ -2040,12 +2081,11 @@
     {
      "type": "check",
      "targets": [
-      "日",
       "月",
       "火",
       "他",
-      "可",
-      "会"
+      "会",
+      "亮"
      ],
      "built": true,
      "qs": []
@@ -2064,8 +2104,77 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What does Leo want to look at?",
+       "options": [
+        "The moon",
+        "The fire"
+       ],
+       "answer": 2
+      }
+     ]
     }
+   ],
+   "text": {
+    "title": "好大的月亮",
+    "titlePinyin": "hǎo dà de yuè liang",
+    "en": "What a big moon",
+    "scene": {
+     "bg": "park",
+     "alt": "Camping at night: a big moon in the sky, a campfire; Leo walks toward the fire",
+     "props": [],
+     "people": []
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "你看，月亮！",
+      "py": "nǐ kàn, yuè liang",
+      "en": "Look, the moon!"
+     },
+     {
+      "s": "leo",
+      "zh": "好大的月亮！",
+      "py": "hǎo dà de yuè liang",
+      "en": "What a big moon!"
+     },
+     {
+      "s": "mia",
+      "zh": "妈妈，你看他！他要去火那儿！",
+      "py": "mā ma, nǐ kàn tā! tā yào qù huǒ nàr",
+      "en": "Mom, look at him! He's going to the fire!"
+     },
+     {
+      "s": "mom",
+      "zh": "你不会去火那儿吧？",
+      "py": "nǐ bú huì qù huǒ nàr ba",
+      "en": "You're not going over to the fire, are you?"
+     },
+     {
+      "s": "leo",
+      "zh": "我要看火！",
+      "py": "wǒ yào kàn huǒ",
+      "en": "I want to look at the fire!"
+     },
+     {
+      "s": "mom",
+      "zh": "火那么大，在这儿看吧。",
+      "py": "huǒ nà me dà, zài zhèr kàn ba",
+      "en": "The fire is so big. Watch it from here."
+     },
+     {
+      "s": "leo",
+      "zh": "好，我不会去的。",
+      "py": "hǎo, wǒ bú huì qù de",
+      "en": "OK, I won't go."
+     }
+    ],
+    "preview": [],
+    "by": "draft"
+   },
+   "notes": [
+    "Picture needs: night sky with a big moon, a campfire (picture is made last)."
    ]
   },
   {
@@ -2079,20 +2188,6 @@
      "py": "kǒu",
      "en": "mouth; classifier for things with mouths (people, domestic animals, cannons, wel",
      "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "目",
-     "py": "mù",
-     "en": "eye; (literary) to look; to regard; eye (of a net); mesh",
-     "hsk": "2",
-     "tb": "一上"
-    },
-    {
-     "c": "耳",
-     "py": "ěr",
-     "en": "ear; handle (archaeology); and that is all (Classical Chinese)",
-     "hsk": "4",
      "tb": "一上"
     },
     {
@@ -2119,28 +2214,20 @@
    ],
    "words": [
     {
-     "w": "人口",
-     "py": "rén kǒu",
-     "en": "population; people",
-     "hsk": "2"
-    },
-    {
-     "w": "目的",
-     "py": "mù dì",
-     "en": "purpose; aim; goal; target; objective",
-     "hsk": "2"
+     "w": "一口",
+     "py": "yì kǒu",
+     "en": "a bite; a mouthful"
     },
     {
      "w": "什么",
      "py": "shén me",
-     "en": "what?; something; anything",
+     "en": "what",
      "hsk": "1"
     },
     {
-     "w": "说明",
-     "py": "shuō míng",
-     "en": "to explain; to illustrate; to indicate",
-     "hsk": "2"
+     "w": "还要",
+     "py": "hái yào",
+     "en": "want more"
     }
    ],
    "patterns": [
@@ -2158,8 +2245,6 @@
      "type": "meet",
      "targets": [
       "口",
-      "目",
-      "耳",
       "什",
       "说",
       "还"
@@ -2171,8 +2256,6 @@
      "type": "check",
      "targets": [
       "口",
-      "目",
-      "耳",
       "什",
       "说",
       "还"
@@ -2194,8 +2277,65 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What does Mia want?",
+       "options": [
+        "Another bite",
+        "Some water"
+       ],
+       "answer": 1
+      }
+     ]
     }
+   ],
+   "text": {
+    "title": "你吃一口",
+    "titlePinyin": "nǐ chī yì kǒu",
+    "en": "Have a bite",
+    "scene": {
+     "bg": "kitchen",
+     "alt": "Leo holds a piece of cake out to Mia; later he grins and cups a hand to his ear, teasing her",
+     "props": [],
+     "people": []
+    },
+    "lines": [
+     {
+      "s": "leo",
+      "zh": "这个好吃，你吃一口！",
+      "py": "zhè ge hǎo chī, nǐ chī yì kǒu",
+      "en": "This is yummy. Have a bite!"
+     },
+     {
+      "s": "mia",
+      "zh": "好吃！我还要！",
+      "py": "hǎo chī! wǒ hái yào",
+      "en": "Yummy! I want more!"
+     },
+     {
+      "s": "leo",
+      "zh": "什么？你说什么？",
+      "py": "shén me? nǐ shuō shén me",
+      "en": "What? What did you say?"
+     },
+     {
+      "s": "mia",
+      "zh": "我说，我还要一口！",
+      "py": "wǒ shuō, wǒ hái yào yì kǒu",
+      "en": "I said, I want another bite!"
+     },
+     {
+      "s": "leo",
+      "zh": "好，就一口。",
+      "py": "hǎo, jiù yì kǒu",
+      "en": "OK, just one bite."
+     }
+    ],
+    "preview": [],
+    "by": "draft"
+   },
+   "notes": [
+    "Picture needs: a piece of cake in Leo's hand (picture is made last)."
    ]
   },
   {
@@ -2209,20 +2349,6 @@
      "py": "tóu",
      "en": "head; hair style; the top",
      "hsk": "2",
-     "tb": "一上"
-    },
-    {
-     "c": "田",
-     "py": "tián",
-     "en": "field; farm",
-     "hsk": "6",
-     "tb": "一上"
-    },
-    {
-     "c": "土",
-     "py": "tǔ",
-     "en": "earth; dust; clay",
-     "hsk": "3",
      "tb": "一上"
     },
     {
@@ -2245,33 +2371,25 @@
      "en": "really; truly; indeed",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "球",
+     "py": "qiú",
+     "en": "ball used for playing games (variant of 球[qiu2])",
+     "hsk": "1",
+     "tb": "一下"
     }
    ],
    "words": [
     {
-     "w": "快要",
-     "py": "kuài yào",
-     "en": "nearly at the point of (doing sth); about to (do sth)",
-     "hsk": "2"
+     "w": "快来",
+     "py": "kuài lái",
+     "en": "come quickly"
     },
     {
-     "w": "真的",
-     "py": "zhēn de",
-     "en": "really; truly; indeed; real; true; genuine; (math.) proper",
-     "hsk": "1"
-    },
-    {
-     "w": "没什么",
-     "py": "méi shén me",
-     "en": "it doesn't matter; it's nothing; never mind; think nothing of it; it's my pleasu",
-     "hsk": "1"
-    },
-    {
-     "w": "还有",
-     "py": "hái yǒu",
-     "en": "there still remain(s); there is (or are) still; in addition",
-     "hsk": "1",
-     "tb": "二上"
+     "w": "真快",
+     "py": "zhēn kuài",
+     "en": "really fast"
     }
    ],
    "patterns": [
@@ -2290,11 +2408,10 @@
      "type": "meet",
      "targets": [
       "头",
-      "田",
-      "土",
       "呢",
       "快",
-      "真"
+      "真",
+      "球"
      ],
      "built": true,
      "qs": []
@@ -2303,11 +2420,10 @@
      "type": "check",
      "targets": [
       "头",
-      "田",
-      "土",
       "呢",
       "快",
-      "真"
+      "真",
+      "球"
      ],
      "built": true,
      "qs": []
@@ -2326,8 +2442,77 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What hit Mia on the head?",
+       "options": [
+        "The ball",
+        "A book"
+       ],
+       "answer": 1
+      }
+     ]
     }
+   ],
+   "text": {
+    "title": "球呢？",
+    "titlePinyin": "qiú ne",
+    "en": "Where's the ball?",
+    "scene": {
+     "bg": "park",
+     "alt": "Leo throws a ball; it bounces off Mia's head",
+     "props": [],
+     "people": []
+    },
+    "lines": [
+     {
+      "s": "leo",
+      "zh": "快来！快来！",
+      "py": "kuài lái! kuài lái",
+      "en": "Come on! Come on!"
+     },
+     {
+      "s": "mia",
+      "zh": "球呢？在哪儿呢？",
+      "py": "qiú ne? zài nǎr ne",
+      "en": "Where's the ball? Where is it?"
+     },
+     {
+      "s": "leo",
+      "zh": "在这儿！给你！",
+      "py": "zài zhèr! gěi nǐ",
+      "en": "Here! Catch!"
+     },
+     {
+      "s": "mia",
+      "zh": "啊！我的头！",
+      "py": "ā! wǒ de tóu",
+      "en": "Ow! My head!"
+     },
+     {
+      "s": "leo",
+      "zh": "你的头还好吗？",
+      "py": "nǐ de tóu hái hǎo ma",
+      "en": "Is your head OK?"
+     },
+     {
+      "s": "leo",
+      "zh": "你真的没看到吗？",
+      "py": "nǐ zhēn de méi kàn dào ma",
+      "en": "You really didn't see it?"
+     },
+     {
+      "s": "mia",
+      "zh": "没看到！球真快！",
+      "py": "méi kàn dào! qiú zhēn kuài",
+      "en": "No! The ball was so fast!"
+     }
+    ],
+    "preview": [],
+    "by": "draft"
+   },
+   "notes": [
+    "Picture needs: a ball bouncing off Mia's head (picture is made last)."
    ]
   },
   {
@@ -2402,10 +2587,10 @@
      "tb": "二上"
     },
     {
-     "w": "可能",
-     "py": "kě néng",
-     "en": "might (happen); possible; probable",
-     "hsk": "2"
+     "w": "能不能",
+     "py": "néng bù néng",
+     "en": "",
+     "hsk": "3"
     },
     {
      "w": "想到",
@@ -2526,6 +2711,13 @@
      "en": "ah (used to express surprise); (onom.) creaking",
      "hsk": "4",
      "tb": "一上"
+    },
+    {
+     "c": "可",
+     "py": "kě",
+     "en": "(prefix) can; may; able to; -able; to approve; to permit; to suit",
+     "hsk": "2",
+     "tb": "一上"
     }
    ],
    "words": [
@@ -2582,7 +2774,8 @@
       "以",
       "爸",
       "对",
-      "呀"
+      "呀",
+      "可"
      ],
      "built": true,
      "qs": []
@@ -2596,7 +2789,8 @@
       "以",
       "爸",
       "对",
-      "呀"
+      "呀",
+      "可"
      ],
      "built": true,
      "qs": []
@@ -3875,6 +4069,13 @@
      "en": "a move in chess (Taiwan pr. [zhuo2]); trick; tactic; (dialect) okay; all right",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "日",
+     "py": "rì",
+     "en": "(bound form) sun; day; day of the month",
+     "hsk": "1",
+     "tb": "一上"
     }
    ],
    "words": [
@@ -3939,7 +4140,8 @@
       "时",
       "生",
       "定",
-      "着"
+      "着",
+      "日"
      ],
      "built": true,
      "qs": []
@@ -3954,7 +4156,8 @@
       "时",
       "生",
       "定",
-      "着"
+      "着",
+      "日"
      ],
      "built": true,
      "qs": []
@@ -6263,13 +6466,6 @@
      "tb": "一下"
     },
     {
-     "c": "球",
-     "py": "qiú",
-     "en": "ball used for playing games (variant of 球[qiu2])",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
      "c": "安",
      "py": "ān",
      "en": "(bound form) calm; peaceful; to calm; to set at ease; safe; secure; in good heal",
@@ -6317,6 +6513,13 @@
      "en": "to jump; to hop; to skip over",
      "hsk": "3",
      "tb": "一下"
+    },
+    {
+     "c": "土",
+     "py": "tǔ",
+     "en": "earth; dust; clay",
+     "hsk": "3",
+     "tb": "一上"
     }
    ],
    "words": [
@@ -6325,12 +6528,6 @@
      "py": "máo chóng",
      "en": "caterpillar",
      "tb": "二下"
-    },
-    {
-     "w": "地球",
-     "py": "dì qiú",
-     "en": "the earth",
-     "hsk": "2"
     },
     {
      "w": "安全",
@@ -6357,6 +6554,13 @@
      "en": "beautiful; fine",
      "hsk": "3",
      "tb": "二下"
+    },
+    {
+     "w": "原来",
+     "py": "yuán lái",
+     "en": "original; former; originally; formerly; at first; so, actually, as it turns out",
+     "hsk": "2",
+     "tb": "二下"
     }
    ],
    "patterns": [
@@ -6382,14 +6586,14 @@
      "targets": [
       "龙",
       "毛",
-      "球",
       "安",
       "身",
       "路",
       "美",
       "而",
       "原",
-      "跳"
+      "跳",
+      "土"
      ],
      "built": true,
      "qs": []
@@ -6399,14 +6603,14 @@
      "targets": [
       "龙",
       "毛",
-      "球",
       "安",
       "身",
       "路",
       "美",
       "而",
       "原",
-      "跳"
+      "跳",
+      "土"
      ],
      "built": true,
      "qs": []
@@ -6687,10 +6891,10 @@
      "tb": "二上"
     },
     {
-     "c": "亮",
-     "py": "liàng",
-     "en": "bright; light; to shine; to flash; loud and clear",
-     "hsk": "2",
+     "c": "田",
+     "py": "tián",
+     "en": "field; farm",
+     "hsk": "6",
      "tb": "一上"
     }
    ],
@@ -6772,7 +6976,7 @@
       "信",
       "拉",
       "关",
-      "亮"
+      "田"
      ],
      "built": true,
      "qs": []
@@ -6789,7 +6993,7 @@
       "信",
       "拉",
       "关",
-      "亮"
+      "田"
      ],
      "built": true,
      "qs": []
@@ -8305,6 +8509,13 @@
      "en": "eye; (often used with 一[yi1]) a look; a glance; small hole",
      "hsk": "2",
      "tb": "一下"
+    },
+    {
+     "c": "目",
+     "py": "mù",
+     "en": "eye; (literary) to look; to regard; eye (of a net); mesh",
+     "hsk": "2",
+     "tb": "一上"
     }
    ],
    "words": [
@@ -8387,7 +8598,8 @@
       "形",
       "必",
       "急",
-      "眼"
+      "眼",
+      "目"
      ],
      "built": true,
      "qs": []
@@ -8406,7 +8618,8 @@
       "形",
       "必",
       "急",
-      "眼"
+      "眼",
+      "目"
      ],
      "built": true,
      "qs": []
@@ -12202,6 +12415,13 @@
      "en": "to count; to count as; to regard as; to enumerate; to list",
      "hsk": "2",
      "tb": "一上"
+    },
+    {
+     "c": "耳",
+     "py": "ěr",
+     "en": "ear; handle (archaeology); and that is all (Classical Chinese)",
+     "hsk": "4",
+     "tb": "一上"
     }
    ],
    "words": [
@@ -12298,7 +12518,8 @@
       "换",
       "随",
       "差",
-      "数"
+      "数",
+      "耳"
      ],
      "built": true,
      "qs": []
@@ -12319,7 +12540,8 @@
       "换",
       "随",
       "差",
-      "数"
+      "数",
+      "耳"
      ],
      "built": true,
      "qs": []
@@ -22749,9 +22971,10 @@
      "hsk": "7-9"
     },
     {
-     "w": "碧空如洗",
-     "py": "bì kōng rú xǐ",
-     "en": "",
+     "w": "碧绿",
+     "py": "bì lǜ",
+     "en": "dark green",
+     "hsk": "7-9",
      "tb": "二下"
     },
     {
@@ -22853,7 +23076,7 @@
       "肥料",
       "牙齿",
       "偷懒",
-      "碧空如洗",
+      "碧绿",
       "松菇",
       "补充",
       "劳动"
@@ -22872,7 +23095,7 @@
       "肥料",
       "牙齿",
       "偷懒",
-      "碧空如洗",
+      "碧绿",
       "松菇",
       "补充",
       "劳动"
@@ -23432,9 +23655,10 @@
      "tb": "三下"
     },
     {
-     "w": "狂风",
-     "py": "kuáng fēng",
-     "en": "gale; squall; whole gale (meteorology)",
+     "w": "狂欢",
+     "py": "kuáng huān",
+     "en": "party; carousal; hilarity",
+     "hsk": "7-9",
      "tb": "三上"
     }
    ],
@@ -23526,7 +23750,7 @@
       "组织",
       "采纳",
       "大约",
-      "狂风"
+      "狂欢"
      ],
      "built": false,
      "qs": []
@@ -23545,7 +23769,7 @@
       "组织",
       "采纳",
       "大约",
-      "狂风"
+      "狂欢"
      ],
      "built": false,
      "qs": []
@@ -29612,9 +29836,9 @@
      "tb": "二上"
     },
     {
-     "w": "阵地",
-     "py": "zhèn dì",
-     "en": "(military) position; front",
+     "w": "阵雨",
+     "py": "zhèn yǔ",
+     "en": "shower (rain)",
      "tb": "三上"
     },
     {
@@ -29721,7 +29945,7 @@
       "踏实",
       "睡眠",
       "花炮",
-      "阵地",
+      "阵雨",
       "国际",
       "邻居",
       "邮票",
@@ -31807,10 +32031,10 @@
    ],
    "words": [
     {
-     "w": "长江",
-     "py": "Cháng Jiāng",
-     "en": "Yangtze River, or Chang Jiang",
-     "tb": "二下"
+     "w": "江河",
+     "py": "jiāng hé",
+     "en": "river",
+     "tb": "二上"
     },
     {
      "w": "燃烧",
@@ -31850,10 +32074,10 @@
      "tb": "三上"
     },
     {
-     "w": "神州",
-     "py": "Shén zhōu",
-     "en": "old name for China",
-     "tb": "二下"
+     "w": "赵州桥",
+     "py": "Zhào zhōu Qiáo",
+     "en": "Zhaozhou Bridge over Xiao River 洨河[Xiao2 He2] in Zhao county 趙縣|赵县[Zhao4 Xian4],",
+     "tb": "三下"
     },
     {
      "w": "幻想",
@@ -31927,14 +32151,14 @@
     {
      "type": "fillWord",
      "targets": [
-      "长江",
+      "江河",
       "燃烧",
       "禁止",
       "汗珠",
       "微波炉",
       "填空",
       "海滨",
-      "神州",
+      "赵州桥",
       "幻想",
       "条纹",
       "批准",
@@ -32448,10 +32672,9 @@
      "hsk": "7-9"
     },
     {
-     "w": "翠绿",
-     "py": "cuì lǜ",
-     "en": "greenish-blue; emerald green",
-     "hsk": "7-9",
+     "w": "苍翠",
+     "py": "cāng cuì",
+     "en": "verdant",
      "tb": "三上"
     },
     {
@@ -32507,16 +32730,16 @@
      "hsk": "4"
     },
     {
-     "w": "泪水",
-     "py": "lèi shuǐ",
-     "en": "tears",
-     "hsk": "4"
-    },
-    {
      "w": "邮件",
      "py": "yóu jiàn",
      "en": "mail; post; email",
      "hsk": "3"
+    },
+    {
+     "w": "泪水",
+     "py": "lèi shuǐ",
+     "en": "tears",
+     "hsk": "4"
     }
    ],
    "patterns": [
@@ -32568,7 +32791,7 @@
      "type": "fillWord",
      "targets": [
       "朗诵",
-      "翠绿",
+      "苍翠",
       "枫叶",
       "诱人",
       "铜号",
@@ -32577,8 +32800,8 @@
       "柳树",
       "栏目",
       "规律",
-      "泪水",
-      "邮件"
+      "邮件",
+      "泪水"
      ],
      "built": false,
      "qs": []
@@ -32817,12 +33040,6 @@
      "hsk": "6"
     },
     {
-     "w": "苍翠",
-     "py": "cāng cuì",
-     "en": "verdant",
-     "tb": "三上"
-    },
-    {
      "w": "模仿",
      "py": "mó fǎng",
      "en": "to imitate; to copy; to emulate",
@@ -32839,6 +33056,12 @@
      "py": "liǔ yè",
      "en": "",
      "tb": "二下"
+    },
+    {
+     "w": "抖动",
+     "py": "dǒu dòng",
+     "en": "to quiver; to vibrate; to shake (sth)",
+     "tb": "三上"
     }
    ],
    "patterns": [
@@ -32897,10 +33120,10 @@
       "审查",
       "宽度",
       "端午节",
-      "苍翠",
       "模仿",
       "点燃",
-      "柳叶"
+      "柳叶",
+      "抖动"
      ],
      "built": false,
      "qs": []
@@ -33142,6 +33365,12 @@
      "tb": "二上"
     },
     {
+     "w": "放晴",
+     "py": "fàng qíng",
+     "en": "(of weather) to clear up",
+     "tb": "三上"
+    },
+    {
      "w": "分裂",
      "py": "fēn liè",
      "en": "to split up; to divide; to break up",
@@ -33149,16 +33378,10 @@
      "tb": "三下"
     },
     {
-     "w": "抖动",
-     "py": "dǒu dòng",
-     "en": "to quiver; to vibrate; to shake (sth)",
-     "tb": "三上"
-    },
-    {
-     "w": "放晴",
-     "py": "fàng qíng",
-     "en": "(of weather) to clear up",
-     "tb": "三上"
+     "w": "光洁",
+     "py": "guāng jié",
+     "en": "bright and clean",
+     "tb": "三下"
     }
    ],
    "patterns": [
@@ -33217,9 +33440,9 @@
       "逐步",
       "宽阔",
       "晴朗",
+      "放晴",
       "分裂",
-      "抖动",
-      "放晴"
+      "光洁"
      ],
      "built": false,
      "qs": []
@@ -33436,15 +33659,15 @@
      "hsk": "6"
     },
     {
-     "w": "寿司",
-     "py": "shòu sī",
-     "en": "sushi",
+     "w": "长寿",
+     "py": "cháng shòu",
+     "en": "longevity; long-lived",
      "hsk": "5"
     },
     {
-     "w": "井沿",
-     "py": "jǐng yán",
-     "en": "",
+     "w": "井口",
+     "py": "jǐng kǒu",
+     "en": "mouth of a well",
      "tb": "二上"
     },
     {
@@ -33452,12 +33675,6 @@
      "py": "Pō shuǐ jié",
      "en": "Songkran (Thai New Year)",
      "tb": "二上"
-    },
-    {
-     "w": "光洁",
-     "py": "guāng jié",
-     "en": "bright and clean",
-     "tb": "三下"
     },
     {
      "w": "增长",
@@ -33469,6 +33686,12 @@
      "w": "社区",
      "py": "shè qū",
      "en": "community; neighborhood",
+     "hsk": "5"
+    },
+    {
+     "w": "沟通",
+     "py": "gōu tōng",
+     "en": "to join; to connect; to link up; to communicate",
      "hsk": "5"
     }
    ],
@@ -33531,12 +33754,12 @@
       "陌生",
       "木匠",
       "罢了",
-      "寿司",
-      "井沿",
+      "长寿",
+      "井口",
       "泼水节",
-      "光洁",
       "增长",
-      "社区"
+      "社区",
+      "沟通"
      ],
      "built": false,
      "qs": []
@@ -33769,16 +33992,16 @@
      "tb": "三下"
     },
     {
+     "w": "井沿",
+     "py": "jǐng yán",
+     "en": "",
+     "tb": "二上"
+    },
+    {
      "w": "燃料",
      "py": "rán liào",
      "en": "fuel",
      "hsk": "4"
-    },
-    {
-     "w": "沟通",
-     "py": "gōu tōng",
-     "en": "to join; to connect; to link up; to communicate",
-     "hsk": "5"
     },
     {
      "w": "高潮",
@@ -33849,8 +34072,8 @@
       "记载",
       "亡羊补牢",
       "尘土",
+      "井沿",
       "燃料",
-      "沟通",
       "高潮"
      ],
      "built": false,
@@ -34400,12 +34623,6 @@
      "hsk": "6"
     },
     {
-     "w": "忽视",
-     "py": "hū shì",
-     "en": "to neglect; to overlook; to disregard; to ignore",
-     "hsk": "4"
-    },
-    {
      "w": "默默",
      "py": "mò mò",
      "en": "in silence; not speaking",
@@ -34415,6 +34632,12 @@
      "w": "概括",
      "py": "gài kuò",
      "en": "to summarize; to generalize; briefly; in broad outline",
+     "hsk": "4"
+    },
+    {
+     "w": "忽视",
+     "py": "hū shì",
+     "en": "to neglect; to overlook; to disregard; to ignore",
      "hsk": "4"
     }
    ],
@@ -34480,9 +34703,9 @@
       "除夕",
       "大雁",
       "途径",
-      "忽视",
       "默默",
-      "概括"
+      "概括",
+      "忽视"
      ],
      "built": false,
      "qs": []
@@ -34717,16 +34940,10 @@
      "hsk": "6"
     },
     {
-     "w": "柳枝",
-     "py": "liǔ zhī",
-     "en": "",
-     "tb": "二下"
-    },
-    {
-     "w": "浴桶",
-     "py": "yù tǒng",
-     "en": "",
-     "tb": "二下"
+     "w": "变幻",
+     "py": "biàn huàn",
+     "en": "to change irregularly; to fluctuate",
+     "tb": "三下"
     },
     {
      "w": "坐井观天",
@@ -34735,10 +34952,16 @@
      "tb": "二上"
     },
     {
-     "w": "江河",
-     "py": "jiāng hé",
-     "en": "river",
-     "tb": "二上"
+     "w": "满载",
+     "py": "mǎn zài",
+     "en": "full to capacity; fully loaded",
+     "tb": "三上"
+    },
+    {
+     "w": "拨动",
+     "py": "bō dòng",
+     "en": "to stir; to prod; to poke",
+     "tb": "三下"
     }
    ],
    "patterns": [
@@ -34790,10 +35013,10 @@
       "艰苦",
       "缩短",
       "伤亡",
-      "柳枝",
-      "浴桶",
+      "变幻",
       "坐井观天",
-      "江河"
+      "满载",
+      "拨动"
      ],
      "built": false,
      "qs": []
@@ -35020,16 +35243,17 @@
      "hsk": "5"
     },
     {
-     "w": "枫树",
-     "py": "fēng shù",
-     "en": "maple",
-     "tb": "二上"
-    },
-    {
      "w": "石匠",
      "py": "shí jiàng",
      "en": "stonemason",
      "tb": "三下"
+    },
+    {
+     "w": "翠绿",
+     "py": "cuì lǜ",
+     "en": "greenish-blue; emerald green",
+     "hsk": "7-9",
+     "tb": "三上"
     },
     {
      "w": "思绪",
@@ -35105,8 +35329,8 @@
       "寂寞",
       "桥梁",
       "存款",
-      "枫树",
       "石匠",
+      "翠绿",
       "思绪",
       "翠鸟"
      ],
@@ -35352,16 +35576,16 @@
      "hsk": "4"
     },
     {
-     "w": "井口",
-     "py": "jǐng kǒu",
-     "en": "mouth of a well",
-     "tb": "二上"
+     "w": "井然",
+     "py": "jǐng rán",
+     "en": "tidy, methodical",
+     "tb": "三上"
     },
     {
-     "w": "含笑",
-     "py": "hán xiào",
-     "en": "to have a smile on one's face",
-     "tb": "三下"
+     "w": "柳枝",
+     "py": "liǔ zhī",
+     "en": "",
+     "tb": "二下"
     }
    ],
    "patterns": [
@@ -35421,8 +35645,8 @@
       "严寒",
       "含有",
       "含义",
-      "井口",
-      "含笑"
+      "井然",
+      "柳枝"
      ],
      "built": false,
      "qs": []
@@ -35628,16 +35852,10 @@
      "hsk": "6"
     },
     {
-     "w": "满载",
-     "py": "mǎn zài",
-     "en": "full to capacity; fully loaded",
-     "tb": "三上"
-    },
-    {
-     "w": "拨动",
-     "py": "bō dòng",
-     "en": "to stir; to prod; to poke",
-     "tb": "三下"
+     "w": "枫树",
+     "py": "fēng shù",
+     "en": "maple",
+     "tb": "二上"
     },
     {
      "w": "频道",
@@ -35646,16 +35864,22 @@
      "hsk": "5"
     },
     {
+     "w": "先锋",
+     "py": "xiān fēng",
+     "en": "vanguard; pioneer; avant-garde",
+     "hsk": "6"
+    },
+    {
      "w": "违法",
      "py": "wéi fǎ",
      "en": "illegal; to break the law",
      "hsk": "5"
     },
     {
-     "w": "先锋",
-     "py": "xiān fēng",
-     "en": "vanguard; pioneer; avant-garde",
-     "hsk": "6"
+     "w": "郊区",
+     "py": "jiāo qū",
+     "en": "suburban district; outskirts; suburbs",
+     "hsk": "5"
     },
     {
      "w": "违规",
@@ -35723,11 +35947,11 @@
       "拆迁",
       "尺子",
       "撤销",
-      "满载",
-      "拨动",
+      "枫树",
       "频道",
-      "违法",
       "先锋",
+      "违法",
+      "郊区",
       "违规"
      ],
      "built": false,
@@ -35929,10 +36153,10 @@
      "hsk": "4"
     },
     {
-     "w": "郊区",
-     "py": "jiāo qū",
-     "en": "suburban district; outskirts; suburbs",
-     "hsk": "5"
+     "w": "含笑",
+     "py": "hán xiào",
+     "en": "to have a smile on one's face",
+     "tb": "三下"
     },
     {
      "w": "罢工",
@@ -36018,7 +36242,7 @@
       "光辉",
       "单纯",
       "尺寸",
-      "郊区",
+      "含笑",
       "罢工",
       "田径",
       "金额",
@@ -36220,12 +36444,6 @@
      "hsk": "4"
     },
     {
-     "w": "纯净水",
-     "py": "chún jìng shuǐ",
-     "en": "purified water",
-     "hsk": "4"
-    },
-    {
      "w": "寒假",
      "py": "hán jià",
      "en": "winter vacation",
@@ -36238,22 +36456,28 @@
      "hsk": "4"
     },
     {
-     "w": "长寿",
-     "py": "cháng shòu",
-     "en": "longevity; long-lived",
-     "hsk": "5"
-    },
-    {
-     "w": "涨价",
-     "py": "zhǎng jià",
-     "en": "to appreciate (in value); to increase in price",
-     "hsk": "5"
+     "w": "纯净水",
+     "py": "chún jìng shuǐ",
+     "en": "purified water",
+     "hsk": "4"
     },
     {
      "w": "取款机",
      "py": "qǔ kuǎn jī",
      "en": "ATM",
      "hsk": "6"
+    },
+    {
+     "w": "取款",
+     "py": "qǔ kuǎn",
+     "en": "to withdraw money from a bank",
+     "hsk": "6"
+    },
+    {
+     "w": "罚款",
+     "py": "fá kuǎn",
+     "en": "to fine; penalty; fine (monetary)",
+     "hsk": "5"
     }
    ],
    "patterns": [
@@ -36315,12 +36539,12 @@
       "振动",
       "煤气",
       "纷纷",
-      "纯净水",
       "寒假",
       "括号",
-      "长寿",
-      "涨价",
-      "取款机"
+      "纯净水",
+      "取款机",
+      "取款",
+      "罚款"
      ],
      "built": false,
      "qs": []
@@ -36528,21 +36752,21 @@
      "tb": "二上"
     },
     {
+     "w": "万寿菊",
+     "py": "wàn shòu jú",
+     "en": "Aztec or African marigold (Tagetes erecta)",
+     "tb": "三下"
+    },
+    {
      "w": "高峰",
      "py": "gāo fēng",
      "en": "peak; summit; height",
      "hsk": "6"
     },
     {
-     "w": "考核",
-     "py": "kǎo hé",
-     "en": "to examine; to check up on; to assess",
-     "hsk": "5"
-    },
-    {
-     "w": "挨着",
-     "py": "āi zhe",
-     "en": "near",
+     "w": "峰会",
+     "py": "fēng huì",
+     "en": "summit meeting",
      "hsk": "6"
     },
     {
@@ -36606,9 +36830,9 @@
       "丧失",
       "恋爱",
       "大雪纷飞",
+      "万寿菊",
       "高峰",
-      "考核",
-      "挨着",
+      "峰会",
       "截止"
      ],
      "built": false,
@@ -36811,28 +37035,28 @@
      "tb": "二下"
     },
     {
-     "w": "万寿菊",
-     "py": "wàn shòu jú",
-     "en": "Aztec or African marigold (Tagetes erecta)",
-     "tb": "三下"
-    },
-    {
      "w": "实惠",
      "py": "shí huì",
      "en": "tangible benefit; material advantages; cheap",
      "hsk": "5"
     },
     {
-     "w": "罚款",
-     "py": "fá kuǎn",
-     "en": "to fine; penalty; fine (monetary)",
+     "w": "挨着",
+     "py": "āi zhe",
+     "en": "near",
+     "hsk": "6"
+    },
+    {
+     "w": "涨价",
+     "py": "zhǎng jià",
+     "en": "to appreciate (in value); to increase in price",
      "hsk": "5"
     },
     {
-     "w": "取款",
-     "py": "qǔ kuǎn",
-     "en": "to withdraw money from a bank",
-     "hsk": "6"
+     "w": "考核",
+     "py": "kǎo hé",
+     "en": "to examine; to check up on; to assess",
+     "hsk": "5"
     }
    ],
    "patterns": [
@@ -36888,10 +37112,10 @@
       "利益",
       "惊讶",
       "恋恋不舍",
-      "万寿菊",
       "实惠",
-      "罚款",
-      "取款"
+      "挨着",
+      "涨价",
+      "考核"
      ],
      "built": false,
      "qs": []
@@ -37082,12 +37306,6 @@
      "py": "chǎo zuò",
      "en": "to hype; to promote (in the media)",
      "hsk": "6"
-    },
-    {
-     "w": "峰会",
-     "py": "fēng huì",
-     "en": "summit meeting",
-     "hsk": "6"
     }
    ],
    "patterns": [
@@ -37147,8 +37365,7 @@
       "频繁",
       "收益",
       "炒股",
-      "炒作",
-      "峰会"
+      "炒作"
      ],
      "built": false,
      "qs": []
@@ -37830,6 +38047,13 @@
      "hsk": "6"
     },
     {
+     "w": "可是",
+     "py": "kě shì",
+     "en": "but; however; (used for emphasis) indeed",
+     "hsk": "2",
+     "tb": "二上"
+    },
+    {
      "w": "时候",
      "py": "shí hou",
      "en": "time; length of time; moment",
@@ -37842,13 +38066,6 @@
      "en": "why?; for what reason?",
      "hsk": "2",
      "tb": "二上"
-    },
-    {
-     "w": "好像",
-     "py": "hǎo xiàng",
-     "en": "as if; to seem like",
-     "hsk": "2",
-     "tb": "二下"
     }
    ],
    "patterns": [
@@ -37894,9 +38111,9 @@
       "第二",
       "薄弱",
       "袖珍",
+      "可是",
       "时候",
-      "为什么",
-      "好像"
+      "为什么"
      ],
      "built": false,
      "qs": []
@@ -38082,10 +38299,11 @@
      "tb": "二下"
     },
     {
-     "w": "你们",
-     "py": "nǐ men",
-     "en": "you (plural)",
-     "hsk": "1"
+     "w": "好像",
+     "py": "hǎo xiàng",
+     "en": "as if; to seem like",
+     "hsk": "2",
+     "tb": "二下"
     }
    ],
    "patterns": [
@@ -38145,7 +38363,7 @@
       "贫困",
       "傍晚",
       "山川",
-      "你们"
+      "好像"
      ],
      "built": false,
      "qs": []
@@ -38841,11 +39059,10 @@
      "hsk": "6"
     },
     {
-     "w": "时间",
-     "py": "shí jiān",
-     "en": "(concept of) time; (duration of) time; (point in) time",
-     "hsk": "1",
-     "tb": "二上"
+     "w": "你们",
+     "py": "nǐ men",
+     "en": "you (plural)",
+     "hsk": "1"
     }
    ],
    "patterns": [
@@ -38904,7 +39121,7 @@
       "花坛",
       "柏树枝",
       "发炎",
-      "时间"
+      "你们"
      ],
      "built": false,
      "qs": []
@@ -39074,11 +39291,11 @@
      "hsk": "5"
     },
     {
-     "w": "原来",
-     "py": "yuán lái",
-     "en": "original; former; originally; formerly; at first; so, actually, as it turns out",
-     "hsk": "2",
-     "tb": "二下"
+     "w": "时间",
+     "py": "shí jiān",
+     "en": "(concept of) time; (duration of) time; (point in) time",
+     "hsk": "1",
+     "tb": "二上"
     },
     {
      "w": "漂亮",
@@ -39149,7 +39366,7 @@
      "targets": [
       "懦弱",
       "缺乏",
-      "原来",
+      "时间",
       "漂亮",
       "那里",
       "到底"
