@@ -1943,15 +1943,15 @@
     "lines": [
      {
       "s": "mia",
-      "zh": "妈妈，你看那儿！好大的山！",
-      "py": "mā ma, nǐ kàn nàr! hǎo dà de shān",
-      "en": "Mom, look over there! What a big mountain!"
+      "zh": "妈妈，你看，那么大的山！",
+      "py": "mā ma, nǐ kàn, nà me dà de shān",
+      "en": "Mom, look, such a big mountain!"
      },
      {
       "s": "mom",
-      "zh": "是啊，那么大的山！你们看，山上有人。",
-      "py": "shì a, nà me dà de shān! nǐ men kàn, shān shàng yǒu rén",
-      "en": "Yes, such a big mountain! Look, there are people on it."
+      "zh": "你们看，山上有人。",
+      "py": "nǐ men kàn, shān shàng yǒu rén",
+      "en": "Look, there are people on the mountain."
      },
      {
       "s": "mia",
@@ -1961,9 +1961,9 @@
      },
      {
       "s": "leo",
-      "zh": "那我们也上去吧！",
-      "py": "nà wǒ men yě shàng qù ba",
-      "en": "Then let's go up too!"
+      "zh": "我们也上去吧！",
+      "py": "wǒ men yě shàng qù ba",
+      "en": "Let's go up too!"
      },
      {
       "s": "mom",
@@ -2130,33 +2130,33 @@
     "lines": [
      {
       "s": "mom",
-      "zh": "天黑了，你们看，月亮！",
-      "py": "tiān hēi le, nǐ men kàn, yuè liang",
+      "zh": "天黑了，看，月亮！",
+      "py": "tiān hēi le, kàn, yuè liang",
       "en": "It's dark now. Look, the moon!"
      },
      {
-      "s": "leo",
+      "s": "mia",
       "zh": "天好黑，月亮好亮！",
       "py": "tiān hǎo hēi, yuè liang hǎo liàng",
       "en": "The sky is so dark, and the moon is so bright!"
      },
      {
-      "s": "mia",
-      "zh": "好大的月亮！妈妈，月亮会下来吗？",
-      "py": "hǎo dà de yuè liang! mā ma, yuè liang huì xià lái ma",
-      "en": "What a big moon! Mom, will the moon come down?"
+      "s": "leo",
+      "zh": "月亮会下来吗？",
+      "py": "yuè liang huì xià lái ma",
+      "en": "Will the moon come down?"
      },
      {
       "s": "mom",
-      "zh": "不会，月亮不会下来。",
-      "py": "bú huì, yuè liang bú huì xià lái",
-      "en": "No, the moon won't come down."
+      "zh": "不会。",
+      "py": "bú huì",
+      "en": "No, it won't."
      },
      {
       "s": "leo",
-      "zh": "那我上去！我要去月亮上！",
-      "py": "nà wǒ shàng qù! wǒ yào qù yuè liang shàng",
-      "en": "Then I will go up! I want to go to the moon!"
+      "zh": "那我去月亮上！",
+      "py": "nà wǒ qù yuè liang shàng",
+      "en": "Then I'll go up to the moon!"
      },
      {
       "s": "mia",
@@ -2471,9 +2471,9 @@
     "lines": [
      {
       "s": "leo",
-      "zh": "快来！快来！",
-      "py": "kuài lái! kuài lái",
-      "en": "Come on! Come on!"
+      "zh": "快来！我有球！",
+      "py": "kuài lái! wǒ yǒu qiú",
+      "en": "Come here, quick! I have a ball!"
      },
      {
       "s": "mia",
@@ -2501,9 +2501,9 @@
      },
      {
       "s": "mia",
-      "zh": "还好。我没看到球！",
-      "py": "hái hǎo. wǒ méi kàn dào qiú",
-      "en": "I'm OK. I didn't see the ball!"
+      "zh": "还好。",
+      "py": "hái hǎo",
+      "en": "I'm OK."
      },
      {
       "s": "leo",
@@ -2513,9 +2513,9 @@
      },
      {
       "s": "mia",
-      "zh": "真的没看到！球真快！",
-      "py": "zhēn de méi kàn dào! qiú zhēn kuài",
-      "en": "Really, I didn't! The ball was so fast!"
+      "zh": "没看到！球真快！",
+      "py": "méi kàn dào! qiú zhēn kuài",
+      "en": "No! The ball was so fast!"
      }
     ],
     "preview": [],

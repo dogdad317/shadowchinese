@@ -64,6 +64,12 @@ function derive(P, written) {
   const WIN = [[1, 2], [3, 5], [6, 10]];
   const twice = {};
   Ls.forEach(L => L.chars.forEach(g => { twice[g.c] = (twice[g.c] || 0) + 1; }));
+  // text length grows gradually (course/DESIGN.md 课文长度逐渐增加): target rises evenly inside each level
+  const LEN = P.config?.textLen || { 0: [20, 60], 1: [60, 100], 2: [100, 140], 3: [140, 180], 4: [180, 220], 5: [220, 260], 6: [260, 300] };
+  const byLv = {}; Ls.forEach(L => (byLv[L.level] ||= []).push(L.id));
+  const hanN = L => L.text ? L.text.lines.reduce((n, ln) => n + [...ln.zh].filter(c => HANRE.test(c)).length, 0) : null;
+  const target = L => { const ids = byLv[L.level], k = ids.indexOf(L.id), [a, b] = LEN[L.level] || [0, 0]; return Math.round(a + (b - a) * (ids.length > 1 ? k / (ids.length - 1) : 0)); };
+  let prevN = null;
   const checks = Ls.map((L, i) => {
     const out = [];
     if (i < 10 && L.chars.length > 10) out.push(['bad', `${L.chars.length} new characters (first 10 lessons: at most 10)`]);
@@ -102,6 +108,10 @@ function derive(P, written) {
       if (due.length) out.push(['info', `Good to bring back here: ${due.join('')}`]);
       const unused = L.chars.map(g => g.c).filter(c => !used.has(c));
       if (unused.length) out.push(['warn', `New characters not in the text: ${unused.join('')}`]);
+      const n = hanN(L), tg = target(L);
+      if (Math.abs(n - tg) > 8) out.push(['warn', `Text length ${n} characters; target for this lesson about ${tg} (±8)`]);
+      if (prevN != null && Math.abs(n - prevN) > 10) out.push(['warn', `Text length jumps from ${prevN} to ${n} characters (keep within 10 of the previous text)`]);
+      prevN = n;
       if (L.text.lines.some(ln => !ln.zh || !ln.py || !ln.en)) out.push(['warn', 'A line is missing its Chinese, pinyin or English.']);
       const allText = L.text.lines.map(ln => ln.zh).join('');
       const wUnused = L.words.map(w => w.w).filter(w => !allText.includes(w));
