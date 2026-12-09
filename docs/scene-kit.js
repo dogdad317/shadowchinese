@@ -79,8 +79,8 @@ function bgGarden(P, spec) {               // the park without the picnic mat: a
   return bgPark(P, spec).replace(/<path d="M250 [^>]*#ff8f7a[^>]*\/>/, '').replace(/<path d="M300 [^>]*opacity=".55"\/>/, '');
 }
 function bgHome(P) {
-  return P.shape('rect', 'width="800" height="500"', '#ffe9c7') +
-    P.detail(`<path d="M0 60H800M0 140H800M0 220H800" stroke="#f6d9ad" stroke-width="3" opacity=".7"/>`) +
+  return P.shape('rect', 'width="800" height="500"', '#dceaf5') +   // pale blue wall: clearly different from skin (2026-12-10)
+    P.detail(`<path d="M0 60H800M0 140H800M0 220H800" stroke="#c9dcec" stroke-width="3" opacity=".8"/>`) +
     P.shape('rect', `x="0" y="${GROUND - 40}" width="800" height="${500 - GROUND + 40}"`, '#c98d5c') +
     P.detail(`<path d="M0 ${GROUND + 5}H800M0 ${GROUND + 40}H800" stroke="#b37b4d" stroke-width="3"/>`) +
     P.shape('rect', 'x="560" y="70" width="170" height="130" rx="10"', '#8fd3ff') +
@@ -91,7 +91,7 @@ function bgHome(P) {
     P.shape('rect', `x="590" y="${GROUND - 150}" width="190" height="50" rx="22"`, '#3b7df0');
 }
 function bgSchool(P) {
-  return P.shape('rect', 'width="800" height="500"', '#fff3d6') +
+  return P.shape('rect', 'width="800" height="500"', '#e6f0dc') +   // pale green wall, not skin-coloured
     P.shape('rect', `x="0" y="${GROUND - 40}" width="800" height="${500 - GROUND + 40}"`, '#d9a066') +
     P.shape('rect', 'x="190" y="60" width="420" height="190" rx="10"', '#2f6b4f') +
     P.detail('<rect x="190" y="60" width="420" height="190" rx="10" fill="none" stroke="#a8743f" stroke-width="10"/>') +
