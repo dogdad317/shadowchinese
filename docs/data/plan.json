@@ -201,13 +201,12 @@
      "built": true,
      "qs": [
       {
-       "q": "What does Leo say to Mia at the end?",
+       "q": "What does Leo want?",
        "options": [
-        "大的是你的！",
-        "小的是你的！",
-        "小的是我的！"
+        "大的",
+        "小的"
        ],
-       "answer": 2
+       "answer": 1
       }
      ]
     }
@@ -414,13 +413,12 @@
      "built": true,
      "qs": [
       {
-       "q": "What do Leo and Mia ask Mom for?",
+       "q": "What does Mom give Leo and Mia?",
        "options": [
-        "要水",
-        "要大的",
-        "要小的"
+        "大的",
+        "水"
        ],
-       "answer": 1
+       "answer": 2
       }
      ]
     }
@@ -633,13 +631,12 @@
      "built": true,
      "qs": [
       {
-       "q": "What does Leo say when Mia asks if he wants some too?",
+       "q": "Does Leo eat the snack?",
        "options": [
-        "我要吃。",
-        "好吃！",
-        "我不吃了。"
+        "吃",
+        "不吃"
        ],
-       "answer": 3
+       "answer": 2
       }
      ]
     }
@@ -856,13 +853,12 @@
      "built": true,
      "qs": [
       {
-       "q": "What does Mia say when she finds the book?",
+       "q": "Was Leo's book where he said it was?",
        "options": [
-        "在那儿。",
-        "不在那儿。",
-        "在这儿！"
+        "不在",
+        "在"
        ],
-       "answer": 3
+       "answer": 1
       }
      ]
     }
@@ -1085,11 +1081,11 @@
      "built": true,
      "qs": [
       {
-       "q": "How many sweets does Mia have in the end?",
+       "q": "How many sweets does Leo have in the end?",
        "options": [
         "四个",
-        "三个",
-        "五个"
+        "五个",
+        "三个"
        ],
        "answer": 1
       }
@@ -1308,13 +1304,12 @@
      "built": true,
      "qs": [
       {
-       "q": "What does Leo say when he finds Mia?",
+       "q": "True or false: Leo found Mia.",
        "options": [
-        "你在哪儿？",
-        "我看到你了！",
-        "我来了！"
+        "是",
+        "不是"
        ],
-       "answer": 2
+       "answer": 1
       }
      ]
     }
@@ -1527,11 +1522,11 @@
       {
        "q": "Why aren't they going to the park today?",
        "options": [
-        "下雨了",
         "妈妈不去",
+        "下雨了",
         "明天下雨"
        ],
-       "answer": 1
+       "answer": 2
       }
      ]
     }
@@ -1735,13 +1730,12 @@
      "built": true,
      "qs": [
       {
-       "q": "Leo said he had done something, but he hadn't. What was it?",
+       "q": "Had Leo washed his hands when Mom asked?",
        "options": [
-        "吃饭",
-        "给妈妈水",
-        "洗手"
+        "没洗",
+        "洗了"
        ],
-       "answer": 3
+       "answer": 1
       }
      ]
     }
@@ -1963,13 +1957,13 @@
      "built": true,
      "qs": [
       {
-       "q": "When will they go up the mountain?",
+       "q": "Why does Leo want to go up the mountain too?",
        "options": [
-        "明天上山",
-        "吃了饭就上山",
-        "下雨了就上山"
+        "山那么小",
+        "下雨了",
+        "山上有人"
        ],
-       "answer": 2
+       "answer": 3
       }
      ]
     }
@@ -2156,11 +2150,11 @@
      "built": true,
      "qs": [
       {
-       "q": "What does Leo ask Mom?",
+       "q": "Why does Leo want to go up to the moon?",
        "options": [
-        "月亮会下来吗？",
-        "天会黑吗？",
-        "他会上去吗？"
+        "月亮不会下来",
+        "月亮会下来",
+        "月亮那么小"
        ],
        "answer": 1
       }
@@ -2335,13 +2329,12 @@
      "built": true,
      "qs": [
       {
-       "q": "What does Mia want?",
+       "q": "Does Mia want more cake?",
        "options": [
-        "还要水",
-        "还要一个",
-        "还要一口"
+        "不要",
+        "要"
        ],
-       "answer": 3
+       "answer": 2
       }
      ]
     }
@@ -2509,11 +2502,11 @@
      "built": true,
      "qs": [
       {
-       "q": "What hit Mia on the head?",
+       "q": "Why did the ball hit Mia on the head?",
        "options": [
-        "书",
-        "球",
-        "手"
+        "没有球",
+        "没看到球",
+        "球不快"
        ],
        "answer": 2
       }
