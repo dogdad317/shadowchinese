@@ -17,7 +17,7 @@ const PEOPLE = {
 const POSES = {
   idle:  { front: [[6, 34], [10, 70]],   back: [[-6, 34], [-10, 70]] },
   point: { front: [[34, 16], [72, 8]],   back: [[-6, 34], [-10, 70]] },
-  reach: { front: [[34, 10], [70, -4]],  back: [[30, 18], [64, 8]] },
+  reach: { front: [[34, 10], [70, -4]],  back: [[-8, 32], [-14, 66]] },
   hips:  { front: [[26, 26], [8, 58]],   back: [[-26, 26], [-8, 58]] },
   wave:  { front: [[30, -18], [42, -58]], back: [[-6, 34], [-10, 70]] },
   cheer: { front: [[22, -30], [34, -68]], back: [[-22, -30], [-34, -68]] },
@@ -25,7 +25,7 @@ const POSES = {
   cover: { front: [[34, -10], [-8, -50]], back: [[-34, -10], [8, -50]], over: true },   // hands over the eyes (hide and seek)
   ear:   { front: [[40, 0], [22, -40]],   back: [[-6, 34], [-10, 70]], over: true },     // hand cupped at the ear
   head:  { front: [[42, -30], [-6, -86]], back: [[-6, 34], [-10, 70]], over: true },     // hand on the head (ouch)
-  show:  { front: [[28, 20], [54, 6]],    back: [[40, 24], [44, 12]], both: true },     // both hands held out in front                  // both hands held out, palms up
+  show:  { front: [[28, 20], [54, 6]],    back: [[40, 24], [44, 12]] },                 // both hands held out in front                  // both hands held out, palms up
 };
 
 function shade(hex, amt) {                 // amt -1..1: darken / lighten
@@ -369,8 +369,8 @@ function person(P, { who, x, y = GROUND, facing = 1, pose = 'idle', mood = 'happ
   };
   const over = POSES[pose]?.over;           // hands at the head: both arms are drawn after the face
   // back arm behind the body
-  const both = POSES[pose]?.both;           // both hands in front of the body: the back arm too is drawn after the body
-  if (!over && !both) s += arm('back');
+  // people face the viewer, so the "back" arm is simply the other arm: both are drawn over the body (2026-12-10),
+  // poses with a hand at the head draw both arms after the face
   // body
   if (c.dress) {
     const hem = c.long ? y - 30 : y - 74;
@@ -381,8 +381,7 @@ function person(P, { who, x, y = GROUND, facing = 1, pose = 'idle', mood = 'happ
     s += P.shape('rect', `x="${x - 32}" y="${y - 172}" width="64" height="66" rx="18"`, c.top);
     s += P.detail(`<path d="M${x - 10} ${y - 172}q10 10 20 0" stroke="${shade(c.top, -0.25)}" stroke-width="4" fill="none"/>`);
   }
-  if (both) s += arm('back');
-  if (!over) s += arm('front');
+  if (!over) s += arm('back') + arm('front');
   // sleeves
   for (const side of [-1, 1]) s += P.shape('circle', `cx="${x + side * 24}" cy="${sh.y}" r="12"`, c.top);
   // neck
