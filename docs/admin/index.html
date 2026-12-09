@@ -8,7 +8,7 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: a calm workbench for the course owner — clear, quick, nothing cute.
@@ -25,9 +25,17 @@ LAYOUT: sticky header, the "Apply" panel at top, filters, then the card grid (on
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Baloo 2",system-ui,sans-serif}
 button,select{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #2f6fe4;outline-offset:2px}
-header{position:sticky;top:0;z-index:3;background:var(--red);color:#fff;padding:12px max(16px,4vw);display:flex;gap:12px;align-items:center}
-header b{font-size:19px;flex:1}
-header a{color:#fff}
+/* the same header as the app (docs/style.css .top): Back, seal + name, streak and stars */
+header{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;
+  padding:calc(env(safe-area-inset-top) + 10px) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+.back{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;flex:none;margin-right:4px}
+.back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;font-size:19px;flex:1;white-space:nowrap}
+.seal{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#fff;color:var(--red);font:600 22px "Kaiti SC","STKaiti","KaiTi","BiauKai","Noto Serif SC",serif}
+.stats{display:flex;gap:12px;font-weight:700}
+.stats a{display:flex;align-items:center;gap:4px;color:#fff;text-decoration:none;white-space:nowrap}
+.stats svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:420px){.brand span:last-child{display:none}}
 main{max-width:1100px;margin:0 auto;padding:18px max(16px,4vw) 60px}
 h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:4px 0 6px}
 h2{font-size:20px;margin:0 0 8px}
@@ -43,7 +51,8 @@ h2{font-size:20px;margin:0 0 8px}
 .picker button.on{background:var(--red);color:#fff}
 .tags{font-size:12px;font-weight:700;color:var(--good)}
 ol{margin:6px 0 0;padding-left:22px}
-ol li{margin:4px 0}
+ol li,ul li{margin:4px 0}
+ul{margin:6px 0 0;padding-left:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;box-shadow:0 3px 0 var(--red2);text-decoration:none}
 .btn.ghost{background:var(--bg);color:var(--ink);box-shadow:0 3px 0 var(--line)}
 .status{font-size:15px;color:var(--sub);margin-top:8px}
@@ -76,7 +85,11 @@ ol li{margin:4px 0}
 </style>
 </head>
 <body>
-<header><b>Shadow Chinese · Admin</b><a href="../">Open the app</a></header>
+<header>
+  <button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <a class="brand" href="../#home"><span class="seal">影</span><span>Shadow Chinese</span></a>
+  <div class="stats" id="stats"></div>
+</header>
 <main>
   <h1>Choose the app's voice</h1>
   <p class="sub" id="intro">Loading voices…</p>
@@ -90,6 +103,12 @@ ol li{margin:4px 0}
       <li>Type the red numbers into the matching boxes (leave the others blank), then press the green <b>Run workflow</b>.</li>
       <li>Wait about 3 minutes. The app updates itself; reload it on your phone.</li>
     </ol>
+    <h2 style="margin-top:16px">Only some clips</h2>
+    <ul>
+      <li><b>One lesson:</b> type its number (e.g. <b>1-2</b>) in the <b>lesson</b> box. Only that lesson's sentences and character hints are made again.</li>
+      <li><b>Meet the family</b> (the self-introductions of Leo, Mia and Mom shown before the first lesson): type <b>people</b> in the <b>lesson</b> box and leave the voice boxes blank. Each character speaks with their own voice. Until this has run once, the app reads the introductions with the browser's voice.</li>
+      <li>After changing a character's voice, run it once with <b>people</b> too, so the introduction matches the new voice.</li>
+    </ul>
     <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn" id="ghLink" target="_blank" rel="noopener">Open the generator</a>
       <button class="btn ghost" id="reset">Undo changes</button>
@@ -116,6 +135,14 @@ ol li{margin:4px 0}
   const repo = location.hostname.endsWith('.github.io') ? location.pathname.split('/')[1] : 'shadowchinese';
   const wfUrl = `https://github.com/${owner}/${repo}/actions/workflows/voice.yml`;
   $('#ghLink').href = wfUrl;
+  // header like the app's: Back goes to the page before (the app, when opened from its Admin menu), streak and stars from this device
+  $('#back').onclick = () => { if (history.length > 1 && document.referrer) history.back(); else location.href = '../#home'; };
+  try {
+    const st = JSON.parse(localStorage.getItem('shadowchinese.v1') || '{}');
+    const FLAME = '<svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-6.8 0-4.4-3.6-6.7-4.4-11.2-2.6 1.6-4.1 4.2-3.9 7-1.3-.6-2.2-1.9-2.4-3.4C6.6 9.4 5 12 5 15.2 5 19.2 8 22 12 22z"/></svg>';
+    const STAR0 = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+    $('#stats').innerHTML = `<a href="../#progress" title="Day streak">${FLAME}${st.streak?.n || 0}</a><a href="../#progress" title="Stars">${STAR0}<b>${st.gems?.balance || 0}</b></a>`;
+  } catch (e) { /* no progress on this device */ }
   const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
   const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
   let favs = new Set(); try { favs = new Set(JSON.parse(localStorage.getItem('sc.admin.favs') || '[]')); } catch (e) {}

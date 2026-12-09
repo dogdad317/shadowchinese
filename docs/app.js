@@ -339,7 +339,7 @@ const totalStars = () => Object.values(S.done).reduce((a, d) => a + (d.stars || 
 function renderStats() {
   $('#stats').innerHTML = (ADM.isAdmin() ? `<span class="admin-menu"><button class="admin-badge" id="admMenu" aria-expanded="false" aria-haspopup="true">Admin ▾</button>
     <span class="admin-drop" id="admDrop" hidden role="menu">
-      <a role="menuitem" href="admin/" target="_blank" rel="noopener">Choose voices for Leo, Mia, Mom and the narrator</a>
+      <a role="menuitem" href="admin/">Choose voices for Leo, Mia, Mom and the narrator</a>
       <a role="menuitem" href="#plan">Course plan</a>
       <a role="menuitem" href="#record">Record characters</a>
       <a role="menuitem" href="#badges-admin">Manage badges</a>
