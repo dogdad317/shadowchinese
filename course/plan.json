@@ -426,7 +426,7 @@
     "en": "I want some water",
     "scene": {
      "bg": "kitchen",
-     "alt": "After playing outside, Leo and Mia run to Mom for water; Mom holds a big cup and a small cup",
+     "alt": "After playing outside, Leo and Mia run to Mom for water; Mom holds out a cup",
      "props": [
       {
        "type": "table",
@@ -468,9 +468,9 @@
      },
      {
       "s": "mom",
-      "zh": "好，大的给你。",
-      "py": "hǎo, dà de gěi nǐ",
-      "en": "OK, the big one is for you."
+      "zh": "好，给你。",
+      "py": "hǎo, gěi nǐ",
+      "en": "OK, here you are."
      },
      {
       "s": "leo",
@@ -486,9 +486,9 @@
      },
      {
       "s": "mom",
-      "zh": "好，小的给你。",
-      "py": "hǎo, xiǎo de gěi nǐ",
-      "en": "OK, the small one is for you."
+      "zh": "好，给你。",
+      "py": "hǎo, gěi nǐ",
+      "en": "OK, here you are."
      },
      {
       "s": "mia",
@@ -671,9 +671,9 @@
      },
      {
       "s": "leo",
-      "zh": "有，大的给你。",
-      "py": "yǒu, dà de gěi nǐ",
-      "en": "Yes, you can have the big one."
+      "zh": "有，给你。",
+      "py": "yǒu, gěi nǐ",
+      "en": "Yes, here you are."
      },
      {
       "s": "mia",
