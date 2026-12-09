@@ -32,7 +32,7 @@ const qformHtml = (T, f) => `<div class="pr-qform card">${(T.fields || []).map((
   <div class="row"><button class="btn ghost" id="qX">Cancel</button><button class="btn" id="qOk">Apply</button></div></div>`;
 const SPEAKERS = ['mia', 'leo', 'mom', 'dad', 'narrator'];
 const textEditor = T => `<div class="pr-ted card">
-  <div class="pr-tedh"><label>Title <input data-tt="title" value="${esc(T.title)}"></label><label>Pinyin <input data-tt="titlePinyin" value="${esc(T.titlePinyin)}"></label><label>English <input data-tt="en" value="${esc(T.en)}"></label></div>
+  <div class="pr-tedh"><label>Title <input data-tt="title" value="${esc(T.title)}"></label><label>Pinyin <input data-tt="titlePinyin" value="${esc(T.titlePinyin)}"></label><label>English <input data-tt="en" value="${esc(T.en)}"></label><label>Preview characters (max 2) <input data-tt="preview" value="${esc((T.preview || []).join(''))}"></label></div>
   ${T.lines.map((ln, k) => `<div class="pr-tl" data-ln="${k}">
     <select data-lf="s">${SPEAKERS.map(x => `<option ${x === ln.s ? 'selected' : ''}>${x}</option>`).join('')}</select>
     <input class="zh" data-lf="zh" value="${esc(ln.zh)}" placeholder="中文">
@@ -58,6 +58,10 @@ function derive(P, written) {
     [...L.patterns, ...L.grammar].filter(g => !g.review).forEach(g => { at['g:' + g.id] ??= i; });
     known.push(new Set(seen));
   });
+  // where each character appears in lesson texts (recurrence, course/DESIGN.md 复现规则)
+  const occ = {};
+  Ls.forEach((L, i) => { if (L.text) for (const c of new Set(L.text.lines.flatMap(ln => [...ln.zh]))) if (HANRE.test(c)) (occ[c] ||= []).push(i); });
+  const WIN = [[1, 2], [3, 5], [6, 10]];
   const twice = {};
   Ls.forEach(L => L.chars.forEach(g => { twice[g.c] = (twice[g.c] || 0) + 1; }));
   const checks = Ls.map((L, i) => {
@@ -72,9 +76,28 @@ function derive(P, written) {
     const noEn = [...L.chars.filter(g => !g.en).map(g => g.c), ...L.words.filter(w => !w.en).map(w => w.w)];
     if (noEn.length) out.push(['warn', `No English: ${noEn.join(' ')}`]);
     if (L.text) {
-      const used = new Set(L.text.lines.flatMap(ln => [...ln.zh].filter(c => HANRE.test(c))));
-      const notYet = [...used].filter(c => !known[i].has(c));
-      if (notYet.length) out.push(['bad', `The text uses characters not taught by here: ${notYet.join('')}`]);
+      const all = L.text.lines.flatMap(ln => [...ln.zh].filter(c => HANRE.test(c)));
+      const used = new Set(all), pre = new Set(L.text.preview || []);
+      const notYet = [...used].filter(c => !known[i].has(c) && !pre.has(c));
+      if (notYet.length) out.push(['bad', `The text uses characters not taught by here: ${notYet.join('')} (mark them as preview characters, at most 2)`]);
+      if (pre.size > 2) out.push(['warn', `More than 2 preview characters: ${[...pre].join('')}`]);
+      const never = [...pre].filter(c => at[c] == null || at[c] <= i);
+      if (never.length) out.push(['bad', `Preview characters must be taught in a later lesson: ${never.join('')}`]);
+      const once = L.chars.map(g => g.c).filter(c => all.filter(x => x === c).length === 1);
+      if (once.length) out.push(['warn', `New characters only once in the text (at least 2): ${once.join('')}`]);
+      if (L.level <= 1) {
+        const marks = [...new Set(L.text.lines.flatMap(ln => [...ln.zh].filter(c => !HANRE.test(c) && !'，。！？'.includes(c))))];
+        if (marks.length) out.push(['bad', `L0–L1 texts use only ，。！？ — found: ${marks.join(' ')}`]);
+      }
+      const due = [], late = [];
+      for (const [c, f] of Object.entries(at)) {
+        if (c.includes(':') || f >= i) continue;
+        const k = i - f, w = WIN.find(([a, b]) => a <= k && k <= b); if (!w) continue;
+        if ((occ[c] || []).some(j => j >= f + w[0] && j < i) || used.has(c)) continue;
+        (k === w[1] ? late : due).push(c);
+      }
+      if (late.length) out.push(['warn', `Last chance in their recurrence window, not in the text: ${late.join('')}`]);
+      if (due.length) out.push(['info', `Good to bring back here: ${due.join('')}`]);
       const unused = L.chars.map(g => g.c).filter(c => !used.has(c));
       if (unused.length) out.push(['warn', `New characters not in the text: ${unused.join('')}`]);
       if (L.text.lines.some(ln => !ln.zh || !ln.py || !ln.en)) out.push(['warn', 'A line is missing its Chinese, pinyin or English.']);
@@ -96,7 +119,7 @@ function derive(P, written) {
     const v = stats[L.level] ||= { lessons: 0, chars: 0, words: 0, patterns: 0, grammar: 0 };
     v.lessons++; v.chars += L.chars.length; v.words += L.words.length; v.patterns += L.patterns.filter(p => !p.review).length; v.grammar += L.grammar.length;
   }
-  return { at, known, checks, stats };
+  return { at, known, checks, stats, occ };
 }
 
 export async function planPage(view, app, sub, adm) {
@@ -134,7 +157,7 @@ export async function planPage(view, app, sub, adm) {
     for (const c of new Set([...q].filter(c => HANRE.test(c)))) {
       const i = D.at[c];
       parts.push(i == null ? `<b class="zh">${esc(c)}</b> is not in the course` :
-        `<b class="zh">${esc(c)}</b> taught in <a href="#plan/${Ls[i].id}">${Ls[i].id}</a> (L${Ls[i].level}); in words of ${Ls.filter(L => L.words.some(w => w.w.includes(c))).length} lessons`);
+        `<b class="zh">${esc(c)}</b> taught in <a href="#plan/${Ls[i].id}">${Ls[i].id}</a> (L${Ls[i].level}); in texts of ${(D.occ[c] || []).map(j => `<a href="#plan/${Ls[j].id}">${Ls[j].id}</a>`).join(' ') || '—'}; in words of ${Ls.filter(L => L.words.some(w => w.w.includes(c))).length} lessons`);
     }
     if (q.length > 1 && D.at['w:' + q] != null) parts.push(`word <b class="zh">${esc(q)}</b> taught in <a href="#plan/${Ls[D.at['w:' + q]].id}">${Ls[D.at['w:' + q]].id}</a>`);
     return parts.length ? `<p class="pr-find">${parts.join(' · ')}</p>` : '';
@@ -181,9 +204,9 @@ export async function planPage(view, app, sub, adm) {
       ${editing ? `<div class="pr-add"><select id="exAddT">${Object.entries(TYPES).map(([k, T]) => `<option value="${k}">${esc(T.zh)} · ${esc(T.en)}${T.built ? '' : ' (not in the app yet)'}</option>`).join('')}</select><button class="pill" id="exAdd">Add exercise</button></div>` : ''}
       <h3>Text, picture and question</h3>
       ${L.notes ? `<ul class="pr-notes">${L.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
-      ${L.text && editing ? textEditor(L.text) : L.text ? `<p class="sub">Draft text — <b class="zh">${esc(L.text.title)}</b> ${esc(L.text.titlePinyin)} · ${esc(L.text.en)}</p>
+      ${L.text && editing ? textEditor(L.text) : L.text ? `<p class="sub">Draft text — <b class="zh">${esc(L.text.title)}</b> ${esc(L.text.titlePinyin)} · ${esc(L.text.en)}${(L.text.preview || []).length ? ` · preview characters: <span class="zh pr-pre">${esc(L.text.preview.join(''))}</span>` : ''}</p>
         <div class="pr-text"><div class="pr-scene">${app.sceneSvg({ scene: L.text.scene })}</div><p class="sub">${esc(L.text.scene.alt || '')}</p>
-        <ol class="pr-lines">${L.text.lines.map(ln => `<li>${app.who(ln.s)}<div><span class="zh">${esc(ln.zh)}</span><small>${esc(ln.py)}</small><small>${esc(ln.en)}</small></div><button class="pr-say" data-say="${esc(ln.zh)}" aria-label="Hear">▶</button></li>`).join('')}</ol></div>`
+        <ol class="pr-lines">${L.text.lines.map(ln => `<li>${app.who(ln.s)}<div><span class="zh">${[...ln.zh].map(c => (L.text.preview || []).includes(c) ? `<i class="pr-pre">${esc(c)}</i>` : esc(c)).join('')}</span><small>${esc(ln.py)}</small><small>${esc(ln.en)}</small></div><button class="pr-say" data-say="${esc(ln.zh)}" aria-label="Hear">▶</button></li>`).join('')}</ol></div>`
       : T ? `<p class="sub">Written before this plan (to be rewritten):</p>
         <div class="pr-text"><div class="pr-scene">${app.sceneSvg(T)}</div>
         <ol class="pr-lines">${T.lines.map(ln => `<li>${app.who(ln.s)}<div><span class="zh">${esc(ln.zh)}</span><small>${esc(ln.py || '')}</small><small>${esc(ln.en)}</small></div></li>`).join('')}</ol>
@@ -279,7 +302,10 @@ export async function planPage(view, app, sub, adm) {
   // ----- text -----
   if (editing && L && L.text) {
     const T = L.text;
-    view.querySelectorAll('[data-tt]').forEach(inp => inp.onchange = () => { const k = inp.dataset.tt, v = inp.value.trim(); if (v === T[k]) return; change(`${L.id}: text ${k} → ${v}`); T[k] = v; redraw(); });
+    view.querySelectorAll('[data-tt]').forEach(inp => inp.onchange = () => { const k = inp.dataset.tt; let v = inp.value.trim();
+      if (k === 'preview') { v = [...new Set([...v].filter(c => HANRE.test(c)))]; if (v.join('') === (T.preview || []).join('')) return; }
+      else if (v === T[k]) return;
+      change(`${L.id}: text ${k} → ${Array.isArray(v) ? v.join('') : v}`); T[k] = v; redraw(); });
     view.querySelectorAll('.pr-tl [data-lf]').forEach(inp => inp.onchange = () => {
       const k = +inp.closest('.pr-tl').dataset.ln, f = inp.dataset.lf, v = inp.value.trim(), ln = T.lines[k];
       if (v === ln[f]) return; change(`${L.id}: line ${k + 1} ${f === 's' ? 'speaker' : f} → ${v}`); ln[f] = v; redraw();

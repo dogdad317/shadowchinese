@@ -978,3 +978,6 @@ main:has(.pr){max-width:1280px}
 .pr-tl>input[data-lf="en"]{grid-column:2}.pr-tlb{grid-column:1;grid-row:2/4;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
 .pr-tl .pr-tlpy{grid-column:2}
 .pr-ted .row{display:flex;gap:10px;align-items:center}
+.pr-checks .info{background:var(--blue)}
+.pr-pre{font-style:normal;opacity:.45}
+.pr-tedh{grid-template-columns:1fr 1fr 1fr 1fr!important}

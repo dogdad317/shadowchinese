@@ -92,3 +92,84 @@ def merge_exercises(old, new):
         if e['type'] in by: e['targets'] = by[e['type']]['targets']
         e.setdefault('qs', []); out.append(e)
     return out
+
+
+# ---------- dictionaries (shared) ----------
+import collections, json as _json, math, unicodedata, zipfile
+def toneless(p): return ''.join(ch for ch in unicodedata.normalize('NFD', p) if unicodedata.category(ch) != 'Mn')
+MARK = {'a': 'āáǎàa', 'e': 'ēéěèe', 'i': 'īíǐìi', 'o': 'ōóǒòo', 'u': 'ūúǔùu', 'ü': 'ǖǘǚǜü'}
+def num2mark(syl):
+    syl = syl.replace('u:', 'ü').replace('v', 'ü'); t = syl[-1]
+    if not t.isdigit(): return syl
+    syl, t = syl[:-1], int(t) - 1
+    for v in ('a', 'e', 'ou') if 'ou' in syl else ('a', 'e'):
+        if v[0] in syl: i = syl.index(v[0]); return syl[:i] + MARK[v[0]][t] + syl[i + 1:]
+    for i in range(len(syl) - 1, -1, -1):
+        if syl[i] in MARK: return syl[:i] + MARK[syl[i]][t] + syl[i + 1:]
+    return syl
+class Dicts:
+    def __init__(self, M):
+        self.wf = collections.Counter(); self.tbw = {}; self.hskw = {}; self.ced = collections.defaultdict(list)
+        for r in csv.DictReader(open(M / 'CCLOOW.csv', encoding='utf-8-sig')):
+            if r['POS'] != 'NR': self.wf[r['Word']] += int(float(r['rawFreq'] or 0))
+        TBN = {'1a': '一上', '1b': '一下', '2a': '二上', '2b': '二下', '3a': '三上', '3b': '三下'}
+        for g in TBN:
+            for l in _json.load(open(M / f'getword-tongbian/grade{g}.json'))['lessons']:
+                for w in l['words']: self.tbw.setdefault(w, TBN[g])
+        for r in csv.DictReader(open(M / 'hsk30-expanded.csv', encoding='utf-8-sig')): self.hskw.setdefault(r['Simplified'], r['Level'])
+        for line in zipfile.ZipFile(M / 'cedict_1_0_ts_utf-8_mdbg.zip').read('cedict_ts.u8').decode('utf8').splitlines():
+            m = re.match(r'(\S+) (\S+) \[([^\]]+)\] /(.*)/$', line)
+            if m: self.ced[m.group(2)].append((m.group(3), m.group(4).split('/')))
+    def english(self, word, py=None):
+        es = [e for e in self.ced.get(word, []) if not e[0][:1].isupper()] or self.ced.get(word, [])
+        if py:
+            want = toneless(py).replace(' ', '').lower()
+            es = sorted(es, key=lambda e: re.sub(r'\d', '', e[0].lower().replace('u:', 'ü')).replace(' ', '') != want)
+        for p, senses in es:
+            good = [x for x in senses if x and not re.match(r'(surname|variant of|see |old variant|CL:|abbr\. for|used in)', x)
+                    and not re.search(r'slang|vulgar|prostitut|sex|offensive|derog', x, re.I)]
+            good = [re.sub(r'\s*\(CL:[^)]*\)', '', x) for x in good]
+            if good: return p, '; '.join(good[:3])[:80]
+        return (es[0][0], '') if es else (None, '')
+    def word(self, w):
+        from pypinyin import pinyin as _py, Style as _St
+        guess = ' '.join(x[0] for x in _py(w, style=_St.TONE))
+        p, en = self.english(w, guess)
+        py = ' '.join(num2mark(x) for x in p.split()) if p else guess
+        return {'w': w, 'py': py, 'en': en, **({'hsk': self.hskw[w]} if w in self.hskw else {}), **({'tb': self.tbw[w]} if w in self.tbw else {})}
+
+WINDOWS = [(1, 2), (3, 5), (6, 10)]                     # recurrence windows in lessons after a character is taught (course/DESIGN.md 复现规则)
+
+def pick_words(lessons, D, cfg):
+    """Words for every lesson: at least one for each new character when possible, then words that bring back characters
+    due in a recurrence window (taught 1–2, 3–5 or 6–10 lessons ago and not seen in that window yet)."""
+    n = len(lessons); first = {}; seen_at = collections.defaultdict(list); used = set(); known = set()
+    cands = sorted({w for w in {w for w in D.wf if D.wf[w] >= 30} | set(D.tbw) | {w for w, l in D.hskw.items() if l in '123456'}
+                    if 2 <= len(w) <= 4 and len(HAN(w)) == len(w)}, key=lambda w: -(math.log1p(D.wf.get(w, 0)) + (2 if w in D.tbw else 0) + (1 if D.hskw.get(w, '9') in '1234' else 0)))
+    for i, L in enumerate(lessons):
+        new = [g['c'] for g in L['chars']]
+        for c in new: first.setdefault(c, i)
+        known |= set(new)
+        t = i / max(1, n - 1); want = round(ramp(t, cfg['start'], cfg['end'], cfg['full']))
+        def due(c):
+            k = i - first[c]
+            for a, b in WINDOWS:
+                if a <= k <= b: return not any(first[c] + a <= j < i for j in seen_at[c])
+            return False
+        ok = [w for w in cands if w not in used and all(c in known for c in w) and not (len(set(w)) == 1 and w[0] in '啊呀吧呢吗了的么哦哈')
+              and (t >= 0.3 or (len(w) <= 3 and (w in D.tbw or D.hskw.get(w, '9') in '123')))]   # early on: textbook / HSK 1–3 words, short
+        ws = []
+        for c in new:                                                  # one word for each new character
+            if len(ws) >= want: break
+            w = next((w for w in ok if c in w and w not in ws), None)
+            if w: ws.append(w)
+        rest = sorted((w for w in ok if w not in ws), key=lambda w: -sum(due(c) for c in set(w)))
+        for w in rest:
+            if len(ws) >= want: break
+            if sum(due(c) for c in set(w)) == 0 and any(due(c) for c in known): 
+                if len(ws) >= max(1, want // 2): continue
+            ws.append(w)
+        for w in ws:
+            used.add(w)
+            for c in w: seen_at[c].append(i)
+        L['words'] = [D.word(w) for w in ws]
