@@ -76,8 +76,8 @@ function derive(P, written) {
   Ls.forEach((L, i) => { if (L.text) for (const c of new Set(L.text.lines.flatMap(ln => [...ln.zh]))) if (HANRE.test(c)) (occ[c] ||= []).push(i); });
   const WIN = [[1, 2], [3, 5], [6, 10]];
   // a character is brought back by any part of a lesson: text, new words, exercises; what none of them brings back
-  // before its window closes goes into that lesson's warm-up (at most WARM), worked out in lesson order
-  const WARM = 4, warm = Ls.map(() => []), back = {};
+  // before its window closes goes into that lesson's warm-up (at most WARM = 6), worked out in lesson order
+  const WARM = 6, warm = Ls.map(() => []), back = {};
   const partChars = L => new Set([...(L.text?.lines || []).map(l => l.zh), ...L.words.map(w => w.w),
     ...(L.exercises || []).flatMap(e => [...(e.targets || []), JSON.stringify(e.qs || [])])].join('').match(/[一-鿿]/g) || []);
   Ls.forEach((L, i) => { for (const c of partChars(L)) (back[c] ||= []).push(i); });
