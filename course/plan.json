@@ -201,23 +201,23 @@
      "built": true,
      "qs": [
       {
-       "q": "What does Leo want?",
+       "q": "What does Mia want?",
        "options": [
         "大的",
         "小的"
        ],
-       "answer": 1
+       "answer": 2
       }
      ]
     }
    ],
    "text": {
-    "title": "大的是我的！",
-    "titlePinyin": "dà de shì wǒ de",
-    "en": "The big one is mine!",
+    "title": "大的是你的",
+    "titlePinyin": "dà de shì nǐ de",
+    "en": "The big one is yours",
     "scene": {
      "bg": "park",
-     "alt": "A big and a small slice of watermelon on a plate; Mia and Leo both point at the big one",
+     "alt": "A plate with a big and a small slice of watermelon; Leo holds the big one out to Mia, Mia points at the small one",
      "props": [
       {
        "type": "watermelon",
@@ -252,27 +252,15 @@
     "lines": [
      {
       "s": "leo",
-      "zh": "西瓜！大的是我的！",
-      "py": "xī guā! dà de shì wǒ de",
-      "en": "Watermelon! The big piece is mine!"
+      "zh": "西瓜！大的是你的。",
+      "py": "xī guā! dà de shì nǐ de",
+      "en": "Watermelon! The big piece is yours."
      },
      {
       "s": "mia",
-      "zh": "大的是我的！",
-      "py": "dà de shì wǒ de",
-      "en": "The big one is mine!"
-     },
-     {
-      "s": "leo",
-      "zh": "小的是你的！",
-      "py": "xiǎo de shì nǐ de",
-      "en": "The small one is yours!"
-     },
-     {
-      "s": "mia",
-      "zh": "小的是你的！",
-      "py": "xiǎo de shì nǐ de",
-      "en": "The small one is yours!"
+      "zh": "我小，小的是我的。大的是你的！",
+      "py": "wǒ xiǎo, xiǎo de shì wǒ de. dà de shì nǐ de",
+      "en": "I'm little, so the small one is mine. The big one is yours!"
      }
     ],
     "preview": [
@@ -281,8 +269,8 @@
     ],
     "by": "draft",
     "reviewed": {
-     "hash": "db4d741f",
-     "at": "2026-12-09T19:44:03+00:00",
+     "hash": "f0a08172",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    },
@@ -429,7 +417,7 @@
     "en": "I want some water",
     "scene": {
      "bg": "kitchen",
-     "alt": "After playing outside, Leo and Mia run to Mom for water; Mom holds out a cup",
+     "alt": "After playing outside, Leo asks Mom for water; Mom hands a cup to Leo and turns to Mia with another cup",
      "props": [
       {
        "type": "table",
@@ -471,21 +459,15 @@
      },
      {
       "s": "mom",
-      "zh": "好，给你。",
-      "py": "hǎo, gěi nǐ",
-      "en": "OK, here you are."
-     },
-     {
-      "s": "leo",
-      "zh": "谢谢妈妈！",
-      "py": "xiè xie mā ma",
-      "en": "Thanks, Mom!"
+      "zh": "好，给你。你也要水？",
+      "py": "hǎo, gěi nǐ. nǐ yě yào shuǐ",
+      "en": "OK, here you are. Do you want some water too?"
      },
      {
       "s": "mia",
-      "zh": "妈妈，我也要水！",
-      "py": "mā ma, wǒ yě yào shuǐ",
-      "en": "Mom, I want some water too!"
+      "zh": "要！",
+      "py": "yào",
+      "en": "Yes!"
      },
      {
       "s": "mom",
@@ -498,6 +480,12 @@
       "zh": "谢谢妈妈！",
       "py": "xiè xie mā ma",
       "en": "Thanks, Mom!"
+     },
+     {
+      "s": "leo",
+      "zh": "谢谢！",
+      "py": "xiè xie",
+      "en": "Thanks!"
      }
     ],
     "preview": [
@@ -505,8 +493,8 @@
     ],
     "by": "draft",
     "reviewed": {
-     "hash": "144636e9",
-     "at": "2026-12-09T19:44:03+00:00",
+     "hash": "5df6a034",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    },
@@ -709,7 +697,7 @@
     "by": "draft",
     "reviewed": {
      "hash": "a2e28802",
-     "at": "2026-12-09T19:44:03+00:00",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    },
@@ -944,7 +932,7 @@
     "by": "draft",
     "reviewed": {
      "hash": "88e02676",
-     "at": "2026-12-09T19:44:03+00:00",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    },
@@ -1166,7 +1154,7 @@
     "by": "draft",
     "reviewed": {
      "hash": "249cb37a",
-     "at": "2026-12-09T19:44:03+00:00",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    }
@@ -1376,16 +1364,16 @@
      },
      {
       "s": "mia",
-      "zh": "你看到我了！",
-      "py": "nǐ kàn dào wǒ le",
-      "en": "You found me!"
+      "zh": "看到我了！到我了！",
+      "py": "kàn dào wǒ le! dào wǒ le",
+      "en": "You found me! My turn!"
      }
     ],
     "preview": [],
     "by": "draft",
     "reviewed": {
-     "hash": "b9084909",
-     "at": "2026-12-09T19:44:03+00:00",
+     "hash": "02d38ecb",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    }
@@ -1618,7 +1606,7 @@
     "by": "draft",
     "reviewed": {
      "hash": "2e21f4fe",
-     "at": "2026-12-09T19:44:03+00:00",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    }
@@ -1746,7 +1734,7 @@
     "en": "Dinner time",
     "scene": {
      "bg": "kitchen",
-     "alt": "Dinner on the table; Mom looks at Leo's dirty hands; Mia shows her clean hands",
+     "alt": "Dinner on the table; Mom looks at Leo's dirty hands; then Leo comes back with clean hands",
      "props": [
       {
        "type": "table",
@@ -1817,17 +1805,17 @@
       "en": "I didn't. I'll go and wash them!"
      },
      {
-      "s": "mia",
-      "zh": "我洗了！妈妈，吃饭吧！",
-      "py": "wǒ xǐ le! mā ma, chī fàn ba",
-      "en": "I washed mine! Mom, let's eat!"
+      "s": "leo",
+      "zh": "洗了！妈妈，吃饭吧！",
+      "py": "xǐ le! mā ma, chī fàn ba",
+      "en": "Washed! Mom, let's eat!"
      }
     ],
     "preview": [],
     "by": "draft",
     "reviewed": {
-     "hash": "1b47f77e",
-     "at": "2026-12-09T19:44:03+00:00",
+     "hash": "a11469a2",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    },
@@ -2011,9 +1999,9 @@
      },
      {
       "s": "mia",
-      "zh": "好啊！吃了饭就上山！",
-      "py": "hǎo a! chī le fàn jiù shàng shān",
-      "en": "Yay! Up the mountain after we eat!"
+      "zh": "好啊！那我们吃饭吧！",
+      "py": "hǎo a! nà wǒ men chī fàn ba",
+      "en": "Yay! Let's eat then!"
      }
     ],
     "preview": [
@@ -2021,8 +2009,8 @@
     ],
     "by": "draft",
     "reviewed": {
-     "hash": "4f7c2614",
-     "at": "2026-12-09T19:44:03+00:00",
+     "hash": "9ae50843",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    },
@@ -2167,7 +2155,7 @@
     "en": "What a big moon",
     "scene": {
      "bg": "park",
-     "alt": "Evening outside: dark sky with a big bright moon; Mom, Leo and Mia look up; Leo reaches up toward the moon",
+     "alt": "Evening outside: dark sky with a big bright moon; Mom, Leo and Mia look up; Leo reaches up toward the moon, Mom smiles",
      "props": [],
      "people": []
     },
@@ -2198,28 +2186,28 @@
      },
      {
       "s": "leo",
-      "zh": "那我去月亮上！",
-      "py": "nà wǒ qù yuè liang shàng",
-      "en": "Then I'll go up to the moon!"
+      "zh": "那我上去！",
+      "py": "nà wǒ shàng qù",
+      "en": "Then I will go up there!"
      },
      {
       "s": "mia",
-      "zh": "妈妈，你看他！他上不去！",
-      "py": "mā ma, nǐ kàn tā! tā shàng bu qù",
-      "en": "Mom, look at him! He can't get up there!"
+      "zh": "妈妈，你看他！他要去月亮上！",
+      "py": "mā ma, nǐ kàn tā! tā yào qù yuè liang shàng",
+      "en": "Mom, look at him! He wants to go to the moon!"
      },
      {
-      "s": "leo",
-      "zh": "我会上去的！",
-      "py": "wǒ huì shàng qù de",
-      "en": "I will get up there!"
+      "s": "mom",
+      "zh": "好啊，你会上去的！",
+      "py": "hǎo a, nǐ huì shàng qù de",
+      "en": "Sure, you will get up there!"
      }
     ],
     "preview": [],
     "by": "draft",
     "reviewed": {
-     "hash": "ae8ab769",
-     "at": "2026-12-09T19:44:03+00:00",
+     "hash": "915e461a",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    },
@@ -2379,6 +2367,12 @@
       "zh": "好，好，就一口。",
       "py": "hǎo, hǎo, jiù yì kǒu",
       "en": "OK, OK, just one bite."
+     },
+     {
+      "s": "mia",
+      "zh": "谢谢！",
+      "py": "xiè xie",
+      "en": "Thanks!"
      }
     ],
     "preview": [
@@ -2387,8 +2381,8 @@
     ],
     "by": "draft",
     "reviewed": {
-     "hash": "63e2609d",
-     "at": "2026-12-09T19:44:03+00:00",
+     "hash": "5a3903a3",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    },
@@ -2550,34 +2544,22 @@
      },
      {
       "s": "leo",
-      "zh": "你还好吗？",
-      "py": "nǐ hái hǎo ma",
-      "en": "Are you OK?"
+      "zh": "你还好吗？是我不好！",
+      "py": "nǐ hái hǎo ma? shì wǒ bù hǎo",
+      "en": "Are you OK? It's my fault!"
      },
      {
       "s": "mia",
-      "zh": "还好。",
-      "py": "hái hǎo",
-      "en": "I'm OK."
-     },
-     {
-      "s": "leo",
-      "zh": "你真的没看到吗？",
-      "py": "nǐ zhēn de méi kàn dào ma",
-      "en": "You really didn't see it?"
-     },
-     {
-      "s": "mia",
-      "zh": "没看到！球真快！",
-      "py": "méi kàn dào! qiú zhēn kuài",
-      "en": "No! The ball was so fast!"
+      "zh": "还好。球真快，我真的没看到！",
+      "py": "hái hǎo. qiú zhēn kuài, wǒ zhēn de méi kàn dào",
+      "en": "I'm OK. The ball was so fast, I really didn't see it!"
      }
     ],
     "preview": [],
     "by": "draft",
     "reviewed": {
-     "hash": "53eb78b5",
-     "at": "2026-12-09T19:44:03+00:00",
+     "hash": "41c80fbf",
+     "at": "2026-12-09T21:29:22+00:00",
      "by": "text-reviewer"
     }
    },
