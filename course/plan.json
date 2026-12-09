@@ -2574,13 +2574,6 @@
    "t": 0.075,
    "chars": [
     {
-     "c": "石",
-     "py": "shí",
-     "en": "rock; stone; stone inscription",
-     "hsk": "3",
-     "tb": "一上"
-    },
-    {
      "c": "云",
      "py": "yún",
      "en": "(classical) to say",
@@ -2625,30 +2618,14 @@
    ],
    "words": [
     {
-     "w": "石头",
-     "py": "shí tou",
-     "en": "stone",
-     "hsk": "3",
-     "tb": "二上"
+     "w": "天上",
+     "py": "tiān shàng",
+     "en": "in the sky"
     },
     {
-     "w": "哪里",
-     "py": "nǎ lǐ",
-     "en": "where?; somewhere; anywhere",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "能不能",
-     "py": "néng bù néng",
-     "en": "",
-     "hsk": "3"
-    },
-    {
-     "w": "想到",
-     "py": "xiǎng dào",
-     "en": "to think of; to call to mind; to anticipate",
-     "hsk": "2"
+     "w": "不能",
+     "py": "bù néng",
+     "en": "cannot"
     }
    ],
    "patterns": [
@@ -2666,7 +2643,6 @@
     {
      "type": "meet",
      "targets": [
-      "石",
       "云",
       "风",
       "里",
@@ -2680,7 +2656,6 @@
     {
      "type": "check",
      "targets": [
-      "石",
       "云",
       "风",
       "里",
@@ -2705,9 +2680,72 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why can't they go up the mountain?",
+       "options": [
+        "山上有人",
+        "会下雨",
+        "没有书"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "风好大",
+    "titlePinyin": "fēng hǎo dà",
+    "en": "So windy!",
+    "scene": {
+     "bg": "park",
+     "alt": "A windy day outside: dark clouds rolling in over the hills, trees bending; Leo points at the sky, Mia and Mom look up",
+     "props": [],
+     "people": []
+    },
+    "lines": [
+     {
+      "s": "leo",
+      "zh": "风好大！天上都是黑云！",
+      "py": "fēng hǎo dà! tiān shàng dōu shì hēi yún",
+      "en": "So windy! The sky is full of dark clouds!"
+     },
+     {
+      "s": "mia",
+      "zh": "黑云来了，还能去山上吗？",
+      "py": "hēi yún lái le, hái néng qù shān shàng ma",
+      "en": "Dark clouds are coming. Can we still go up the mountain?"
+     },
+     {
+      "s": "mom",
+      "zh": "风这么大，要下雨了。不能去了。",
+      "py": "fēng zhè me dà, yào xià yǔ le. bù néng qù le",
+      "en": "With wind this strong, it's going to rain. We can't go."
+     },
+     {
+      "s": "mia",
+      "zh": "那我想在家里看书！",
+      "py": "nà wǒ xiǎng zài jiā li kàn shū",
+      "en": "Then I want to read books at home!"
+     },
+     {
+      "s": "leo",
+      "zh": "我也想！我们都在家里看吧！",
+      "py": "wǒ yě xiǎng! wǒ men dōu zài jiā li kàn ba",
+      "en": "Me too! Let's all read at home!"
+     }
+    ],
+    "preview": [
+     "家",
+     "也"
+    ],
+    "by": "claude",
+    "reviewed": {
+     "hash": "f95421c3",
+     "at": "2026-12-09T22:09:32+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "4-2",
@@ -2715,13 +2753,6 @@
    "unit": 4,
    "t": 0.081,
    "chars": [
-    {
-     "c": "木",
-     "py": "mù",
-     "en": "(bound form) tree; (bound form) wood; unresponsive; numb; wooden",
-     "hsk": "3",
-     "tb": "一上"
-    },
     {
      "c": "花",
      "py": "huā",
@@ -2774,12 +2805,6 @@
    ],
    "words": [
     {
-     "w": "木头",
-     "py": "mù tou",
-     "en": "wood; log; (fig.) blockhead; dolt",
-     "hsk": "3"
-    },
-    {
      "w": "可以",
      "py": "kě yǐ",
      "en": "can; may; to be able to; possible; permissible; not bad; pretty good",
@@ -2791,12 +2816,6 @@
      "py": "bà ba",
      "en": "(coll.) father; dad",
      "hsk": "1"
-    },
-    {
-     "w": "对手",
-     "py": "duì shǒu",
-     "en": "opponent; rival; competitor",
-     "hsk": "3"
     }
    ],
    "patterns": [
@@ -2820,7 +2839,6 @@
     {
      "type": "meet",
      "targets": [
-      "木",
       "花",
       "草",
       "以",
@@ -2835,7 +2853,6 @@
     {
      "type": "check",
      "targets": [
-      "木",
       "花",
       "草",
       "以",
@@ -2861,9 +2878,78 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What do the flowers need to grow?",
+       "options": [
+        "草",
+        "风",
+        "水"
+       ],
+       "answer": 3
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "花要水",
+    "titlePinyin": "huā yào shuǐ",
+    "en": "Flowers need water",
+    "scene": {
+     "bg": "park",
+     "alt": "Dad kneels in the garden by small flowers and grass with a watering can; Leo and Mia come over",
+     "props": [],
+     "people": []
+    },
+    "lines": [
+     {
+      "s": "leo",
+      "zh": "爸爸，我们可以来看看吗？",
+      "py": "bà ba, wǒ men kě yǐ lái kàn kan ma",
+      "en": "Dad, can we come and have a look?"
+     },
+     {
+      "s": "dad",
+      "zh": "可以呀！你们看，这里有花，有草。",
+      "py": "kě yǐ ya! nǐ men kàn, zhè li yǒu huā, yǒu cǎo",
+      "en": "Of course! Look, there are flowers and grass here."
+     },
+     {
+      "s": "mia",
+      "zh": "花好小呀！",
+      "py": "huā hǎo xiǎo ya",
+      "en": "The flowers are so small!"
+     },
+     {
+      "s": "dad",
+      "zh": "对，花还小。花要水，有水就会长大。",
+      "py": "duì, huā hái xiǎo. huā yào shuǐ, yǒu shuǐ jiù huì zhǎng dà",
+      "en": "That's right, they're still small. Flowers need water; with water they will grow."
+     },
+     {
+      "s": "leo",
+      "zh": "那草呢？草也要水吗？",
+      "py": "nà cǎo ne? cǎo yě yào shuǐ ma",
+      "en": "What about the grass? Does the grass need water too?"
+     },
+     {
+      "s": "dad",
+      "zh": "对！草也要。",
+      "py": "duì! cǎo yě yào",
+      "en": "Yes! The grass does too."
+     }
+    ],
+    "preview": [
+     "长",
+     "也"
+    ],
+    "by": "claude",
+    "reviewed": {
+     "hash": "c5d82da0",
+     "at": "2026-12-09T22:09:32+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "4-3",
@@ -3003,9 +3089,75 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why does Dad say they eat fish at New Year?",
+       "options": [
+        "鱼这么大",
+        "年年都有好吃的",
+        "没有米饭"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "过年了",
+    "titlePinyin": "guò nián le",
+    "en": "It's New Year!",
+    "scene": {
+     "bg": "home",
+     "alt": "New Year dinner: a table with a big fish, rice and fruit, red lanterns; the whole family sits down",
+     "props": [],
+     "people": []
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "过年了！我们吃什么？",
+      "py": "guò nián le! wǒ men chī shén me",
+      "en": "It's New Year! What are we eating?"
+     },
+     {
+      "s": "mom",
+      "zh": "有鱼，有米饭，也有水果。",
+      "py": "yǒu yú, yǒu mǐ fàn, yě yǒu shuǐ guǒ",
+      "en": "Fish, rice, and fruit too."
+     },
+     {
+      "s": "leo",
+      "zh": "过年怎么都吃鱼呀？",
+      "py": "guò nián zěn me dōu chī yú ya",
+      "en": "Why do we always eat fish at New Year?"
+     },
+     {
+      "s": "dad",
+      "zh": "年年有鱼，年年都有好吃的！",
+      "py": "nián nián yǒu yú, nián nián dōu yǒu hǎo chī de",
+      "en": "Fish every year means good food every year!"
+     },
+     {
+      "s": "leo",
+      "zh": "这鱼怎么这么大！",
+      "py": "zhè yú zěn me zhè me dà",
+      "en": "Wow, this fish is so big!"
+     },
+     {
+      "s": "mia",
+      "zh": "我要米饭，还要水果！",
+      "py": "wǒ yào mǐ fàn, hái yào shuǐ guǒ",
+      "en": "I want rice, and some fruit as well!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "cd680488",
+     "at": "2026-12-09T22:09:32+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "4-4",
@@ -3042,20 +3194,6 @@
      "tb": "一上"
     },
     {
-     "c": "得",
-     "py": "dé",
-     "en": "to obtain; to get; to gain",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "样",
-     "py": "yàng",
-     "en": "manner; pattern; way",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
      "c": "家",
      "py": "jiā",
      "en": "home; family; (polite) my (sister, uncle etc)",
@@ -3069,18 +3207,6 @@
      "py": "mǎ shàng",
      "en": "at once; right away; immediately",
      "hsk": "1"
-    },
-    {
-     "w": "得到",
-     "py": "dé dào",
-     "en": "to get; to obtain; to receive",
-     "hsk": "1"
-    },
-    {
-     "w": "这样",
-     "py": "zhè yàng",
-     "en": "this way; like this; so; (before a noun) this kind of; such",
-     "hsk": "2"
     },
     {
      "w": "大家",
@@ -3107,8 +3233,6 @@
       "马",
       "牛",
       "很",
-      "得",
-      "样",
       "家"
      ],
      "built": true,
@@ -3121,8 +3245,6 @@
       "马",
       "牛",
       "很",
-      "得",
-      "样",
       "家"
      ],
      "built": true,
@@ -3142,9 +3264,75 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What does Leo want to do?",
+       "options": [
+        "看鸟",
+        "吃饭",
+        "上马"
+       ],
+       "answer": 3
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "马的家",
+    "titlePinyin": "mǎ de jiā",
+    "en": "The horse's home",
+    "scene": {
+     "bg": "park",
+     "alt": "A farm: a fence, a horse and a cow; a small bird sits on the cow's head; Dad, Leo and Mia at the fence",
+     "props": [],
+     "people": []
+    },
+    "lines": [
+     {
+      "s": "dad",
+      "zh": "大家看，这里有马，有牛！",
+      "py": "dà jiā kàn, zhè li yǒu mǎ, yǒu niú",
+      "en": "Look, everyone! There's a horse and a cow here!"
+     },
+     {
+      "s": "mia",
+      "zh": "这里是马的家吗？",
+      "py": "zhè li shì mǎ de jiā ma",
+      "en": "Is this the horse's home?"
+     },
+     {
+      "s": "dad",
+      "zh": "对！",
+      "py": "duì",
+      "en": "Yes!"
+     },
+     {
+      "s": "leo",
+      "zh": "爸爸，我可以上马吗？",
+      "py": "bà ba, wǒ kě yǐ shàng mǎ ma",
+      "en": "Dad, can I get on a horse?"
+     },
+     {
+      "s": "dad",
+      "zh": "可以，我们马上去！",
+      "py": "kě yǐ, wǒ men mǎ shàng qù",
+      "en": "Yes, let's go right now!"
+     },
+     {
+      "s": "mia",
+      "zh": "我想看牛！牛头上有鸟！牛很大，鸟很小！",
+      "py": "wǒ xiǎng kàn niú! niú tóu shàng yǒu niǎo! niú hěn dà, niǎo hěn xiǎo",
+      "en": "I want to watch the cow! There's a bird on its head! The cow is big, the bird is tiny!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "07a4632a",
+     "at": "2026-12-09T22:09:32+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "5-1",
@@ -3207,6 +3395,20 @@
      "en": "highest; greatest; too (much)",
      "hsk": "1",
      "tb": "一下"
+    },
+    {
+     "c": "石",
+     "py": "shí",
+     "en": "rock; stone; stone inscription",
+     "hsk": "3",
+     "tb": "一上"
+    },
+    {
+     "c": "木",
+     "py": "mù",
+     "en": "(bound form) tree; (bound form) wood; unresponsive; numb; wooden",
+     "hsk": "3",
+     "tb": "一上"
     }
    ],
    "words": [
@@ -3236,6 +3438,32 @@
      "en": "household; dwelling; family",
      "hsk": "4",
      "tb": "二下"
+    },
+    {
+     "w": "石头",
+     "py": "shí tou",
+     "en": "stone",
+     "hsk": "3",
+     "tb": "二上"
+    },
+    {
+     "w": "能不能",
+     "py": "néng bù néng",
+     "en": "can or cannot",
+     "hsk": "3"
+    },
+    {
+     "w": "哪里",
+     "py": "nǎ lǐ",
+     "en": "where?; somewhere; anywhere",
+     "hsk": "1",
+     "tb": "二上"
+    },
+    {
+     "w": "木头",
+     "py": "mù tou",
+     "en": "wood; log; (fig.) blockhead; dolt",
+     "hsk": "3"
     }
    ],
    "patterns": [
@@ -3253,13 +3481,16 @@
     {
      "type": "meet",
      "targets": [
+      "火",
       "羊",
       "虫",
       "车",
       "把",
       "道",
       "出",
-      "太"
+      "太",
+      "石",
+      "木"
      ],
      "built": true,
      "qs": []
@@ -3267,13 +3498,16 @@
     {
      "type": "check",
      "targets": [
+      "火",
       "羊",
       "虫",
       "车",
       "把",
       "道",
       "出",
-      "太"
+      "太",
+      "石",
+      "木"
      ],
      "built": true,
      "qs": []
@@ -3489,6 +3723,20 @@
      "en": "to appear; present; now",
      "hsk": "1",
      "tb": "二上"
+    },
+    {
+     "c": "得",
+     "py": "dé",
+     "en": "to obtain; to get; to gain",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "样",
+     "py": "yàng",
+     "en": "manner; pattern; way",
+     "hsk": "1",
+     "tb": "一下"
     }
    ],
    "words": [
@@ -3523,6 +3771,18 @@
      "py": "zǒu guò",
      "en": "to walk past; to pass by",
      "hsk": "2"
+    },
+    {
+     "w": "得到",
+     "py": "dé dào",
+     "en": "to get; to obtain; to receive",
+     "hsk": "1"
+    },
+    {
+     "w": "这样",
+     "py": "zhè yàng",
+     "en": "this way; like this; so; (before a noun) this kind of; such",
+     "hsk": "2"
     }
    ],
    "patterns": [
@@ -3546,7 +3806,9 @@
       "多",
       "走",
       "做",
-      "现"
+      "现",
+      "得",
+      "样"
      ],
      "built": true,
      "qs": []
@@ -3560,7 +3822,9 @@
       "多",
       "走",
       "做",
-      "现"
+      "现",
+      "得",
+      "样"
      ],
      "built": true,
      "qs": []
