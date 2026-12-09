@@ -335,6 +335,14 @@ export async function planPage(view, app, sub, adm) {
         `<tr><td><a href="#plan/${L.id}">${L.id}</a> L${L.level}</td><td>${status(B.checks[j])}</td><td>${status(D.checks[i])}</td></tr>`).join('')}</table>
       <h3>Levels</h3><table><tr><th></th>${levels.map(l => `<th>L${l}</th>`).join('')}</tr>${['chars', 'words', 'patterns', 'grammar'].map(k =>
         `<tr><td>${k}</td>${levels.map(l => { const a = B.stats[l]?.[k] ?? 0, b = D.stats[l][k]; return `<td class="${a !== b ? 'chg' : ''}">${b}${a !== b ? ` <small>(${b > a ? '+' : ''}${b - a})</small>` : ''}</td>`; }).join('')}</tr>`).join('')}</table>
+      <h3>Voice to make again</h3>${(() => {
+        const lines = Ls.flatMap(L => { const L0 = Ls0.find(x => x.id === L.id), old = new Map((L0?.text?.lines || []).map(l => [l.s + '|' + l.zh, 1]));
+          return (L.text?.lines || []).filter(l => l.zh && !old.has(l.s + '|' + l.zh)).map(l => `${L.id} ${l.s}: ${l.zh}`); });
+        const cs = Ls.flatMap(L => { const L0 = Ls0.find(x => x.id === L.id), had = new Set((L0?.chars || []).map(g => g.c)); return L.chars.filter(g => !had.has(g.c) && !Ls0.some(x => x.chars.some(h => h.c === g.c))).map(g => g.c); });
+        return `<p class="sub">${lines.length ? `${lines.length} new or changed line${lines.length > 1 ? 's' : ''} need a voice clip: ${lines.slice(0, 12).map(esc).join(' · ')}${lines.length > 12 ? ' …' : ''}` : 'No lines changed.'}
+          ${cs.length ? `<br>Characters new to the course need a recording (Record characters): <span class="zh">${esc(cs.join(''))}</span>` : ''}</p>`; })()}
+      <h3>Children's progress</h3><p class="sub">${(() => { const live = new Set(app.course().lessons.map(L => L.id)); const hit = touched.filter(({ L }) => live.has(L.id) && L.text);
+        return hit.length ? `These lessons have a live version in the app; when the plan is put into the app, children who finished them keep every character they collected: ${hit.map(({ L }) => L.id).join(' ')}` : 'The plan is not in the app yet: no child is affected.'; })()}</p>
       <p class="sub" id="rvMsg">Saving writes course/plan.json and docs/data/plan.json in one commit. Lessons already in the app do not change.</p>
       <div class="row"><button class="btn ghost" id="rvBack">Back to editing</button><button class="btn" id="rvSave">Save to GitHub</button></div></div>`;
     document.body.appendChild(w);

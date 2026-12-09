@@ -11,9 +11,22 @@ M = Path(sys.argv[1] if len(sys.argv) > 1 else '/mnt/user-data/uploads/shadowchi
 ROOT = Path(__file__).resolve().parent.parent
 P = json.load(open(ROOT / 'course/plan.json')); Ls = P['lessons']
 PICT = '人大小山水上下天日月火口手目耳头田土石雨云风木花草果米鱼鸟马牛羊虫车门刀衣子儿女男父王白中高面包飞电兔竹书'
-FIXED = {'1-1': '我你的是大小', '2-4': '一二三四五', '3-1': '六七八九十'}   # 1-1 keeps 是 (moved there on the page)
+# The first lessons are planned around real everyday scenes (course/DESIGN.md 课文写作规则): the characters come from the talk.
+FIXED = {'1-1': '我你的是大小',      # 大的是我的！ two slices of watermelon
+         '1-2': '妈要水好给谢',      # 妈妈，我要水！ thirsty after playing
+         '1-3': '有吃吗不了',        # 你有吃的吗？ sharing a snack
+         '1-4': '书在哪儿那这',      # 你的书在哪儿？ getting ready for school
+         '2-1': '一二三四五个',      # 我有五个 counting sweets
+         '2-2': '六七八九十看到来',  # 六，七，八，九，十！我来了！ hide and seek
+         '2-3': '下雨去明天们',      # 下雨了，我们不去了 rain
+         '2-4': '饭手洗没吧'}        # 吃饭了！去洗手吧 dinner
 NUM = set('一二三四五六七八九十')
 early = [L for L in Ls if L['level'] <= 1]
+_total = sum(len(L['chars']) for L in early)
+_rest = early[len(FIXED):]; _left = _total - len(''.join(FIXED.values()))
+_w = [6 + 5 * k / max(1, len(_rest) - 1) for k in range(len(_rest))]          # the other L0–L1 lessons: 6 → 11 new characters
+SIZE = {L['id']: max(4, round(w * _left / sum(_w))) for L, w in zip(_rest, _w)}
+_diff = _left - sum(SIZE.values()); SIZE[_rest[-1]['id']] += _diff
 pool = {g['c']: g for L in Ls for g in L['chars']}
 home = {g['c']: L['id'] for L in Ls for g in L['chars']}
 inside = {g['c'] for L in early for g in L['chars']}
@@ -23,8 +36,8 @@ fq = [g['c'] for L in early for g in L['chars'] if g['c'] not in set(PICT) | fix
 taken_out = []                                        # pictographic characters pulled in from later lessons
 new_chars = {}
 for L in early:
-    n = len(L['chars'])
     got = list(FIXED.get(L['id'], ''))
+    n = len(got) if L['id'] in FIXED else SIZE[L['id']]
     n = max(n, len(got))
     while len(got) < n and (pq or fq):
         want_p = n // 2 - sum(c in set(PICT) for c in got)

@@ -615,7 +615,59 @@ function home() {
 /* ---------- for parents: one door, four rooms (no gate) ---------- */
 // For parents: four tabs on one page; Parent report is open first. Switching tabs does not add Back steps.
 const FTABS = [['report', ICON.chart, 'Parent report', () => parent()], ['lessons', ICON.map, 'All lessons', () => lessonsPage()],
-  ['chars', ICON.book, 'All characters', () => chars()], ['settings', ICON.gear, 'Settings', () => settings()]];
+  ['chars', ICON.book, 'All characters', () => chars()], ['test', ICON.target, 'Level test', () => levelTest()], ['settings', ICON.gear, 'Settings', () => settings()]];
+/* ---------- level test (placement): read 5 words of each level aloud; 4 right → the next level; the first level
+   that isn't passed is where to start. Words come from the course plan (docs/data/plan.json). ---------- */
+async function levelTest() {
+  const R = S.placement;
+  view.innerHTML = `<h1>Level test</h1><section class="card lt">
+    <p class="sub">Your child reads 5 words from each level out loud, starting with the easiest. Passing a level (4 of 5) moves on to the next; the test stops at the first level not passed. About 3–8 minutes.</p>
+    ${R ? `<p class="lt-res">Last result (${new Date(R.ts).toLocaleDateString()}): <b>start at level L${R.level}</b> · ${R.rows.map(r => `L${r.level} ${r.right}/${r.of}`).join(' · ')}</p>` : ''}
+    <button class="btn big" id="ltGo">${R ? 'Test again' : 'Start the test'}</button></section>`;
+  $('#ltGo').onclick = () => runLevelTest();
+}
+async function runLevelTest() {
+  const plan = await fetch('data/plan.json', { cache: 'no-cache' }).then(r => r.json());
+  const { pinyin } = await import('./vendor/pinyin-pro/index.mjs');
+  const sound = t => pinyin(t.replace(/[^\u4e00-\u9fff]/g, ''), { toneType: 'none', type: 'array' }).join(' ').replace(/ü/g, 'v');
+  const levels = [...new Set(plan.lessons.map(L => L.level))];
+  const rows = [];
+  for (const lv of levels) {
+    const ws = shuffle(plan.lessons.filter(L => L.level === lv).flatMap(L => L.words).filter(w => [...w.w].length === 2 && (w.hsk || w.tb))).slice(0, 5);
+    let right = 0;
+    for (let k = 0; k < ws.length; k++) {
+      const ok = await new Promise(done => {
+        view.innerHTML = `<div class="duo"><section class="card lt-card"><div class="lt-top"><b>L${lv}</b><span class="ldots">${ws.map((_, j) => `<i class="${j < k ? 'done' : j === k ? 'now' : ''}"></i>`).join('')}</span></div>
+            <div class="lt-word zh">${esc(ws[k].w)}</div></section>
+          <div class="lt-ops"><div class="controls">${micHtml()}<button class="round go" id="ltSkip" aria-label="I can't read it">${ICON.chev}<small>Skip</small></button></div>
+            <div class="progress" id="pg" hidden><i></i></div></div></div>`;
+        let tries = 0;
+        $('#ltSkip').onclick = () => done(false);
+        $('#mic').onclick = async () => {
+          const r = await listenOnce({ mic: $('#mic'), hint: { set textContent(t) { if (/blocked|No microphone|could not|failed/.test(t)) toast(t); } }, pg: $('#pg'), maxSecs: 3, prompt: '' });
+          if (!r) { nudge($('#mic')); return; }
+          const good = sound(r.text).includes(sound(ws[k].w));
+          tries++;
+          if (good || tries >= 2) { chime(good); $('.lt-card').classList.add(good ? 'good' : 'bad'); setTimeout(() => done(good), 700); }
+          else { $('.lt-card').classList.add('shake'); setTimeout(() => $('.lt-card')?.classList.remove('shake'), 400); nudge($('#mic')); }
+        };
+        nudge($('#mic'));
+      });
+      if (ok) right++;
+      if (!$('.lt-card') && !view.querySelector('.lt-card')) { /* page re-rendered by the loop */ }
+    }
+    rows.push({ level: lv, right, of: ws.length });
+    if (right < 4) break;
+  }
+  const failed = rows.find(r => r.right < 4);
+  const level = failed ? failed.level : levels.at(-1);
+  S.placement = { level, rows, ts: Date.now() }; save(); chime(true);
+  const first = plan.lessons.find(L => L.level === level);
+  view.innerHTML = `<h1>Level test</h1><section class="card lt"><p class="lt-res">Start at <b>level L${level}</b>${first ? ` (lesson ${esc(first.id)})` : ''}.</p>
+    <ul>${rows.map(r => `<li>L${r.level}: ${r.right} of ${r.of} words read</li>`).join('')}</ul>
+    <p class="sub">The app's lessons follow the new course plan once it is published; until then this result is kept for the parent report.</p>
+    <button class="btn" data-go="#family/test">Done</button></section>`;
+}
 function family(tab = 'report') {
   const T = FTABS.find(t => t[0] === tab) || FTABS[0];
   T[3]();                                                                 // the tab's own content, then the tab bar on top
@@ -1149,6 +1201,7 @@ function parent() {
   view.innerHTML = `<h1>Parent report</h1><p class="sub">Last 7 days on this device.</p>
     <div class="kpis"><div><b>${recs.reduce((a, r) => a + r.lessons, 0)}</b><small>lessons</small></div><div><b>${mins}</b><small>minutes</small></div><div><b>${avg}${avg === '–' ? '' : '%'}</b><small>avg shadowing</small></div><div><b>${S.streak.n}</b><small>day streak (best ${S.streak.best || S.streak.n})</small></div></div>
     <section class="card"><div class="bars">${recs.map((r, i) => `<div class="bar"><span>${new Date(days[i] + 'T12:00').toLocaleDateString('en', { weekday: 'short' })}</span><div><i style="width:${(r.lessons / maxL * 100).toFixed(0)}%"></i></div><span>${r.lessons} · ${Math.round(r.secs / 60)} min</span></div>`).join('')}</div></section>
+    ${S.placement ? `<h2>Level test</h2><p class="sub">Start at level L${S.placement.level} · ${new Date(S.placement.ts).toLocaleDateString()}</p>` : ''}
     <h2>Characters</h2><p class="sub">${S.learned.length} of ${C.chars.length} collected · ${dueChars().length} due for review${S.reviewDay === today() ? ' (today’s review done)' : ''}</p>
     <h2>Needs practice</h2><p class="${weak.length ? 'weak' : 'sub'}">${weak.length ? esc(weak.join('')) : 'Nothing yet.'}</p>
     ${doneL.length ? `<h2>Lessons</h2><section class="card"><table class="rep"><thead><tr><th>Lesson</th><th>Stars</th><th>Shadowing</th><th>Character check</th><th>Last</th></tr></thead><tbody>

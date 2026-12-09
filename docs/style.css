@@ -981,3 +981,11 @@ main:has(.pr){max-width:1280px}
 .pr-checks .info{background:var(--blue)}
 .pr-pre{font-style:normal;opacity:.45}
 .pr-tedh{grid-template-columns:1fr 1fr 1fr 1fr!important}
+/* level test */
+.lt{display:grid;gap:12px;justify-items:start}.lt-res{font-size:17px}
+.lt-card{display:grid;place-items:center;min-height:240px;gap:10px;position:relative}
+.lt-top{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;color:var(--sub)}
+.lt-word{font-size:clamp(64px,12vw,110px);line-height:1}
+.lt-card.good{box-shadow:0 0 0 4px var(--good)}.lt-card.bad{box-shadow:0 0 0 4px var(--miss)}
+.lt-ops{display:grid;place-items:center;gap:8px}
+@media (orientation:portrait){.ftabs{grid-template-columns:1fr 1fr}}

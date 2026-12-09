@@ -37,14 +37,14 @@
  "stats": {
   "0": {
    "lessons": 23,
-   "chars": 141,
-   "words": 89,
+   "chars": 153,
+   "words": 91,
    "patterns": 6,
    "grammar": 10
   },
   "1": {
    "lessons": 23,
-   "chars": 231,
+   "chars": 219,
    "words": 142,
    "patterns": 18,
    "grammar": 21
@@ -80,7 +80,7 @@
   "6": {
    "lessons": 24,
    "chars": 266,
-   "words": 172,
+   "words": 173,
    "patterns": 42,
    "grammar": 44
   }
@@ -201,11 +201,11 @@
      "built": true,
      "qs": [
       {
-       "q": "Who wants the big one?",
+       "q": "Who wants the big slice?",
        "options": [
         "Mia",
         "Leo",
-        "Both"
+        "Both of them"
        ],
        "answer": 3
       }
@@ -218,7 +218,7 @@
     "en": "The big one is mine!",
     "scene": {
      "bg": "park",
-     "alt": "A big and a small slice of watermelon; Mia and Leo both point at the big one",
+     "alt": "A big and a small slice of watermelon on a plate; Mia and Leo both point at the big one",
      "props": [
       {
        "type": "watermelon",
@@ -267,7 +267,7 @@
       "s": "mia",
       "zh": "大的是我的！",
       "py": "dà de shì wǒ de",
-      "en": "The big one is mine!"
+      "en": "No, the big one is mine!"
      },
      {
       "s": "leo",
@@ -279,7 +279,7 @@
       "s": "mia",
       "zh": "小的是你的！",
       "py": "xiǎo de shì nǐ de",
-      "en": "The small one is yours!"
+      "en": "No, the small one is yours!"
      }
     ],
     "preview": [],
@@ -293,59 +293,89 @@
    "t": 0.006,
    "chars": [
     {
-     "c": "人",
-     "py": "rén",
-     "en": "person; people",
+     "c": "妈",
+     "py": "mā",
+     "en": "ma; mom; mother",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "这",
-     "py": "zhè",
-     "en": "(pronoun) this; these; (bound form) this; the (followed by a noun); (bound form)",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
-     "c": "不",
-     "py": "bù",
-     "en": "no; not so; (bound form) not; un-",
+     "c": "要",
+     "py": "yào",
+     "en": "(bound form) to demand; to coerce",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "水",
+     "py": "shuǐ",
+     "en": "water; (after a name) ... River; to swim (used mostly in 會水|会水[hui4 shui3] and 水",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "好",
+     "py": "hǎo",
+     "en": "good; appropriate; proper; all right!",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "给",
+     "py": "gěi",
+     "en": "to; for; for the benefit of",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "谢",
+     "py": "xiè",
+     "en": "to thank; (bound form) to apologize; (bound form) to decline; to refuse",
+     "hsk": "1",
+     "tb": "二上"
     }
    ],
    "words": [
     {
-     "w": "大人",
-     "py": "dà rén",
-     "en": "adult; grownup; title of respect toward superiors",
-     "hsk": "2"
+     "w": "妈妈",
+     "py": "mā ma",
+     "en": "mom",
+     "hsk": "1"
     },
     {
-     "w": "不是",
-     "py": "bú shì",
-     "en": "no; is not; not"
-    }
-   ],
-   "patterns": [
-    {
-     "id": "G36",
+     "w": "谢谢",
+     "py": "xiè xie",
+     "en": "thank you",
      "hsk": "1",
-     "name": "特殊句型 · “是”字句",
-     "ex": "（1）表示等同或类属；（2）表示说明或特征；（3）表示存在",
-     "review": true
+     "tb": "二上"
+    },
+    {
+     "w": "给你",
+     "py": "gěi nǐ",
+     "en": "here you are"
     }
    ],
-   "grammar": [],
+   "patterns": [],
+   "grammar": [
+    {
+     "id": "G3",
+     "hsk": "1",
+     "name": "动词 · 能愿动词",
+     "ex": "想、要"
+    }
+   ],
    "load": 5.5,
    "oldText": true,
    "exercises": [
     {
      "type": "meet",
      "targets": [
-      "人",
-      "这",
-      "不"
+      "妈",
+      "要",
+      "水",
+      "好",
+      "给",
+      "谢"
      ],
      "built": true,
      "qs": []
@@ -353,9 +383,12 @@
     {
      "type": "check",
      "targets": [
-      "人",
-      "这",
-      "不"
+      "妈",
+      "要",
+      "水",
+      "好",
+      "给",
+      "谢"
      ],
      "built": true,
      "qs": []
@@ -376,83 +409,97 @@
      "built": true,
      "qs": [
       {
-       "q": "Whose phone is it?",
+       "q": "What do Leo and Mia want?",
        "options": [
-        "Mia",
-        "Leo",
-        "Mom"
+        "Water",
+        "A book",
+        "A cake"
        ],
-       "answer": 3
+       "answer": 1
       }
      ]
     }
    ],
    "text": {
-    "title": "我是大人！",
-    "titlePinyin": "wǒ shì dà rén",
-    "en": "I'm a grown-up!",
+    "title": "我要水",
+    "titlePinyin": "wǒ yào shuǐ",
+    "en": "I want some water",
     "scene": {
-     "bg": "home",
-     "alt": "Mia holds Mom's phone; Leo points at her; Mom laughs",
+     "bg": "kitchen",
+     "alt": "After playing outside, Leo and Mia run to Mom for water; Mom holds a big cup and a small cup",
      "props": [
       {
-       "type": "phone",
-       "x": 300,
-       "y": 300,
+       "type": "table",
+       "x": 520,
+       "y": 440,
        "size": 1
       }
      ],
      "people": [
       {
-       "who": "mia",
-       "x": 260,
-       "facing": 1,
-       "pose": "hold",
-       "mood": "grin"
-      },
-      {
        "who": "leo",
-       "x": 430,
-       "facing": -1,
-       "pose": "point",
-       "mood": "surprise"
+       "x": 220,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "happy"
       },
       {
        "who": "mom",
+       "x": 420,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
        "x": 620,
        "facing": -1,
-       "pose": "idle",
-       "mood": "happy"
+       "pose": "wave",
+       "mood": "grin"
       }
      ]
     },
     "lines": [
      {
       "s": "leo",
-      "zh": "这不是你的！",
-      "py": "zhè bú shì nǐ de",
-      "en": "That's not yours!"
-     },
-     {
-      "s": "mia",
-      "zh": "我是大人！这是我的！",
-      "py": "wǒ shì dà rén! zhè shì wǒ de",
-      "en": "I'm a grown-up! It's mine!"
-     },
-     {
-      "s": "leo",
-      "zh": "你不是大人！",
-      "py": "nǐ bú shì dà rén",
-      "en": "You're not a grown-up!"
+      "zh": "妈妈，我要水！",
+      "py": "mā ma, wǒ yào shuǐ",
+      "en": "Mom, I want some water!"
      },
      {
       "s": "mom",
-      "zh": "你是小大人。这是我的！",
-      "py": "nǐ shì xiǎo dà rén. zhè shì wǒ de",
-      "en": "You're a little grown-up. It's mine!"
+      "zh": "好，大的给你。",
+      "py": "hǎo, dà de gěi nǐ",
+      "en": "OK, the big one is for you."
+     },
+     {
+      "s": "leo",
+      "zh": "谢谢妈妈！",
+      "py": "xiè xie mā ma",
+      "en": "Thanks, Mom!"
+     },
+     {
+      "s": "mia",
+      "zh": "妈妈，我也要水！",
+      "py": "mā ma, wǒ yě yào shuǐ",
+      "en": "Mom, I want some water too!"
+     },
+     {
+      "s": "mom",
+      "zh": "好，小的给你。",
+      "py": "hǎo, xiǎo de gěi nǐ",
+      "en": "OK, the small one is for you."
+     },
+     {
+      "s": "mia",
+      "zh": "谢谢妈妈！",
+      "py": "xiè xie mā ma",
+      "en": "Thanks, Mom!"
      }
     ],
-    "preview": [],
+    "preview": [
+     "也"
+    ],
     "by": "draft"
    }
   },
@@ -463,16 +510,30 @@
    "t": 0.013,
    "chars": [
     {
-     "c": "山",
-     "py": "shān",
-     "en": "mountain; hill; (coll.) small bundle of straw for silkworms to spin cocoons on",
+     "c": "有",
+     "py": "yǒu",
+     "en": "to have; there is; (bound form) having; with; -ful; -ed; -al (as in 有意[you3 yi4]",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "们",
-     "py": "mén",
-     "en": "plural marker for pronouns, and nouns referring to individuals",
+     "c": "吃",
+     "py": "chī",
+     "en": "to eat; to consume; to eat at (a cafeteria etc); to eradicate; to destroy",
+     "hsk": "1",
+     "tb": "一下"
+    },
+    {
+     "c": "吗",
+     "py": "má",
+     "en": "(coll.) what?",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "不",
+     "py": "bù",
+     "en": "no; not so; (bound form) not; un-",
      "hsk": "1",
      "tb": "一上"
     },
@@ -486,412 +547,20 @@
    ],
    "words": [
     {
-     "w": "我们",
-     "py": "wǒ men",
-     "en": "we; us; ourselves",
+     "w": "吃的",
+     "py": "chī de",
+     "en": "something to eat"
+    },
+    {
+     "w": "不吃",
+     "py": "bù chī",
+     "en": "don't eat"
+    },
+    {
+     "w": "好吃",
+     "py": "hǎo chī",
+     "en": "tasty",
      "hsk": "1"
-    },
-    {
-     "w": "大山",
-     "py": "dà shān",
-     "en": "Dashan, stage name of Canadian Mark Henry Rowswell (1965-), actor and well-known"
-    }
-   ],
-   "patterns": [
-    {
-     "id": "G36",
-     "hsk": "1",
-     "name": "特殊句型 · “是”字句",
-     "ex": "（1）表示等同或类属；（2）表示说明或特征；（3）表示存在",
-     "review": true
-    }
-   ],
-   "grammar": [],
-   "load": 7.5,
-   "exercises": [
-    {
-     "type": "meet",
-     "targets": [
-      "山",
-      "们",
-      "了"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "check",
-     "targets": [
-      "山",
-      "们",
-      "了"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "shadow",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "question",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": [
-      {
-       "q": "At the end, whose hill is it?",
-       "options": [
-        "Leo's",
-        "Mia's",
-        "Both of theirs"
-       ],
-       "answer": 3
-      }
-     ]
-    }
-   ],
-   "text": {
-    "title": "我们的山",
-    "titlePinyin": "wǒ men de shān",
-    "en": "Our hill",
-    "scene": {
-     "bg": "park",
-     "alt": "Leo and Mia make a hill of sand in the sandpit",
-     "props": [
-      {
-       "type": "ball",
-       "x": 690,
-       "y": 445,
-       "size": 0.8
-      }
-     ],
-     "people": [
-      {
-       "who": "leo",
-       "x": 300,
-       "facing": 1,
-       "pose": "cheer",
-       "mood": "grin"
-      },
-      {
-       "who": "mia",
-       "x": 520,
-       "facing": -1,
-       "pose": "point",
-       "mood": "happy"
-      }
-     ]
-    },
-    "lines": [
-     {
-      "s": "leo",
-      "zh": "这是我的山！",
-      "py": "zhè shì wǒ de shān",
-      "en": "This is my hill!"
-     },
-     {
-      "s": "mia",
-      "zh": "小山，小山！",
-      "py": "xiǎo shān, xiǎo shān",
-      "en": "A little hill, a little hill!"
-     },
-     {
-      "s": "leo",
-      "zh": "不小了！大了！",
-      "py": "bù xiǎo le! dà le",
-      "en": "It's not little now! It's big!"
-     },
-     {
-      "s": "mia",
-      "zh": "是我们的山！",
-      "py": "shì wǒ men de shān",
-      "en": "It's our hill!"
-     },
-     {
-      "s": "leo",
-      "zh": "是，是我们的大山！",
-      "py": "shì, shì wǒ men de dà shān",
-      "en": "Yes, it's our big hill!"
-     }
-    ],
-    "preview": [],
-    "by": "draft"
-   },
-   "notes": [
-    "Picture: the scene kit has no sand hill yet — draw one, or change the picture in the scene editor."
-   ]
-  },
-  {
-   "id": "1-4",
-   "level": 0,
-   "unit": 1,
-   "t": 0.019,
-   "chars": [
-    {
-     "c": "水",
-     "py": "shuǐ",
-     "en": "water; (after a name) ... River; to swim (used mostly in 會水|会水[hui4 shui3] and 水",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "上",
-     "py": "shàng",
-     "en": "(bound form) up; upper; above; previous; first (of multiple parts); to climb; to",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "好",
-     "py": "hǎo",
-     "en": "good; appropriate; proper; all right!",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "啊",
-     "py": "ā",
-     "en": "interjection of surprise; Ah!; Oh!",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "c": "来",
-     "py": "lái",
-     "en": "to come; (used as a substitute for a more specific verb); hither (directional co",
-     "hsk": "1",
-     "tb": "一上"
-    }
-   ],
-   "words": [
-    {
-     "w": "好啊",
-     "py": "hǎo a",
-     "en": "OK!; great!"
-    },
-    {
-     "w": "来了",
-     "py": "lái le",
-     "en": "coming; here I come"
-    },
-    {
-     "w": "上山",
-     "py": "shàng shān",
-     "en": "to go up a hill"
-    }
-   ],
-   "patterns": [
-    {
-     "id": "G36",
-     "hsk": "1",
-     "name": "特殊句型 · “是”字句",
-     "ex": "（1）表示等同或类属；（2）表示说明或特征；（3）表示存在",
-     "review": true
-    }
-   ],
-   "grammar": [
-    {
-     "id": "G1",
-     "hsk": "1",
-     "name": "名词 · 方位名词",
-     "ex": "上、下、里、外、前、后、左、右、东、南、西、北；上边、下边、 里边、外边、前边、后边、左边、右边、东边、南边、西边、北边"
-    }
-   ],
-   "load": 6.5,
-   "exercises": [
-    {
-     "type": "meet",
-     "targets": [
-      "水",
-      "上",
-      "好",
-      "啊",
-      "来"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "check",
-     "targets": [
-      "水",
-      "上",
-      "好",
-      "啊",
-      "来"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "shadow",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "question",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": [
-      {
-       "q": "Who says “水来了！”?",
-       "options": [
-        "Mia",
-        "Leo"
-       ],
-       "answer": 1
-      }
-     ]
-    }
-   ],
-   "text": {
-    "title": "水来了！",
-    "titlePinyin": "shuǐ lái le",
-    "en": "Here comes the water!",
-    "scene": {
-     "bg": "park",
-     "alt": "Mia splashes water; Leo runs up a little hill; Mom comes in the background",
-     "props": [
-      {
-       "type": "flower",
-       "x": 120,
-       "y": 400,
-       "size": 1
-      }
-     ],
-     "people": [
-      {
-       "who": "mia",
-       "x": 300,
-       "facing": 1,
-       "pose": "reach",
-       "mood": "grin"
-      },
-      {
-       "who": "leo",
-       "x": 540,
-       "facing": -1,
-       "pose": "cheer",
-       "mood": "surprise"
-      }
-     ]
-    },
-    "lines": [
-     {
-      "s": "mia",
-      "zh": "你来，你来！",
-      "py": "nǐ lái, nǐ lái",
-      "en": "Come here, come here!"
-     },
-     {
-      "s": "leo",
-      "zh": "好啊，我来了！",
-      "py": "hǎo a, wǒ lái le",
-      "en": "OK, I'm coming!"
-     },
-     {
-      "s": "mia",
-      "zh": "水来了！",
-      "py": "shuǐ lái le",
-      "en": "Here comes the water!"
-     },
-     {
-      "s": "leo",
-      "zh": "啊！是水！好大的水！",
-      "py": "a! shì shuǐ! hǎo dà de shuǐ",
-      "en": "Ah! Water! So much water!"
-     },
-     {
-      "s": "leo",
-      "zh": "我们上山！上，上！",
-      "py": "wǒ men shàng shān! shàng, shàng",
-      "en": "Let's go up the hill! Up, up!"
-     },
-     {
-      "s": "mia",
-      "zh": "啊！大人来了！",
-      "py": "a! dà rén lái le",
-      "en": "Uh-oh! A grown-up is coming!"
-     }
-    ],
-    "preview": [],
-    "by": "draft"
-   },
-   "notes": [
-    "Picture: water and a rock are not in the scene kit yet — add them, or change the picture."
-   ]
-  },
-  {
-   "id": "2-1",
-   "level": 0,
-   "unit": 2,
-   "t": 0.025,
-   "chars": [
-    {
-     "c": "下",
-     "py": "xià",
-     "en": "down; downwards; below",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "天",
-     "py": "tiān",
-     "en": "day; sky; heaven",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "么",
-     "py": "yāo",
-     "en": "exclamatory final particle",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "有",
-     "py": "yǒu",
-     "en": "to have; there is; (bound form) having; with; -ful; -ed; -al (as in 有意[you3 yi4]",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "要",
-     "py": "yào",
-     "en": "(bound form) to demand; to coerce",
-     "hsk": "1",
-     "tb": "一上"
-    }
-   ],
-   "words": [
-    {
-     "w": "下来",
-     "py": "xià lai",
-     "en": "to come down; (completed action marker); (after verb of motion, indicates motion",
-     "hsk": "3"
-    },
-    {
-     "w": "天上",
-     "py": "tiān shàng",
-     "en": "the sky; the heavens",
-     "hsk": "2"
-    },
-    {
-     "w": "这么",
-     "py": "zhè me",
-     "en": "this way; like this; (indicating quantity or degree) so; this; such",
-     "hsk": "2"
     }
    ],
    "patterns": [
@@ -900,20 +569,25 @@
      "hsk": "1",
      "name": "特殊句型 · “有”字句",
      "ex": "“有”字句1：（1）表示领有；（2）表示存在"
+    },
+    {
+     "id": "G45",
+     "hsk": "1",
+     "name": "用“吗”提问",
+     "ex": ""
     }
    ],
    "grammar": [],
-   "load": 8.5,
-   "oldText": true,
+   "load": 7.5,
    "exercises": [
     {
      "type": "meet",
      "targets": [
-      "下",
-      "天",
-      "么",
       "有",
-      "要"
+      "吃",
+      "吗",
+      "不",
+      "了"
      ],
      "built": true,
      "qs": []
@@ -921,11 +595,11 @@
     {
      "type": "check",
      "targets": [
-      "下",
-      "天",
-      "么",
       "有",
-      "要"
+      "吃",
+      "吗",
+      "不",
+      "了"
      ],
      "built": true,
      "qs": []
@@ -944,27 +618,96 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Who has something to eat?",
+       "options": [
+        "Mia",
+        "Leo"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "你有吃的吗？",
+    "titlePinyin": "nǐ yǒu chī de ma",
+    "en": "Do you have anything to eat?",
+    "scene": {
+     "bg": "school",
+     "alt": "At break time, Leo shares a snack with Mia",
+     "props": [
+      {
+       "type": "apple",
+       "x": 430,
+       "y": 330,
+       "size": 0.9
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 260,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 560,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "grin"
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "你有吃的吗？",
+      "py": "nǐ yǒu chī de ma",
+      "en": "Do you have anything to eat?"
+     },
+     {
+      "s": "leo",
+      "zh": "有，大的给你。",
+      "py": "yǒu, dà de gěi nǐ",
+      "en": "Yes, you can have the big one."
+     },
+     {
+      "s": "mia",
+      "zh": "谢谢！你不吃吗？",
+      "py": "xiè xie! nǐ bù chī ma",
+      "en": "Thanks! Aren't you having any?"
+     },
+     {
+      "s": "leo",
+      "zh": "我不吃了。",
+      "py": "wǒ bù chī le",
+      "en": "I don't want any more."
+     },
+     {
+      "s": "mia",
+      "zh": "你不吃，我吃了！好吃！",
+      "py": "nǐ bù chī, wǒ chī le! hǎo chī",
+      "en": "If you're not eating it, I'll eat it! Yummy!"
+     }
+    ],
+    "preview": [],
+    "by": "draft"
+   }
   },
   {
-   "id": "2-2",
+   "id": "1-4",
    "level": 0,
-   "unit": 2,
-   "t": 0.031,
+   "unit": 1,
+   "t": 0.019,
    "chars": [
     {
-     "c": "日",
-     "py": "rì",
-     "en": "(bound form) sun; day; day of the month",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "月",
-     "py": "yuè",
-     "en": "moon; month; monthly",
+     "c": "书",
+     "py": "shū",
+     "en": "book; letter; document",
      "hsk": "1",
      "tb": "一上"
     },
@@ -976,134 +719,16 @@
      "tb": "一上"
     },
     {
-     "c": "就",
-     "py": "jiù",
-     "en": "(after a suppositional clause) in that case; then; (after a clause of action) as",
+     "c": "哪",
+     "py": "nǎ",
+     "en": "how; which",
      "hsk": "1",
      "tb": "一下"
     },
     {
-     "c": "他",
-     "py": "tā",
-     "en": "(third-person singular) (since the early 20th century, usu. male) he; him; his; ",
-     "hsk": "1",
-     "tb": "一上"
-    }
-   ],
-   "words": [
-    {
-     "w": "就是",
-     "py": "jiù shì",
-     "en": "exactly; precisely; only; simply; just; (used correlatively with 也[ye3]) even; e",
-     "hsk": "3",
-     "tb": "二下"
-    },
-    {
-     "w": "他们",
-     "py": "tā men",
-     "en": "they; them",
-     "hsk": "1"
-    },
-    {
-     "w": "有的是",
-     "py": "yǒu de shì",
-     "en": "have plenty of; there's no lack of",
-     "hsk": "3"
-    }
-   ],
-   "patterns": [
-    {
-     "id": "G37",
-     "hsk": "1",
-     "name": "特殊句型 · “有”字句",
-     "ex": "“有”字句1：（1）表示领有；（2）表示存在",
-     "review": true
-    }
-   ],
-   "grammar": [],
-   "load": 8.5,
-   "oldText": true,
-   "exercises": [
-    {
-     "type": "meet",
-     "targets": [
-      "日",
-      "月",
-      "在",
-      "就",
-      "他"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "check",
-     "targets": [
-      "日",
-      "月",
-      "在",
-      "就",
-      "他"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "shadow",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "question",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    }
-   ]
-  },
-  {
-   "id": "2-3",
-   "level": 0,
-   "unit": 2,
-   "t": 0.037,
-   "chars": [
-    {
-     "c": "火",
-     "py": "huǒ",
-     "en": "fire; urgent; ammunition",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "口",
-     "py": "kǒu",
-     "en": "mouth; classifier for things with mouths (people, domestic animals, cannons, wel",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "手",
-     "py": "shǒu",
-     "en": "hand; (formal) to hold; person engaged in certain types of work",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "个",
-     "py": "gè",
-     "en": "(classifier used before a noun that has no specific classifier); (bound form) in",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "到",
-     "py": "dào",
-     "en": "to reach; to arrive; to leave for; to go to; to (a place); until (a time); up to",
+     "c": "儿",
+     "py": "ér",
+     "en": "child; son",
      "hsk": "1",
      "tb": "一上"
     },
@@ -1113,62 +738,69 @@
      "en": "(specifier) that; the; those (colloquial pr. [nei4]); (pronoun) that (referring ",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "这",
+     "py": "zhè",
+     "en": "(pronoun) this; these; (bound form) this; the (followed by a noun); (bound form)",
+     "hsk": "1",
+     "tb": "一下"
     }
    ],
    "words": [
     {
-     "w": "人口",
-     "py": "rén kǒu",
-     "en": "population; people",
-     "hsk": "2"
-    },
-    {
-     "w": "个人",
-     "py": "gè rén",
-     "en": "an individual; oneself; (attributive) personal; one's own",
-     "hsk": "3"
-    },
-    {
-     "w": "来到",
-     "py": "lái dào",
-     "en": "to arrive; to come",
+     "w": "哪儿",
+     "py": "nǎr",
+     "en": "where",
      "hsk": "1"
     },
     {
-     "w": "那么",
-     "py": "nà me",
-     "en": "like that; in that way; to that extent; (before a number) ... or so; about ...; ",
-     "hsk": "2"
+     "w": "这儿",
+     "py": "zhèr",
+     "en": "here",
+     "hsk": "1"
+    },
+    {
+     "w": "那儿",
+     "py": "nàr",
+     "en": "there",
+     "hsk": "1"
     }
    ],
    "patterns": [
     {
-     "id": "G37",
+     "id": "G36",
      "hsk": "1",
-     "name": "特殊句型 · “有”字句",
-     "ex": "“有”字句1：（1）表示领有；（2）表示存在",
+     "name": "特殊句型 · “是”字句",
+     "ex": "（1）表示等同或类属；（2）表示说明或特征；（3）表示存在",
      "review": true
     }
    ],
    "grammar": [
     {
-     "id": "G3",
+     "id": "G4",
      "hsk": "1",
-     "name": "动词 · 能愿动词",
-     "ex": "想、要"
+     "name": "代词 · 疑问代词",
+     "ex": "多、多少、几、哪、哪儿、哪里、哪些、什么、谁、怎么"
+    },
+    {
+     "id": "G6",
+     "hsk": "1",
+     "name": "代词 · 指示代词",
+     "ex": "这、那、这儿、那儿、这里、那里、这些、那些、别的、有的"
     }
    ],
-   "load": 7,
+   "load": 6.5,
    "exercises": [
     {
      "type": "meet",
      "targets": [
-      "火",
-      "口",
-      "手",
-      "个",
-      "到",
-      "那"
+      "书",
+      "在",
+      "哪",
+      "儿",
+      "那",
+      "这"
      ],
      "built": true,
      "qs": []
@@ -1176,12 +808,12 @@
     {
      "type": "check",
      "targets": [
-      "火",
-      "口",
-      "手",
-      "个",
-      "到",
-      "那"
+      "书",
+      "在",
+      "哪",
+      "儿",
+      "那",
+      "这"
      ],
      "built": true,
      "qs": []
@@ -1200,15 +832,111 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Who finds the book?",
+       "options": [
+        "Mom",
+        "Leo",
+        "Mia"
+       ],
+       "answer": 3
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "书在哪儿？",
+    "titlePinyin": "shū zài nǎr",
+    "en": "Where is the book?",
+    "scene": {
+     "bg": "home",
+     "alt": "Morning before school: Leo looks for his book; Mia finds it on the sofa",
+     "props": [
+      {
+       "type": "book",
+       "x": 600,
+       "y": 420,
+       "size": 1
+      }
+     ],
+     "people": [
+      {
+       "who": "mom",
+       "x": 160,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "think"
+      },
+      {
+       "who": "leo",
+       "x": 360,
+       "facing": 1,
+       "pose": "point",
+       "mood": "think"
+      },
+      {
+       "who": "mia",
+       "x": 620,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mom",
+      "zh": "你的书在哪儿？",
+      "py": "nǐ de shū zài nǎr",
+      "en": "Where is your book?"
+     },
+     {
+      "s": "leo",
+      "zh": "在那儿。",
+      "py": "zài nàr",
+      "en": "Over there."
+     },
+     {
+      "s": "mom",
+      "zh": "不在那儿。",
+      "py": "bú zài nàr",
+      "en": "It's not there."
+     },
+     {
+      "s": "leo",
+      "zh": "妈妈，我的书在哪儿？",
+      "py": "mā ma, wǒ de shū zài nǎr",
+      "en": "Mom, where is my book?"
+     },
+     {
+      "s": "mia",
+      "zh": "在这儿！这是你的书，这是你的水。",
+      "py": "zài zhèr! zhè shì nǐ de shū, zhè shì nǐ de shuǐ",
+      "en": "Here! This is your book, and this is your water."
+     },
+     {
+      "s": "leo",
+      "zh": "谢谢！",
+      "py": "xiè xie",
+      "en": "Thanks!"
+     },
+     {
+      "s": "mom",
+      "zh": "好了。",
+      "py": "hǎo le",
+      "en": "All right, all set."
+     }
+    ],
+    "preview": [],
+    "by": "draft"
+   }
   },
   {
-   "id": "2-4",
+   "id": "2-1",
    "level": 0,
    "unit": 2,
-   "t": 0.044,
+   "t": 0.025,
    "chars": [
     {
      "c": "一",
@@ -1244,26 +972,21 @@
      "en": "five; 5",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "个",
+     "py": "gè",
+     "en": "(classifier used before a noun that has no specific classifier); (bound form) in",
+     "hsk": "1",
+     "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "要是",
-     "py": "yào shi",
-     "en": "(coll.) if",
+     "w": "有的是",
+     "py": "yǒu de shì",
+     "en": "have plenty of; there's no lack of",
      "hsk": "3"
-    },
-    {
-     "w": "有的",
-     "py": "yǒu de",
-     "en": "(there are) some (who are...); some (exist)",
-     "hsk": "1"
-    },
-    {
-     "w": "好人",
-     "py": "hǎo rén",
-     "en": "good person; healthy person; person who tries not to offend anyone, even at the ",
-     "hsk": "2"
     },
     {
      "w": "要好",
@@ -1271,6 +994,12 @@
      "en": "to be on good terms; to be close friends; striving for self-improvement",
      "hsk": "6",
      "tb": "三上"
+    },
+    {
+     "w": "不大",
+     "py": "bù dà",
+     "en": "not very (clear, far away etc); not too; not often; infrequently",
+     "hsk": "1"
     }
    ],
    "patterns": [
@@ -1282,8 +1011,22 @@
      "review": true
     }
    ],
-   "grammar": [],
-   "load": 7,
+   "grammar": [
+    {
+     "id": "G7",
+     "hsk": "1",
+     "name": "数词 · 一、二/两、三、四、五、六、七、八、九、零；十、百；半",
+     "ex": ""
+    },
+    {
+     "id": "G8",
+     "hsk": "1",
+     "name": "量词 · 名量词",
+     "ex": "杯、本、个、家、间、口、块、页"
+    }
+   ],
+   "load": 8.5,
+   "oldText": true,
    "exercises": [
     {
      "type": "meet",
@@ -1292,7 +1035,8 @@
       "二",
       "三",
       "四",
-      "五"
+      "五",
+      "个"
      ],
      "built": true,
      "qs": []
@@ -1304,7 +1048,8 @@
       "二",
       "三",
       "四",
-      "五"
+      "五",
+      "个"
      ],
      "built": true,
      "qs": []
@@ -1325,13 +1070,16 @@
      "built": true,
      "qs": []
     }
+   ],
+   "notes": [
+    "Scene planned: counting sweets — 我有五个。你要吗？给你一个。"
    ]
   },
   {
-   "id": "3-1",
+   "id": "2-2",
    "level": 0,
-   "unit": 3,
-   "t": 0.05,
+   "unit": 2,
+   "t": 0.031,
    "chars": [
     {
      "c": "六",
@@ -1367,31 +1115,452 @@
      "hsk": "1"
     },
     {
-     "c": "目",
-     "py": "mù",
-     "en": "eye; (literary) to look; to regard; eye (of a net); mesh",
-     "hsk": "2",
+     "c": "看",
+     "py": "kàn",
+     "en": "to look after; to take care of; to guard; to watch over",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "到",
+     "py": "dào",
+     "en": "to reach; to arrive; to leave for; to go to; to (a place); until (a time); up to",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "来",
+     "py": "lái",
+     "en": "to come; (used as a substitute for a more specific verb); hither (directional co",
+     "hsk": "1",
      "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "目的",
-     "py": "mù dì",
-     "en": "purpose; aim; goal; target; objective",
+     "w": "看到",
+     "py": "kàn dào",
+     "en": "to see",
+     "hsk": "1"
+    },
+    {
+     "w": "来到",
+     "py": "lái dào",
+     "en": "to arrive; to come",
+     "hsk": "1"
+    },
+    {
+     "w": "谢谢",
+     "py": "xiè xie",
+     "en": "to thank; thanks; thank you",
+     "hsk": "1",
+     "tb": "二上"
+    }
+   ],
+   "patterns": [
+    {
+     "id": "G37",
+     "hsk": "1",
+     "name": "特殊句型 · “有”字句",
+     "ex": "“有”字句1：（1）表示领有；（2）表示存在",
+     "review": true
+    }
+   ],
+   "grammar": [],
+   "load": 8.5,
+   "oldText": true,
+   "exercises": [
+    {
+     "type": "meet",
+     "targets": [
+      "六",
+      "七",
+      "八",
+      "九",
+      "十",
+      "看",
+      "到",
+      "来"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "check",
+     "targets": [
+      "六",
+      "七",
+      "八",
+      "九",
+      "十",
+      "看",
+      "到",
+      "来"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "shadow",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "question",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    }
+   ],
+   "notes": [
+    "Scene planned: hide and seek — 六，七，八，九，十！我来了！你们在哪儿？"
+   ]
+  },
+  {
+   "id": "2-3",
+   "level": 0,
+   "unit": 2,
+   "t": 0.037,
+   "chars": [
+    {
+     "c": "下",
+     "py": "xià",
+     "en": "down; downwards; below",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "雨",
+     "py": "yǔ",
+     "en": "rain",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "去",
+     "py": "qù",
+     "en": "to go; to go to (a place); (of a time etc) last",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "明",
+     "py": "míng",
+     "en": "bright; opposite: dark 暗[an4]; (of meaning) clear",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "天",
+     "py": "tiān",
+     "en": "day; sky; heaven",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "们",
+     "py": "mén",
+     "en": "plural marker for pronouns, and nouns referring to individuals",
+     "hsk": "1",
+     "tb": "一上"
+    }
+   ],
+   "words": [
+    {
+     "w": "下来",
+     "py": "xià lai",
+     "en": "to come down; (completed action marker); (after verb of motion, indicates motion",
+     "hsk": "3"
+    },
+    {
+     "w": "下雨",
+     "py": "xià yǔ",
+     "en": "to rain",
+     "hsk": "1"
+    },
+    {
+     "w": "下去",
+     "py": "xià qù",
+     "en": "to go down; to descend; to go on",
+     "hsk": "3"
+    },
+    {
+     "w": "明天",
+     "py": "míng tiān",
+     "en": "tomorrow",
+     "hsk": "1"
+    }
+   ],
+   "patterns": [
+    {
+     "id": "G37",
+     "hsk": "1",
+     "name": "特殊句型 · “有”字句",
+     "ex": "“有”字句1：（1）表示领有；（2）表示存在",
+     "review": true
+    }
+   ],
+   "grammar": [
+    {
+     "id": "G1",
+     "hsk": "1",
+     "name": "名词 · 方位名词",
+     "ex": "上、下、里、外、前、后、左、右、东、南、西、北；上边、下边、 里边、外边、前边、后边、左边、右边、东边、南边、西边、北边"
+    }
+   ],
+   "load": 7,
+   "exercises": [
+    {
+     "type": "meet",
+     "targets": [
+      "下",
+      "雨",
+      "去",
+      "明",
+      "天",
+      "们"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "check",
+     "targets": [
+      "下",
+      "雨",
+      "去",
+      "明",
+      "天",
+      "们"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "shadow",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "question",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    }
+   ],
+   "notes": [
+    "Scene planned: it starts to rain — 下雨了！我们明天去。"
+   ]
+  },
+  {
+   "id": "2-4",
+   "level": 0,
+   "unit": 2,
+   "t": 0.044,
+   "chars": [
+    {
+     "c": "饭",
+     "py": "fàn",
+     "en": "cooked rice; meal; (loanword) fan",
+     "hsk": "1",
+     "tb": "二下"
+    },
+    {
+     "c": "手",
+     "py": "shǒu",
+     "en": "hand; (formal) to hold; person engaged in certain types of work",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "洗",
+     "py": "xǐ",
+     "en": "to wash; to bathe; to develop (photographs); to shuffle (cards etc)",
+     "hsk": "1",
+     "tb": "一下"
+    },
+    {
+     "c": "没",
+     "py": "méi",
+     "en": "(negative prefix for verbs) have not; not",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "吧",
+     "py": "bā",
+     "en": "bar (loanword) (serving drinks, or providing Internet access etc); to puff (on a",
+     "hsk": "1",
+     "tb": "一上"
+    }
+   ],
+   "words": [
+    {
+     "w": "吃饭",
+     "py": "chī fàn",
+     "en": "to have a meal; to eat; to make a living",
+     "hsk": "1"
+    },
+    {
+     "w": "没有",
+     "py": "méi yǒu",
+     "en": "haven't; hasn't; doesn't exist",
+     "hsk": "1"
+    },
+    {
+     "w": "一下儿",
+     "py": "yī xià r",
+     "en": "erhua form of 一下[yi1 xia4]",
+     "hsk": "1"
+    },
+    {
+     "w": "我们",
+     "py": "wǒ men",
+     "en": "we; us; ourselves",
+     "hsk": "1"
+    }
+   ],
+   "patterns": [
+    {
+     "id": "G37",
+     "hsk": "1",
+     "name": "特殊句型 · “有”字句",
+     "ex": "“有”字句1：（1）表示领有；（2）表示存在",
+     "review": true
+    }
+   ],
+   "grammar": [],
+   "load": 7,
+   "exercises": [
+    {
+     "type": "meet",
+     "targets": [
+      "饭",
+      "手",
+      "洗",
+      "没",
+      "吧"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "check",
+     "targets": [
+      "饭",
+      "手",
+      "洗",
+      "没",
+      "吧"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "shadow",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "question",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    }
+   ],
+   "notes": [
+    "Scene planned: dinner — 吃饭了！去洗手吧。"
+   ]
+  },
+  {
+   "id": "3-1",
+   "level": 0,
+   "unit": 3,
+   "t": 0.05,
+   "chars": [
+    {
+     "c": "人",
+     "py": "rén",
+     "en": "person; people",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "山",
+     "py": "shān",
+     "en": "mountain; hill; (coll.) small bundle of straw for silkworms to spin cocoons on",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "上",
+     "py": "shàng",
+     "en": "(bound form) up; upper; above; previous; first (of multiple parts); to climb; to",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "啊",
+     "py": "ā",
+     "en": "interjection of surprise; Ah!; Oh!",
+     "hsk": "2",
+     "tb": "二上"
+    },
+    {
+     "c": "么",
+     "py": "yāo",
+     "en": "exclamatory final particle",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "就",
+     "py": "jiù",
+     "en": "(after a suppositional clause) in that case; then; (after a clause of action) as",
+     "hsk": "1",
+     "tb": "一下"
+    }
+   ],
+   "words": [
+    {
+     "w": "大人",
+     "py": "dà ren",
+     "en": "adult; grownup; title of respect toward superiors",
      "hsk": "2"
     },
     {
-     "w": "不要",
-     "py": "bù yào",
-     "en": "don't!; must not",
+     "w": "上去",
+     "py": "shàng qù",
+     "en": "to go up",
+     "hsk": "3"
+    },
+    {
+     "w": "这么",
+     "py": "zhè me",
+     "en": "this way; like this; (indicating quantity or degree) so; this; such",
      "hsk": "2"
     },
     {
-     "w": "就要",
-     "py": "jiù yào",
-     "en": "will; shall; to be going to",
-     "hsk": "2"
+     "w": "就是",
+     "py": "jiù shì",
+     "en": "exactly; precisely; only; simply; just; (used correlatively with 也[ye3]) even; e",
+     "hsk": "3",
+     "tb": "二下"
     }
    ],
    "patterns": [
@@ -1409,12 +1578,12 @@
     {
      "type": "meet",
      "targets": [
-      "六",
-      "七",
-      "八",
-      "九",
-      "十",
-      "目"
+      "人",
+      "山",
+      "上",
+      "啊",
+      "么",
+      "就"
      ],
      "built": true,
      "qs": []
@@ -1422,12 +1591,12 @@
     {
      "type": "check",
      "targets": [
-      "六",
-      "七",
-      "八",
-      "九",
-      "十",
-      "目"
+      "人",
+      "山",
+      "上",
+      "啊",
+      "么",
+      "就"
      ],
      "built": true,
      "qs": []
@@ -1457,30 +1626,30 @@
    "t": 0.056,
    "chars": [
     {
-     "c": "耳",
-     "py": "ěr",
-     "en": "ear; handle (archaeology); and that is all (Classical Chinese)",
-     "hsk": "4",
+     "c": "日",
+     "py": "rì",
+     "en": "(bound form) sun; day; day of the month",
+     "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "头",
-     "py": "tóu",
-     "en": "head; hair style; the top",
-     "hsk": "2",
+     "c": "月",
+     "py": "yuè",
+     "en": "moon; month; monthly",
+     "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "田",
-     "py": "tián",
-     "en": "field; farm",
-     "hsk": "6",
+     "c": "火",
+     "py": "huǒ",
+     "en": "fire; urgent; ammunition",
+     "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "看",
-     "py": "kàn",
-     "en": "to look after; to take care of; to guard; to watch over",
+     "c": "他",
+     "py": "tā",
+     "en": "(third-person singular) (since the early 20th century, usu. male) he; him; his; ",
      "hsk": "1",
      "tb": "一上"
     },
@@ -1492,18 +1661,18 @@
      "tb": "一上"
     },
     {
-     "c": "去",
-     "py": "qù",
-     "en": "to go; to go to (a place); (of a time etc) last",
+     "c": "会",
+     "py": "huì",
+     "en": "can; to have the skill; to know how to; to be likely to; to be sure to; to meet;",
      "hsk": "1",
      "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "看到",
-     "py": "kàn dào",
-     "en": "to see",
+     "w": "他们",
+     "py": "tā men",
+     "en": "they; them",
      "hsk": "1"
     },
     {
@@ -1514,16 +1683,16 @@
      "tb": "二上"
     },
     {
-     "w": "下去",
-     "py": "xià qù",
-     "en": "to go down; to descend; to go on",
-     "hsk": "3"
+     "w": "一会儿",
+     "py": "yī huì r",
+     "en": "a moment; a while; in a moment",
+     "hsk": "1"
     },
     {
-     "w": "好看",
-     "py": "hǎo kàn",
-     "en": "good-looking; nice-looking; (of a movie, book, TV show etc) good; in an embarras",
-     "hsk": "1"
+     "w": "看上去",
+     "py": "kàn shang qu",
+     "en": "it would appear; it seems (that)",
+     "hsk": "3"
     }
    ],
    "patterns": [
@@ -1537,10 +1706,10 @@
    ],
    "grammar": [
     {
-     "id": "G5",
+     "id": "G2",
      "hsk": "1",
-     "name": "代词 · 人称代词",
-     "ex": "我、你、您、他、她、我们、你们、他们、她们"
+     "name": "动词 · 能愿动词",
+     "ex": "会、能"
     }
    ],
    "load": 8,
@@ -1548,12 +1717,12 @@
     {
      "type": "meet",
      "targets": [
-      "耳",
-      "头",
-      "田",
-      "看",
+      "日",
+      "月",
+      "火",
+      "他",
       "可",
-      "去"
+      "会"
      ],
      "built": true,
      "qs": []
@@ -1561,12 +1730,12 @@
     {
      "type": "check",
      "targets": [
-      "耳",
-      "头",
-      "田",
-      "看",
+      "日",
+      "月",
+      "火",
+      "他",
       "可",
-      "去"
+      "会"
      ],
      "built": true,
      "qs": []
@@ -1596,81 +1765,80 @@
    "t": 0.062,
    "chars": [
     {
-     "c": "土",
-     "py": "tǔ",
-     "en": "earth; dust; clay",
-     "hsk": "3",
+     "c": "口",
+     "py": "kǒu",
+     "en": "mouth; classifier for things with mouths (people, domestic animals, cannons, wel",
+     "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "石",
+     "c": "目",
+     "py": "mù",
+     "en": "eye; (literary) to look; to regard; eye (of a net); mesh",
+     "hsk": "2",
+     "tb": "一上"
+    },
+    {
+     "c": "耳",
+     "py": "ěr",
+     "en": "ear; handle (archaeology); and that is all (Classical Chinese)",
+     "hsk": "4",
+     "tb": "一上"
+    },
+    {
+     "c": "什",
      "py": "shí",
-     "en": "rock; stone; stone inscription",
-     "hsk": "3",
-     "tb": "一上"
-    },
-    {
-     "c": "雨",
-     "py": "yǔ",
-     "en": "rain",
+     "en": "ten (used in fractions, writing checks etc); assorted; miscellaneous",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "没",
-     "py": "méi",
-     "en": "(negative prefix for verbs) have not; not",
+     "c": "说",
+     "py": "shuō",
+     "en": "to speak; to talk; to say; to explain; to comment; to scold; to tell off",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "吧",
-     "py": "bā",
-     "en": "bar (loanword) (serving drinks, or providing Internet access etc); to puff (on a",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "会",
-     "py": "huì",
-     "en": "can; to have the skill; to know how to; to be likely to; to be sure to; to meet;",
+     "c": "还",
+     "py": "huán",
+     "en": "to pay back; to return",
      "hsk": "1",
      "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "石头",
-     "py": "shí tou",
-     "en": "stone",
-     "hsk": "3",
-     "tb": "二上"
+     "w": "人口",
+     "py": "rén kǒu",
+     "en": "population; people",
+     "hsk": "2"
     },
     {
-     "w": "下雨",
-     "py": "xià yǔ",
-     "en": "to rain",
+     "w": "目的",
+     "py": "mù dì",
+     "en": "purpose; aim; goal; target; objective",
+     "hsk": "2"
+    },
+    {
+     "w": "什么",
+     "py": "shén me",
+     "en": "what?; something; anything",
      "hsk": "1"
     },
     {
-     "w": "没有",
-     "py": "méi yǒu",
-     "en": "haven't; hasn't; doesn't exist",
-     "hsk": "1"
-    },
-    {
-     "w": "看上去",
-     "py": "kàn shang qu",
-     "en": "it would appear; it seems (that)",
-     "hsk": "3"
+     "w": "说明",
+     "py": "shuō míng",
+     "en": "to explain; to illustrate; to indicate",
+     "hsk": "2"
     }
    ],
    "patterns": [
     {
-     "id": "G38",
+     "id": "G47",
      "hsk": "1",
-     "name": "特殊句型 · 比较句",
-     "ex": "比较句1：（1）A比B +形容词（2）A没有B +形容词"
+     "name": "用“还是”提问",
+     "ex": ""
     }
    ],
    "grammar": [],
@@ -1679,12 +1847,12 @@
     {
      "type": "meet",
      "targets": [
-      "土",
-      "石",
-      "雨",
-      "没",
-      "吧",
-      "会"
+      "口",
+      "目",
+      "耳",
+      "什",
+      "说",
+      "还"
      ],
      "built": true,
      "qs": []
@@ -1692,12 +1860,12 @@
     {
      "type": "check",
      "targets": [
-      "土",
-      "石",
-      "雨",
-      "没",
-      "吧",
-      "会"
+      "口",
+      "目",
+      "耳",
+      "什",
+      "说",
+      "还"
      ],
      "built": true,
      "qs": []
@@ -1727,66 +1895,66 @@
    "t": 0.069,
    "chars": [
     {
-     "c": "云",
-     "py": "yún",
-     "en": "(classical) to say",
+     "c": "头",
+     "py": "tóu",
+     "en": "head; hair style; the top",
      "hsk": "2",
      "tb": "一上"
     },
     {
-     "c": "风",
-     "py": "fēng",
-     "en": "wind; news; style",
-     "hsk": "1",
+     "c": "田",
+     "py": "tián",
+     "en": "field; farm",
+     "hsk": "6",
      "tb": "一上"
     },
     {
-     "c": "木",
-     "py": "mù",
-     "en": "(bound form) tree; (bound form) wood; unresponsive; numb; wooden",
+     "c": "土",
+     "py": "tǔ",
+     "en": "earth; dust; clay",
      "hsk": "3",
      "tb": "一上"
     },
     {
-     "c": "什",
-     "py": "shí",
-     "en": "ten (used in fractions, writing checks etc); assorted; miscellaneous",
+     "c": "呢",
+     "py": "ní",
+     "en": "dense wool fabric (used for coats and jackets)",
+     "hsk": "1",
+     "tb": "一下"
+    },
+    {
+     "c": "快",
+     "py": "kuài",
+     "en": "rapid; quick; speed",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "说",
-     "py": "shuō",
-     "en": "to speak; to talk; to say; to explain; to comment; to scold; to tell off",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "还",
-     "py": "huán",
-     "en": "to pay back; to return",
+     "c": "真",
+     "py": "zhēn",
+     "en": "really; truly; indeed",
      "hsk": "1",
      "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "木头",
-     "py": "mù tou",
-     "en": "wood; log; (fig.) blockhead; dolt",
-     "hsk": "3"
+     "w": "快要",
+     "py": "kuài yào",
+     "en": "nearly at the point of (doing sth); about to (do sth)",
+     "hsk": "2"
     },
     {
-     "w": "什么",
-     "py": "shén me",
-     "en": "what?; something; anything",
+     "w": "真的",
+     "py": "zhēn de",
+     "en": "really; truly; indeed; real; true; genuine; (math.) proper",
      "hsk": "1"
     },
     {
-     "w": "小说",
-     "py": "xiǎo shuō",
-     "en": "novel; fiction",
-     "hsk": "2"
+     "w": "没什么",
+     "py": "méi shén me",
+     "en": "it doesn't matter; it's nothing; never mind; think nothing of it; it's my pleasu",
+     "hsk": "1"
     },
     {
      "w": "还有",
@@ -1801,28 +1969,22 @@
      "id": "G47",
      "hsk": "1",
      "name": "用“还是”提问",
-     "ex": ""
+     "ex": "",
+     "review": true
     }
    ],
-   "grammar": [
-    {
-     "id": "G2",
-     "hsk": "1",
-     "name": "动词 · 能愿动词",
-     "ex": "会、能"
-    }
-   ],
+   "grammar": [],
    "load": 10,
    "exercises": [
     {
      "type": "meet",
      "targets": [
-      "云",
-      "风",
-      "木",
-      "什",
-      "说",
-      "还"
+      "头",
+      "田",
+      "土",
+      "呢",
+      "快",
+      "真"
      ],
      "built": true,
      "qs": []
@@ -1830,12 +1992,12 @@
     {
      "type": "check",
      "targets": [
-      "云",
-      "风",
-      "木",
-      "什",
-      "说",
-      "还"
+      "头",
+      "田",
+      "土",
+      "呢",
+      "快",
+      "真"
      ],
      "built": true,
      "qs": []
@@ -1865,73 +2027,81 @@
    "t": 0.075,
    "chars": [
     {
-     "c": "花",
-     "py": "huā",
-     "en": "flower; blossom; fancy pattern",
-     "hsk": "1",
+     "c": "石",
+     "py": "shí",
+     "en": "rock; stone; stone inscription",
+     "hsk": "3",
      "tb": "一上"
     },
     {
-     "c": "草",
-     "py": "cǎo",
-     "en": "grass; straw; manuscript",
+     "c": "云",
+     "py": "yún",
+     "en": "(classical) to say",
      "hsk": "2",
      "tb": "一上"
     },
     {
-     "c": "果",
-     "py": "guǒ",
-     "en": "fruit; result; resolute",
+     "c": "风",
+     "py": "fēng",
+     "en": "wind; news; style",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "呢",
-     "py": "ní",
-     "en": "dense wool fabric (used for coats and jackets)",
+     "c": "里",
+     "py": "lǐ",
+     "en": "lining; interior; inside",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "能",
+     "py": "néng",
+     "en": "can; to be able to; might possibly",
+     "hsk": "1",
+     "tb": "二下"
+    },
+    {
+     "c": "都",
+     "py": "dū",
+     "en": "capital city; metropolis",
      "hsk": "1",
      "tb": "一下"
     },
     {
-     "c": "快",
-     "py": "kuài",
-     "en": "rapid; quick; speed",
+     "c": "想",
+     "py": "xiǎng",
+     "en": "to think (about); to think of; to devise; to think (that); to believe (that)",
      "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "真",
-     "py": "zhēn",
-     "en": "really; truly; indeed",
-     "hsk": "1",
-     "tb": "一上"
+     "tb": "一下"
     }
    ],
    "words": [
     {
-     "w": "水果",
-     "py": "shuǐ guǒ",
-     "en": "fruit",
+     "w": "石头",
+     "py": "shí tou",
+     "en": "stone",
+     "hsk": "3",
+     "tb": "二上"
+    },
+    {
+     "w": "哪里",
+     "py": "nǎ lǐ",
+     "en": "where?; somewhere; anywhere",
      "hsk": "1",
      "tb": "二上"
     },
     {
-     "w": "快要",
-     "py": "kuài yào",
-     "en": "nearly at the point of (doing sth); about to (do sth)",
+     "w": "可能",
+     "py": "kě néng",
+     "en": "might (happen); possible; probable",
      "hsk": "2"
     },
     {
-     "w": "真的",
-     "py": "zhēn de",
-     "en": "really; truly; indeed; real; true; genuine; (math.) proper",
-     "hsk": "1"
-    },
-    {
-     "w": "没什么",
-     "py": "méi shén me",
-     "en": "it doesn't matter; it's nothing; never mind; think nothing of it; it's my pleasu",
-     "hsk": "1"
+     "w": "想到",
+     "py": "xiǎng dào",
+     "en": "to think of; to call to mind; to anticipate",
+     "hsk": "2"
     }
    ],
    "patterns": [
@@ -1949,12 +2119,13 @@
     {
      "type": "meet",
      "targets": [
-      "花",
-      "草",
-      "果",
-      "呢",
-      "快",
-      "真"
+      "石",
+      "云",
+      "风",
+      "里",
+      "能",
+      "都",
+      "想"
      ],
      "built": true,
      "qs": []
@@ -1962,12 +2133,13 @@
     {
      "type": "check",
      "targets": [
-      "花",
-      "草",
-      "果",
-      "呢",
-      "快",
-      "真"
+      "石",
+      "云",
+      "风",
+      "里",
+      "能",
+      "都",
+      "想"
      ],
      "built": true,
      "qs": []
@@ -1997,90 +2169,96 @@
    "t": 0.081,
    "chars": [
     {
-     "c": "米",
-     "py": "mǐ",
-     "en": "uncooked rice; meter (unit of length)",
-     "hsk": "1",
-     "tb": "一下"
+     "c": "木",
+     "py": "mù",
+     "en": "(bound form) tree; (bound form) wood; unresponsive; numb; wooden",
+     "hsk": "3",
+     "tb": "一上"
     },
     {
-     "c": "鱼",
-     "py": "yú",
-     "en": "fish",
+     "c": "花",
+     "py": "huā",
+     "en": "flower; blossom; fancy pattern",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "草",
+     "py": "cǎo",
+     "en": "grass; straw; manuscript",
      "hsk": "2",
      "tb": "一上"
     },
     {
-     "c": "鸟",
-     "py": "niǎo",
-     "en": "bird; \"bird\" radical in Chinese characters (Kangxi radical 196); (dialect) to pa",
+     "c": "以",
+     "py": "yǐ",
+     "en": "to use; by means of; according to",
      "hsk": "2",
      "tb": "一上"
     },
     {
-     "c": "里",
-     "py": "lǐ",
-     "en": "lining; interior; inside",
+     "c": "爸",
+     "py": "bà",
+     "en": "father; dad; pa",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "妈",
-     "py": "mā",
-     "en": "ma; mom; mother",
+     "c": "对",
+     "py": "duì",
+     "en": "right; correct; towards; at; for; concerning; regarding",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "能",
-     "py": "néng",
-     "en": "can; to be able to; might possibly",
-     "hsk": "1",
-     "tb": "二下"
+     "c": "呀",
+     "py": "yā",
+     "en": "ah (used to express surprise); (onom.) creaking",
+     "hsk": "4",
+     "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "那里",
-     "py": "nà li",
-     "en": "there; that place",
-     "hsk": "1",
-     "tb": "二上"
+     "w": "木头",
+     "py": "mù tou",
+     "en": "wood; log; (fig.) blockhead; dolt",
+     "hsk": "3"
     },
     {
-     "w": "妈妈",
-     "py": "mā ma",
-     "en": "mama; mommy; mother",
+     "w": "可以",
+     "py": "kě yǐ",
+     "en": "can; may; to be able to; possible; permissible; not bad; pretty good",
+     "hsk": "2",
+     "tb": "二下"
+    },
+    {
+     "w": "爸爸",
+     "py": "bà ba",
+     "en": "(coll.) father; dad",
      "hsk": "1"
     },
     {
-     "w": "可能",
-     "py": "kě néng",
-     "en": "might (happen); possible; probable",
-     "hsk": "2"
-    },
-    {
-     "w": "还是",
-     "py": "hái shi",
-     "en": "still (as before); had better; unexpectedly",
-     "hsk": "1"
+     "w": "对手",
+     "py": "duì shǒu",
+     "en": "opponent; rival; competitor",
+     "hsk": "3"
     }
    ],
    "patterns": [
     {
-     "id": "G47",
+     "id": "G38",
      "hsk": "1",
-     "name": "用“还是”提问",
-     "ex": "",
-     "review": true
+     "name": "特殊句型 · 比较句",
+     "ex": "比较句1：（1）A比B +形容词（2）A没有B +形容词"
     }
    ],
    "grammar": [
     {
-     "id": "G4",
+     "id": "G5",
      "hsk": "1",
-     "name": "代词 · 疑问代词",
-     "ex": "多、多少、几、哪、哪儿、哪里、哪些、什么、谁、怎么"
+     "name": "代词 · 人称代词",
+     "ex": "我、你、您、他、她、我们、你们、他们、她们"
     }
    ],
    "load": 10,
@@ -2088,12 +2266,13 @@
     {
      "type": "meet",
      "targets": [
-      "米",
-      "鱼",
-      "鸟",
-      "里",
-      "妈",
-      "能"
+      "木",
+      "花",
+      "草",
+      "以",
+      "爸",
+      "对",
+      "呀"
      ],
      "built": true,
      "qs": []
@@ -2101,12 +2280,13 @@
     {
      "type": "check",
      "targets": [
-      "米",
-      "鱼",
-      "鸟",
-      "里",
-      "妈",
-      "能"
+      "木",
+      "花",
+      "草",
+      "以",
+      "爸",
+      "对",
+      "呀"
      ],
      "built": true,
      "qs": []
@@ -2136,88 +2316,89 @@
    "t": 0.087,
    "chars": [
     {
-     "c": "马",
-     "py": "mǎ",
-     "en": "horse; horse or cavalry piece in Chinese chess; knight in Western chess",
+     "c": "果",
+     "py": "guǒ",
+     "en": "fruit; result; resolute",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "牛",
-     "py": "niú",
-     "en": "ox; cow; bull",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "羊",
-     "py": "yáng",
-     "en": "sheep; goat",
-     "hsk": "3",
-     "tb": "一下"
-    },
-    {
-     "c": "都",
-     "py": "dū",
-     "en": "capital city; metropolis",
+     "c": "米",
+     "py": "mǐ",
+     "en": "uncooked rice; meter (unit of length)",
      "hsk": "1",
      "tb": "一下"
     },
     {
-     "c": "想",
-     "py": "xiǎng",
-     "en": "to think (about); to think of; to devise; to think (that); to believe (that)",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
-     "c": "以",
-     "py": "yǐ",
-     "en": "to use; by means of; according to",
+     "c": "鱼",
+     "py": "yú",
+     "en": "fish",
      "hsk": "2",
      "tb": "一上"
     },
     {
-     "c": "爸",
-     "py": "bà",
-     "en": "father; dad; pa",
+     "c": "年",
+     "py": "nián",
+     "en": "year",
+     "hsk": "1",
+     "tb": "二上"
+    },
+    {
+     "c": "也",
+     "py": "yě",
+     "en": "also; too; as well; (not ...) either; (used after a verbal or nominal expression",
+     "hsk": "1",
+     "tb": "一下"
+    },
+    {
+     "c": "怎",
+     "py": "zěn",
+     "en": "how",
+     "hsk": "1",
+     "tb": "一下"
+    },
+    {
+     "c": "过",
+     "py": "guò",
+     "en": "to cross; to go over; to pass (time)",
      "hsk": "1",
      "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "马上",
-     "py": "mǎ shàng",
-     "en": "at once; right away; immediately",
+     "w": "水果",
+     "py": "shuǐ guǒ",
+     "en": "fruit",
+     "hsk": "1",
+     "tb": "二上"
+    },
+    {
+     "w": "米饭",
+     "py": "mǐ fàn",
+     "en": "(cooked) rice",
      "hsk": "1"
     },
     {
-     "w": "想到",
-     "py": "xiǎng dào",
-     "en": "to think of; to call to mind; to anticipate",
-     "hsk": "2"
-    },
-    {
-     "w": "可以",
-     "py": "kě yǐ",
-     "en": "can; may; to be able to; possible; permissible; not bad; pretty good",
+     "w": "过年",
+     "py": "guò nián",
+     "en": "to celebrate the Chinese New Year",
      "hsk": "2",
-     "tb": "二下"
+     "tb": "三下"
     },
     {
-     "w": "爸爸",
-     "py": "bà ba",
-     "en": "(coll.) father; dad",
+     "w": "怎么",
+     "py": "zěn me",
+     "en": "how?; what?; why?",
      "hsk": "1"
     }
    ],
    "patterns": [
     {
-     "id": "G47",
+     "id": "G38",
      "hsk": "1",
-     "name": "用“还是”提问",
-     "ex": "",
+     "name": "特殊句型 · 比较句",
+     "ex": "比较句1：（1）A比B +形容词（2）A没有B +形容词",
      "review": true
     }
    ],
@@ -2227,13 +2408,13 @@
     {
      "type": "meet",
      "targets": [
-      "马",
-      "牛",
-      "羊",
-      "都",
-      "想",
-      "以",
-      "爸"
+      "果",
+      "米",
+      "鱼",
+      "年",
+      "也",
+      "怎",
+      "过"
      ],
      "built": true,
      "qs": []
@@ -2241,13 +2422,13 @@
     {
      "type": "check",
      "targets": [
-      "马",
-      "牛",
-      "羊",
-      "都",
-      "想",
-      "以",
-      "爸"
+      "果",
+      "米",
+      "鱼",
+      "年",
+      "也",
+      "怎",
+      "过"
      ],
      "built": true,
      "qs": []
@@ -2277,109 +2458,102 @@
    "t": 0.094,
    "chars": [
     {
-     "c": "虫",
-     "py": "chóng",
-     "en": "lower form of animal life, including insects, insect larvae, worms and similar c",
-     "hsk": "4",
+     "c": "鸟",
+     "py": "niǎo",
+     "en": "bird; \"bird\" radical in Chinese characters (Kangxi radical 196); (dialect) to pa",
+     "hsk": "2",
      "tb": "一上"
     },
     {
-     "c": "车",
-     "py": "chē",
-     "en": "car; vehicle; machine",
+     "c": "马",
+     "py": "mǎ",
+     "en": "horse; horse or cavalry piece in Chinese chess; knight in Western chess",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "门",
-     "py": "mén",
-     "en": "gate; door; doorway; gateway; opening; valve; switch; other door-like or gate-li",
+     "c": "牛",
+     "py": "niú",
+     "en": "ox; cow; bull",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "吗",
-     "py": "má",
-     "en": "(coll.) what?",
+     "c": "很",
+     "py": "hěn",
+     "en": "very; quite; (also, often used before an adjective without intensifying its mean",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "对",
-     "py": "duì",
-     "en": "right; correct; towards; at; for; concerning; regarding",
+     "c": "得",
+     "py": "dé",
+     "en": "to obtain; to get; to gain",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "呀",
-     "py": "yā",
-     "en": "ah (used to express surprise); (onom.) creaking",
-     "hsk": "4",
-     "tb": "一上"
+     "c": "样",
+     "py": "yàng",
+     "en": "manner; pattern; way",
+     "hsk": "1",
+     "tb": "一下"
     },
     {
-     "c": "年",
-     "py": "nián",
-     "en": "year",
+     "c": "家",
+     "py": "jiā",
+     "en": "home; family; (polite) my (sister, uncle etc)",
      "hsk": "1",
-     "tb": "二上"
+     "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "火车",
-     "py": "huǒ chē",
-     "en": "train",
+     "w": "马上",
+     "py": "mǎ shàng",
+     "en": "at once; right away; immediately",
      "hsk": "1"
     },
     {
-     "w": "门口",
-     "py": "mén kǒu",
-     "en": "doorway; gate",
+     "w": "得到",
+     "py": "dé dào",
+     "en": "to get; to obtain; to receive",
      "hsk": "1"
     },
     {
-     "w": "对手",
-     "py": "duì shǒu",
-     "en": "opponent; rival; competitor",
-     "hsk": "3"
+     "w": "这样",
+     "py": "zhè yàng",
+     "en": "this way; like this; so; (before a noun) this kind of; such",
+     "hsk": "2"
     },
     {
-     "w": "去年",
-     "py": "qù nián",
-     "en": "last year",
-     "hsk": "1"
+     "w": "大家",
+     "py": "dà jiā",
+     "en": "everyone; influential family; great expert",
+     "hsk": "2"
     }
    ],
    "patterns": [
     {
-     "id": "G45",
+     "id": "G39",
      "hsk": "1",
-     "name": "用“吗”提问",
-     "ex": ""
+     "name": "复句 · 并列复句",
+     "ex": "（1）不用关联词语 \n（2）用关联词语：一边……，一边……；……，也……"
     }
    ],
-   "grammar": [
-    {
-     "id": "G6",
-     "hsk": "1",
-     "name": "代词 · 指示代词",
-     "ex": "这、那、这儿、那儿、这里、那里、这些、那些、别的、有的"
-    }
-   ],
+   "grammar": [],
    "load": 11,
    "exercises": [
     {
      "type": "meet",
      "targets": [
-      "虫",
-      "车",
-      "门",
-      "吗",
-      "对",
-      "呀",
-      "年"
+      "鸟",
+      "马",
+      "牛",
+      "很",
+      "得",
+      "样",
+      "家"
      ],
      "built": true,
      "qs": []
@@ -2387,13 +2561,13 @@
     {
      "type": "check",
      "targets": [
-      "虫",
-      "车",
-      "门",
-      "吗",
-      "对",
-      "呀",
-      "年"
+      "鸟",
+      "马",
+      "牛",
+      "很",
+      "得",
+      "样",
+      "家"
      ],
      "built": true,
      "qs": []
@@ -2423,87 +2597,90 @@
    "t": 0.1,
    "chars": [
     {
-     "c": "刀",
-     "py": "dāo",
-     "en": "knife; blade; single-edged sword; cutlass; classifier for sets of one hundred sh",
+     "c": "羊",
+     "py": "yáng",
+     "en": "sheep; goat",
+     "hsk": "3",
+     "tb": "一下"
+    },
+    {
+     "c": "虫",
+     "py": "chóng",
+     "en": "lower form of animal life, including insects, insect larvae, worms and similar c",
+     "hsk": "4",
+     "tb": "一上"
+    },
+    {
+     "c": "车",
+     "py": "chē",
+     "en": "car; vehicle; machine",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "把",
+     "py": "bǎ",
+     "en": "to hold; to grasp; to hold a baby in position to help it urinate or defecate; ha",
      "hsk": "3",
      "tb": "一上"
     },
     {
-     "c": "衣",
-     "py": "yī",
-     "en": "clothes; Kangxi radical 145",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "子",
-     "py": "zǐ",
-     "en": "son; child; seed",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "也",
-     "py": "yě",
-     "en": "also; too; as well; (not ...) either; (used after a verbal or nominal expression",
+     "c": "道",
+     "py": "dào",
+     "en": "road; path; (bound form) way; reason; principle; (bound form) a skill; an art; a",
      "hsk": "1",
      "tb": "一下"
     },
     {
-     "c": "怎",
-     "py": "zěn",
-     "en": "how",
+     "c": "出",
+     "py": "chū",
+     "en": "to go out; to come out; to arise; to occur; to produce; to yield",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "太",
+     "py": "tài",
+     "en": "highest; greatest; too (much)",
      "hsk": "1",
      "tb": "一下"
-    },
-    {
-     "c": "过",
-     "py": "guò",
-     "en": "to cross; to go over; to pass (time)",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "很",
-     "py": "hěn",
-     "en": "very; quite; (also, often used before an adjective without intensifying its mean",
-     "hsk": "1",
-     "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "大衣",
-     "py": "dà yī",
-     "en": "overcoat; topcoat; cloak",
-     "hsk": "2"
-    },
-    {
-     "w": "日子",
-     "py": "rì zi",
-     "en": "day; a (calendar) date; days of one's life",
-     "hsk": "2"
-    },
-    {
-     "w": "怎么",
-     "py": "zěn me",
-     "en": "how?; what?; why?",
+     "w": "火车",
+     "py": "huǒ chē",
+     "en": "train",
      "hsk": "1"
     },
     {
-     "w": "不过",
-     "py": "bù guò",
-     "en": "only; merely; no more than",
-     "hsk": "2"
+     "w": "出来",
+     "py": "chū lái",
+     "en": "to come out; to appear; to arise",
+     "hsk": "1",
+     "tb": "二上"
+    },
+    {
+     "w": "太太",
+     "py": "tài tai",
+     "en": "married woman; Mrs.; Madam",
+     "hsk": "2",
+     "tb": "二下"
+    },
+    {
+     "w": "人家",
+     "py": "rén jiā",
+     "en": "household; dwelling; family",
+     "hsk": "4",
+     "tb": "二下"
     }
    ],
    "patterns": [
     {
-     "id": "G45",
+     "id": "G39",
      "hsk": "1",
-     "name": "用“吗”提问",
-     "ex": "",
+     "name": "复句 · 并列复句",
+     "ex": "（1）不用关联词语 \n（2）用关联词语：一边……，一边……；……，也……",
      "review": true
     }
    ],
@@ -2513,13 +2690,13 @@
     {
      "type": "meet",
      "targets": [
-      "刀",
-      "衣",
-      "子",
-      "也",
-      "怎",
-      "过",
-      "很"
+      "羊",
+      "虫",
+      "车",
+      "把",
+      "道",
+      "出",
+      "太"
      ],
      "built": true,
      "qs": []
@@ -2527,13 +2704,13 @@
     {
      "type": "check",
      "targets": [
-      "刀",
-      "衣",
-      "子",
-      "也",
-      "怎",
-      "过",
-      "很"
+      "羊",
+      "虫",
+      "车",
+      "把",
+      "道",
+      "出",
+      "太"
      ],
      "built": true,
      "qs": []
@@ -2563,114 +2740,103 @@
    "t": 0.106,
    "chars": [
     {
-     "c": "儿",
-     "py": "ér",
-     "en": "child; son",
+     "c": "门",
+     "py": "mén",
+     "en": "gate; door; doorway; gateway; opening; valve; switch; other door-like or gate-li",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "女",
-     "py": "nǚ",
-     "en": "female; woman; daughter",
-     "hsk": "1"
+     "c": "刀",
+     "py": "dāo",
+     "en": "knife; blade; single-edged sword; cutlass; classifier for sets of one hundred sh",
+     "hsk": "3",
+     "tb": "一上"
     },
     {
-     "c": "男",
-     "py": "nán",
-     "en": "(bound form) male; baron, the lowest of the five ranks of nobility 五等爵位[wu3 deng",
-     "hsk": "1",
-     "tb": "三上"
-    },
-    {
-     "c": "得",
-     "py": "dé",
-     "en": "to obtain; to get; to gain",
+     "c": "衣",
+     "py": "yī",
+     "en": "clothes; Kangxi radical 145",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "样",
-     "py": "yàng",
-     "en": "manner; pattern; way",
+     "c": "起",
+     "py": "qǐ",
+     "en": "to rise; to raise; to get up",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "点",
+     "py": "diǎn",
+     "en": "to touch briefly; to tap; to mark with a dot; to check off (on a list); to order",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "事",
+     "py": "shì",
+     "en": "matter; thing; item",
      "hsk": "1",
      "tb": "一下"
     },
     {
-     "c": "家",
-     "py": "jiā",
-     "en": "home; family; (polite) my (sister, uncle etc)",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "把",
-     "py": "bǎ",
-     "en": "to hold; to grasp; to hold a baby in position to help it urinate or defecate; ha",
-     "hsk": "3",
+     "c": "为",
+     "py": "wéi",
+     "en": "as (in the capacity of); to take sth as; to act as",
+     "hsk": "2",
      "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "儿子",
-     "py": "ér zi",
-     "en": "son",
+     "w": "门口",
+     "py": "mén kǒu",
+     "en": "doorway; gate",
      "hsk": "1"
     },
     {
-     "w": "女儿",
-     "py": "nǚ ér",
-     "en": "daughter",
-     "hsk": "1"
-    },
-    {
-     "w": "男人",
-     "py": "nán rén",
-     "en": "a man; a male; men",
-     "hsk": "1"
-    },
-    {
-     "w": "得到",
-     "py": "dé dào",
-     "en": "to get; to obtain; to receive",
-     "hsk": "1"
-    },
-    {
-     "w": "这样",
-     "py": "zhè yàng",
-     "en": "this way; like this; so; (before a noun) this kind of; such",
+     "w": "大衣",
+     "py": "dà yī",
+     "en": "overcoat; topcoat; cloak",
      "hsk": "2"
-    }
-   ],
-   "patterns": [
+    },
     {
-     "id": "G39",
+     "w": "起来",
+     "py": "qǐ lai",
+     "en": "to stand up; to get up; also pr. [qi3lai2]",
      "hsk": "1",
-     "name": "复句 · 并列复句",
-     "ex": "（1）不用关联词语 \n（2）用关联词语：一边……，一边……；……，也……"
-    }
-   ],
-   "grammar": [
+     "tb": "二上"
+    },
     {
-     "id": "G8",
-     "hsk": "1",
-     "name": "量词 · 名量词",
-     "ex": "杯、本、个、家、间、口、块、页"
+     "w": "一点儿",
+     "py": "yī diǎn r",
+     "en": "erhua variant of 一點|一点[yi1 dian3]",
+     "hsk": "1"
+    },
+    {
+     "w": "好事",
+     "py": "hǎo shì",
+     "en": "good action, deed, thing or work (also sarcastic, \"a fine thing indeed\"); charit",
+     "hsk": "2",
+     "tb": "二上"
     }
    ],
+   "patterns": [],
+   "grammar": [],
    "load": 11.5,
    "exercises": [
     {
      "type": "meet",
      "targets": [
-      "儿",
-      "女",
-      "男",
-      "得",
-      "样",
-      "家",
-      "把"
+      "门",
+      "刀",
+      "衣",
+      "起",
+      "点",
+      "事",
+      "为"
      ],
      "built": true,
      "qs": []
@@ -2678,13 +2844,13 @@
     {
      "type": "check",
      "targets": [
-      "儿",
-      "女",
-      "男",
-      "得",
-      "样",
-      "家",
-      "把"
+      "门",
+      "刀",
+      "衣",
+      "起",
+      "点",
+      "事",
+      "为"
      ],
      "built": true,
      "qs": []
@@ -2714,96 +2880,94 @@
    "t": 0.113,
    "chars": [
     {
-     "c": "父",
-     "py": "fù",
-     "en": "(bound form) father; (bound form) male relative of father's generation (as in 伯父",
-     "hsk": "3",
+     "c": "子",
+     "py": "zǐ",
+     "en": "son; child; seed",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "女",
+     "py": "nǚ",
+     "en": "female; woman; daughter",
+     "hsk": "1"
+    },
+    {
+     "c": "男",
+     "py": "nán",
+     "en": "(bound form) male; baron, the lowest of the five ranks of nobility 五等爵位[wu3 deng",
+     "hsk": "1",
      "tb": "三上"
     },
     {
-     "c": "王",
-     "py": "wáng",
-     "en": "king or monarch; best or strongest of its type; grand",
-     "hsk": "2",
-     "tb": "一下"
-    },
-    {
-     "c": "白",
-     "py": "bái",
-     "en": "white; in vain; free of charge",
+     "c": "多",
+     "py": "duō",
+     "en": "many; much; more; a lot of; too many; in excess; (after a numeral) ... odd",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "给",
-     "py": "gěi",
-     "en": "to; for; for the benefit of",
+     "c": "走",
+     "py": "zǒu",
+     "en": "to walk; to go; to run",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "道",
-     "py": "dào",
-     "en": "road; path; (bound form) way; reason; principle; (bound form) a skill; an art; a",
+     "c": "做",
+     "py": "zuò",
+     "en": "to make; to produce; to write; to compose; to do; to engage in; to hold (a party",
      "hsk": "1",
      "tb": "一下"
     },
     {
-     "c": "出",
-     "py": "chū",
-     "en": "to go out; to come out; to arise; to occur; to produce; to yield",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "谢",
-     "py": "xiè",
-     "en": "to thank; (bound form) to apologize; (bound form) to decline; to refuse",
+     "c": "现",
+     "py": "xiàn",
+     "en": "to appear; present; now",
      "hsk": "1",
      "tb": "二上"
     }
    ],
    "words": [
     {
-     "w": "小王",
-     "py": "xiǎo wáng",
-     "en": "",
-     "hsk": "2"
+     "w": "样子",
+     "py": "yàng zi",
+     "en": "appearance; manner; pattern",
+     "hsk": "2",
+     "tb": "二下"
     },
     {
-     "w": "白天",
-     "py": "bái tiān",
-     "en": "daytime; during the day; day",
-     "hsk": "1",
+     "w": "女儿",
+     "py": "nǚ ér",
+     "en": "daughter",
+     "hsk": "1"
+    },
+    {
+     "w": "男人",
+     "py": "nán rén",
+     "en": "a man; a male; men",
+     "hsk": "1"
+    },
+    {
+     "w": "多么",
+     "py": "duō me",
+     "en": "how (wonderful etc); what (a great idea etc); however (difficult it may be etc)",
+     "hsk": "2",
      "tb": "二上"
     },
     {
-     "w": "出来",
-     "py": "chū lái",
-     "en": "to come out; to appear; to arise",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "谢谢",
-     "py": "xiè xie",
-     "en": "to thank; thanks; thank you",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "怎么样",
-     "py": "zěn me yàng",
-     "en": "how?; how about?; how was it?",
+     "w": "走过",
+     "py": "zǒu guò",
+     "en": "to walk past; to pass by",
      "hsk": "2"
     }
    ],
    "patterns": [
     {
-     "id": "G39",
+     "id": "G45",
      "hsk": "1",
-     "name": "复句 · 并列复句",
-     "ex": "（1）不用关联词语 \n（2）用关联词语：一边……，一边……；……，也……",
+     "name": "用“吗”提问",
+     "ex": "",
      "review": true
     }
    ],
@@ -2813,13 +2977,13 @@
     {
      "type": "meet",
      "targets": [
-      "父",
-      "王",
-      "白",
-      "给",
-      "道",
-      "出",
-      "谢"
+      "子",
+      "女",
+      "男",
+      "多",
+      "走",
+      "做",
+      "现"
      ],
      "built": true,
      "qs": []
@@ -2827,13 +2991,13 @@
     {
      "type": "check",
      "targets": [
-      "父",
-      "王",
-      "白",
-      "给",
-      "道",
-      "出",
-      "谢"
+      "子",
+      "女",
+      "男",
+      "多",
+      "走",
+      "做",
+      "现"
      ],
      "built": true,
      "qs": []
@@ -2863,6 +3027,27 @@
    "t": 0.119,
    "chars": [
     {
+     "c": "父",
+     "py": "fù",
+     "en": "(bound form) father; (bound form) male relative of father's generation (as in 伯父",
+     "hsk": "3",
+     "tb": "三上"
+    },
+    {
+     "c": "王",
+     "py": "wáng",
+     "en": "king or monarch; best or strongest of its type; grand",
+     "hsk": "2",
+     "tb": "一下"
+    },
+    {
+     "c": "白",
+     "py": "bái",
+     "en": "white; in vain; free of charge",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
      "c": "中",
      "py": "zhōng",
      "en": "within; among; in; middle; center; while (doing sth); during",
@@ -2870,96 +3055,75 @@
      "tb": "一上"
     },
     {
-     "c": "高",
-     "py": "gāo",
-     "en": "high; tall; above average",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "面",
-     "py": "miàn",
-     "en": "face; side; surface",
+     "c": "知",
+     "py": "zhī",
+     "en": "to know; to be aware",
      "hsk": "1",
      "tb": "一下"
     },
     {
-     "c": "包",
-     "py": "bāo",
-     "en": "to cover; to wrap; to hold",
+     "c": "只",
+     "py": "zhī",
+     "en": "only; merely; just",
+     "hsk": "2",
+     "tb": "一上"
+    },
+    {
+     "c": "回",
+     "py": "huí",
+     "en": "to go back; to return; to turn back; to turn around; to reply; to answer; classi",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "太",
-     "py": "tài",
-     "en": "highest; greatest; too (much)",
+     "c": "图",
+     "py": "tú",
+     "en": "diagram; picture; drawing",
      "hsk": "1",
-     "tb": "一下"
-    },
-    {
-     "c": "起",
-     "py": "qǐ",
-     "en": "to rise; to raise; to get up",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "点",
-     "py": "diǎn",
-     "en": "to touch briefly; to tap; to mark with a dot; to check off (on a list); to order",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "事",
-     "py": "shì",
-     "en": "matter; thing; item",
-     "hsk": "1",
-     "tb": "一下"
+     "tb": "二下"
     }
    ],
    "words": [
     {
-     "w": "高中",
-     "py": "gāo zhōng",
-     "en": "senior high school (abbr. for 高級中學|高级中学[gao1 ji2 zhong1 xue2])",
+     "w": "小王",
+     "py": "xiǎo wáng",
+     "en": "",
      "hsk": "2"
     },
     {
-     "w": "里面",
-     "py": "lǐ miàn",
-     "en": "inside; interior; also pr. [li3 mian5]",
-     "hsk": "3"
-    },
-    {
-     "w": "面包",
-     "py": "miàn bāo",
-     "en": "bread",
+     "w": "明白",
+     "py": "míng bai",
+     "en": "clear; obvious; unequivocal; sensible; reasonable; to understand; to realize",
      "hsk": "1",
-     "tb": "三下"
-    },
-    {
-     "w": "太太",
-     "py": "tài tai",
-     "en": "married woman; Mrs.; Madam",
-     "hsk": "2",
      "tb": "二下"
     },
     {
-     "w": "起来",
-     "py": "qǐ lai",
-     "en": "to stand up; to get up; also pr. [qi3lai2]",
+     "w": "中年",
+     "py": "zhōng nián",
+     "en": "middle age",
+     "hsk": "2"
+    },
+    {
+     "w": "知道",
+     "py": "zhī dào",
+     "en": "to know; to become aware of; also pr. [zhi1dao5]",
      "hsk": "1",
+     "tb": "二上"
+    },
+    {
+     "w": "只要",
+     "py": "zhǐ yào",
+     "en": "so long as; provided; if",
+     "hsk": "2",
      "tb": "二上"
     }
    ],
    "patterns": [
     {
-     "id": "G39",
+     "id": "G45",
      "hsk": "1",
-     "name": "复句 · 并列复句",
-     "ex": "（1）不用关联词语 \n（2）用关联词语：一边……，一边……；……，也……",
+     "name": "用“吗”提问",
+     "ex": "",
      "review": true
     }
    ],
@@ -2976,14 +3140,14 @@
     {
      "type": "meet",
      "targets": [
+      "父",
+      "王",
+      "白",
       "中",
-      "高",
-      "面",
-      "包",
-      "太",
-      "起",
-      "点",
-      "事"
+      "知",
+      "只",
+      "回",
+      "图"
      ],
      "built": true,
      "qs": []
@@ -2991,14 +3155,14 @@
     {
      "type": "check",
      "targets": [
+      "父",
+      "王",
+      "白",
       "中",
-      "高",
-      "面",
-      "包",
-      "太",
-      "起",
-      "点",
-      "事"
+      "知",
+      "只",
+      "回",
+      "图"
      ],
      "built": true,
      "qs": []
@@ -3028,6 +3192,27 @@
    "t": 0.125,
    "chars": [
     {
+     "c": "高",
+     "py": "gāo",
+     "en": "high; tall; above average",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "面",
+     "py": "miàn",
+     "en": "face; side; surface",
+     "hsk": "1",
+     "tb": "一下"
+    },
+    {
+     "c": "包",
+     "py": "bāo",
+     "en": "to cover; to wrap; to hold",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
      "c": "飞",
      "py": "fēi",
      "en": "to fly",
@@ -3035,56 +3220,54 @@
      "tb": "一上"
     },
     {
-     "c": "电",
-     "py": "diàn",
-     "en": "lightning; electricity; electric (bound form)",
+     "c": "姐",
+     "py": "jiě",
+     "en": "older sister",
      "hsk": "1",
-     "tb": "二上"
+     "tb": "一下"
     },
     {
-     "c": "兔",
-     "py": "tù",
-     "en": "rabbit",
-     "hsk": "5",
-     "tb": "一上"
-    },
-    {
-     "c": "竹",
-     "py": "zhú",
-     "en": "(bound form) bamboo; Kangxi radical 118",
-     "hsk": "5",
-     "tb": "一上"
-    },
-    {
-     "c": "为",
-     "py": "wéi",
-     "en": "as (in the capacity of); to take sth as; to act as",
-     "hsk": "2",
-     "tb": "一上"
-    },
-    {
-     "c": "多",
-     "py": "duō",
-     "en": "many; much; more; a lot of; too many; in excess; (after a numeral) ... odd",
+     "c": "妹",
+     "py": "mèi",
+     "en": "younger sister",
      "hsk": "1",
      "tb": "一上"
     },
     {
-     "c": "走",
-     "py": "zǒu",
-     "en": "to walk; to go; to run",
+     "c": "弟",
+     "py": "dì",
+     "en": "younger brother; junior male; I (modest word in letter)",
      "hsk": "1",
-     "tb": "一上"
+     "tb": "二下"
     },
     {
-     "c": "做",
-     "py": "zuò",
-     "en": "to make; to produce; to write; to compose; to do; to engage in; to hold (a party",
+     "c": "哥",
+     "py": "gē",
+     "en": "elder brother",
      "hsk": "1",
      "tb": "一下"
     }
    ],
    "words": [
+    {
+     "w": "高中",
+     "py": "gāo zhōng",
+     "en": "senior high school (abbr. for 高級中學|高级中学[gao1 ji2 zhong1 xue2])",
+     "hsk": "2"
+    },
+    {
+     "w": "里面",
+     "py": "lǐ miàn",
+     "en": "inside; interior; also pr. [li3 mian5]",
+     "hsk": "3"
+    },
+    {
+     "w": "面包",
+     "py": "miàn bāo",
+     "en": "bread",
+     "hsk": "1",
+     "tb": "三下"
+    },
     {
      "w": "飞快",
      "py": "fēi kuài",
@@ -3092,39 +3275,18 @@
      "tb": "二上"
     },
     {
-     "w": "兔子",
-     "py": "tù zi",
-     "en": "hare; rabbit",
-     "tb": "二下"
-    },
-    {
-     "w": "竹子",
-     "py": "zhú zi",
-     "en": "bamboo",
-     "hsk": "5",
-     "tb": "二下"
-    },
-    {
-     "w": "为什么",
-     "py": "wèi shén me",
-     "en": "why?; for what reason?",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "w": "多么",
-     "py": "duō me",
-     "en": "how (wonderful etc); what (a great idea etc); however (difficult it may be etc)",
-     "hsk": "2",
-     "tb": "二上"
+     "w": "姐姐",
+     "py": "jiě jie",
+     "en": "older sister",
+     "hsk": "1"
     }
    ],
    "patterns": [
     {
-     "id": "G39",
+     "id": "G45",
      "hsk": "1",
-     "name": "复句 · 并列复句",
-     "ex": "（1）不用关联词语 \n（2）用关联词语：一边……，一边……；……，也……",
+     "name": "用“吗”提问",
+     "ex": "",
      "review": true
     }
    ],
@@ -3134,14 +3296,14 @@
     {
      "type": "meet",
      "targets": [
+      "高",
+      "面",
+      "包",
       "飞",
-      "电",
-      "兔",
-      "竹",
-      "为",
-      "多",
-      "走",
-      "做"
+      "姐",
+      "妹",
+      "弟",
+      "哥"
      ],
      "built": true,
      "qs": []
@@ -3149,14 +3311,14 @@
     {
      "type": "check",
      "targets": [
+      "高",
+      "面",
+      "包",
       "飞",
-      "电",
-      "兔",
-      "竹",
-      "为",
-      "多",
-      "走",
-      "做"
+      "姐",
+      "妹",
+      "弟",
+      "哥"
      ],
      "built": true,
      "qs": []
@@ -3186,184 +3348,25 @@
    "t": 0.131,
    "chars": [
     {
-     "c": "书",
-     "py": "shū",
-     "en": "book; letter; document",
+     "c": "电",
+     "py": "diàn",
+     "en": "lightning; electricity; electric (bound form)",
      "hsk": "1",
+     "tb": "二上"
+    },
+    {
+     "c": "兔",
+     "py": "tù",
+     "en": "rabbit",
+     "hsk": "5",
      "tb": "一上"
     },
     {
-     "c": "现",
-     "py": "xiàn",
-     "en": "to appear; present; now",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "c": "知",
-     "py": "zhī",
-     "en": "to know; to be aware",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
-     "c": "只",
-     "py": "zhī",
-     "en": "only; merely; just",
-     "hsk": "2",
+     "c": "竹",
+     "py": "zhú",
+     "en": "(bound form) bamboo; Kangxi radical 118",
+     "hsk": "5",
      "tb": "一上"
-    },
-    {
-     "c": "回",
-     "py": "huí",
-     "en": "to go back; to return; to turn back; to turn around; to reply; to answer; classi",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "图",
-     "py": "tú",
-     "en": "diagram; picture; drawing",
-     "hsk": "1",
-     "tb": "二下"
-    },
-    {
-     "c": "姐",
-     "py": "jiě",
-     "en": "older sister",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
-     "c": "妹",
-     "py": "mèi",
-     "en": "younger sister",
-     "hsk": "1",
-     "tb": "一上"
-    }
-   ],
-   "words": [
-    {
-     "w": "书包",
-     "py": "shū bāo",
-     "en": "schoolbag; satchel; bookbag",
-     "hsk": "1"
-    },
-    {
-     "w": "现在",
-     "py": "xiàn zài",
-     "en": "now; at present; currently",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "知道",
-     "py": "zhī dào",
-     "en": "to know; to become aware of; also pr. [zhi1dao5]",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "只要",
-     "py": "zhǐ yào",
-     "en": "so long as; provided; if",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "w": "回家",
-     "py": "huí jiā",
-     "en": "to return home",
-     "hsk": "1",
-     "tb": "二上"
-    }
-   ],
-   "patterns": [
-    {
-     "id": "G39",
-     "hsk": "1",
-     "name": "复句 · 并列复句",
-     "ex": "（1）不用关联词语 \n（2）用关联词语：一边……，一边……；……，也……",
-     "review": true
-    }
-   ],
-   "grammar": [
-    {
-     "id": "G10",
-     "hsk": "1",
-     "name": "副词 · 范围、协同副词",
-     "ex": "都1、一块儿、一起"
-    }
-   ],
-   "load": 12.5,
-   "exercises": [
-    {
-     "type": "meet",
-     "targets": [
-      "书",
-      "现",
-      "知",
-      "只",
-      "回",
-      "图",
-      "姐",
-      "妹"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "check",
-     "targets": [
-      "书",
-      "现",
-      "知",
-      "只",
-      "回",
-      "图",
-      "姐",
-      "妹"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "shadow",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "question",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    }
-   ]
-  },
-  {
-   "id": "6-3",
-   "level": 0,
-   "unit": 6,
-   "t": 0.138,
-   "chars": [
-    {
-     "c": "弟",
-     "py": "dì",
-     "en": "younger brother; junior male; I (modest word in letter)",
-     "hsk": "1",
-     "tb": "二下"
-    },
-    {
-     "c": "哥",
-     "py": "gē",
-     "en": "elder brother",
-     "hsk": "1",
-     "tb": "一下"
     },
     {
      "c": "心",
@@ -3371,13 +3374,6 @@
      "en": "heart; mind; intention",
      "hsk": "2",
      "tb": "一上"
-    },
-    {
-     "c": "吃",
-     "py": "chī",
-     "en": "to eat; to consume; to eat at (a cafeteria etc); to eradicate; to destroy",
-     "hsk": "1",
-     "tb": "一下"
     },
     {
      "c": "别",
@@ -3409,17 +3405,17 @@
    ],
    "words": [
     {
-     "w": "弟弟",
-     "py": "dì di",
-     "en": "younger brother",
-     "hsk": "1",
+     "w": "兔子",
+     "py": "tù zi",
+     "en": "hare; rabbit",
      "tb": "二下"
     },
     {
-     "w": "哥哥",
-     "py": "gē ge",
-     "en": "older brother",
-     "hsk": "1"
+     "w": "竹子",
+     "py": "zhú zi",
+     "en": "bamboo",
+     "hsk": "5",
+     "tb": "二下"
     },
     {
      "w": "小心",
@@ -3429,44 +3425,44 @@
      "tb": "二下"
     },
     {
-     "w": "好吃",
-     "py": "hǎo chī",
-     "en": "tasty; delicious",
-     "hsk": "1"
-    },
-    {
      "w": "别人",
      "py": "bié ren",
      "en": "other people; others; other person",
+     "hsk": "1"
+    },
+    {
+     "w": "找到",
+     "py": "zhǎo dào",
+     "en": "to find",
      "hsk": "1"
     }
    ],
    "patterns": [
     {
-     "id": "G39",
+     "id": "G45",
      "hsk": "1",
-     "name": "复句 · 并列复句",
-     "ex": "（1）不用关联词语 \n（2）用关联词语：一边……，一边……；……，也……",
+     "name": "用“吗”提问",
+     "ex": "",
      "review": true
     }
    ],
    "grammar": [
     {
-     "id": "G11",
+     "id": "G10",
      "hsk": "1",
-     "name": "副词 · 时间副词",
-     "ex": "马上、先、有时、在、正、正在"
+     "name": "副词 · 范围、协同副词",
+     "ex": "都1、一块儿、一起"
     }
    ],
-   "load": 14.5,
+   "load": 12.5,
    "exercises": [
     {
      "type": "meet",
      "targets": [
-      "弟",
-      "哥",
+      "电",
+      "兔",
+      "竹",
       "心",
-      "吃",
       "别",
       "找",
       "开",
@@ -3478,10 +3474,10 @@
     {
      "type": "check",
      "targets": [
-      "弟",
-      "哥",
+      "电",
+      "兔",
+      "竹",
       "心",
-      "吃",
       "别",
       "找",
       "开",
@@ -3509,10 +3505,10 @@
    ]
   },
   {
-   "id": "7-1",
-   "level": 1,
-   "unit": 7,
-   "t": 0.144,
+   "id": "6-3",
+   "level": 0,
+   "unit": 6,
+   "t": 0.138,
    "chars": [
     {
      "c": "让",
@@ -3606,14 +3602,22 @@
    ],
    "patterns": [
     {
-     "id": "G43",
+     "id": "G45",
      "hsk": "1",
-     "name": "数的表示法 · 钱数表示法",
-     "ex": ""
+     "name": "用“吗”提问",
+     "ex": "",
+     "review": true
     }
    ],
-   "grammar": [],
-   "load": 12.5,
+   "grammar": [
+    {
+     "id": "G11",
+     "hsk": "1",
+     "name": "副词 · 时间副词",
+     "ex": "马上、先、有时、在、正、正在"
+    }
+   ],
+   "load": 14.5,
    "exercises": [
     {
      "type": "meet",
@@ -3664,10 +3668,10 @@
    ]
   },
   {
-   "id": "7-2",
+   "id": "7-1",
    "level": 1,
    "unit": 7,
-   "t": 0.15,
+   "t": 0.144,
    "chars": [
     {
      "c": "和",
@@ -3762,20 +3766,13 @@
    ],
    "patterns": [
     {
-     "id": "G44",
+     "id": "G43",
      "hsk": "1",
-     "name": "时间表示法 · （1）年、月、日、星期表示法（2）钟点表示法",
+     "name": "数的表示法 · 钱数表示法",
      "ex": ""
     }
    ],
-   "grammar": [
-    {
-     "id": "G7",
-     "hsk": "1",
-     "name": "数词 · 一、二/两、三、四、五、六、七、八、九、零；十、百；半",
-     "ex": ""
-    }
-   ],
+   "grammar": [],
    "load": 12.5,
    "exercises": [
     {
@@ -3827,10 +3824,10 @@
    ]
   },
   {
-   "id": "7-3",
+   "id": "7-2",
    "level": 1,
    "unit": 7,
-   "t": 0.156,
+   "t": 0.15,
    "chars": [
     {
      "c": "行",
@@ -3887,13 +3884,6 @@
      "en": "hundred; numerous; all kinds of",
      "hsk": "1",
      "tb": "一下"
-    },
-    {
-     "c": "哪",
-     "py": "nǎ",
-     "en": "how; which",
-     "hsk": "1",
-     "tb": "一下"
     }
    ],
    "words": [
@@ -3933,19 +3923,11 @@
      "id": "G44",
      "hsk": "1",
      "name": "时间表示法 · （1）年、月、日、星期表示法（2）钟点表示法",
-     "ex": "",
-     "review": true
+     "ex": ""
     }
    ],
-   "grammar": [
-    {
-     "id": "G12",
-     "hsk": "1",
-     "name": "副词 · 频率、重复副词",
-     "ex": "常、常常、再1"
-    }
-   ],
-   "load": 15.5,
+   "grammar": [],
+   "load": 12.5,
    "exercises": [
     {
      "type": "meet",
@@ -3957,8 +3939,7 @@
       "校",
       "文",
       "字",
-      "百",
-      "哪"
+      "百"
      ],
      "built": true,
      "qs": []
@@ -3973,8 +3954,7 @@
       "校",
       "文",
       "字",
-      "百",
-      "哪"
+      "百"
      ],
      "built": true,
      "qs": []
@@ -3998,10 +3978,10 @@
    ]
   },
   {
-   "id": "7-4",
+   "id": "7-3",
    "level": 1,
    "unit": 7,
-   "t": 0.163,
+   "t": 0.156,
    "chars": [
     {
      "c": "动",
@@ -4058,13 +4038,6 @@
      "en": "should; ought to; probably",
      "hsk": "2",
      "tb": "一下"
-    },
-    {
-     "c": "友",
-     "py": "yǒu",
-     "en": "friend",
-     "hsk": "1",
-     "tb": "一上"
     }
    ],
    "words": [
@@ -4103,21 +4076,22 @@
    ],
    "patterns": [
     {
-     "id": "G48",
+     "id": "G44",
      "hsk": "1",
-     "name": "用正反疑问形式提问",
-     "ex": ""
+     "name": "时间表示法 · （1）年、月、日、星期表示法（2）钟点表示法",
+     "ex": "",
+     "review": true
     }
    ],
    "grammar": [
     {
-     "id": "G13",
+     "id": "G12",
      "hsk": "1",
-     "name": "副词 · 关联副词",
-     "ex": "还1、也"
+     "name": "副词 · 频率、重复副词",
+     "ex": "常、常常、再1"
     }
    ],
-   "load": 13.5,
+   "load": 15.5,
    "exercises": [
     {
      "type": "meet",
@@ -4129,8 +4103,7 @@
       "后",
       "意",
       "地",
-      "该",
-      "友"
+      "该"
      ],
      "built": true,
      "qs": []
@@ -4145,8 +4118,7 @@
       "后",
       "意",
       "地",
-      "该",
-      "友"
+      "该"
      ],
      "built": true,
      "qs": []
@@ -4170,11 +4142,18 @@
    ]
   },
   {
-   "id": "8-1",
+   "id": "7-4",
    "level": 1,
-   "unit": 8,
-   "t": 0.169,
+   "unit": 7,
+   "t": 0.163,
    "chars": [
+    {
+     "c": "友",
+     "py": "yǒu",
+     "en": "friend",
+     "hsk": "1",
+     "tb": "一上"
+    },
     {
      "c": "成",
      "py": "chéng",
@@ -4223,23 +4202,15 @@
      "en": "to resemble; to be like; to look as if",
      "hsk": "2",
      "tb": "一下"
-    },
-    {
-     "c": "明",
-     "py": "míng",
-     "en": "bright; opposite: dark 暗[an4]; (of meaning) clear",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "爷",
-     "py": "yé",
-     "en": "grandpa; old gentleman",
-     "hsk": "1",
-     "tb": "二上"
     }
    ],
    "words": [
+    {
+     "w": "友好",
+     "py": "yǒu hǎo",
+     "en": "friendly; amicable; close friend",
+     "hsk": "2"
+    },
     {
      "w": "成为",
      "py": "chéng wéi",
@@ -4266,44 +4237,37 @@
      "en": "to notice; to become aware of; to discover; to find; to detect; a discovery",
      "hsk": "2",
      "tb": "二下"
-    },
-    {
-     "w": "大海",
-     "py": "dà hǎi",
-     "en": "sea; ocean",
-     "hsk": "2"
-    },
-    {
-     "w": "好像",
-     "py": "hǎo xiàng",
-     "en": "as if; to seem like",
-     "hsk": "2",
-     "tb": "二下"
     }
    ],
    "patterns": [
     {
-     "id": "G93",
-     "hsk": "2",
-     "name": "还是……吧",
+     "id": "G48",
+     "hsk": "1",
+     "name": "用正反疑问形式提问",
      "ex": ""
     }
    ],
-   "grammar": [],
-   "load": 14,
+   "grammar": [
+    {
+     "id": "G13",
+     "hsk": "1",
+     "name": "副词 · 关联副词",
+     "ex": "还1、也"
+    }
+   ],
+   "load": 13.5,
    "exercises": [
     {
      "type": "meet",
      "targets": [
+      "友",
       "成",
       "欢",
       "听",
       "发",
       "海",
       "狗",
-      "像",
-      "明",
-      "爷"
+      "像"
      ],
      "built": true,
      "qs": []
@@ -4311,15 +4275,14 @@
     {
      "type": "check",
      "targets": [
+      "友",
       "成",
       "欢",
       "听",
       "发",
       "海",
       "狗",
-      "像",
-      "明",
-      "爷"
+      "像"
      ],
      "built": true,
      "qs": []
@@ -4343,11 +4306,18 @@
    ]
   },
   {
-   "id": "8-2",
+   "id": "8-1",
    "level": 1,
    "unit": 8,
-   "t": 0.175,
+   "t": 0.169,
    "chars": [
+    {
+     "c": "爷",
+     "py": "yé",
+     "en": "grandpa; old gentleman",
+     "hsk": "1",
+     "tb": "二上"
+    },
     {
      "c": "力",
      "py": "lì",
@@ -4403,16 +4373,16 @@
      "en": "to take care of (a matter); to deal with (a task, procedure etc); to organize (a",
      "hsk": "2",
      "tb": "一上"
-    },
-    {
-     "c": "奇",
-     "py": "qí",
-     "en": "strange; odd; weird",
-     "hsk": "3",
-     "tb": "一下"
     }
    ],
    "words": [
+    {
+     "w": "爷爷",
+     "py": "yé ye",
+     "en": "(coll.) paternal grandfather; grandpa",
+     "hsk": "1",
+     "tb": "二下"
+    },
     {
      "w": "能力",
      "py": "néng lì",
@@ -4445,13 +4415,6 @@
      "py": "zěn me bàn",
      "en": "what's to be done",
      "hsk": "2"
-    },
-    {
-     "w": "好奇",
-     "py": "hào qí",
-     "en": "inquisitive; curious; inquisitiveness",
-     "hsk": "3",
-     "tb": "三上"
     }
    ],
    "patterns": [
@@ -4462,19 +4425,13 @@
      "ex": ""
     }
    ],
-   "grammar": [
-    {
-     "id": "G14",
-     "hsk": "1",
-     "name": "副词 · 否定副词",
-     "ex": "别、不、没、没有"
-    }
-   ],
-   "load": 16,
+   "grammar": [],
+   "load": 14,
    "exercises": [
     {
      "type": "meet",
      "targets": [
+      "爷",
       "力",
       "打",
       "朋",
@@ -4482,8 +4439,7 @@
       "当",
       "救",
       "叫",
-      "办",
-      "奇"
+      "办"
      ],
      "built": true,
      "qs": []
@@ -4491,6 +4447,7 @@
     {
      "type": "check",
      "targets": [
+      "爷",
       "力",
       "打",
       "朋",
@@ -4498,8 +4455,7 @@
       "当",
       "救",
       "叫",
-      "办",
-      "奇"
+      "办"
      ],
      "built": true,
      "qs": []
@@ -4523,11 +4479,18 @@
    ]
   },
   {
-   "id": "8-3",
+   "id": "8-2",
    "level": 1,
    "unit": 8,
-   "t": 0.181,
+   "t": 0.175,
    "chars": [
+    {
+     "c": "奇",
+     "py": "qí",
+     "en": "strange; odd; weird",
+     "hsk": "3",
+     "tb": "一下"
+    },
     {
      "c": "法",
      "py": "fǎ",
@@ -4583,16 +4546,16 @@
      "en": "mistake; wrong; bad",
      "hsk": "1",
      "tb": "二上"
-    },
-    {
-     "c": "话",
-     "py": "huà",
-     "en": "dialect; language; spoken words",
-     "hsk": "1",
-     "tb": "二上"
     }
    ],
    "words": [
+    {
+     "w": "好奇",
+     "py": "hào qí",
+     "en": "inquisitive; curious; inquisitiveness",
+     "hsk": "3",
+     "tb": "三上"
+    },
     {
      "w": "办法",
      "py": "bàn fǎ",
@@ -4626,13 +4589,6 @@
      "py": "dōng xī",
      "en": "east and west",
      "hsk": "1"
-    },
-    {
-     "w": "所有",
-     "py": "suǒ yǒu",
-     "en": "all; to have; to possess; to own",
-     "hsk": "2",
-     "tb": "三上"
     }
    ],
    "patterns": [
@@ -4646,17 +4602,18 @@
    ],
    "grammar": [
     {
-     "id": "G16",
+     "id": "G14",
      "hsk": "1",
-     "name": "介词 · 引出时间、处所",
-     "ex": "在"
+     "name": "副词 · 否定副词",
+     "ex": "别、不、没、没有"
     }
    ],
-   "load": 14,
+   "load": 16,
    "exercises": [
     {
      "type": "meet",
      "targets": [
+      "奇",
       "法",
       "先",
       "自",
@@ -4664,8 +4621,7 @@
       "如",
       "东",
       "所",
-      "错",
-      "话"
+      "错"
      ],
      "built": true,
      "qs": []
@@ -4673,6 +4629,7 @@
     {
      "type": "check",
      "targets": [
+      "奇",
       "法",
       "先",
       "自",
@@ -4680,8 +4637,7 @@
       "如",
       "东",
       "所",
-      "错",
-      "话"
+      "错"
      ],
      "built": true,
      "qs": []
@@ -4705,11 +4661,18 @@
    ]
   },
   {
-   "id": "8-4",
+   "id": "8-3",
    "level": 1,
    "unit": 8,
-   "t": 0.188,
+   "t": 0.181,
    "chars": [
+    {
+     "c": "话",
+     "py": "huà",
+     "en": "dialect; language; spoken words",
+     "hsk": "1",
+     "tb": "二上"
+    },
     {
      "c": "喜",
      "py": "xǐ",
@@ -4765,16 +4728,16 @@
      "en": "to live; to reside; to stay; to stop; to cease; (result complement indicating fi",
      "hsk": "1",
      "tb": "一上"
-    },
-    {
-     "c": "干",
-     "py": "gān",
-     "en": "dry; dried food; empty; hollow",
-     "hsk": "1",
-     "tb": "一下"
     }
    ],
    "words": [
+    {
+     "w": "说话",
+     "py": "shuō huà",
+     "en": "to speak; to say; to talk",
+     "hsk": "1",
+     "tb": "二下"
+    },
     {
      "w": "喜欢",
      "py": "xǐ huan",
@@ -4808,35 +4771,30 @@
      "en": "adorable; cute; lovely",
      "hsk": "2",
      "tb": "二上"
-    },
-    {
-     "w": "放心",
-     "py": "fàng xīn",
-     "en": "to feel relieved; to feel reassured; to be at ease",
-     "hsk": "2"
     }
    ],
    "patterns": [
     {
-     "id": "G103",
+     "id": "G93",
      "hsk": "2",
-     "name": "特殊句型 · “有”字句",
-     "ex": "“有”字句2：（1）表示评价、达到； \n（2）表示比较（见“比较句 2-（4）”）"
+     "name": "还是……吧",
+     "ex": ""
     }
    ],
    "grammar": [
     {
-     "id": "G17",
+     "id": "G16",
      "hsk": "1",
-     "name": "介词 · 引出对象",
-     "ex": "跟1、和1"
+     "name": "介词 · 引出时间、处所",
+     "ex": "在"
     }
    ],
-   "load": 16,
+   "load": 14,
    "exercises": [
     {
      "type": "meet",
      "targets": [
+      "话",
       "喜",
       "今",
       "乐",
@@ -4844,8 +4802,7 @@
       "爱",
       "谁",
       "放",
-      "住",
-      "干"
+      "住"
      ],
      "built": true,
      "qs": []
@@ -4853,6 +4810,7 @@
     {
      "type": "check",
      "targets": [
+      "话",
       "喜",
       "今",
       "乐",
@@ -4860,8 +4818,7 @@
       "爱",
       "谁",
       "放",
-      "住",
-      "干"
+      "住"
      ],
      "built": true,
      "qs": []
@@ -4885,11 +4842,18 @@
    ]
   },
   {
-   "id": "9-1",
+   "id": "8-4",
    "level": 1,
-   "unit": 9,
-   "t": 0.194,
+   "unit": 8,
+   "t": 0.188,
    "chars": [
+    {
+     "c": "干",
+     "py": "gān",
+     "en": "dry; dried food; empty; hollow",
+     "hsk": "1",
+     "tb": "一下"
+    },
     {
      "c": "气",
      "py": "qì",
@@ -4945,23 +4909,15 @@
      "en": "to agree (to do sth); should; ought to",
      "hsk": "2",
      "tb": "二下"
-    },
-    {
-     "c": "觉",
-     "py": "jué",
-     "en": "to feel; to find that; thinking",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "但",
-     "py": "dàn",
-     "en": "but; yet; however; still; merely; only; just",
-     "hsk": "2",
-     "tb": "二上"
     }
    ],
    "words": [
+    {
+     "w": "干什么",
+     "py": "gàn shén me",
+     "en": "what are you doing?; what's he up to?",
+     "hsk": "1"
+    },
     {
      "w": "生气",
      "py": "shēng qì",
@@ -4996,13 +4952,6 @@
      "en": "teacher",
      "hsk": "1",
      "tb": "二下"
-    },
-    {
-     "w": "飞机",
-     "py": "fēi jī",
-     "en": "airplane",
-     "hsk": "1",
-     "tb": "二下"
     }
    ],
    "patterns": [
@@ -5010,23 +4959,23 @@
      "id": "G103",
      "hsk": "2",
      "name": "特殊句型 · “有”字句",
-     "ex": "“有”字句2：（1）表示评价、达到； \n（2）表示比较（见“比较句 2-（4）”）",
-     "review": true
+     "ex": "“有”字句2：（1）表示评价、达到； \n（2）表示比较（见“比较句 2-（4）”）"
     }
    ],
    "grammar": [
     {
-     "id": "G18",
+     "id": "G17",
      "hsk": "1",
      "name": "介词 · 引出对象",
-     "ex": "比"
+     "ex": "跟1、和1"
     }
    ],
-   "load": 15,
+   "load": 16,
    "exercises": [
     {
      "type": "meet",
      "targets": [
+      "干",
       "气",
       "它",
       "比",
@@ -5034,9 +4983,7 @@
       "孩",
       "师",
       "机",
-      "应",
-      "觉",
-      "但"
+      "应"
      ],
      "built": true,
      "qs": []
@@ -5044,6 +4991,7 @@
     {
      "type": "check",
      "targets": [
+      "干",
       "气",
       "它",
       "比",
@@ -5051,9 +4999,7 @@
       "孩",
       "师",
       "机",
-      "应",
-      "觉",
-      "但"
+      "应"
      ],
      "built": true,
      "qs": []
@@ -5077,11 +5023,25 @@
    ]
   },
   {
-   "id": "9-2",
+   "id": "9-1",
    "level": 1,
    "unit": 9,
-   "t": 0.2,
+   "t": 0.194,
    "chars": [
+    {
+     "c": "觉",
+     "py": "jué",
+     "en": "to feel; to find that; thinking",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "但",
+     "py": "dàn",
+     "en": "but; yet; however; still; merely; only; just",
+     "hsk": "2",
+     "tb": "二上"
+    },
     {
      "c": "已",
      "py": "yǐ",
@@ -5130,30 +5090,23 @@
      "en": "owner; master; host",
      "hsk": "2",
      "tb": "一下"
-    },
-    {
-     "c": "带",
-     "py": "dài",
-     "en": "band; belt; girdle",
-     "hsk": "2",
-     "tb": "一下"
-    },
-    {
-     "c": "全",
-     "py": "quán",
-     "en": "all; whole; entire",
-     "hsk": "2",
-     "tb": "一上"
-    },
-    {
-     "c": "变",
-     "py": "biàn",
-     "en": "to change; to become different; to transform",
-     "hsk": "2",
-     "tb": "一上"
     }
    ],
    "words": [
+    {
+     "w": "觉得",
+     "py": "jué de",
+     "en": "to think that ...; to feel that ...; to feel (uncomfortable etc)",
+     "hsk": "1",
+     "tb": "二下"
+    },
+    {
+     "w": "但是",
+     "py": "dàn shì",
+     "en": "but; however",
+     "hsk": "2",
+     "tb": "二上"
+    },
     {
      "w": "已经",
      "py": "yǐ jīng",
@@ -5179,19 +5132,6 @@
      "py": "qǐng wèn",
      "en": "Excuse me, may I ask...?",
      "hsk": "1"
-    },
-    {
-     "w": "动物",
-     "py": "dòng wù",
-     "en": "animal",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "拿到",
-     "py": "ná dào",
-     "en": "to get; to obtain",
-     "hsk": "2"
     }
    ],
    "patterns": [
@@ -5204,27 +5144,26 @@
    ],
    "grammar": [
     {
-     "id": "G19",
+     "id": "G18",
      "hsk": "1",
-     "name": "连词 · 连接词或词组",
-     "ex": "跟2、还是、和2"
+     "name": "介词 · 引出对象",
+     "ex": "比"
     }
    ],
-   "load": 17,
+   "load": 15,
    "exercises": [
     {
      "type": "meet",
      "targets": [
+      "觉",
+      "但",
       "已",
       "次",
       "前",
       "请",
       "物",
       "拿",
-      "主",
-      "带",
-      "全",
-      "变"
+      "主"
      ],
      "built": true,
      "qs": []
@@ -5232,16 +5171,15 @@
     {
      "type": "check",
      "targets": [
+      "觉",
+      "但",
       "已",
       "次",
       "前",
       "请",
       "物",
       "拿",
-      "主",
-      "带",
-      "全",
-      "变"
+      "主"
      ],
      "built": true,
      "qs": []
@@ -5265,11 +5203,32 @@
    ]
   },
   {
-   "id": "9-3",
+   "id": "9-2",
    "level": 1,
    "unit": 9,
-   "t": 0.206,
+   "t": 0.2,
    "chars": [
+    {
+     "c": "带",
+     "py": "dài",
+     "en": "band; belt; girdle",
+     "hsk": "2",
+     "tb": "一下"
+    },
+    {
+     "c": "全",
+     "py": "quán",
+     "en": "all; whole; entire",
+     "hsk": "2",
+     "tb": "一上"
+    },
+    {
+     "c": "变",
+     "py": "biàn",
+     "en": "to change; to become different; to transform",
+     "hsk": "2",
+     "tb": "一上"
+    },
     {
      "c": "方",
      "py": "fāng",
@@ -5311,7 +5270,123 @@
      "en": "stick; club; cudgel",
      "hsk": "5",
      "tb": "三上"
+    }
+   ],
+   "words": [
+    {
+     "w": "带来",
+     "py": "dài lái",
+     "en": "to bring; (fig.) to bring about; to produce",
+     "hsk": "2"
     },
+    {
+     "w": "全家",
+     "py": "quán jiā",
+     "en": "whole family",
+     "hsk": "2"
+    },
+    {
+     "w": "变成",
+     "py": "biàn chéng",
+     "en": "to change into; to turn into; to become",
+     "hsk": "2",
+     "tb": "三上"
+    },
+    {
+     "w": "地方",
+     "py": "dì fāng",
+     "en": "region; regional (away from the central administration); local",
+     "hsk": "1",
+     "tb": "二上"
+    },
+    {
+     "w": "被子",
+     "py": "bèi zi",
+     "en": "blanket; quilt",
+     "hsk": "3"
+    },
+    {
+     "w": "从来",
+     "py": "cóng lái",
+     "en": "always; at all times; never (if used in negative sentence)",
+     "hsk": "3",
+     "tb": "二下"
+    }
+   ],
+   "patterns": [
+    {
+     "id": "G125",
+     "hsk": "2",
+     "name": "用“什么时候、什么样、为什么、怎么样、怎样”提问",
+     "ex": ""
+    }
+   ],
+   "grammar": [
+    {
+     "id": "G15",
+     "hsk": "1",
+     "name": "介词 · 引出时间、处所",
+     "ex": "从1"
+    }
+   ],
+   "load": 17,
+   "exercises": [
+    {
+     "type": "meet",
+     "targets": [
+      "带",
+      "全",
+      "变",
+      "方",
+      "被",
+      "跑",
+      "从",
+      "候",
+      "棒"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "check",
+     "targets": [
+      "带",
+      "全",
+      "变",
+      "方",
+      "被",
+      "跑",
+      "从",
+      "候",
+      "棒"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "shadow",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "question",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    }
+   ]
+  },
+  {
+   "id": "9-3",
+   "level": 1,
+   "unit": 9,
+   "t": 0.206,
+   "chars": [
     {
      "c": "准",
      "py": "zhǔn",
@@ -5339,119 +5414,7 @@
      "en": "public; collectively owned; common",
      "hsk": "2",
      "tb": "一上"
-    }
-   ],
-   "words": [
-    {
-     "w": "地方",
-     "py": "dì fāng",
-     "en": "region; regional (away from the central administration); local",
-     "hsk": "1",
-     "tb": "二上"
     },
-    {
-     "w": "被子",
-     "py": "bèi zi",
-     "en": "blanket; quilt",
-     "hsk": "3"
-    },
-    {
-     "w": "从来",
-     "py": "cóng lái",
-     "en": "always; at all times; never (if used in negative sentence)",
-     "hsk": "3",
-     "tb": "二下"
-    },
-    {
-     "w": "时候",
-     "py": "shí hou",
-     "en": "time; length of time; moment",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "奇怪",
-     "py": "qí guài",
-     "en": "strange; odd; to marvel",
-     "hsk": "3",
-     "tb": "二上"
-    },
-    {
-     "w": "加快",
-     "py": "jiā kuài",
-     "en": "to accelerate; to speed up; to hasten",
-     "hsk": "3"
-    }
-   ],
-   "patterns": [
-    {
-     "id": "G125",
-     "hsk": "2",
-     "name": "用“什么时候、什么样、为什么、怎么样、怎样”提问",
-     "ex": ""
-    }
-   ],
-   "grammar": [],
-   "load": 17,
-   "exercises": [
-    {
-     "type": "meet",
-     "targets": [
-      "方",
-      "被",
-      "跑",
-      "从",
-      "候",
-      "棒",
-      "准",
-      "怪",
-      "加",
-      "公"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "check",
-     "targets": [
-      "方",
-      "被",
-      "跑",
-      "从",
-      "候",
-      "棒",
-      "准",
-      "怪",
-      "加",
-      "公"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "shadow",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "question",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    }
-   ]
-  },
-  {
-   "id": "9-4",
-   "level": 1,
-   "unit": 9,
-   "t": 0.212,
-   "chars": [
     {
      "c": "难",
      "py": "nán",
@@ -5486,7 +5449,118 @@
      "en": "first month of the lunar year",
      "hsk": "1",
      "tb": "一上"
+    }
+   ],
+   "words": [
+    {
+     "w": "奇怪",
+     "py": "qí guài",
+     "en": "strange; odd; to marvel",
+     "hsk": "3",
+     "tb": "二上"
     },
+    {
+     "w": "加快",
+     "py": "jiā kuài",
+     "en": "to accelerate; to speed up; to hasten",
+     "hsk": "3"
+    },
+    {
+     "w": "公主",
+     "py": "gōng zhǔ",
+     "en": "princess",
+     "hsk": "6",
+     "tb": "二下"
+    },
+    {
+     "w": "难道",
+     "py": "nán dào",
+     "en": "don't tell me ...; could it be that...?",
+     "hsk": "3",
+     "tb": "二下"
+    },
+    {
+     "w": "进去",
+     "py": "jìn qù",
+     "en": "to go in",
+     "hsk": "1"
+    },
+    {
+     "w": "那边",
+     "py": "nà bian",
+     "en": "over there; yonder",
+     "hsk": "1",
+     "tb": "二上"
+    }
+   ],
+   "patterns": [
+    {
+     "id": "G125",
+     "hsk": "2",
+     "name": "用“什么时候、什么样、为什么、怎么样、怎样”提问",
+     "ex": "",
+     "review": true
+    }
+   ],
+   "grammar": [],
+   "load": 17,
+   "exercises": [
+    {
+     "type": "meet",
+     "targets": [
+      "准",
+      "怪",
+      "加",
+      "公",
+      "难",
+      "进",
+      "边",
+      "送",
+      "正"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "check",
+     "targets": [
+      "准",
+      "怪",
+      "加",
+      "公",
+      "难",
+      "进",
+      "边",
+      "送",
+      "正"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "shadow",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "question",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    }
+   ]
+  },
+  {
+   "id": "9-4",
+   "level": 1,
+   "unit": 9,
+   "t": 0.212,
+   "chars": [
     {
      "c": "备",
      "py": "bèi",
@@ -5521,126 +5595,7 @@
      "en": "(literary) hard; firm; strong; exactly; precisely; barely; only just",
      "hsk": "2",
      "tb": "一下"
-    }
-   ],
-   "words": [
-    {
-     "w": "难道",
-     "py": "nán dào",
-     "en": "don't tell me ...; could it be that...?",
-     "hsk": "3",
-     "tb": "二下"
     },
-    {
-     "w": "进去",
-     "py": "jìn qù",
-     "en": "to go in",
-     "hsk": "1"
-    },
-    {
-     "w": "那边",
-     "py": "nà bian",
-     "en": "over there; yonder",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "送给",
-     "py": "sòng gěi",
-     "en": "to send; to give as a present",
-     "hsk": "2"
-    },
-    {
-     "w": "正好",
-     "py": "zhèng hǎo",
-     "en": "just (in time); just right; just enough",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "w": "准备",
-     "py": "zhǔn bèi",
-     "en": "preparation; to prepare; to intend",
-     "hsk": "1",
-     "tb": "三上"
-    }
-   ],
-   "patterns": [
-    {
-     "id": "G106",
-     "hsk": "2",
-     "name": "特殊句型 · 比较句",
-     "ex": "比较句2： \n（1）A比B +形容词+数量补语（2）A比B +更/还+形容词（3）A不如B（+形容词）（4）A有B（+这么/那么）+形容词"
-    }
-   ],
-   "grammar": [
-    {
-     "id": "G15",
-     "hsk": "1",
-     "name": "介词 · 引出时间、处所",
-     "ex": "从1"
-    }
-   ],
-   "load": 15,
-   "exercises": [
-    {
-     "type": "meet",
-     "targets": [
-      "难",
-      "进",
-      "边",
-      "送",
-      "正",
-      "备",
-      "己",
-      "怕",
-      "特",
-      "刚"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "check",
-     "targets": [
-      "难",
-      "进",
-      "边",
-      "送",
-      "正",
-      "备",
-      "己",
-      "怕",
-      "特",
-      "刚"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "shadow",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "question",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    }
-   ]
-  },
-  {
-   "id": "10-1",
-   "level": 1,
-   "unit": 10,
-   "t": 0.219,
-   "chars": [
     {
      "c": "需",
      "py": "xū",
@@ -5675,7 +5630,126 @@
      "en": "star; heavenly body; satellite",
      "hsk": "1",
      "tb": "一上"
+    }
+   ],
+   "words": [
+    {
+     "w": "准备",
+     "py": "zhǔn bèi",
+     "en": "preparation; to prepare; to intend",
+     "hsk": "1",
+     "tb": "三上"
     },
+    {
+     "w": "自己",
+     "py": "zì jǐ",
+     "en": "oneself; (attributive) one's own",
+     "hsk": "2",
+     "tb": "二下"
+    },
+    {
+     "w": "可怕",
+     "py": "kě pà",
+     "en": "awful; dreadful; fearful",
+     "hsk": "2"
+    },
+    {
+     "w": "特别",
+     "py": "tè bié",
+     "en": "unusual; special; very; especially; particularly; expressly; for a specific purp",
+     "hsk": "2",
+     "tb": "二下"
+    },
+    {
+     "w": "刚刚",
+     "py": "gāng gang",
+     "en": "just recently; just a moment ago",
+     "hsk": "2",
+     "tb": "三上"
+    },
+    {
+     "w": "需要",
+     "py": "xū yào",
+     "en": "to need; to want; to demand; to require; needs",
+     "hsk": "3"
+    }
+   ],
+   "patterns": [
+    {
+     "id": "G106",
+     "hsk": "2",
+     "name": "特殊句型 · 比较句",
+     "ex": "比较句2： \n（1）A比B +形容词+数量补语（2）A比B +更/还+形容词（3）A不如B（+形容词）（4）A有B（+这么/那么）+形容词"
+    }
+   ],
+   "grammar": [
+    {
+     "id": "G19",
+     "hsk": "1",
+     "name": "连词 · 连接词或词组",
+     "ex": "跟2、还是、和2"
+    }
+   ],
+   "load": 15,
+   "exercises": [
+    {
+     "type": "meet",
+     "targets": [
+      "备",
+      "己",
+      "怕",
+      "特",
+      "刚",
+      "需",
+      "完",
+      "总",
+      "底",
+      "星"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "check",
+     "targets": [
+      "备",
+      "己",
+      "怕",
+      "特",
+      "刚",
+      "需",
+      "完",
+      "总",
+      "底",
+      "星"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "shadow",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "question",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    }
+   ]
+  },
+  {
+   "id": "10-1",
+   "level": 1,
+   "unit": 10,
+   "t": 0.219,
+   "chars": [
     {
      "c": "作",
      "py": "zuō",
@@ -5710,125 +5784,7 @@
      "en": "(bound form) to say; to tell; to announce; to report; to denounce",
      "hsk": "1",
      "tb": "一下"
-    }
-   ],
-   "words": [
-    {
-     "w": "需要",
-     "py": "xū yào",
-     "en": "to need; to want; to demand; to require; needs",
-     "hsk": "3"
     },
-    {
-     "w": "完成",
-     "py": "wán chéng",
-     "en": "to complete; to accomplish",
-     "hsk": "2"
-    },
-    {
-     "w": "总是",
-     "py": "zǒng shì",
-     "en": "always",
-     "hsk": "3",
-     "tb": "三上"
-    },
-    {
-     "w": "到底",
-     "py": "dào dǐ",
-     "en": "finally; in the end; when all is said and done",
-     "hsk": "3",
-     "tb": "二上"
-    },
-    {
-     "w": "星星",
-     "py": "xīng xing",
-     "en": "(coll.) a star; the stars in the sky",
-     "hsk": "2"
-    },
-    {
-     "w": "动作",
-     "py": "dòng zuò",
-     "en": "movement; motion; action; to act; to move",
-     "hsk": "1"
-    }
-   ],
-   "patterns": [
-    {
-     "id": "G106",
-     "hsk": "2",
-     "name": "特殊句型 · 比较句",
-     "ex": "比较句2： \n（1）A比B +形容词+数量补语（2）A比B +更/还+形容词（3）A不如B（+形容词）（4）A有B（+这么/那么）+形容词",
-     "review": true
-    }
-   ],
-   "grammar": [
-    {
-     "id": "G20",
-     "hsk": "1",
-     "name": "助词 · 结构助词",
-     "ex": "的1、地"
-    }
-   ],
-   "load": 17,
-   "exercises": [
-    {
-     "type": "meet",
-     "targets": [
-      "需",
-      "完",
-      "总",
-      "底",
-      "星",
-      "作",
-      "两",
-      "超",
-      "情",
-      "告"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "check",
-     "targets": [
-      "需",
-      "完",
-      "总",
-      "底",
-      "星",
-      "作",
-      "两",
-      "超",
-      "情",
-      "告"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "shadow",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "question",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    }
-   ]
-  },
-  {
-   "id": "10-2",
-   "level": 1,
-   "unit": 10,
-   "t": 0.225,
-   "chars": [
     {
      "c": "常",
      "py": "cháng",
@@ -5863,7 +5819,125 @@
      "en": "cause; reason; because",
      "hsk": "2",
      "tb": "一下"
+    }
+   ],
+   "words": [
+    {
+     "w": "动作",
+     "py": "dòng zuò",
+     "en": "movement; motion; action; to act; to move",
+     "hsk": "1"
     },
+    {
+     "w": "超过",
+     "py": "chāo guò",
+     "en": "to surpass; to exceed; to outstrip",
+     "hsk": "2"
+    },
+    {
+     "w": "事情",
+     "py": "shì qing",
+     "en": "affair; matter; thing; business",
+     "hsk": "2",
+     "tb": "二上"
+    },
+    {
+     "w": "告别",
+     "py": "gào bié",
+     "en": "to leave; to part from; to bid farewell to; to say goodbye to",
+     "hsk": "3"
+    },
+    {
+     "w": "正常",
+     "py": "zhèng cháng",
+     "en": "normal; regular",
+     "hsk": "2"
+    },
+    {
+     "w": "实在",
+     "py": "shí zài",
+     "en": "really; actually; indeed",
+     "hsk": "2",
+     "tb": "三下"
+    }
+   ],
+   "patterns": [
+    {
+     "id": "G106",
+     "hsk": "2",
+     "name": "特殊句型 · 比较句",
+     "ex": "比较句2： \n（1）A比B +形容词+数量补语（2）A比B +更/还+形容词（3）A不如B（+形容词）（4）A有B（+这么/那么）+形容词",
+     "review": true
+    }
+   ],
+   "grammar": [
+    {
+     "id": "G20",
+     "hsk": "1",
+     "name": "助词 · 结构助词",
+     "ex": "的1、地"
+    }
+   ],
+   "load": 17,
+   "exercises": [
+    {
+     "type": "meet",
+     "targets": [
+      "作",
+      "两",
+      "超",
+      "情",
+      "告",
+      "常",
+      "实",
+      "之",
+      "间",
+      "因"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "check",
+     "targets": [
+      "作",
+      "两",
+      "超",
+      "情",
+      "告",
+      "常",
+      "实",
+      "之",
+      "间",
+      "因"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "shadow",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "question",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    }
+   ]
+  },
+  {
+   "id": "10-2",
+   "level": 1,
+   "unit": 10,
+   "t": 0.225,
+   "chars": [
     {
      "c": "龙",
      "py": "lóng",
@@ -5898,124 +5972,7 @@
      "en": "body; life; oneself",
      "hsk": "1",
      "tb": "一下"
-    }
-   ],
-   "words": [
-    {
-     "w": "正常",
-     "py": "zhèng cháng",
-     "en": "normal; regular",
-     "hsk": "2"
     },
-    {
-     "w": "实在",
-     "py": "shí zài",
-     "en": "really; actually; indeed",
-     "hsk": "2",
-     "tb": "三下"
-    },
-    {
-     "w": "时间",
-     "py": "shí jiān",
-     "en": "(concept of) time; (duration of) time; (point in) time",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "因为",
-     "py": "yīn wèi",
-     "en": "because; owing to; on account of",
-     "hsk": "2"
-    },
-    {
-     "w": "毛虫",
-     "py": "máo chóng",
-     "en": "caterpillar",
-     "tb": "二下"
-    },
-    {
-     "w": "地球",
-     "py": "dì qiú",
-     "en": "the earth",
-     "hsk": "2"
-    }
-   ],
-   "patterns": [
-    {
-     "id": "G108",
-     "hsk": "2",
-     "name": "特殊句型 · “是……的”句",
-     "ex": "“是……的”句1：强调时间、地点、方式、动作者"
-    }
-   ],
-   "grammar": [
-    {
-     "id": "G21",
-     "hsk": "1",
-     "name": "助词 · 动态助词",
-     "ex": "了1"
-    }
-   ],
-   "load": 17,
-   "exercises": [
-    {
-     "type": "meet",
-     "targets": [
-      "常",
-      "实",
-      "之",
-      "间",
-      "因",
-      "龙",
-      "毛",
-      "球",
-      "安",
-      "身"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "check",
-     "targets": [
-      "常",
-      "实",
-      "之",
-      "间",
-      "因",
-      "龙",
-      "毛",
-      "球",
-      "安",
-      "身"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "shadow",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    },
-    {
-     "type": "question",
-     "targets": [
-      "课文"
-     ],
-     "built": true,
-     "qs": []
-    }
-   ]
-  },
-  {
-   "id": "10-3",
-   "level": 1,
-   "unit": 10,
-   "t": 0.231,
-   "chars": [
     {
      "c": "路",
      "py": "lù",
@@ -6050,7 +6007,124 @@
      "en": "to jump; to hop; to skip over",
      "hsk": "3",
      "tb": "一下"
+    }
+   ],
+   "words": [
+    {
+     "w": "毛虫",
+     "py": "máo chóng",
+     "en": "caterpillar",
+     "tb": "二下"
     },
+    {
+     "w": "地球",
+     "py": "dì qiú",
+     "en": "the earth",
+     "hsk": "2"
+    },
+    {
+     "w": "安全",
+     "py": "ān quán",
+     "en": "safe; secure; safety; security",
+     "hsk": "2"
+    },
+    {
+     "w": "身边",
+     "py": "shēn biān",
+     "en": "at one's side; on hand",
+     "hsk": "2",
+     "tb": "二上"
+    },
+    {
+     "w": "走路",
+     "py": "zǒu lù",
+     "en": "to walk; to go on foot; to leave; to depart; (informal) to clear off; to beat it",
+     "hsk": "1"
+    },
+    {
+     "w": "美好",
+     "py": "měi hǎo",
+     "en": "beautiful; fine",
+     "hsk": "3",
+     "tb": "二下"
+    }
+   ],
+   "patterns": [
+    {
+     "id": "G108",
+     "hsk": "2",
+     "name": "特殊句型 · “是……的”句",
+     "ex": "“是……的”句1：强调时间、地点、方式、动作者"
+    }
+   ],
+   "grammar": [
+    {
+     "id": "G21",
+     "hsk": "1",
+     "name": "助词 · 动态助词",
+     "ex": "了1"
+    }
+   ],
+   "load": 17,
+   "exercises": [
+    {
+     "type": "meet",
+     "targets": [
+      "龙",
+      "毛",
+      "球",
+      "安",
+      "身",
+      "路",
+      "美",
+      "而",
+      "原",
+      "跳"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "check",
+     "targets": [
+      "龙",
+      "毛",
+      "球",
+      "安",
+      "身",
+      "路",
+      "美",
+      "而",
+      "原",
+      "跳"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "shadow",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    },
+    {
+     "type": "question",
+     "targets": [
+      "课文"
+     ],
+     "built": true,
+     "qs": []
+    }
+   ]
+  },
+  {
+   "id": "10-3",
+   "level": 1,
+   "unit": 10,
+   "t": 0.231,
+   "chars": [
     {
      "c": "害",
      "py": "hài",
@@ -6092,36 +6166,37 @@
      "en": "busy; hurriedly; to hurry",
      "hsk": "1",
      "tb": "一下"
+    },
+    {
+     "c": "您",
+     "py": "ní",
+     "en": "you (courteous, as opposed to informal 你[ni3])",
+     "hsk": "1",
+     "tb": "一下"
+    },
+    {
+     "c": "色",
+     "py": "sè",
+     "en": "color; look; appearance",
+     "hsk": "2",
+     "tb": "一上"
+    },
+    {
+     "c": "种",
+     "py": "zhǒng",
+     "en": "seed; species; kind",
+     "hsk": "3",
+     "tb": "一下"
+    },
+    {
+     "c": "位",
+     "py": "wèi",
+     "en": "position; location; place",
+     "hsk": "2",
+     "tb": "二上"
     }
    ],
    "words": [
-    {
-     "w": "走路",
-     "py": "zǒu lù",
-     "en": "to walk; to go on foot; to leave; to depart; (informal) to clear off; to beat it",
-     "hsk": "1"
-    },
-    {
-     "w": "美好",
-     "py": "měi hǎo",
-     "en": "beautiful; fine",
-     "hsk": "3",
-     "tb": "二下"
-    },
-    {
-     "w": "原来",
-     "py": "yuán lái",
-     "en": "original; former; originally; formerly; at first; so, actually, as it turns out",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "跳动",
-     "py": "tiào dòng",
-     "en": "to throb; to pulse; to bounce",
-     "hsk": "7-9",
-     "tb": "三上"
-    },
     {
      "w": "害怕",
      "py": "hài pà",
@@ -6134,6 +6209,32 @@
      "py": "jí zhōng",
      "en": "to concentrate; to centralize; to focus",
      "hsk": "3"
+    },
+    {
+     "w": "新年",
+     "py": "xīn nián",
+     "en": "New Year",
+     "hsk": "1"
+    },
+    {
+     "w": "问题",
+     "py": "wèn tí",
+     "en": "question; problem; issue",
+     "hsk": "2"
+    },
+    {
+     "w": "帮忙",
+     "py": "bāng máng",
+     "en": "to help; to lend a hand; to do a favor",
+     "hsk": "1",
+     "tb": "二下"
+    },
+    {
+     "w": "出色",
+     "py": "chū sè",
+     "en": "remarkable; outstanding",
+     "hsk": "4",
+     "tb": "二下"
     }
    ],
    "patterns": [
@@ -6157,17 +6258,16 @@
     {
      "type": "meet",
      "targets": [
-      "路",
-      "美",
-      "而",
-      "原",
-      "跳",
       "害",
       "蛋",
       "集",
       "新",
       "题",
-      "忙"
+      "忙",
+      "您",
+      "色",
+      "种",
+      "位"
      ],
      "built": true,
      "qs": []
@@ -6175,17 +6275,16 @@
     {
      "type": "check",
      "targets": [
-      "路",
-      "美",
-      "而",
-      "原",
-      "跳",
       "害",
       "蛋",
       "集",
       "新",
       "题",
-      "忙"
+      "忙",
+      "您",
+      "色",
+      "种",
+      "位"
      ],
      "built": true,
      "qs": []
@@ -6214,34 +6313,6 @@
    "unit": 10,
    "t": 0.237,
    "chars": [
-    {
-     "c": "您",
-     "py": "ní",
-     "en": "you (courteous, as opposed to informal 你[ni3])",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
-     "c": "色",
-     "py": "sè",
-     "en": "color; look; appearance",
-     "hsk": "2",
-     "tb": "一上"
-    },
-    {
-     "c": "种",
-     "py": "zhǒng",
-     "en": "seed; species; kind",
-     "hsk": "3",
-     "tb": "一下"
-    },
-    {
-     "c": "位",
-     "py": "wèi",
-     "en": "position; location; place",
-     "hsk": "2",
-     "tb": "二上"
-    },
     {
      "c": "无",
      "py": "wú",
@@ -6290,23 +6361,30 @@
      "en": "letter; mail; to trust",
      "hsk": "2",
      "tb": "一下"
+    },
+    {
+     "c": "拉",
+     "py": "lā",
+     "en": "to pull; to play (a bowed instrument); to drag",
+     "hsk": "2",
+     "tb": "二上"
+    },
+    {
+     "c": "关",
+     "py": "guān",
+     "en": "mountain pass; to close; to shut; to turn off; to confine; to lock (sb) up; to s",
+     "hsk": "1",
+     "tb": "二上"
+    },
+    {
+     "c": "亮",
+     "py": "liàng",
+     "en": "bright; light; to shine; to flash; loud and clear",
+     "hsk": "2",
+     "tb": "一上"
     }
    ],
    "words": [
-    {
-     "w": "出色",
-     "py": "chū sè",
-     "en": "remarkable; outstanding",
-     "hsk": "4",
-     "tb": "二下"
-    },
-    {
-     "w": "种子",
-     "py": "zhǒng zi",
-     "en": "seed",
-     "hsk": "3",
-     "tb": "二下"
-    },
     {
      "w": "美丽",
      "py": "měi lì",
@@ -6339,6 +6417,19 @@
      "py": "zhuā zhù",
      "en": "to grab hold of; to capture",
      "hsk": "3"
+    },
+    {
+     "w": "信心",
+     "py": "xìn xīn",
+     "en": "confidence; faith (in sb or sth)",
+     "hsk": "2"
+    },
+    {
+     "w": "有关",
+     "py": "yǒu guān",
+     "en": "to have sth to do with; to relate to; related to",
+     "hsk": "6",
+     "tb": "二下"
     }
    ],
    "patterns": [
@@ -6362,17 +6453,16 @@
     {
      "type": "meet",
      "targets": [
-      "您",
-      "色",
-      "种",
-      "位",
       "无",
       "丽",
       "本",
       "非",
       "她",
       "抓",
-      "信"
+      "信",
+      "拉",
+      "关",
+      "亮"
      ],
      "built": true,
      "qs": []
@@ -6380,17 +6470,16 @@
     {
      "type": "check",
      "targets": [
-      "您",
-      "色",
-      "种",
-      "位",
       "无",
       "丽",
       "本",
       "非",
       "她",
       "抓",
-      "信"
+      "信",
+      "拉",
+      "关",
+      "亮"
      ],
      "built": true,
      "qs": []
@@ -6419,27 +6508,6 @@
    "unit": 11,
    "t": 0.244,
    "chars": [
-    {
-     "c": "拉",
-     "py": "lā",
-     "en": "to pull; to play (a bowed instrument); to drag",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "c": "关",
-     "py": "guān",
-     "en": "mountain pass; to close; to shut; to turn off; to confine; to lock (sb) up; to s",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "c": "亮",
-     "py": "liàng",
-     "en": "bright; light; to shine; to flash; loud and clear",
-     "hsk": "2",
-     "tb": "一上"
-    },
     {
      "c": "掉",
      "py": "diào",
@@ -6495,23 +6563,23 @@
      "en": "each; every",
      "hsk": "3",
      "tb": "一下"
+    },
+    {
+     "c": "熊",
+     "py": "xióng",
+     "en": "bear; (coll.) to scold; to rebuke; (coll.) weak; incapable",
+     "hsk": "5",
+     "tb": "一下"
+    },
+    {
+     "c": "记",
+     "py": "jì",
+     "en": "to record; to note; to memorize",
+     "hsk": "1",
+     "tb": "二下"
     }
    ],
    "words": [
-    {
-     "w": "有关",
-     "py": "yǒu guān",
-     "en": "to have sth to do with; to relate to; related to",
-     "hsk": "6",
-     "tb": "二下"
-    },
-    {
-     "w": "月亮",
-     "py": "yuè liang",
-     "en": "the moon",
-     "hsk": "2",
-     "tb": "二下"
-    },
     {
      "w": "早上",
      "py": "zǎo shang",
@@ -6543,6 +6611,20 @@
      "py": "dǎ suàn",
      "en": "to plan; to intend; to calculate",
      "hsk": "2"
+    },
+    {
+     "w": "开始",
+     "py": "kāi shǐ",
+     "en": "to begin; to start; beginning; start",
+     "hsk": "3",
+     "tb": "二上"
+    },
+    {
+     "w": "每当",
+     "py": "měi dāng",
+     "en": "whenever; every time",
+     "hsk": "7-9",
+     "tb": "二上"
     }
    ],
    "patterns": [
@@ -6566,9 +6648,6 @@
     {
      "type": "meet",
      "targets": [
-      "拉",
-      "关",
-      "亮",
       "掉",
       "早",
       "国",
@@ -6576,7 +6655,9 @@
       "钱",
       "算",
       "始",
-      "每"
+      "每",
+      "熊",
+      "记"
      ],
      "built": true,
      "qs": []
@@ -6584,9 +6665,6 @@
     {
      "type": "check",
      "targets": [
-      "拉",
-      "关",
-      "亮",
       "掉",
       "早",
       "国",
@@ -6594,7 +6672,9 @@
       "钱",
       "算",
       "始",
-      "每"
+      "每",
+      "熊",
+      "记"
      ],
      "built": true,
      "qs": []
@@ -6623,20 +6703,6 @@
    "unit": 11,
    "t": 0.25,
    "chars": [
-    {
-     "c": "熊",
-     "py": "xióng",
-     "en": "bear; (coll.) to scold; to rebuke; (coll.) weak; incapable",
-     "hsk": "5",
-     "tb": "一下"
-    },
-    {
-     "c": "记",
-     "py": "jì",
-     "en": "to record; to note; to memorize",
-     "hsk": "1",
-     "tb": "二下"
-    },
     {
      "c": "分",
      "py": "fēn",
@@ -6699,15 +6765,16 @@
      "en": "to draw; to paint; picture; painting; to draw (a line) (variant of 劃|划[hua4])",
      "hsk": "2",
      "tb": "一上"
+    },
+    {
+     "c": "光",
+     "py": "guāng",
+     "en": "light; ray; bright; shiny; only; merely",
+     "hsk": "3",
+     "tb": "一下"
     }
    ],
    "words": [
-    {
-     "w": "记得",
-     "py": "jì de",
-     "en": "to remember",
-     "hsk": "1"
-    },
     {
      "w": "十分",
      "py": "shí fēn",
@@ -6748,6 +6815,12 @@
      "en": "tree",
      "hsk": "7-9",
      "tb": "二上"
+    },
+    {
+     "w": "游动",
+     "py": "yóu dòng",
+     "en": "to move about; to go from place to place; roving",
+     "tb": "三上"
     }
    ],
    "patterns": [
@@ -6771,8 +6844,6 @@
     {
      "type": "meet",
      "targets": [
-      "熊",
-      "记",
       "分",
       "命",
       "将",
@@ -6781,7 +6852,8 @@
       "船",
       "树",
       "游",
-      "画"
+      "画",
+      "光"
      ],
      "built": true,
      "qs": []
@@ -6789,8 +6861,6 @@
     {
      "type": "check",
      "targets": [
-      "熊",
-      "记",
       "分",
       "命",
       "将",
@@ -6799,7 +6869,8 @@
       "船",
       "树",
       "游",
-      "画"
+      "画",
+      "光"
      ],
      "built": true,
      "qs": []
@@ -6828,13 +6899,6 @@
    "unit": 11,
    "t": 0.256,
    "chars": [
-    {
-     "c": "光",
-     "py": "guāng",
-     "en": "light; ray; bright; shiny; only; merely",
-     "hsk": "3",
-     "tb": "一下"
-    },
     {
      "c": "其",
      "py": "qí",
@@ -6907,13 +6971,6 @@
    ],
    "words": [
     {
-     "w": "光明",
-     "py": "guāng míng",
-     "en": "light; radiance; (fig.) bright (prospects etc)",
-     "hsk": "3",
-     "tb": "二下"
-    },
-    {
      "w": "其中",
      "py": "qí zhōng",
      "en": "among; in; included among these",
@@ -6950,6 +7007,13 @@
      "py": "shì tí",
      "en": "exam question; test topic",
      "hsk": "3"
+    },
+    {
+     "w": "告诉",
+     "py": "gào sù",
+     "en": "to press charges; to file a complaint",
+     "hsk": "1",
+     "tb": "三上"
     }
    ],
    "patterns": [
@@ -6973,7 +7037,6 @@
     {
      "type": "meet",
      "targets": [
-      "光",
       "其",
       "级",
       "治",
@@ -6991,7 +7054,6 @@
     {
      "type": "check",
      "targets": [
-      "光",
       "其",
       "级",
       "治",
@@ -7510,13 +7572,6 @@
      "en": "bad; spoiled; broken",
      "hsk": "1",
      "tb": "二上"
-    },
-    {
-     "c": "笑",
-     "py": "xiào",
-     "en": "to laugh; to smile; to laugh at",
-     "hsk": "1",
-     "tb": "一上"
     }
    ],
    "words": [
@@ -7604,8 +7659,7 @@
       "服",
       "肯",
       "亲",
-      "坏",
-      "笑"
+      "坏"
      ],
      "built": true,
      "qs": []
@@ -7623,8 +7677,7 @@
       "服",
       "肯",
       "亲",
-      "坏",
-      "笑"
+      "坏"
      ],
      "built": true,
      "qs": []
@@ -7653,6 +7706,13 @@
    "unit": 12,
    "t": 0.281,
    "chars": [
+    {
+     "c": "笑",
+     "py": "xiào",
+     "en": "to laugh; to smile; to laugh at",
+     "hsk": "1",
+     "tb": "一上"
+    },
     {
      "c": "管",
      "py": "guǎn",
@@ -7722,23 +7782,16 @@
      "en": "what; how; why",
      "hsk": "3",
      "tb": "二下"
-    },
-    {
-     "c": "伙",
-     "py": "huǒ",
-     "en": "(bound form) meals (as in 伙食[huo3 shi2])",
-     "hsk": "4",
-     "tb": "一下"
-    },
-    {
-     "c": "偷",
-     "py": "tōu",
-     "en": "to steal; (bound form) thief; (bound form) secretly; on the sly",
-     "hsk": "5",
-     "tb": "三上"
     }
    ],
    "words": [
+    {
+     "w": "笑话",
+     "py": "xiào hua",
+     "en": "joke; jest; to laugh at; to mock; ridiculous; absurd",
+     "hsk": "2",
+     "tb": "三下"
+    },
     {
      "w": "管理",
      "py": "guǎn lǐ",
@@ -7776,12 +7829,6 @@
      "py": "hé zuò",
      "en": "to cooperate; to collaborate; to work together",
      "hsk": "3"
-    },
-    {
-     "w": "比赛",
-     "py": "bǐ sài",
-     "en": "competition (sports etc); match; to compete",
-     "hsk": "3"
     }
    ],
    "patterns": [
@@ -7805,6 +7852,7 @@
     {
      "type": "meet",
      "targets": [
+      "笑",
       "管",
       "鸡",
       "向",
@@ -7814,9 +7862,7 @@
       "赛",
       "巴",
       "于",
-      "何",
-      "伙",
-      "偷"
+      "何"
      ],
      "built": true,
      "qs": []
@@ -7824,6 +7870,7 @@
     {
      "type": "check",
      "targets": [
+      "笑",
       "管",
       "鸡",
       "向",
@@ -7833,9 +7880,7 @@
       "赛",
       "巴",
       "于",
-      "何",
-      "伙",
-      "偷"
+      "何"
      ],
      "built": true,
      "qs": []
@@ -8435,11 +8480,11 @@
      "tb": "二上"
     },
     {
-     "c": "饭",
-     "py": "fàn",
-     "en": "cooked rice; meal; (loanword) fan",
-     "hsk": "1",
-     "tb": "二下"
+     "c": "伙",
+     "py": "huǒ",
+     "en": "(bound form) meals (as in 伙食[huo3 shi2])",
+     "hsk": "4",
+     "tb": "一下"
     }
    ],
    "words": [
@@ -8525,7 +8570,7 @@
       "世",
       "万",
       "且",
-      "饭"
+      "伙"
      ],
      "built": true,
      "qs": []
@@ -8544,7 +8589,7 @@
       "世",
       "万",
       "且",
-      "饭"
+      "伙"
      ],
      "built": true,
      "qs": []
@@ -10151,14 +10196,6 @@
      "tb": "一下"
     },
     {
-     "c": "洗",
-     "family": "声旁 先",
-     "py": "xǐ",
-     "en": "to wash; to bathe; to develop (photographs); to shuffle (cards etc)",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
      "c": "歉",
      "py": "qiàn",
      "en": "to apologize; to regret; deficient",
@@ -10233,6 +10270,13 @@
      "en": "ancient; old; paleo-",
      "hsk": "3",
      "tb": "一下"
+    },
+    {
+     "c": "偷",
+     "py": "tōu",
+     "en": "to steal; (bound form) thief; (bound form) secretly; on the sly",
+     "hsk": "5",
+     "tb": "三上"
     }
    ],
    "words": [
@@ -10242,12 +10286,6 @@
      "en": "in a flash; in the blink of an eye; to glance",
      "hsk": "7-9",
      "tb": "二下"
-    },
-    {
-     "w": "洗衣机",
-     "py": "xǐ yī jī",
-     "en": "washing machine; washer",
-     "hsk": "2"
     },
     {
      "w": "抱歉",
@@ -10285,6 +10323,12 @@
      "py": "cān jiā",
      "en": "to participate; to take part; to join",
      "hsk": "2"
+    },
+    {
+     "w": "写字",
+     "py": "xiě zì",
+     "en": "to write (by hand); to practice calligraphy",
+     "tb": "二上"
     }
    ],
    "patterns": [
@@ -10309,7 +10353,6 @@
      "type": "meet",
      "targets": [
       "转",
-      "洗",
       "歉",
       "平",
       "贝",
@@ -10320,7 +10363,8 @@
       "决",
       "考",
       "乱",
-      "古"
+      "古",
+      "偷"
      ],
      "built": true,
      "qs": []
@@ -10329,7 +10373,6 @@
      "type": "check",
      "targets": [
       "转",
-      "洗",
       "歉",
       "平",
       "贝",
@@ -10340,7 +10383,8 @@
       "决",
       "考",
       "乱",
-      "古"
+      "古",
+      "偷"
      ],
      "built": true,
      "qs": []
@@ -10349,13 +10393,13 @@
      "type": "wordRead",
      "targets": [
       "转眼",
-      "洗衣机",
       "抱歉",
       "平时",
       "宝贝",
       "西瓜",
       "任务",
-      "参加"
+      "参加",
+      "写字"
      ],
      "built": false,
      "qs": []
@@ -10364,13 +10408,13 @@
      "type": "wordMatch",
      "targets": [
       "转眼",
-      "洗衣机",
       "抱歉",
       "平时",
       "宝贝",
       "西瓜",
       "任务",
-      "参加"
+      "参加",
+      "写字"
      ],
      "built": false,
      "qs": []
@@ -14758,10 +14802,9 @@
      "tb": "三上"
     },
     {
-     "w": "淘气",
-     "py": "táo qì",
-     "en": "naughty; mischievous",
-     "hsk": "7-9"
+     "w": "小淘气",
+     "py": "xiǎo táo qì",
+     "en": "rascal"
     },
     {
      "w": "热闹",
@@ -14854,7 +14897,7 @@
       "泥巴",
       "沙子",
       "激动",
-      "淘气",
+      "小淘气",
       "热闹",
       "闪电"
      ],
@@ -14871,7 +14914,7 @@
       "泥巴",
       "沙子",
       "激动",
-      "淘气",
+      "小淘气",
       "热闹",
       "闪电"
      ],
@@ -22396,10 +22439,9 @@
      "hsk": "7-9"
     },
     {
-     "w": "碧绿",
-     "py": "bì lǜ",
-     "en": "dark green",
-     "hsk": "7-9",
+     "w": "碧空如洗",
+     "py": "bì kōng rú xǐ",
+     "en": "",
      "tb": "二下"
     },
     {
@@ -22501,7 +22543,7 @@
       "肥料",
       "牙齿",
       "偷懒",
-      "碧绿",
+      "碧空如洗",
       "松菇",
       "补充",
       "劳动"
@@ -22520,7 +22562,7 @@
       "肥料",
       "牙齿",
       "偷懒",
-      "碧绿",
+      "碧空如洗",
       "松菇",
       "补充",
       "劳动"
@@ -27967,9 +28009,9 @@
      "tb": "三上"
     },
     {
-     "w": "反抗",
-     "py": "fǎn kàng",
-     "en": "to resist; to rebel",
+     "w": "对抗",
+     "py": "duì kàng",
+     "en": "to withstand; to resist; to stand off",
      "hsk": "6"
     },
     {
@@ -28110,7 +28152,7 @@
      "type": "fillWord",
      "targets": [
       "烟雾",
-      "反抗",
+      "对抗",
       "腰带",
       "激烈",
       "秒钟",
@@ -28129,7 +28171,7 @@
      "type": "wordMatch",
      "targets": [
       "烟雾",
-      "反抗",
+      "对抗",
       "腰带",
       "激烈",
       "秒钟",
@@ -29920,11 +29962,10 @@
      "en": "especially; most of all; above all"
     },
     {
-     "w": "国旗",
-     "py": "guó qí",
-     "en": "flag (of a country)",
-     "hsk": "6",
-     "tb": "三上"
+     "w": "队旗",
+     "py": "duì qí",
+     "en": "team pennant",
+     "tb": "二上"
     },
     {
      "w": "夺取",
@@ -30001,7 +30042,7 @@
       "队伍",
       "残酷",
       "尤其是",
-      "国旗",
+      "队旗",
       "夺取",
       "奔跑",
       "照耀"
@@ -30548,16 +30589,16 @@
      "tb": "三上"
     },
     {
-     "w": "实际上",
-     "py": "shí jì shàng",
-     "en": "in fact; in reality; as a matter of fact",
-     "hsk": "3"
-    },
-    {
      "w": "态度",
      "py": "tài du",
      "en": "manner; bearing; attitude",
      "hsk": "2"
+    },
+    {
+     "w": "实际上",
+     "py": "shí jì shàng",
+     "en": "in fact; in reality; as a matter of fact",
+     "hsk": "3"
     },
     {
      "w": "红领巾",
@@ -30639,8 +30680,8 @@
       "凶猛",
       "裂缝",
       "丰收",
-      "实际上",
       "态度",
+      "实际上",
       "红领巾",
       "途中",
       "毛巾"
@@ -31196,15 +31237,15 @@
      "hsk": "6"
     },
     {
-     "w": "纪律",
-     "py": "jì lǜ",
-     "en": "discipline",
-     "hsk": "4"
-    },
-    {
      "w": "出席",
      "py": "chū xí",
      "en": "to attend; to participate; present",
+     "hsk": "4"
+    },
+    {
+     "w": "纪律",
+     "py": "jì lǜ",
+     "en": "discipline",
      "hsk": "4"
     }
    ],
@@ -31272,8 +31313,8 @@
       "舌头",
       "实际",
       "沿着",
-      "纪律",
-      "出席"
+      "出席",
+      "纪律"
      ],
      "built": false,
      "qs": []
@@ -31456,10 +31497,10 @@
    ],
    "words": [
     {
-     "w": "江河",
-     "py": "jiāng hé",
-     "en": "river",
-     "tb": "二上"
+     "w": "长江",
+     "py": "Cháng Jiāng",
+     "en": "Yangtze River, or Chang Jiang",
+     "tb": "二下"
     },
     {
      "w": "燃烧",
@@ -31576,7 +31617,7 @@
     {
      "type": "fillWord",
      "targets": [
-      "江河",
+      "长江",
       "燃烧",
       "禁止",
       "汗珠",
@@ -32791,9 +32832,10 @@
      "tb": "二上"
     },
     {
-     "w": "光洁",
-     "py": "guāng jié",
-     "en": "bright and clean",
+     "w": "分裂",
+     "py": "fēn liè",
+     "en": "to split up; to divide; to break up",
+     "hsk": "6",
      "tb": "三下"
     },
     {
@@ -32865,7 +32907,7 @@
       "逐步",
       "宽阔",
       "晴朗",
-      "光洁",
+      "分裂",
       "抖动",
       "放晴"
      ],
@@ -33084,9 +33126,9 @@
      "hsk": "6"
     },
     {
-     "w": "长寿",
-     "py": "cháng shòu",
-     "en": "longevity; long-lived",
+     "w": "寿司",
+     "py": "shòu sī",
+     "en": "sushi",
      "hsk": "5"
     },
     {
@@ -33102,10 +33144,9 @@
      "tb": "二上"
     },
     {
-     "w": "分裂",
-     "py": "fēn liè",
-     "en": "to split up; to divide; to break up",
-     "hsk": "6",
+     "w": "光洁",
+     "py": "guāng jié",
+     "en": "bright and clean",
      "tb": "三下"
     },
     {
@@ -33180,10 +33221,10 @@
       "陌生",
       "木匠",
       "罢了",
-      "长寿",
+      "寿司",
       "井沿",
       "泼水节",
-      "分裂",
+      "光洁",
       "增长",
       "社区"
      ],
@@ -34049,15 +34090,15 @@
      "hsk": "6"
     },
     {
-     "w": "默默",
-     "py": "mò mò",
-     "en": "in silence; not speaking",
-     "hsk": "4"
-    },
-    {
      "w": "忽视",
      "py": "hū shì",
      "en": "to neglect; to overlook; to disregard; to ignore",
+     "hsk": "4"
+    },
+    {
+     "w": "默默",
+     "py": "mò mò",
+     "en": "in silence; not speaking",
      "hsk": "4"
     },
     {
@@ -34129,8 +34170,8 @@
       "除夕",
       "大雁",
       "途径",
-      "默默",
       "忽视",
+      "默默",
       "概括"
      ],
      "built": false,
@@ -34366,27 +34407,27 @@
      "hsk": "6"
     },
     {
+     "w": "柳枝",
+     "py": "liǔ zhī",
+     "en": "",
+     "tb": "二下"
+    },
+    {
      "w": "浴桶",
      "py": "yù tǒng",
      "en": "",
      "tb": "二下"
     },
     {
-     "w": "赵州桥",
-     "py": "Zhào zhōu Qiáo",
-     "en": "Zhaozhou Bridge over Xiao River 洨河[Xiao2 He2] in Zhao county 趙縣|赵县[Zhao4 Xian4],",
-     "tb": "三下"
+     "w": "坐井观天",
+     "py": "zuò jǐng guān tiān",
+     "en": "lit. to view the sky from the bottom of a well (idiom); ignorant and narrow-mind",
+     "tb": "二上"
     },
     {
-     "w": "石匠",
-     "py": "shí jiàng",
-     "en": "stonemason",
-     "tb": "三下"
-    },
-    {
-     "w": "枫树",
-     "py": "fēng shù",
-     "en": "maple",
+     "w": "江河",
+     "py": "jiāng hé",
+     "en": "river",
      "tb": "二上"
     }
    ],
@@ -34439,10 +34480,10 @@
       "艰苦",
       "缩短",
       "伤亡",
+      "柳枝",
       "浴桶",
-      "赵州桥",
-      "石匠",
-      "枫树"
+      "坐井观天",
+      "江河"
      ],
      "built": false,
      "qs": []
@@ -34669,16 +34710,16 @@
      "hsk": "5"
     },
     {
-     "w": "柳枝",
-     "py": "liǔ zhī",
-     "en": "",
-     "tb": "二下"
+     "w": "枫树",
+     "py": "fēng shù",
+     "en": "maple",
+     "tb": "二上"
     },
     {
-     "w": "井口",
-     "py": "jǐng kǒu",
-     "en": "mouth of a well",
-     "tb": "二上"
+     "w": "石匠",
+     "py": "shí jiàng",
+     "en": "stonemason",
+     "tb": "三下"
     },
     {
      "w": "思绪",
@@ -34687,9 +34728,9 @@
      "tb": "三下"
     },
     {
-     "w": "满载",
-     "py": "mǎn zài",
-     "en": "full to capacity; fully loaded",
+     "w": "翠鸟",
+     "py": "cuì niǎo",
+     "en": "kingfisher",
      "tb": "三上"
     }
    ],
@@ -34754,10 +34795,10 @@
       "寂寞",
       "桥梁",
       "存款",
-      "柳枝",
-      "井口",
+      "枫树",
+      "石匠",
       "思绪",
-      "满载"
+      "翠鸟"
      ],
      "built": false,
      "qs": []
@@ -34953,9 +34994,9 @@
      "hsk": "4"
     },
     {
-     "w": "截止",
-     "py": "jié zhǐ",
-     "en": "to end; to close; (electricity) cut-off",
+     "w": "截至",
+     "py": "jié zhì",
+     "en": "up to (a time); by (a time)",
      "hsk": "6"
     },
     {
@@ -35001,15 +35042,15 @@
      "hsk": "4"
     },
     {
+     "w": "井口",
+     "py": "jǐng kǒu",
+     "en": "mouth of a well",
+     "tb": "二上"
+    },
+    {
      "w": "含笑",
      "py": "hán xiào",
      "en": "to have a smile on one's face",
-     "tb": "三下"
-    },
-    {
-     "w": "拨动",
-     "py": "bō dòng",
-     "en": "to stir; to prod; to poke",
      "tb": "三下"
     }
    ],
@@ -35062,7 +35103,7 @@
      "targets": [
       "草籽",
       "推销",
-      "截止",
+      "截至",
       "上涨",
       "气焰",
       "锋利",
@@ -35070,8 +35111,8 @@
       "严寒",
       "含有",
       "含义",
-      "含笑",
-      "拨动"
+      "井口",
+      "含笑"
      ],
      "built": false,
      "qs": []
@@ -35277,22 +35318,16 @@
      "hsk": "6"
     },
     {
-     "w": "翠鸟",
-     "py": "cuì niǎo",
-     "en": "kingfisher",
+     "w": "满载",
+     "py": "mǎn zài",
+     "en": "full to capacity; fully loaded",
      "tb": "三上"
     },
     {
-     "w": "井然",
-     "py": "jǐng rán",
-     "en": "tidy, methodical",
-     "tb": "三上"
-    },
-    {
-     "w": "坐井观天",
-     "py": "zuò jǐng guān tiān",
-     "en": "lit. to view the sky from the bottom of a well (idiom); ignorant and narrow-mind",
-     "tb": "二上"
+     "w": "拨动",
+     "py": "bō dòng",
+     "en": "to stir; to prod; to poke",
+     "tb": "三下"
     },
     {
      "w": "频道",
@@ -35311,6 +35346,12 @@
      "py": "xiān fēng",
      "en": "vanguard; pioneer; avant-garde",
      "hsk": "6"
+    },
+    {
+     "w": "违规",
+     "py": "wéi guī",
+     "en": "to violate the rules",
+     "hsk": "5"
     }
    ],
    "patterns": [
@@ -35372,12 +35413,12 @@
       "拆迁",
       "尺子",
       "撤销",
-      "翠鸟",
-      "井然",
-      "坐井观天",
+      "满载",
+      "拨动",
       "频道",
       "违法",
-      "先锋"
+      "先锋",
+      "违规"
      ],
      "built": false,
      "qs": []
@@ -35584,12 +35625,6 @@
      "hsk": "5"
     },
     {
-     "w": "金额",
-     "py": "jīn é",
-     "en": "sum of money; amount of money",
-     "hsk": "6"
-    },
-    {
      "w": "罢工",
      "py": "bà gōng",
      "en": "a strike; to go on strike",
@@ -35602,15 +35637,21 @@
      "hsk": "6"
     },
     {
-     "w": "宽广",
-     "py": "kuān guǎng",
-     "en": "wide; broad; extensive",
+     "w": "金额",
+     "py": "jīn é",
+     "en": "sum of money; amount of money",
+     "hsk": "6"
+    },
+    {
+     "w": "含量",
+     "py": "hán liàng",
+     "en": "content; quantity contained",
      "hsk": "4"
     },
     {
-     "w": "括号",
-     "py": "kuò hào",
-     "en": "parentheses; brackets",
+     "w": "宽广",
+     "py": "kuān guǎng",
+     "en": "wide; broad; extensive",
      "hsk": "4"
     }
    ],
@@ -35668,11 +35709,11 @@
       "单纯",
       "尺寸",
       "郊区",
-      "金额",
       "罢工",
       "田径",
-      "宽广",
-      "括号"
+      "金额",
+      "含量",
+      "宽广"
      ],
      "built": false,
      "qs": []
@@ -35875,34 +35916,34 @@
      "hsk": "4"
     },
     {
-     "w": "含量",
-     "py": "hán liàng",
-     "en": "content; quantity contained",
-     "hsk": "4"
-    },
-    {
      "w": "寒假",
      "py": "hán jià",
      "en": "winter vacation",
      "hsk": "4"
     },
     {
-     "w": "取款",
-     "py": "qǔ kuǎn",
-     "en": "to withdraw money from a bank",
-     "hsk": "6"
+     "w": "括号",
+     "py": "kuò hào",
+     "en": "parentheses; brackets",
+     "hsk": "4"
     },
     {
-     "w": "截至",
-     "py": "jié zhì",
-     "en": "up to (a time); by (a time)",
-     "hsk": "6"
-    },
-    {
-     "w": "罚款",
-     "py": "fá kuǎn",
-     "en": "to fine; penalty; fine (monetary)",
+     "w": "长寿",
+     "py": "cháng shòu",
+     "en": "longevity; long-lived",
      "hsk": "5"
+    },
+    {
+     "w": "涨价",
+     "py": "zhǎng jià",
+     "en": "to appreciate (in value); to increase in price",
+     "hsk": "5"
+    },
+    {
+     "w": "取款机",
+     "py": "qǔ kuǎn jī",
+     "en": "ATM",
+     "hsk": "6"
     }
    ],
    "patterns": [
@@ -35965,11 +36006,11 @@
       "煤气",
       "纷纷",
       "纯净水",
-      "含量",
       "寒假",
-      "取款",
-      "截至",
-      "罚款"
+      "括号",
+      "长寿",
+      "涨价",
+      "取款机"
      ],
      "built": false,
      "qs": []
@@ -36171,12 +36212,6 @@
      "hsk": "5"
     },
     {
-     "w": "万寿菊",
-     "py": "wàn shòu jú",
-     "en": "Aztec or African marigold (Tagetes erecta)",
-     "tb": "三下"
-    },
-    {
      "w": "大雪纷飞",
      "py": "dà xuě fēn fēi",
      "en": "",
@@ -36189,16 +36224,22 @@
      "hsk": "6"
     },
     {
-     "w": "峰会",
-     "py": "fēng huì",
-     "en": "summit meeting",
+     "w": "考核",
+     "py": "kǎo hé",
+     "en": "to examine; to check up on; to assess",
+     "hsk": "5"
+    },
+    {
+     "w": "挨着",
+     "py": "āi zhe",
+     "en": "near",
      "hsk": "6"
     },
     {
-     "w": "涨价",
-     "py": "zhǎng jià",
-     "en": "to appreciate (in value); to increase in price",
-     "hsk": "5"
+     "w": "截止",
+     "py": "jié zhǐ",
+     "en": "to end; to close; (electricity) cut-off",
+     "hsk": "6"
     }
    ],
    "patterns": [
@@ -36254,11 +36295,11 @@
       "盼望",
       "丧失",
       "恋爱",
-      "万寿菊",
       "大雪纷飞",
       "高峰",
-      "峰会",
-      "涨价"
+      "考核",
+      "挨着",
+      "截止"
      ],
      "built": false,
      "qs": []
@@ -36460,28 +36501,28 @@
      "tb": "二下"
     },
     {
+     "w": "万寿菊",
+     "py": "wàn shòu jú",
+     "en": "Aztec or African marigold (Tagetes erecta)",
+     "tb": "三下"
+    },
+    {
      "w": "实惠",
      "py": "shí huì",
      "en": "tangible benefit; material advantages; cheap",
      "hsk": "5"
     },
     {
-     "w": "取款机",
-     "py": "qǔ kuǎn jī",
-     "en": "ATM",
-     "hsk": "6"
-    },
-    {
-     "w": "挨着",
-     "py": "āi zhe",
-     "en": "near",
-     "hsk": "6"
-    },
-    {
-     "w": "考核",
-     "py": "kǎo hé",
-     "en": "to examine; to check up on; to assess",
+     "w": "罚款",
+     "py": "fá kuǎn",
+     "en": "to fine; penalty; fine (monetary)",
      "hsk": "5"
+    },
+    {
+     "w": "取款",
+     "py": "qǔ kuǎn",
+     "en": "to withdraw money from a bank",
+     "hsk": "6"
     }
    ],
    "patterns": [
@@ -36537,10 +36578,10 @@
       "利益",
       "惊讶",
       "恋恋不舍",
+      "万寿菊",
       "实惠",
-      "取款机",
-      "挨着",
-      "考核"
+      "罚款",
+      "取款"
      ],
      "built": false,
      "qs": []
@@ -36731,6 +36772,12 @@
      "py": "chǎo zuò",
      "en": "to hype; to promote (in the media)",
      "hsk": "6"
+    },
+    {
+     "w": "峰会",
+     "py": "fēng huì",
+     "en": "summit meeting",
+     "hsk": "6"
     }
    ],
    "patterns": [
@@ -36790,7 +36837,8 @@
       "频繁",
       "收益",
       "炒股",
-      "炒作"
+      "炒作",
+      "峰会"
      ],
      "built": false,
      "qs": []
@@ -36974,16 +37022,16 @@
      "hsk": "6"
     },
     {
+     "w": "现在",
+     "py": "xiàn zài",
+     "en": "now; at present; currently",
+     "hsk": "1",
+     "tb": "二上"
+    },
+    {
      "w": "应该",
      "py": "yīng gāi",
      "en": "ought to; should; must",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "自己",
-     "py": "zì jǐ",
-     "en": "oneself; (attributive) one's own",
      "hsk": "2",
      "tb": "二下"
     }
@@ -37038,8 +37086,8 @@
       "莲蓬",
       "信仰",
       "两侧",
-      "应该",
-      "自己"
+      "现在",
+      "应该"
      ],
      "built": false,
      "qs": []
@@ -37224,16 +37272,16 @@
      "hsk": "6"
     },
     {
-     "w": "争奇斗艳",
-     "py": "zhēng qí dòu yàn",
-     "en": "",
-     "tb": "三下"
-    },
-    {
      "w": "艳丽",
      "py": "yàn lì",
      "en": "gorgeous; garish and beautiful",
      "hsk": "7-9",
+     "tb": "三下"
+    },
+    {
+     "w": "争奇斗艳",
+     "py": "zhēng qí dòu yàn",
+     "en": "",
      "tb": "三下"
     }
    ],
@@ -37294,8 +37342,8 @@
       "乳制品",
       "网页",
       "储存",
-      "争奇斗艳",
-      "艳丽"
+      "艳丽",
+      "争奇斗艳"
      ],
      "built": false,
      "qs": []
@@ -37472,25 +37520,25 @@
      "hsk": "6"
     },
     {
-     "w": "觉得",
-     "py": "jué de",
-     "en": "to think that ...; to feel that ...; to feel (uncomfortable etc)",
+     "w": "时候",
+     "py": "shí hou",
+     "en": "time; length of time; moment",
      "hsk": "1",
-     "tb": "二下"
+     "tb": "二上"
     },
     {
-     "w": "爷爷",
-     "py": "yé ye",
-     "en": "(coll.) paternal grandfather; grandpa",
-     "hsk": "1",
-     "tb": "二下"
+     "w": "为什么",
+     "py": "wèi shén me",
+     "en": "why?; for what reason?",
+     "hsk": "2",
+     "tb": "二上"
     },
     {
-     "w": "告诉",
-     "py": "gào sù",
-     "en": "to press charges; to file a complaint",
-     "hsk": "1",
-     "tb": "三上"
+     "w": "好像",
+     "py": "hǎo xiàng",
+     "en": "as if; to seem like",
+     "hsk": "2",
+     "tb": "二下"
     }
    ],
    "patterns": [
@@ -37536,9 +37584,9 @@
       "第二",
       "薄弱",
       "袖珍",
-      "觉得",
-      "爷爷",
-      "告诉"
+      "时候",
+      "为什么",
+      "好像"
      ],
      "built": false,
      "qs": []
@@ -37724,11 +37772,10 @@
      "tb": "二下"
     },
     {
-     "w": "但是",
-     "py": "dàn shì",
-     "en": "but; however",
-     "hsk": "2",
-     "tb": "二上"
+     "w": "你们",
+     "py": "nǐ men",
+     "en": "you (plural)",
+     "hsk": "1"
     }
    ],
    "patterns": [
@@ -37788,7 +37835,7 @@
       "贫困",
       "傍晚",
       "山川",
-      "但是"
+      "你们"
      ],
      "built": false,
      "qs": []
@@ -38233,6 +38280,13 @@
      "tb": "三下"
     },
     {
+     "w": "感叹",
+     "py": "gǎn tàn",
+     "en": "to sigh (with feeling); to lament",
+     "hsk": "7-9",
+     "tb": "三下"
+    },
+    {
      "w": "倒映",
      "py": "dào yìng",
      "en": "to reflect (producing an inverted image)",
@@ -38242,13 +38296,6 @@
      "w": "央求",
      "py": "yāng qiú",
      "en": "to implore; to plead; to ask earnestly",
-     "tb": "三下"
-    },
-    {
-     "w": "感叹",
-     "py": "gǎn tàn",
-     "en": "to sigh (with feeling); to lament",
-     "hsk": "7-9",
      "tb": "三下"
     }
    ],
@@ -38303,9 +38350,9 @@
       "详细",
       "松柏",
       "金灿灿",
+      "感叹",
       "倒映",
-      "央求",
-      "感叹"
+      "央求"
      ],
      "built": false,
      "qs": []
@@ -38484,10 +38531,10 @@
      "hsk": "6"
     },
     {
-     "w": "开始",
-     "py": "kāi shǐ",
-     "en": "to begin; to start; beginning; start",
-     "hsk": "3",
+     "w": "时间",
+     "py": "shí jiān",
+     "en": "(concept of) time; (duration of) time; (point in) time",
+     "hsk": "1",
      "tb": "二上"
     }
    ],
@@ -38547,7 +38594,7 @@
       "花坛",
       "柏树枝",
       "发炎",
-      "开始"
+      "时间"
      ],
      "built": false,
      "qs": []
@@ -38717,25 +38764,11 @@
      "hsk": "5"
     },
     {
-     "w": "哪里",
-     "py": "nǎ lǐ",
-     "en": "where?; somewhere; anywhere",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "帮忙",
-     "py": "bāng máng",
-     "en": "to help; to lend a hand; to do a favor",
-     "hsk": "1",
-     "tb": "二下"
-    },
-    {
-     "w": "事情",
-     "py": "shì qing",
-     "en": "affair; matter; thing; business",
+     "w": "原来",
+     "py": "yuán lái",
+     "en": "original; former; originally; formerly; at first; so, actually, as it turns out",
      "hsk": "2",
-     "tb": "二上"
+     "tb": "二下"
     },
     {
      "w": "漂亮",
@@ -38743,6 +38776,20 @@
      "en": "pretty; beautiful",
      "hsk": "2",
      "tb": "三上"
+    },
+    {
+     "w": "那里",
+     "py": "nà li",
+     "en": "there; that place",
+     "hsk": "1",
+     "tb": "二上"
+    },
+    {
+     "w": "到底",
+     "py": "dào dǐ",
+     "en": "finally; in the end; when all is said and done",
+     "hsk": "3",
+     "tb": "二上"
     }
    ],
    "patterns": [
@@ -38792,10 +38839,10 @@
      "targets": [
       "懦弱",
       "缺乏",
-      "哪里",
-      "帮忙",
-      "事情",
-      "漂亮"
+      "原来",
+      "漂亮",
+      "那里",
+      "到底"
      ],
      "built": false,
      "qs": []
@@ -38978,18 +39025,18 @@
      "tb": "二上"
     },
     {
-     "w": "变成",
-     "py": "biàn chéng",
-     "en": "to change into; to turn into; to become",
+     "w": "所有",
+     "py": "suǒ yǒu",
+     "en": "all; to have; to possess; to own",
      "hsk": "2",
      "tb": "三上"
     },
     {
-     "w": "明白",
-     "py": "míng bai",
-     "en": "clear; obvious; unequivocal; sensible; reasonable; to understand; to realize",
-     "hsk": "1",
-     "tb": "二下"
+     "w": "而且",
+     "py": "ér qiě",
+     "en": "(not only ...) but also; moreover; in addition; furthermore",
+     "hsk": "2",
+     "tb": "三下"
     }
    ],
    "patterns": [
@@ -39041,8 +39088,8 @@
       "花瓣",
       "畅通",
       "秧苗",
-      "变成",
-      "明白"
+      "所有",
+      "而且"
      ],
      "built": false,
      "qs": []
@@ -39213,18 +39260,18 @@
      "tb": "二下"
     },
     {
-     "w": "而且",
-     "py": "ér qiě",
-     "en": "(not only ...) but also; moreover; in addition; furthermore",
-     "hsk": "2",
-     "tb": "三下"
-    },
-    {
      "w": "咱们",
      "py": "zán men",
      "en": "we or us (including both the speaker and the person(s) spoken to); (dialect) I o",
      "hsk": "2",
      "tb": "三上"
+    },
+    {
+     "w": "回家",
+     "py": "huí jiā",
+     "en": "to return home",
+     "hsk": "1",
+     "tb": "二上"
     },
     {
      "w": "麻烦",
@@ -39288,8 +39335,8 @@
      "targets": [
       "流淌",
       "禾苗",
-      "而且",
       "咱们",
+      "回家",
       "麻烦",
       "故事"
      ],
@@ -39472,16 +39519,16 @@
      "tb": "二下"
     },
     {
-     "w": "也许",
-     "py": "yě xǔ",
-     "en": "perhaps; maybe",
+     "w": "动物",
+     "py": "dòng wù",
+     "en": "animal",
      "hsk": "2",
      "tb": "二下"
     },
     {
-     "w": "意思",
-     "py": "yì si",
-     "en": "idea; opinion; meaning",
+     "w": "也许",
+     "py": "yě xǔ",
+     "en": "perhaps; maybe",
      "hsk": "2",
      "tb": "二下"
     }
@@ -39541,8 +39588,8 @@
       "开心",
       "帮助",
       "最后",
-      "也许",
-      "意思"
+      "动物",
+      "也许"
      ],
      "built": false,
      "qs": []
@@ -39732,11 +39779,11 @@
      "hsk": "5"
     },
     {
-     "w": "勇敢",
-     "py": "yǒng gǎn",
-     "en": "brave; courageous",
-     "hsk": "4",
-     "tb": "三上"
+     "w": "意思",
+     "py": "yì si",
+     "en": "idea; opinion; meaning",
+     "hsk": "2",
+     "tb": "二下"
     }
    ],
    "patterns": [
@@ -39789,7 +39836,7 @@
       "衬衫",
       "赠送",
       "羽绒服",
-      "勇敢"
+      "意思"
      ],
      "built": false,
      "qs": []
@@ -39957,10 +40004,10 @@
      "tb": "三下"
     },
     {
-     "w": "聚拢",
-     "py": "jù lǒng",
-     "en": "to gather together",
-     "tb": "三下"
+     "w": "合拢",
+     "py": "hé lǒng",
+     "en": "to close (flower, eyes, suitcase etc); to bring together; (insect or bird when n",
+     "tb": "三上"
     },
     {
      "w": "衬衣",
@@ -39969,16 +40016,16 @@
      "hsk": "3"
     },
     {
+     "w": "勇敢",
+     "py": "yǒng gǎn",
+     "en": "brave; courageous",
+     "hsk": "4",
+     "tb": "三上"
+    },
+    {
      "w": "主意",
      "py": "zhǔ yi",
      "en": "plan; idea; decision",
-     "hsk": "3",
-     "tb": "二下"
-    },
-    {
-     "w": "只是",
-     "py": "zhǐ shì",
-     "en": "merely; only; just; nothing but; simply; but; however",
      "hsk": "3",
      "tb": "二下"
     }
@@ -40036,10 +40083,10 @@
      "targets": [
       "呈现",
       "吹拂",
-      "聚拢",
+      "合拢",
       "衬衣",
-      "主意",
-      "只是"
+      "勇敢",
+      "主意"
      ],
      "built": false,
      "qs": []
@@ -40203,16 +40250,16 @@
      "tb": "三下"
     },
     {
-     "w": "合拢",
-     "py": "hé lǒng",
-     "en": "to close (flower, eyes, suitcase etc); to bring together; (insect or bird when n",
-     "tb": "三上"
+     "w": "聚拢",
+     "py": "jù lǒng",
+     "en": "to gather together",
+     "tb": "三下"
     },
     {
-     "w": "特别",
-     "py": "tè bié",
-     "en": "unusual; special; very; especially; particularly; expressly; for a specific purp",
-     "hsk": "2",
+     "w": "只是",
+     "py": "zhǐ shì",
+     "en": "merely; only; just; nothing but; simply; but; however",
+     "hsk": "3",
      "tb": "二下"
     },
     {
@@ -40230,11 +40277,11 @@
      "tb": "三下"
     },
     {
-     "w": "说话",
-     "py": "shuō huà",
-     "en": "to speak; to say; to talk",
-     "hsk": "1",
-     "tb": "二下"
+     "w": "危险",
+     "py": "wēi xiǎn",
+     "en": "danger; dangerous",
+     "hsk": "3",
+     "tb": "三上"
     }
    ],
    "patterns": [
@@ -40289,11 +40336,11 @@
      "type": "fillWord",
      "targets": [
       "圆润",
-      "合拢",
-      "特别",
+      "聚拢",
+      "只是",
       "游戏",
       "继续",
-      "说话"
+      "危险"
      ],
      "built": false,
      "qs": []
@@ -40452,13 +40499,6 @@
      "hsk": "5"
     },
     {
-     "w": "危险",
-     "py": "wēi xiǎn",
-     "en": "danger; dangerous",
-     "hsk": "3",
-     "tb": "三上"
-    },
-    {
      "w": "遇到",
      "py": "yù dào",
      "en": "to meet; to run into; to come across",
@@ -40484,6 +40524,13 @@
      "py": "xiū xi",
      "en": "rest; to rest",
      "hsk": "1",
+     "tb": "二下"
+    },
+    {
+     "w": "生活",
+     "py": "shēng huó",
+     "en": "to live; life; livelihood",
+     "hsk": "2",
      "tb": "二下"
     }
    ],
@@ -40527,11 +40574,11 @@
      "type": "fillWord",
      "targets": [
       "利润",
-      "危险",
       "遇到",
       "看见",
       "能够",
-      "休息"
+      "休息",
+      "生活"
      ],
      "built": false,
      "qs": []
@@ -40671,27 +40718,6 @@
      "tb": "二上"
     },
     {
-     "w": "样子",
-     "py": "yàng zi",
-     "en": "appearance; manner; pattern",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "生活",
-     "py": "shēng huó",
-     "en": "to live; life; livelihood",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "公主",
-     "py": "gōng zhǔ",
-     "en": "princess",
-     "hsk": "6",
-     "tb": "二下"
-    },
-    {
      "w": "这里",
      "py": "zhè lǐ",
      "en": "here",
@@ -40703,6 +40729,26 @@
      "en": "form; shape",
      "hsk": "3",
      "tb": "三下"
+    },
+    {
+     "w": "飞机",
+     "py": "fēi jī",
+     "en": "airplane",
+     "hsk": "1",
+     "tb": "二下"
+    },
+    {
+     "w": "妹妹",
+     "py": "mèi mei",
+     "en": "younger sister; young woman",
+     "hsk": "1",
+     "tb": "二下"
+    },
+    {
+     "w": "一起",
+     "py": "yī qǐ",
+     "en": "(in) the same place; together; in company (with); altogether; in total",
+     "hsk": "1"
     }
    ],
    "patterns": [
@@ -40762,11 +40808,11 @@
      "type": "fillWord",
      "targets": [
       "水杉",
-      "样子",
-      "生活",
-      "公主",
       "这里",
-      "形状"
+      "形状",
+      "飞机",
+      "妹妹",
+      "一起"
      ],
      "built": false,
      "qs": []
@@ -40927,24 +40973,25 @@
      "tb": "二下"
     },
     {
-     "w": "妹妹",
-     "py": "mèi mei",
-     "en": "younger sister; young woman",
-     "hsk": "1",
-     "tb": "二下"
+     "w": "前面",
+     "py": "qián miàn",
+     "en": "ahead; in front; preceding",
+     "hsk": "3",
+     "tb": "二上"
     },
     {
-     "w": "一起",
-     "py": "yī qǐ",
-     "en": "(in) the same place; together; in company (with); altogether; in total",
-     "hsk": "1"
+     "w": "大师",
+     "py": "dà shī",
+     "en": "great master; master",
+     "hsk": "6",
+     "tb": "三下"
     },
     {
-     "w": "刚刚",
-     "py": "gāng gang",
-     "en": "just recently; just a moment ago",
+     "w": "出现",
+     "py": "chū xiàn",
+     "en": "to appear; to arise; to emerge; to show up",
      "hsk": "2",
-     "tb": "三上"
+     "tb": "二上"
     }
    ],
    "patterns": [
@@ -41000,9 +41047,9 @@
       "渠道",
       "纤细",
       "纺织",
-      "妹妹",
-      "一起",
-      "刚刚"
+      "前面",
+      "大师",
+      "出现"
      ],
      "built": false,
      "qs": []
@@ -41138,33 +41185,6 @@
    ],
    "words": [
     {
-     "w": "前面",
-     "py": "qián miàn",
-     "en": "ahead; in front; preceding",
-     "hsk": "3",
-     "tb": "二上"
-    },
-    {
-     "w": "大家",
-     "py": "dà jiā",
-     "en": "everyone; influential family; great expert",
-     "hsk": "2"
-    },
-    {
-     "w": "大师",
-     "py": "dà shī",
-     "en": "great master; master",
-     "hsk": "6",
-     "tb": "三下"
-    },
-    {
-     "w": "出现",
-     "py": "chū xiàn",
-     "en": "to appear; to arise; to emerge; to show up",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
      "w": "机会",
      "py": "jī huì",
      "en": "opportunity; chance; occasion",
@@ -41177,6 +41197,32 @@
      "en": "although; even though (often used correlatively with 可是[ke3 shi4] or 但是[dan4 shi",
      "hsk": "2",
      "tb": "三下"
+    },
+    {
+     "w": "儿子",
+     "py": "ér zi",
+     "en": "son",
+     "hsk": "1"
+    },
+    {
+     "w": "弟弟",
+     "py": "dì di",
+     "en": "younger brother",
+     "hsk": "1",
+     "tb": "二下"
+    },
+    {
+     "w": "海底",
+     "py": "hǎi dǐ",
+     "en": "seabed; seafloor; bottom of the ocean",
+     "hsk": "6",
+     "tb": "三下"
+    },
+    {
+     "w": "这些",
+     "py": "zhè xiē",
+     "en": "these",
+     "hsk": "1"
     }
    ],
    "patterns": [
@@ -41235,12 +41281,12 @@
     {
      "type": "fillWord",
      "targets": [
-      "前面",
-      "大家",
-      "大师",
-      "出现",
       "机会",
-      "虽然"
+      "虽然",
+      "儿子",
+      "弟弟",
+      "海底",
+      "这些"
      ],
      "built": false,
      "qs": []
@@ -41794,5 +41840,5 @@
   }
  ],
  "grammarLeft": 0,
- "savedAt": "2026-12-09T17:47:42.051681Z"
+ "savedAt": "2026-12-09T18:06:11.768646Z"
 }
