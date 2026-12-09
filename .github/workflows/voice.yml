@@ -17,7 +17,7 @@ on:
         description: 'Narrator voice (characters and hints) — blank keeps the current one'
         required: false
       lesson:
-        description: 'Only this lesson, e.g. 1-2 — blank = every clip'
+        description: 'Only this lesson, e.g. 1-2, or people (Meet the family) — blank = every clip'
         required: false
 
 permissions:
@@ -56,7 +56,7 @@ jobs:
         run: '[ -f tts-model/lexicon.txt ] || python -c "from huggingface_hub import snapshot_download; snapshot_download(''csukuangfj/vits-zh-hf-fanchen-C'', local_dir=''tts-model'')"'
       - name: Generate clips
         run: |
-          if [ -n "$LESSON" ] && ! [[ "$LESSON" =~ ^[0-9]+-[0-9]+$ ]]; then echo "Lesson must look like 1-2"; exit 1; fi
+          if [ -n "$LESSON" ] && ! [[ "$LESSON" =~ ^([0-9]+-[0-9]+|people)$ ]]; then echo "Lesson must look like 1-2 (or people)"; exit 1; fi
           V="leo=${LEO// /},mia=${MIA// /},mom=${MOM// /},narrator=${NARRATOR// /}"
           python scripts/make_tts.py tts-model --voices "$V" --lesson "$LESSON"
       - name: Save to the repository

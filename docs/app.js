@@ -395,6 +395,23 @@ const stepHead = (states, tag, title, sub) => todayBar() + `<div class="stephead
 /* ---------- microphone check: speech checker download + a test sentence. Opens by itself the first time on a device,
    from the home bar until it has passed, from Settings, and when recording keeps going wrong. ---------- */
 const MIC_SAY = '我们去看看吧', MIC_KEY = 'mia|我们去看看吧！';      // the same line from lesson 1-2, a real recording
+/* ---------- Meet the family (course/DESIGN.md 人物设定): before the very first lesson, and any time from All lessons.
+   Each character introduces itself; the child listens (the lines are not for reading yet). ---------- */
+function people(then) {
+  const P = Object.entries(C.people || {}).filter(([k, v]) => !v.later && AVATAR[k]);
+  let run = 0;
+  view.innerHTML = `<h1>Meet the family</h1><p class="sub">Leo, Mia and Mom are in every story. Listen to them say hello.</p>
+    <div class="ppl">${P.map(([k, v], i) => `<button class="card ppl-card" data-i="${i}">
+      <span class="ppl-av">${AVATAR[k]}</span><span class="ppl-t"><b>${esc(v.name)}</b><small>${esc(v.role)}${v.age ? ' · ' + v.age : ''}</small>
+      <span class="zh ppl-zh">${esc(v.intro.zh)}</span>${S.settings.pinyin ? `<small class="ppl-py">${esc(v.intro.py)}</small>` : ''}<small class="ppl-en">${esc(v.intro.en)}</small></span>
+      <span class="ppl-play">${ICON.play || '▶'}</span></button>`).join('')}</div>
+    <div class="actionbar"><button class="btn wide big" id="pplGo">${then ? 'Start the lesson' : 'Done'}</button></div>`;
+  const cards = [...view.querySelectorAll('.ppl-card')];
+  const say = async i => { const [k, v] = P[i]; cards.forEach(c => c.classList.toggle('now', c === cards[i])); await speakKey(`${k}|${v.intro.zh}`, v.intro.zh); cards[i]?.classList.remove('now'); };
+  cards.forEach((c, i) => c.onclick = () => { run++; stopSound(); say(i); });
+  (async () => { const my = ++run; for (let i = 0; i < P.length && run === my && view.contains(cards[i]); i++) { await say(i); await new Promise(r => setTimeout(r, 350)); } })();
+  $('#pplGo').onclick = () => { run++; stopSound(); S.met = true; save(); then ? location.replace('#' + then) : go('#home'); };
+}
 function micCheck({ first = false } = {}) {
   if ($('.mcheck')) return;
   if (recording) recording.stop(); stopSound();
@@ -686,7 +703,7 @@ function family(tab = 'report') {
 function lessonsPage() {
   const lit = new Set(S.learned);
   const next = C.lessons.find(L => !S.done[L.id]) || C.lessons[0];
-  view.innerHTML = `<h1>All lessons</h1>` + C.units.map(u => {
+  view.innerHTML = `<h1>All lessons</h1>${C.people ? `<button class="micbar ppl-link" data-go="#people">${AVATAR.leo}${AVATAR.mia}<span>Meet the family: Leo, Mia and Mom</span>${ICON.chev}</button>` : ''}` + C.units.map(u => {
     const ls = C.lessons.filter(L => L.unit === u.n);
     return `<section class="card unit ${ls.length ? '' : 'locked'}">
       <div class="unit-head"><h2>Unit ${u.n}</h2><span class="sub">${u.chars.filter(c => lit.has(c)).length}/${u.chars.length}</span></div>
@@ -1416,6 +1433,8 @@ function route() {
   $('#backBtn').hidden = h === 'home';
   $('#famBtn').hidden = h !== 'home';
   if (h.startsWith('lesson-') && needReview()) { history.replaceState(history.state, '', '#review/' + h.split('/')[0]); review(h.split('/')[0]); }   // today's review comes first
+  else if (h.startsWith('lesson-') && !S.met && !Object.keys(S.done).length && !S.cur && C.people) { history.replaceState(history.state, '', '#people/' + h); people(h); }
+  else if (h.startsWith('people')) people(h.split('/').slice(1).join('/') || '');
   else if (h.startsWith('lesson-')) { const [id, step, sub] = h.slice(7).split('/'); lesson(id, step == null ? null : +step, sub == null ? null : +sub); }
   else if (h.startsWith('review')) { const [, t, sub] = h.split('/'); review(t, sub == null || sub === '' ? null : +sub); }
   else if (h.startsWith('family')) family(h.split('/')[1]);

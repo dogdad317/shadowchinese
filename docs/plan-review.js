@@ -63,7 +63,7 @@ const keep = () => { try { localStorage.setItem(DKEY, JSON.stringify({ base: PLA
 const change = text => { CHANGES.push(text); keep(); };
 
 // Everything worked out from a plan: where each target is first taught, what is known by each lesson, checks, level totals.
-function derive(P, written) {
+function derive(P, written, people = {}) {
   const Ls = P.lessons, at = {}, known = [], seen = new Set();
   Ls.forEach((L, i) => {
     L.chars.forEach(g => { at[g.c] ??= i; seen.add(g.c); });
@@ -103,6 +103,8 @@ function derive(P, written) {
   const hanN = L => L.text ? L.text.lines.reduce((n, ln) => n + [...ln.zh].filter(c => HANRE.test(c)).length, 0) : null;
   const target = L => { const ids = byLv[L.level], k = ids.indexOf(L.id), [a, b] = LEN[L.level] || [0, 0]; return Math.round(a + (b - a) * (ids.length > 1 ? k / (ids.length - 1) : 0)); };
   let prevN = null;
+  const firstSeen = {};                     // where each character first speaks: a card introduces a later character there
+  Ls.forEach((L, i) => (L.text?.lines || []).forEach(l => { firstSeen[l.s] ??= i; }));
   const checks = Ls.map((L, i) => {
     const out = [];
     if (i < 10 && L.chars.length > 10) out.push(['bad', `${L.chars.length} new characters (first 10 lessons: at most 10)`]);
@@ -145,6 +147,9 @@ function derive(P, written) {
       if (Math.abs(n - tg) > 8) out.push(['warn', `Text length ${n} characters; target for this lesson about ${tg} (±8)`]);
       if (prevN != null && Math.abs(n - prevN) > 10) out.push(['warn', `Text length jumps from ${prevN} to ${n} characters (keep within 10 of the previous text)`]);
       prevN = n;
+      const unknown = [...new Set(L.text.lines.map(l => l.s))].filter(k => k !== 'narrator' && Object.keys(people).length && !people[k]);
+      if (unknown.length) out.push(['bad', `Speaker not in course/characters.json: ${unknown.join(', ')}`]);
+      for (const [k, f] of Object.entries(firstSeen)) if (f === i && people[k]?.later) out.push(['info', `New character: ${people[k].name} speaks here for the first time — a card introduces them before this lesson`]);
       if (L.text.lines.some(ln => !ln.zh || !ln.py || !ln.en)) out.push(['warn', 'A line is missing its Chinese, pinyin or English.']);
       const allText = L.text.lines.map(ln => ln.zh).join('');
       const wUnused = L.words.map(w => w.w).filter(w => !allText.includes(w));
@@ -177,7 +182,7 @@ export async function planPage(view, app, sub, adm) {
     DRAFT ||= clone(PLAN);
   }
   const C = app.course(), written = Object.fromEntries(C.lessons.map(L => [L.id, L]));
-  const P = DRAFT, Ls = P.lessons, D = derive(P, written);
+  const P = DRAFT, Ls = P.lessons, PEOPLE = C.people || {}, D = derive(P, written, PEOPLE);
   const levels = [...new Set(Ls.map(L => L.level))];
   const idx = id => Ls.findIndex(L => L.id === id);
   const redraw = () => planPage(view, app, sub, adm);
@@ -380,7 +385,7 @@ export async function planPage(view, app, sub, adm) {
   view.querySelector('#prDiscard')?.addEventListener('click', () => { if (!confirm('Discard all unsaved changes?')) return; DRAFT = clone(PLAN); CHANGES = []; localStorage.removeItem(DKEY); sel = null; redraw(); });
   view.querySelector('#prReview')?.addEventListener('click', () => review());
   function review() {
-    const B = derive(PLAN, written), Ls0 = PLAN.lessons;
+    const B = derive(PLAN, written, PEOPLE), Ls0 = PLAN.lessons;
     const status = ck => `${ck.filter(c => c[0] === 'bad').length}🔴 ${ck.filter(c => c[0] === 'warn').length}🟡`;
     const touched = Ls.map((L, i) => ({ L, i, j: Ls0.findIndex(x => x.id === L.id) }))
       .filter(({ L, i, j }) => JSON.stringify(L) !== JSON.stringify(Ls0[j]) || status(D.checks[i]) !== status(B.checks[j]));

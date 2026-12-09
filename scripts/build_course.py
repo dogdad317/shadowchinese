@@ -123,6 +123,11 @@ for r in record:
 for ch in chars: ch['cue'] = next(r['cue'] for r in record if r['key'] == ch['c']); ch['neutral'] = neutral(ch['py'])
 items += [('narrator', r['cue'], r['cue']) for r in record]
 items += [('narrator', ch['c'], ch['c']) for ch in chars] + [('narrator', '你好', '你好')]
+# Meet the family / new-character cards: each character says its own introduction (course/characters.json)
+people = {k: v for k, v in json.load(open(f'{R}/course/characters.json', encoding='utf-8')).items() if not k.startswith('_')}
+for k, v in people.items():
+    if k in src['speakers']:
+        key = f"{k}|{v['intro']['zh']}"; items.append((k, key, v['intro']['zh'])); used_in.setdefault(key, []).append('people')
 items = list({k: (r, k, t) for r, k, t in items}.values())
 clip = lambda k: hashlib.sha1(k.encode('utf-8')).hexdigest()[:12] + '.mp3'
 json.dump([{'role': r, 'key': k, 'text': t, 'file': clip(k), 'lessons': sorted(set(used_in.get(k, [])))} for r, k, t in items],
@@ -140,7 +145,8 @@ out = {
     'audio': audio,
     'record': record,
     'newReadings': new_readings,
-    'artStyle': src.get('artStyle', 'flat'),   # A flat (chosen 2026-12-04) · outline · soft
+    'artStyle': src.get('artStyle', 'flat'),
+    'people': people,   # A flat (chosen 2026-12-04) · outline · soft
 }
 if os.path.exists(f'{R}/course/voice.json'):                 # which voice made docs/audio (see make_tts.py)
     v = json.load(open(f'{R}/course/voice.json', encoding='utf-8'))

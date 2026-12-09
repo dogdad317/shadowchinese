@@ -996,3 +996,13 @@ main:has(.pr){max-width:1280px}
 .pr-status ol{display:flex;gap:4px;list-style:none;padding:0;margin:.3rem 0;flex-wrap:wrap}
 .pr-status li{font-size:.78rem;padding:3px 10px;border-radius:12px;background:#f1f1f1;color:#888}
 .pr-status li.done{background:#e3f5e6;color:#1f7a35}.pr-status li.now{background:#2a5bb8;color:#fff}
+/* Meet the family */
+.ppl{display:grid;gap:12px;margin:14px 0 90px}
+@media(min-width:760px){.ppl{grid-template-columns:repeat(3,1fr)}}
+.ppl-card{display:grid;grid-template-columns:64px 1fr 28px;gap:12px;align-items:center;text-align:left;padding:14px;border:3px solid transparent}
+.ppl-card.now{border-color:var(--red)}
+.ppl-av svg{width:64px;height:64px}
+.ppl-t{display:grid;gap:2px}.ppl-t b{font-size:1.15rem}
+.ppl-zh{font-size:1.15rem;margin-top:4px}.ppl-py,.ppl-en{color:#6a5f75}
+.ppl-play svg{width:24px;height:24px}
+.ppl-link svg{width:28px;height:28px;margin-right:-6px}

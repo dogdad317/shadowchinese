@@ -4491,5 +4491,32 @@
 "text": "你好",
 "file": "440ee0853ad1.mp3",
 "lessons": []
+},
+{
+"role": "leo",
+"key": "leo|你好！我是哥哥，我十岁。我爱玩球！",
+"text": "你好！我是哥哥，我十岁。我爱玩球！",
+"file": "3d28dbdf065d.mp3",
+"lessons": [
+"people"
+]
+},
+{
+"role": "mia",
+"key": "mia|你好！我是妹妹，我八岁。我爱问问题！",
+"text": "你好！我是妹妹，我八岁。我爱问问题！",
+"file": "6653b19026eb.mp3",
+"lessons": [
+"people"
+]
+},
+{
+"role": "mom",
+"key": "mom|你好！我是他们的妈妈。欢迎你来我们家！",
+"text": "你好！我是他们的妈妈。欢迎你来我们家！",
+"file": "667d63e36ff8.mp3",
+"lessons": [
+"people"
+]
 }
 ]
