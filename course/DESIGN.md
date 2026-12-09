@@ -244,7 +244,7 @@
 - 正式版：Flutter（iOS + Android），沿用 sherpa-onnx。
 
 ## 情景图（2026-12-04）
-- 画风 A：扁平矢量。所有图由 docs/scene-kit.js 的同一套部件组合：角色（Mia、Leo、Mom、Dad）× 动作（idle point reach hips wave cheer hold）× 表情（happy grin pout surprise think），背景（park home school kitchen street），道具（watermelon apple phone heart ball book cake flower table cat）。角色永远一致。
+- 画风 A：扁平矢量。所有图由 docs/scene-kit.js 的同一套部件组合：角色（Mia、Leo、Mom、Dad）× 动作（idle point reach hips wave cheer hold cover 捂眼 ear 手放耳边 head 手捂头 show 双手伸出）× 表情（happy grin pout surprise think），可标 dirty（脏手）；背景（park garden home school kitchen street mountain night farm，户外可加 weather: grey 阴天）；道具（watermelon apple phone heart ball book cake flower table cat cup snack candy bush rain bowl fish lantern grass can fence horse cow bird darkcloud wind）。角色永远一致。2026-12-10 为 1-1 到 4-4 的新课文补齐部件并重画全部 16 张图。
 - App 里现有 4 课的 scene 写在 course/L1_lessons.json，管理员用 Edit picture（场景编辑器）调整。按新课程计划起草的课文，scene 写在 course/plan.json 每课的 text 里（审核页还不能编辑图片）。新课文需要的部件要补进场景部件（2026-12-10 决定：继续用部件拼图，每课缺什么就补画什么，部件库越积越全）。
 
 ## 管理员模式

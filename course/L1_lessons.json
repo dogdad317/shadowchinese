@@ -13,7 +13,11 @@
     "mom": {
       "name": "Mom",
       "color": "#8a4fd8"
-    }
+    },
+  "dad": {
+   "name": "Dad",
+   "color": "#3d6fb6"
+  }
   },
   "lessons": [
     {

@@ -54,7 +54,7 @@ for (const L of C.lessons) for (const ln of L.lines) {
 }
 
 
-/* ---------- characters: distinct silhouettes (Mia: two buns · Leo: yellow cap · Mom: top bun, long hair, earrings) ---------- */
+/* ---------- characters: distinct silhouettes (Mia: two buns · Leo: yellow cap · Mom: top bun, long hair, earrings · Dad: short hair, glasses) ---------- */
 const SKIN = '#ffd9c2', INK = '#2b1b3d';
 const face = (eyesY = 38) => `<circle cx="32" cy="37" r="13.5" fill="${SKIN}"/>
   <circle cx="26.5" cy="${eyesY}" r="1.9" fill="${INK}"/><circle cx="37.5" cy="${eyesY}" r="1.9" fill="${INK}"/>
@@ -80,6 +80,12 @@ const AVATAR = {
     <circle cx="18.3" cy="44" r="2.2" fill="#ffc21a"/><circle cx="45.7" cy="44" r="2.2" fill="#ffc21a"/>
     <path d="M28 44.5q4 2.5 8 0" stroke="#c93a26" stroke-width="2" fill="none" stroke-linecap="round"/>
     <path d="M15 64c2-8 8.5-11 17-11s15 3 17 11z" fill="#ffc9d6"/></svg>`,
+  dad: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#3d6fb6"/>
+    <path d="M17.5 36c0-11 6.5-17 14.5-17s14.5 6 14.5 17z" fill="${INK}"/>${face()}
+    <path d="M18.5 32c1-8 6.5-12 13.5-12s12.5 4 13.5 12c-4-4-9-5.5-13.5-5.5S22.5 28 18.5 32z" fill="${INK}"/>
+    <g fill="none" stroke="${INK}" stroke-width="1.8"><circle cx="26.5" cy="38" r="4.3"/><circle cx="37.5" cy="38" r="4.3"/><path d="M30.8 38h2.4"/></g>
+    <path d="M27 44.5q5 3.5 10 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M15 64c2-8 8.5-11 17-11s15 3 17 11z" fill="#4a4a68"/></svg>`,
 };
 const speakerByName = Object.fromEntries(Object.entries(C.speakers).map(([k, v]) => [v.name, k]));
 const WRENCH = '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';

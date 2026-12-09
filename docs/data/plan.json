@@ -216,36 +216,44 @@
     "titlePinyin": "dà de shì nǐ de",
     "en": "The big one is yours",
     "scene": {
-     "bg": "park",
-     "alt": "A plate with a big and a small slice of watermelon; Leo holds the big one out to Mia, Mia points at the small one",
+     "bg": "kitchen",
+     "alt": "Two slices of watermelon: Leo holds the big one out to Mia; Mia points at the small one on the table",
      "props": [
       {
-       "type": "watermelon",
-       "x": 370,
-       "y": 418,
-       "size": 1.25
-      },
-      {
-       "type": "watermelon",
-       "x": 463,
+       "type": "table",
+       "x": 420,
        "y": 440,
-       "size": 0.55
+       "size": 1
       }
      ],
      "people": [
       {
-       "who": "mia",
+       "who": "leo",
        "x": 250,
        "facing": 1,
-       "pose": "point",
-       "mood": "grin"
+       "pose": "hold",
+       "mood": "happy"
       },
       {
-       "who": "leo",
-       "x": 575,
+       "who": "mia",
+       "x": 600,
        "facing": -1,
        "pose": "point",
-       "mood": "grin"
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "watermelon",
+       "x": 334,
+       "y": 318,
+       "size": 1.0
+      },
+      {
+       "type": "watermelon",
+       "x": 450,
+       "y": 366,
+       "size": 0.5
       }
      ]
     },
@@ -416,16 +424,9 @@
     "titlePinyin": "wǒ yào shuǐ",
     "en": "I want some water",
     "scene": {
-     "bg": "kitchen",
-     "alt": "After playing outside, Leo asks Mom for water; Mom hands a cup to Leo and turns to Mia with another cup",
-     "props": [
-      {
-       "type": "table",
-       "x": 520,
-       "y": 440,
-       "size": 1
-      }
-     ],
+     "bg": "home",
+     "alt": "After playing outside, Leo reaches for the glass of water Mom holds out; Mia waves, she wants some too",
+     "props": [],
      "people": [
       {
        "who": "leo",
@@ -443,10 +444,18 @@
       },
       {
        "who": "mia",
-       "x": 620,
+       "x": 640,
        "facing": -1,
        "pose": "wave",
-       "mood": "grin"
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "cup",
+       "x": 328,
+       "y": 292,
+       "size": 1
       }
      ]
     },
@@ -634,30 +643,31 @@
     "titlePinyin": "nǐ yǒu chī de ma",
     "en": "Do you have anything to eat?",
     "scene": {
-     "bg": "school",
-     "alt": "At break time, Leo shares a snack with Mia",
-     "props": [
-      {
-       "type": "apple",
-       "x": 430,
-       "y": 330,
-       "size": 0.9
-      }
-     ],
+     "bg": "park",
+     "alt": "At break time Leo holds out his snack to Mia",
+     "props": [],
      "people": [
       {
-       "who": "mia",
-       "x": 260,
+       "who": "leo",
+       "x": 300,
        "facing": 1,
-       "pose": "reach",
+       "pose": "hold",
        "mood": "happy"
       },
       {
-       "who": "leo",
-       "x": 560,
+       "who": "mia",
+       "x": 540,
        "facing": -1,
-       "pose": "hold",
-       "mood": "grin"
+       "pose": "reach",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "snack",
+       "x": 382,
+       "y": 318,
+       "size": 1
       }
      ]
     },
@@ -857,36 +867,37 @@
     "en": "Where is the book?",
     "scene": {
      "bg": "home",
-     "alt": "Morning before school: Leo looks for his book; Mia finds it on the sofa",
-     "props": [
-      {
-       "type": "book",
-       "x": 600,
-       "y": 420,
-       "size": 1
-      }
-     ],
+     "alt": "Morning: Mom and Leo look for his book; Mia has found it by the sofa and holds it up",
+     "props": [],
      "people": [
       {
        "who": "mom",
-       "x": 160,
+       "x": 150,
        "facing": 1,
-       "pose": "idle",
+       "pose": "hips",
        "mood": "think"
       },
       {
        "who": "leo",
        "x": 360,
        "facing": 1,
-       "pose": "point",
-       "mood": "think"
+       "pose": "idle",
+       "mood": "surprise"
       },
       {
        "who": "mia",
-       "x": 620,
+       "x": 600,
        "facing": -1,
-       "pose": "point",
-       "mood": "happy"
+       "pose": "hold",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "book",
+       "x": 528,
+       "y": 330,
+       "size": 1
       }
      ]
     },
@@ -1088,30 +1099,88 @@
     "titlePinyin": "wǒ yǒu wǔ gè táng",
     "en": "I have five sweets",
     "scene": {
-     "bg": "home",
-     "alt": "Leo and Mia count sweets on the table: Leo has five, Mia has three",
+     "bg": "kitchen",
+     "alt": "Sweets on the table: five on Leo's side, three on Mia's side",
      "props": [
       {
        "type": "table",
-       "x": 400,
+       "x": 410,
        "y": 440,
-       "size": 1
+       "size": 1.6
       }
      ],
      "people": [
       {
        "who": "leo",
-       "x": 240,
+       "x": 190,
        "facing": 1,
-       "pose": "point",
+       "pose": "cheer",
        "mood": "grin"
       },
       {
        "who": "mia",
-       "x": 560,
+       "x": 610,
        "facing": -1,
-       "pose": "think",
-       "mood": "pout"
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "candy",
+       "x": 236,
+       "y": 338,
+       "size": 1.0,
+       "color": "#ff6b8b"
+      },
+      {
+       "type": "candy",
+       "x": 274,
+       "y": 338,
+       "size": 1.0,
+       "color": "#ffc21a"
+      },
+      {
+       "type": "candy",
+       "x": 312,
+       "y": 338,
+       "size": 1.0,
+       "color": "#2f6fe4"
+      },
+      {
+       "type": "candy",
+       "x": 350,
+       "y": 338,
+       "size": 1.0,
+       "color": "#17946a"
+      },
+      {
+       "type": "candy",
+       "x": 388,
+       "y": 338,
+       "size": 1.0,
+       "color": "#8a4fd8"
+      },
+      {
+       "type": "candy",
+       "x": 500,
+       "y": 338,
+       "size": 1.0,
+       "color": "#ff6b8b"
+      },
+      {
+       "type": "candy",
+       "x": 538,
+       "y": 338,
+       "size": 1.0,
+       "color": "#ffc21a"
+      },
+      {
+       "type": "candy",
+       "x": 576,
+       "y": 338,
+       "size": 1.0,
+       "color": "#2f6fe4"
       }
      ]
     },
@@ -1311,29 +1380,30 @@
     "en": "Ready or not, here I come!",
     "scene": {
      "bg": "park",
-     "alt": "Hide and seek: Leo counts with his eyes covered; Mia hides behind the tree",
-     "props": [
-      {
-       "type": "flower",
-       "x": 672,
-       "y": 397,
-       "size": 1
-      }
-     ],
+     "alt": "Hide and seek: Leo counts with his hands over his eyes; Mia hides behind a bush",
+     "props": [],
      "people": [
       {
        "who": "leo",
-       "x": 520,
-       "facing": -1,
-       "pose": "idle",
-       "mood": "grin"
+       "x": 230,
+       "facing": 1,
+       "pose": "cover",
+       "mood": "happy"
       },
       {
        "who": "mia",
-       "x": 170,
-       "facing": 1,
+       "x": 610,
+       "facing": -1,
        "pose": "idle",
        "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "bush",
+       "x": 610,
+       "y": 452,
+       "size": 1.35
       }
      ]
     },
@@ -1528,38 +1598,47 @@
     "en": "It's raining",
     "scene": {
      "bg": "home",
-     "alt": "Leo and Mia are ready to go out with a ball; rain outside the window; Mom shakes her head",
+     "alt": "Rain outside the window; Leo and Mia were ready to go to the park with a ball; Mom tells them it is raining",
      "props": [
       {
+       "type": "rain",
+       "x": 560,
+       "y": 70,
+       "size": 1,
+       "w": 170,
+       "h": 130
+      },
+      {
        "type": "ball",
-       "x": 330,
-       "y": 445,
-       "size": 0.9
+       "x": 120,
+       "y": 470,
+       "size": 1
       }
      ],
      "people": [
       {
-       "who": "mom",
-       "x": 600,
-       "facing": -1,
+       "who": "leo",
+       "x": 200,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "pout"
+      },
+      {
+       "who": "mia",
+       "x": 330,
+       "facing": 1,
        "pose": "idle",
        "mood": "think"
       },
       {
-       "who": "leo",
-       "x": 250,
-       "facing": 1,
-       "pose": "hold",
-       "mood": "surprise"
-      },
-      {
-       "who": "mia",
-       "x": 420,
-       "facing": 1,
+       "who": "mom",
+       "x": 470,
+       "facing": -1,
        "pose": "idle",
-       "mood": "pout"
+       "mood": "think"
       }
-     ]
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -1734,36 +1813,44 @@
     "en": "Dinner time",
     "scene": {
      "bg": "kitchen",
-     "alt": "Dinner on the table; Mom looks at Leo's dirty hands; then Leo comes back with clean hands",
+     "alt": "Dinner on the table; Leo holds out his hands, still dirty; Mom points at them",
      "props": [
       {
        "type": "table",
-       "x": 400,
+       "x": 430,
        "y": 440,
-       "size": 1
+       "size": 1.1
       }
      ],
      "people": [
       {
+       "who": "leo",
+       "x": 230,
+       "facing": 1,
+       "pose": "show",
+       "mood": "surprise",
+       "dirty": true
+      },
+      {
        "who": "mom",
-       "x": 400,
+       "x": 640,
        "facing": -1,
        "pose": "point",
        "mood": "think"
+      }
+     ],
+     "front": [
+      {
+       "type": "bowl",
+       "x": 400,
+       "y": 362,
+       "size": 1
       },
       {
-       "who": "leo",
-       "x": 220,
-       "facing": 1,
-       "pose": "idle",
-       "mood": "grin"
-      },
-      {
-       "who": "mia",
-       "x": 620,
-       "facing": -1,
-       "pose": "cheer",
-       "mood": "happy"
+       "type": "bowl",
+       "x": 470,
+       "y": 362,
+       "size": 1
       }
      ]
     },
@@ -1961,10 +2048,33 @@
     "titlePinyin": "hǎo dà de shān",
     "en": "What a big mountain",
     "scene": {
-     "bg": "park",
-     "alt": "A family walk: a big mountain behind, with tiny people walking up it",
+     "bg": "mountain",
+     "alt": "A family walk: a big mountain with a path and tiny walkers on it; Mia points at it",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "mom",
+       "x": 110,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 250,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 390,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -2154,10 +2264,33 @@
     "titlePinyin": "hǎo dà de yuè liang",
     "en": "What a big moon",
     "scene": {
-     "bg": "park",
-     "alt": "Evening outside: dark sky with a big bright moon; Mom, Leo and Mia look up; Leo reaches up toward the moon, Mom smiles",
+     "bg": "night",
+     "alt": "Evening outside: dark sky with a big bright moon; Mom and Mia look at it, Leo reaches up toward the moon",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "mom",
+       "x": 150,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 300,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 450,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "grin"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -2332,10 +2465,40 @@
     "titlePinyin": "nǐ chī yì kǒu",
     "en": "Have a bite",
     "scene": {
-     "bg": "kitchen",
-     "alt": "Leo holds a piece of cake out to Mia; later he grins and cups a hand to his ear, teasing her",
-     "props": [],
-     "people": []
+     "bg": "home",
+     "alt": "A cake on the table; Leo grins with a hand at his ear, teasing; Mia asks for another bite",
+     "props": [
+      {
+       "type": "table",
+       "x": 420,
+       "y": 440,
+       "size": 0.8
+      }
+     ],
+     "people": [
+      {
+       "who": "leo",
+       "x": 280,
+       "facing": 1,
+       "pose": "ear",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 560,
+       "facing": -1,
+       "pose": "reach",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "cake",
+       "x": 420,
+       "y": 384,
+       "size": 0.9
+      }
+     ]
     },
     "lines": [
      {
@@ -2513,9 +2676,32 @@
     "en": "Where's the ball?",
     "scene": {
      "bg": "park",
-     "alt": "Leo throws a ball; it bounces off Mia's head",
+     "alt": "Leo throws a ball; it bounces off Mia's head; she holds her head",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "leo",
+       "x": 220,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 560,
+       "facing": -1,
+       "pose": "head",
+       "mood": "pout"
+      }
+     ],
+     "front": [
+      {
+       "type": "ball",
+       "x": 505,
+       "y": 178,
+       "size": 1
+      }
+     ]
     },
     "lines": [
      {
@@ -2698,10 +2884,59 @@
     "titlePinyin": "fēng hǎo dà",
     "en": "So windy!",
     "scene": {
-     "bg": "park",
-     "alt": "A windy day outside: dark clouds rolling in over the hills, trees bending; Leo points at the sky, Mia and Mom look up",
-     "props": [],
-     "people": []
+     "bg": "mountain",
+     "weather": "grey",
+     "alt": "A windy day: dark clouds roll in over the mountain; Leo points at the sky, Mia and Mom look up",
+     "props": [
+      {
+       "type": "darkcloud",
+       "x": 450,
+       "y": 70,
+       "size": 1.3
+      },
+      {
+       "type": "darkcloud",
+       "x": 680,
+       "y": 120,
+       "size": 1.1
+      },
+      {
+       "type": "darkcloud",
+       "x": 220,
+       "y": 90,
+       "size": 1
+      },
+      {
+       "type": "wind",
+       "x": 70,
+       "y": 210,
+       "size": 1
+      }
+     ],
+     "people": [
+      {
+       "who": "leo",
+       "x": 170,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "surprise"
+      },
+      {
+       "who": "mia",
+       "x": 410,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "think"
+      },
+      {
+       "who": "mom",
+       "x": 600,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "think"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -2896,10 +3131,112 @@
     "titlePinyin": "huā yào shuǐ",
     "en": "Flowers need water",
     "scene": {
-     "bg": "park",
-     "alt": "Dad kneels in the garden by small flowers and grass with a watering can; Leo and Mia come over",
+     "bg": "garden",
+     "alt": "Dad holds a watering can by small flowers and grass; Leo and Mia come over to look",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "leo",
+       "x": 160,
+       "facing": 1,
+       "pose": "wave",
+       "mood": "happy"
+      },
+      {
+       "who": "dad",
+       "x": 420,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 640,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "can",
+       "x": 316,
+       "y": 300,
+       "size": 1
+      },
+      {
+       "type": "flower",
+       "x": 240,
+       "y": 482,
+       "size": 0.75
+      },
+      {
+       "type": "flower",
+       "x": 300,
+       "y": 482,
+       "size": 0.75
+      },
+      {
+       "type": "flower",
+       "x": 360,
+       "y": 482,
+       "size": 0.75
+      },
+      {
+       "type": "flower",
+       "x": 500,
+       "y": 482,
+       "size": 0.75
+      },
+      {
+       "type": "flower",
+       "x": 560,
+       "y": 482,
+       "size": 0.75
+      },
+      {
+       "type": "grass",
+       "x": 210,
+       "y": 490,
+       "size": 1
+      },
+      {
+       "type": "grass",
+       "x": 270,
+       "y": 490,
+       "size": 1
+      },
+      {
+       "type": "grass",
+       "x": 330,
+       "y": 490,
+       "size": 1
+      },
+      {
+       "type": "grass",
+       "x": 420,
+       "y": 490,
+       "size": 1
+      },
+      {
+       "type": "grass",
+       "x": 470,
+       "y": 490,
+       "size": 1
+      },
+      {
+       "type": "grass",
+       "x": 530,
+       "y": 490,
+       "size": 1
+      },
+      {
+       "type": "grass",
+       "x": 600,
+       "y": 490,
+       "size": 1
+      }
+     ]
     },
     "lines": [
      {
@@ -3108,9 +3445,95 @@
     "en": "It's New Year!",
     "scene": {
      "bg": "home",
-     "alt": "New Year dinner: a table with a big fish, rice and fruit, red lanterns; the whole family sits down",
-     "props": [],
-     "people": []
+     "alt": "New Year dinner: a table with a big fish, rice and fruit under red lanterns; the whole family gathers round",
+     "props": [
+      {
+       "type": "lantern",
+       "x": 260,
+       "y": 0,
+       "size": 1
+      },
+      {
+       "type": "lantern",
+       "x": 520,
+       "y": 0,
+       "size": 1
+      }
+     ],
+     "people": [
+      {
+       "who": "leo",
+       "x": 120,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "surprise"
+      },
+      {
+       "who": "dad",
+       "x": 280,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 520,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 680,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "table",
+       "x": 400,
+       "y": 500,
+       "size": 2.0
+      },
+      {
+       "type": "fish",
+       "x": 400,
+       "y": 352,
+       "size": 0.9
+      },
+      {
+       "type": "bowl",
+       "x": 270,
+       "y": 362,
+       "size": 1
+      },
+      {
+       "type": "bowl",
+       "x": 530,
+       "y": 362,
+       "size": 1
+      },
+      {
+       "type": "apple",
+       "x": 312,
+       "y": 350,
+       "size": 0.9
+      },
+      {
+       "type": "apple",
+       "x": 336,
+       "y": 350,
+       "size": 0.9
+      },
+      {
+       "type": "apple",
+       "x": 324,
+       "y": 334,
+       "size": 0.9
+      }
+     ]
     },
     "lines": [
      {
@@ -3280,12 +3703,64 @@
    "text": {
     "title": "马的家",
     "titlePinyin": "mǎ de jiā",
-    "en": "The horses' home",
+    "en": "The horse's home",
     "scene": {
-     "bg": "park",
-     "alt": "A farm: a fence, a horse and a cow; a small bird sits on the cow's head; Dad, Leo and Mia at the fence",
-     "props": [],
-     "people": []
+     "bg": "farm",
+     "alt": "A farm: a horse and a cow behind the fence, a small bird on the cow's head; Dad points at the horse, Leo and Mia cheer",
+     "props": [
+      {
+       "type": "horse",
+       "x": 110,
+       "y": 395,
+       "size": 0.8,
+       "facing": 1
+      },
+      {
+       "type": "cow",
+       "x": 700,
+       "y": 395,
+       "size": 0.8,
+       "facing": -1
+      },
+      {
+       "type": "bird",
+       "x": 626,
+       "y": 272,
+       "size": 1,
+       "facing": -1
+      },
+      {
+       "type": "fence",
+       "x": 0,
+       "y": 410,
+       "size": 0.8,
+       "w": 800
+      }
+     ],
+     "people": [
+      {
+       "who": "dad",
+       "x": 280,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 410,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 540,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -3298,7 +3773,7 @@
       "s": "mia",
       "zh": "这里是马的家吗？",
       "py": "zhè li shì mǎ de jiā ma",
-      "en": "Is this the horses' home?"
+      "en": "Is this the horse's home?"
      },
      {
       "s": "dad",
@@ -3328,7 +3803,7 @@
     "preview": [],
     "by": "claude",
     "reviewed": {
-     "hash": "38fa0c4a",
+     "hash": "07a4632a",
      "at": "2026-12-09T22:09:32+00:00",
      "by": "text-reviewer"
     }

@@ -126,7 +126,7 @@ items += [('narrator', ch['c'], ch['c']) for ch in chars] + [('narrator', 'ä½ å¥
 # Meet the family / new-character cards: each character says its own introduction (course/characters.json)
 people = {k: v for k, v in json.load(open(f'{R}/course/characters.json', encoding='utf-8')).items() if not k.startswith('_')}
 for k, v in people.items():
-    if k in src['speakers']:
+    if k in src['speakers'] and not v.get('later'):     # a later character's line is made once they have a voice
         key = f"{k}|{v['intro']['zh']}"; items.append((k, key, v['intro']['zh'])); used_in.setdefault(key, []).append('people')
 items = list({k: (r, k, t) for r, k, t in items}.values())
 clip = lambda k: hashlib.sha1(k.encode('utf-8')).hexdigest()[:12] + '.mp3'
