@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice comparison</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#fff4f1;color:#2b1b3d}
+h1{margin:0 0 4px}p{color:#6b5a7a;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid #f1d8d2;text-align:left;vertical-align:middle}
+th{font-size:13px;color:#6b5a7a}td.zh{font-size:22px;white-space:nowrap}
+button{width:40px;height:40px;border:0;border-radius:50%;background:#ffc21a;font-size:15px;cursor:pointer}
+button.on{background:#e8513a;color:#fff}.err{color:#c0392b;font-size:13px}
+.wrap{overflow-x:auto}
+</style></head><body>
+<h1>Voice comparison</h1>
+<p>Same lines, different voices. The first column is the voice the app uses now (open-source, offline). Azure columns appear after the GitHub job has run.</p>
+<div class="wrap"><table id="t"></table></div><p class="err" id="e"></p>
+<script>
+const LINES=[['mia','是我的！是我的！'],['leo','这是你的？'],['mom','你们要不要？'],['leo','要！我要！'],['mia','这么好！'],['mom','这是你的。']];
+let au=null,btn=null;
+const play=(u,b)=>{if(au)au.pause();if(btn)btn.classList.remove('on');au=new Audio(u+'?'+Date.now());btn=b;b.classList.add('on');au.onended=()=>b.classList.remove('on');au.play();};
+fetch('data/voice-compare.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{voices:[],errors:[]}).catch(()=>({voices:[],errors:[]})).then(d=>{
+  const V=[{id:'vits',label:'Now (open-source)'},...d.voices];
+  document.getElementById('t').innerHTML=`<tr><th>Who</th><th>Line</th>${V.map(v=>`<th>${v.label}</th>`).join('')}</tr>`+
+    LINES.map(([s,z],i)=>`<tr><td>${s}</td><td class="zh">${z}</td>${V.map(v=>`<td><button data-u="audio/compare/${v.id}-${i}.mp3" aria-label="Play">▶</button></td>`).join('')}</tr>`).join('');
+  document.querySelectorAll('button').forEach(b=>b.onclick=()=>play(b.dataset.u,b));
+  if(d.errors&&d.errors.length)document.getElementById('e').textContent='Problems: '+d.errors.join(' · ');
+});
+</script></body></html>
