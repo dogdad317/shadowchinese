@@ -46,6 +46,19 @@ const qText = (T, q) => (T.fields || []).map(([k, , kind]) => { const v = q[k]; 
 let PLAN = null, DRAFT = null, CHANGES = [], filter = 'all', query = '', editing = false, sel = null, qform = null;   // qform = { ei, qi } (qi = -1: new)
 
 const clone = o => JSON.parse(JSON.stringify(o));
+// Text status (course/DESIGN.md 课文状态): a fingerprint of what the child sees; any edit changes it, so an edited text
+// drops back to Draft by itself. Same function as scripts/text_hash.py.
+export const textHash = T => {
+  const s = [T.title, T.titlePinyin, T.en, (T.preview || []).join('')].join('|') + '\n' + T.lines.map(l => [l.s, l.zh, l.py, l.en].join('\t')).join('\n');
+  let h = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+};
+const ST = { draft: 'Draft', reviewed: 'Reviewed', confirmed: 'Confirmed', published: 'Published', changed: 'Changed since publishing' };
+const textState = T => { if (!T) return null; const h = textHash(T);
+  if (T.published?.hash === h) return 'published';
+  if (T.confirmed?.hash === h) return T.published ? 'changed' : 'confirmed';
+  if (T.reviewed?.hash === h) return T.published ? 'changed' : 'reviewed';
+  return T.published ? 'changed' : 'draft'; };
 const keep = () => { try { localStorage.setItem(DKEY, JSON.stringify({ base: PLAN.generated + '|' + (PLAN.savedAt || ''), plan: DRAFT, changes: CHANGES })); } catch (e) { /* full */ } };
 const change = text => { CHANGES.push(text); keep(); };
 
@@ -62,6 +75,26 @@ function derive(P, written) {
   const occ = {};
   Ls.forEach((L, i) => { if (L.text) for (const c of new Set(L.text.lines.flatMap(ln => [...ln.zh]))) if (HANRE.test(c)) (occ[c] ||= []).push(i); });
   const WIN = [[1, 2], [3, 5], [6, 10]];
+  // a character is brought back by any part of a lesson: text, new words, exercises; what none of them brings back
+  // before its window closes goes into that lesson's warm-up (at most WARM), worked out in lesson order
+  const WARM = 4, warm = Ls.map(() => []), back = {};
+  const partChars = L => new Set([...(L.text?.lines || []).map(l => l.zh), ...L.words.map(w => w.w),
+    ...(L.exercises || []).flatMap(e => [...(e.targets || []), JSON.stringify(e.qs || [])])].join('').match(/[一-鿿]/g) || []);
+  Ls.forEach((L, i) => { for (const c of partChars(L)) (back[c] ||= []).push(i); });
+  const covered = (c, f, i, w) => (back[c] || []).some(j => j >= f + w[0] && j <= i);
+  const lateAt = Ls.map(() => []);
+  Ls.forEach((L, i) => {                // fill the warm-up with the characters whose window closes soonest, so they do not pile up
+    const cand = [];
+    for (const [c, f] of Object.entries(at)) {
+      if (c.includes(':') || f >= i) continue;
+      const k = i - f, w = WIN.find(([a, b]) => a <= k && k <= b);
+      if (w && !covered(c, f, i, w)) cand.push([f + w[1], c]);
+    }
+    cand.sort((x, y) => x[0] - y[0]);
+    for (const [end, c] of cand) {
+      if (warm[i].length < WARM) { warm[i].push(c); (back[c] ||= []).push(i); } else if (end === i) lateAt[i].push(c);
+    }
+  });
   const twice = {};
   Ls.forEach(L => L.chars.forEach(g => { twice[g.c] = (twice[g.c] || 0) + 1; }));
   // text length grows gradually (course/DESIGN.md 课文长度逐渐增加): target rises evenly inside each level
@@ -97,14 +130,14 @@ function derive(P, written) {
         const marks = [...new Set(L.text.lines.flatMap(ln => [...ln.zh].filter(c => !HANRE.test(c) && !'，。！？'.includes(c))))];
         if (marks.length) out.push(['bad', `L0–L1 texts use only ，。！？ — found: ${marks.join(' ')}`]);
       }
-      const due = [], late = [];
+      const due = [];
       for (const [c, f] of Object.entries(at)) {
         if (c.includes(':') || f >= i) continue;
-        const k = i - f, w = WIN.find(([a, b]) => a <= k && k <= b); if (!w) continue;
-        if ((occ[c] || []).some(j => j >= f + w[0] && j < i) || used.has(c)) continue;
-        (k === w[1] ? late : due).push(c);
+        const k = i - f, w = WIN.find(([a, b]) => a <= k && k < b); if (!w) continue;
+        if (!covered(c, f, i, w)) due.push(c);
       }
-      if (late.length) out.push(['warn', `Last chance in their recurrence window, not in the text: ${late.join('')}`]);
+      if (lateAt[i].length) out.push(['warn', `Not brought back anywhere in their recurrence window (warm-up already full): ${lateAt[i].join('')}`]);
+      if (warm[i].length) out.push(['info', `Warm-up before this lesson brings back: ${warm[i].join('')}`]);
       if (due.length) out.push(['info', `Good to bring back here: ${due.join('')}`]);
       const unused = L.chars.map(g => g.c).filter(c => !used.has(c));
       if (unused.length) out.push(['warn', `New characters not in the text: ${unused.join('')}`]);
@@ -131,7 +164,7 @@ function derive(P, written) {
     const v = stats[L.level] ||= { lessons: 0, chars: 0, words: 0, patterns: 0, grammar: 0 };
     v.lessons++; v.chars += L.chars.length; v.words += L.words.length; v.patterns += L.patterns.filter(p => !p.review).length; v.grammar += L.grammar.length;
   }
-  return { at, known, checks, stats, occ };
+  return { at, known, checks, stats, occ, warm };
 }
 
 export async function planPage(view, app, sub, adm) {
@@ -155,6 +188,7 @@ export async function planPage(view, app, sub, adm) {
       <b class="pr-id">${esc(L.id)}</b><span class="pr-lv">L${L.level}</span>
       <span class="pr-chars zh">${esc(L.chars.map(g => g.c).join(''))}</span>
       <span class="pr-n" title="new characters · words · patterns + grammar">${L.chars.length}·${L.words.length}·${L.patterns.length + L.grammar.length}</span>
+      ${L.text ? `<span class="pr-st st-${textState(L.text)}" title="Text: ${ST[textState(L.text)]}">${ST[textState(L.text)].split(' ')[0]}</span>` : '<span></span>'}
       <span class="pr-flag">${bad ? `<i class="bad">${bad}</i>` : ''}${warn ? `<i class="warn">${warn}</i>` : ''}</span></button>`;
   };
   const list = () => {
@@ -215,6 +249,15 @@ export async function planPage(view, app, sub, adm) {
           ${qform && qform.ei === ei ? qformHtml(T, qform) : ''}</li>`; }).join('')}</ol>
       ${editing ? `<div class="pr-add"><select id="exAddT">${Object.entries(TYPES).map(([k, T]) => `<option value="${k}">${esc(T.zh)} · ${esc(T.en)}${T.built ? '' : ' (not in the app yet)'}</option>`).join('')}</select><button class="pill" id="exAdd">Add exercise</button></div>` : ''}
       <h3>Text, picture and question</h3>
+      ${L.text ? (() => { const st = textState(L.text), steps = ['draft', 'reviewed', 'confirmed', 'published'], at = st === 'changed' ? 0 : steps.indexOf(st);
+        return `<div class="pr-status"><ol>${steps.map((k, j) => `<li class="${j < at ? 'done' : j === at ? 'now' : ''}">${ST[k]}</li>`).join('')}</ol>
+          <p class="sub">${st === 'draft' ? 'Next: independent review (course/TEXT_REVIEW.md). Any edit sends a text back here.'
+            : st === 'reviewed' ? `Reviewed ${esc((L.text.reviewed.at || '').slice(0, 10))}${L.text.reviewed.by ? ' by ' + esc(L.text.reviewed.by) : ''}. Read it, then confirm it.`
+            : st === 'confirmed' ? 'Confirmed. Publishing to the app comes after the pictures are done.'
+            : st === 'published' ? 'This is the version children see.'
+            : 'Changed after publishing: children still see the published version until this one is reviewed, confirmed and published.'}</p>
+          ${st === 'reviewed' && !editing ? '<button class="btn" id="txOk">Confirm this text</button>' : ''}</div>`; })() : ''}
+      ${D.warm[i].length ? `<p class="sub">Warm-up before the lesson (characters whose recurrence window ends here and no part of the lesson brings back): <span class="zh">${esc(D.warm[i].join(''))}</span></p>` : ''}
       ${L.notes ? `<ul class="pr-notes">${L.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
       ${L.text && editing ? textEditor(L.text) : L.text ? `<p class="sub">Draft text — <b class="zh">${esc(L.text.title)}</b> ${esc(L.text.titlePinyin)} · ${esc(L.text.en)}${(L.text.preview || []).length ? ` · preview characters: <span class="zh pr-pre">${esc(L.text.preview.join(''))}</span>` : ''}</p>
         <div class="pr-text"><div class="pr-scene">${app.sceneSvg({ scene: L.text.scene })}</div><p class="sub">${esc(L.text.scene.alt || '')}</p>
@@ -332,6 +375,7 @@ export async function planPage(view, app, sub, adm) {
     view.querySelectorAll('[data-ldel]').forEach(b => b.onclick = () => { const k = +b.dataset.ldel; change(`${L.id}: line ${k + 1} removed (${T.lines[k].zh})`); T.lines.splice(k, 1); redraw(); });
     view.querySelector('#lAdd').onclick = () => { T.lines.push({ s: T.lines.at(-1)?.s === 'mia' ? 'leo' : 'mia', zh: '', py: '', en: '' }); change(`${L.id}: line ${T.lines.length} added`); redraw(); };
   }
+  view.querySelector('#txOk')?.addEventListener('click', () => { L.text.confirmed = { hash: textHash(L.text), at: new Date().toISOString() }; change(`${L.id}: text confirmed`); redraw(); });
   // ----- save / discard -----
   view.querySelector('#prDiscard')?.addEventListener('click', () => { if (!confirm('Discard all unsaved changes?')) return; DRAFT = clone(PLAN); CHANGES = []; localStorage.removeItem(DKEY); sel = null; redraw(); });
   view.querySelector('#prReview')?.addEventListener('click', () => review());
