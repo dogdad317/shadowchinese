@@ -253,9 +253,9 @@
     "lines": [
      {
       "s": "leo",
-      "zh": "大的是我的！",
-      "py": "dà de shì wǒ de",
-      "en": "The big one is mine!"
+      "zh": "西瓜！大的是我的！",
+      "py": "xī guā! dà de shì wǒ de",
+      "en": "Watermelon! The big piece is mine!"
      },
      {
       "s": "mia",
@@ -276,7 +276,10 @@
       "en": "The small one is yours!"
      }
     ],
-    "preview": [],
+    "preview": [
+     "西",
+     "瓜"
+    ],
     "by": "draft"
    },
    "notes": [
@@ -908,9 +911,9 @@
      },
      {
       "s": "leo",
-      "zh": "妈妈，我的书在哪儿？",
-      "py": "mā ma, wǒ de shū zài nǎr",
-      "en": "Mom, where is my book?"
+      "zh": "我的书在哪儿？",
+      "py": "wǒ de shū zài nǎr",
+      "en": "Where is my book?"
      },
      {
       "s": "mia",
@@ -923,12 +926,6 @@
       "zh": "谢谢！",
       "py": "xiè xie",
       "en": "Thanks!"
-     },
-     {
-      "s": "mom",
-      "zh": "好了。",
-      "py": "hǎo le",
-      "en": "All right, all set."
      }
     ],
     "preview": [],
@@ -1359,7 +1356,7 @@
       "s": "mia",
       "zh": "你看到我了！",
       "py": "nǐ kàn dào wǒ le",
-      "en": "You see me!"
+      "en": "You found me!"
      }
     ],
     "preview": [],
@@ -1557,9 +1554,9 @@
      },
      {
       "s": "leo",
-      "zh": "下雨了？我们不去了吗？",
-      "py": "xià yǔ le? wǒ men bú qù le ma",
-      "en": "It's raining? Aren't we going?"
+      "zh": "下雨了？我们不去公园了吗？",
+      "py": "xià yǔ le? wǒ men bú qù gōng yuán le ma",
+      "en": "It's raining? Aren't we going to the park?"
      },
      {
       "s": "mom",
@@ -1586,7 +1583,10 @@
       "en": "OK, we'll go tomorrow!"
      }
     ],
-    "preview": [],
+    "preview": [
+     "公",
+     "园"
+    ],
     "by": "draft"
    }
   },
@@ -1943,27 +1943,15 @@
     "lines": [
      {
       "s": "mia",
-      "zh": "妈妈，你看那儿！",
-      "py": "mā ma, nǐ kàn nàr",
-      "en": "Mom, look over there!"
+      "zh": "妈妈，你看那儿！好大的山！",
+      "py": "mā ma, nǐ kàn nàr! hǎo dà de shān",
+      "en": "Mom, look over there! What a big mountain!"
      },
      {
       "s": "mom",
-      "zh": "那是山，好大的山。",
-      "py": "nà shì shān, hǎo dà de shān",
-      "en": "That's a mountain, a really big one."
-     },
-     {
-      "s": "leo",
-      "zh": "那么大的山啊！",
-      "py": "nà me dà de shān a",
-      "en": "Such a big mountain!"
-     },
-     {
-      "s": "mom",
-      "zh": "你们看，山上有人。",
-      "py": "nǐ men kàn, shān shàng yǒu rén",
-      "en": "Look, there are people on the mountain."
+      "zh": "是啊，那么大的山！你们看，山上有人。",
+      "py": "shì a, nà me dà de shān! nǐ men kàn, shān shàng yǒu rén",
+      "en": "Yes, such a big mountain! Look, there are people on it."
      },
      {
       "s": "mia",
@@ -1973,18 +1961,26 @@
      },
      {
       "s": "leo",
-      "zh": "那我们就上去吧！",
-      "py": "nà wǒ men jiù shàng qù ba",
-      "en": "Then let's go up!"
+      "zh": "那我们也上去吧！",
+      "py": "nà wǒ men yě shàng qù ba",
+      "en": "Then let's go up too!"
      },
      {
       "s": "mom",
       "zh": "好，吃了饭就上山。",
       "py": "hǎo, chī le fàn jiù shàng shān",
       "en": "OK, we'll go up after we eat."
+     },
+     {
+      "s": "mia",
+      "zh": "好啊！吃了饭就上山！",
+      "py": "hǎo a! chī le fàn jiù shàng shān",
+      "en": "Yay! Up the mountain after we eat!"
      }
     ],
-    "preview": [],
+    "preview": [
+     "也"
+    ],
     "by": "draft"
    },
    "notes": [
@@ -2001,13 +1997,6 @@
      "c": "月",
      "py": "yuè",
      "en": "moon; month; monthly",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "火",
-     "py": "huǒ",
-     "en": "fire; urgent; ammunition",
      "hsk": "1",
      "tb": "一上"
     },
@@ -2031,6 +2020,13 @@
      "en": "bright; light; to shine; to flash; loud and clear",
      "hsk": "2",
      "tb": "一上"
+    },
+    {
+     "c": "黑",
+     "py": "hēi",
+     "en": "black; dark; sinister",
+     "hsk": "2",
+     "tb": "一上"
     }
    ],
    "words": [
@@ -2040,6 +2036,11 @@
      "en": "the moon",
      "hsk": "2",
      "tb": "二下"
+    },
+    {
+     "w": "天黑",
+     "py": "tiān hēi",
+     "en": "to get dark (at nightfall)"
     },
     {
      "w": "不会",
@@ -2122,52 +2123,52 @@
     "en": "What a big moon",
     "scene": {
      "bg": "park",
-     "alt": "Camping at night: a big moon in the sky, a campfire; Leo walks toward the fire",
+     "alt": "Evening outside: dark sky with a big bright moon; Mom, Leo and Mia look up; Leo reaches up toward the moon",
      "props": [],
      "people": []
     },
     "lines": [
      {
-      "s": "mia",
-      "zh": "你看，月亮！",
-      "py": "nǐ kàn, yuè liang",
-      "en": "Look, the moon!"
+      "s": "mom",
+      "zh": "天黑了，你们看，月亮！",
+      "py": "tiān hēi le, nǐ men kàn, yuè liang",
+      "en": "It's dark now. Look, the moon!"
      },
      {
       "s": "leo",
-      "zh": "好大的月亮！",
-      "py": "hǎo dà de yuè liang",
-      "en": "What a big moon!"
+      "zh": "天好黑，月亮好亮！",
+      "py": "tiān hǎo hēi, yuè liang hǎo liàng",
+      "en": "The sky is so dark, and the moon is so bright!"
      },
      {
       "s": "mia",
-      "zh": "妈妈，你看他！他要去火那儿！",
-      "py": "mā ma, nǐ kàn tā! tā yào qù huǒ nàr",
-      "en": "Mom, look at him! He's going to the fire!"
+      "zh": "好大的月亮！妈妈，月亮会下来吗？",
+      "py": "hǎo dà de yuè liang! mā ma, yuè liang huì xià lái ma",
+      "en": "What a big moon! Mom, will the moon come down?"
      },
      {
       "s": "mom",
-      "zh": "你不会去火那儿吧？",
-      "py": "nǐ bú huì qù huǒ nàr ba",
-      "en": "You're not going over to the fire, are you?"
+      "zh": "不会，月亮不会下来。",
+      "py": "bú huì, yuè liang bú huì xià lái",
+      "en": "No, the moon won't come down."
      },
      {
       "s": "leo",
-      "zh": "我要看火！",
-      "py": "wǒ yào kàn huǒ",
-      "en": "I want to look at the fire!"
+      "zh": "那我上去！我要去月亮上！",
+      "py": "nà wǒ shàng qù! wǒ yào qù yuè liang shàng",
+      "en": "Then I will go up! I want to go to the moon!"
      },
      {
-      "s": "mom",
-      "zh": "火那么大，在这儿看吧。",
-      "py": "huǒ nà me dà, zài zhèr kàn ba",
-      "en": "The fire is so big. Watch it from here."
+      "s": "mia",
+      "zh": "妈妈，你看他！他上不去！",
+      "py": "mā ma, nǐ kàn tā! tā shàng bu qù",
+      "en": "Mom, look at him! He can't get up there!"
      },
      {
       "s": "leo",
-      "zh": "好，我不会去的。",
-      "py": "hǎo, wǒ bú huì qù de",
-      "en": "OK, I won't go."
+      "zh": "我会上去的！",
+      "py": "wǒ huì shàng qù de",
+      "en": "I will get up there!"
      }
     ],
     "preview": [],
@@ -2302,9 +2303,9 @@
     "lines": [
      {
       "s": "leo",
-      "zh": "这个好吃，你吃一口！",
-      "py": "zhè ge hǎo chī, nǐ chī yì kǒu",
-      "en": "This is yummy. Have a bite!"
+      "zh": "这个蛋糕好吃，你吃一口！",
+      "py": "zhè ge dàn gāo hǎo chī, nǐ chī yì kǒu",
+      "en": "This cake is yummy. Have a bite!"
      },
      {
       "s": "mia",
@@ -2326,12 +2327,15 @@
      },
      {
       "s": "leo",
-      "zh": "好，就一口。",
-      "py": "hǎo, jiù yì kǒu",
-      "en": "OK, just one bite."
+      "zh": "好，好，就一口。",
+      "py": "hǎo, hǎo, jiù yì kǒu",
+      "en": "OK, OK, just one bite."
      }
     ],
-    "preview": [],
+    "preview": [
+     "蛋",
+     "糕"
+    ],
     "by": "draft"
    },
    "notes": [
@@ -2481,19 +2485,25 @@
       "s": "leo",
       "zh": "在这儿！给你！",
       "py": "zài zhèr! gěi nǐ",
-      "en": "Here! Catch!"
+      "en": "Here! Here you go!"
      },
      {
       "s": "mia",
-      "zh": "啊！我的头！",
-      "py": "ā! wǒ de tóu",
-      "en": "Ow! My head!"
+      "zh": "啊！我的头！我的头！",
+      "py": "ā! wǒ de tóu! wǒ de tóu",
+      "en": "Ow! My head! My head!"
      },
      {
       "s": "leo",
-      "zh": "你的头还好吗？",
-      "py": "nǐ de tóu hái hǎo ma",
-      "en": "Is your head OK?"
+      "zh": "你还好吗？",
+      "py": "nǐ hái hǎo ma",
+      "en": "Are you OK?"
+     },
+     {
+      "s": "mia",
+      "zh": "还好。我没看到球！",
+      "py": "hái hǎo. wǒ méi kàn dào qiú",
+      "en": "I'm OK. I didn't see the ball!"
      },
      {
       "s": "leo",
@@ -2503,9 +2513,9 @@
      },
      {
       "s": "mia",
-      "zh": "没看到！球真快！",
-      "py": "méi kàn dào! qiú zhēn kuài",
-      "en": "No! The ball was so fast!"
+      "zh": "真的没看到！球真快！",
+      "py": "zhēn de méi kàn dào! qiú zhēn kuài",
+      "en": "Really, I didn't! The ball was so fast!"
      }
     ],
     "preview": [],
@@ -3100,6 +3110,13 @@
    "unit": 5,
    "t": 0.1,
    "chars": [
+    {
+     "c": "火",
+     "py": "huǒ",
+     "en": "fire; urgent; ammunition",
+     "hsk": "1",
+     "tb": "一上"
+    },
     {
      "c": "羊",
      "py": "yáng",
@@ -9967,13 +9984,6 @@
      "en": "to lose; to miss; to fail",
      "hsk": "3",
      "tb": "二上"
-    },
-    {
-     "c": "黑",
-     "py": "hēi",
-     "en": "black; dark; sinister",
-     "hsk": "2",
-     "tb": "一上"
     },
     {
      "c": "越",
