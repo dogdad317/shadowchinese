@@ -62,11 +62,26 @@ if os.path.exists(f'{R}/course/plan.json'):
             for end, c in sorted(cand, key=lambda x: x[0])[:WARM]:
                 warm[i].append(c); back.setdefault(c, []).append(i)
         seen_sp = set(); lessons = []
+        def er_split(zh, py):
+            # erhua: 哪儿 is written nǎr over two characters; the app needs one syllable per character, so nǎ + r
+            hz, sy, out, i = HZ.findall(zh), re.sub(r'[,.!?;:，。！？]', ' ', py).split(), [], 0   # the app shows one syllable per character, no punctuation
+            need = len(hz) - len(sy)
+            for t in sy:
+                if need > 0 and i + 1 < len(hz) and hz[i + 1] == '儿' and hz[i] != '儿' and t.endswith('r') and t[:-1] not in ('e', 'é', 'è', 'ě', 'ē'):
+                    out += [t[:-1], 'r']; i += 2; need -= 1
+                else:
+                    out.append(t); i += 1
+            return ' '.join(out)
         units = {}; chars = []
         for i, L in enumerate(pub):
             T = L['text']; u = int(L['id'].split('-')[0])
+            used = {}                                   # the reading a new character has in its own text (的 de, not dí)
+            for ln in T['lines']:
+                for c, y in zip(HZ.findall(ln['zh']), er_split(ln['zh'], ln['py']).split()): used.setdefault(c, y)
             for g in L['chars']:
-                units.setdefault(u, []).append(g['c']); chars.append({'c': g['c'], 'u': u, 'py': g['py'].split('/')[0]})
+                y = used.get(g['c'], g['py'].split('/')[0])
+                if y == 'r': y = g['py'].split('/')[0]
+                units.setdefault(u, []).append(g['c']); chars.append({'c': g['c'], 'u': u, 'py': y})
             def cue_word(c):
                 ws = [w['w'] for w in L['words'] if c in w['w'] and len(w['w']) > 1]
                 return ws[0] if ws else c
@@ -74,7 +89,7 @@ if os.path.exists(f'{R}/course/plan.json'):
             sp = [ln['s'] for ln in T['lines'] if ln['s'] not in seen_sp and ln['s'] not in ('leo', 'mia', 'mom', 'narrator')]
             seen_sp.update(ln['s'] for ln in T['lines'])
             lessons.append({'id': L['id'], 'unit': u, 'level': L['level'], 'title': T['title'], 'titlePinyin': T['titlePinyin'], 'en': T['en'],
-                            'lines': [{k: ln[k] for k in ('s', 'zh', 'py', 'en')} for ln in T['lines']],
+                            'lines': [{**{k: ln[k] for k in ('s', 'zh', 'py', 'en')}, 'py': er_split(ln['zh'], ln['py'])} for ln in T['lines']],
                             'newChars': [[g['c'], cue_word(g['c'])] for g in L['chars']],
                             'question': {'type': 'choice', 'q': q['qs'][0]['q'], 'options': q['qs'][0]['options'], 'answer': q['qs'][0]['answer'] - 1} if q else None,
                             'scene': T.get('scene'), 'preview': T.get('preview') or [], 'warm': warm[i], 'newPeople': list(dict.fromkeys(sp))})

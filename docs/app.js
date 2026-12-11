@@ -48,8 +48,8 @@ const sceneSvg = L => L.scene ? renderScene(L.scene, C.artStyle || 'flat') : '';
 const lessonById = Object.fromEntries(C.lessons.map(L => [L.id, L]));
 const charPy = Object.fromEntries(C.chars.map(c => [c.c, c.py]));
 for (const L of C.lessons) for (const ln of L.lines) {
-  const py = ln.py.split(' '); let k = 0;
-  ln.tokens = [...ln.zh].map(ch => HAN.test(ch) ? { c: ch, py: py[k++] } : { c: ch });
+  const py = ln.py.split(' '); let k = 0, pv = new Set(L.preview || []);
+  ln.tokens = [...ln.zh].map(ch => HAN.test(ch) ? { c: ch, py: py[k++], pv: pv.has(ch) } : { c: ch });
   for (const t of ln.tokens) if (t.py && !charPy[t.c]) charPy[t.c] = t.py;
 }
 
@@ -80,6 +80,11 @@ const AVATAR = {
     <circle cx="18.3" cy="44" r="2.2" fill="#ffc21a"/><circle cx="45.7" cy="44" r="2.2" fill="#ffc21a"/>
     <path d="M28 44.5q4 2.5 8 0" stroke="#c93a26" stroke-width="2" fill="none" stroke-linecap="round"/>
     <path d="M15 64c2-8 8.5-11 17-11s15 3 17 11z" fill="#ffc9d6"/></svg>`,
+  teacher: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#2fa6a0"/>
+    <path d="M15.5 44V33c0-10 7-16.5 16.5-16.5S48.5 23 48.5 33v11z" fill="#3b2a20"/>${face()}
+    <path d="M18.5 33c1.5-8 7-12.5 13.5-12.5s12 4.5 13.5 12.5c-5-4-10-5.5-13.5-5.5S23.5 29 18.5 33z" fill="#3b2a20"/>
+    <path d="M27.5 44.5q4.5 3 9 0" stroke="#c93a26" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M15 64c2-8 8.5-11 17-11s15 3 17 11z" fill="#ffffff"/></svg>`,
   dad: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#3d6fb6"/>
     <path d="M17.5 36c0-11 6.5-17 14.5-17s14.5 6 14.5 17z" fill="${INK}"/>${face()}
     <path d="M18.5 32c1-8 6.5-12 13.5-12s12.5 4 13.5 12c-4-4-9-5.5-13.5-5.5S22.5 28 18.5 32z" fill="${INK}"/>
@@ -281,6 +286,7 @@ function score(tokens, text) {
     } else if (j > 0 && D[i][j] === D[i][j - 1] + 0.6) { extra++; j--; }
     else i--;
   }
+  T.forEach((t, i) => { if (t.py === 'r' && marks[i] === 'miss' && i) marks[i] = marks[i - 1]; });   // erhua 儿 (nǎr): speech often drops it
   const pts = marks.reduce((a, k) => a + (k === 'good' ? 1 : k === 'ok' ? 0.5 : 0), 0);
   const pct = n ? Math.round(pts / (n + 0.5 * extra) * 100) : 0;     // saying lots of other words lowers the score
   return { marks, pct, stars: pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0 };
@@ -297,7 +303,7 @@ function zhHtml(tokens, marks) {
   let pendingOpen = '';
   for (const t of tokens) {
     const html = t.py
-      ? `<span class="c ${marks ? marks[k++] : ''}"><i>${esc(t.py)}</i><b>${esc(t.c)}</b></span>`
+      ? `<span class="c ${marks ? marks[k++] : ''}${t.pv ? ' pv' : ''}"><i>${esc(t.py)}</i><b>${esc(t.c)}</b></span>`
       : `<span class="p">${esc(t.c)}</span>`;
     if (!t.py && OPEN.includes(t.c)) pendingOpen += html;
     else if (!t.py && CLOSE.includes(t.c) && groups.length) groups[groups.length - 1] += html;
@@ -345,7 +351,7 @@ const totalStars = () => Object.values(S.done).reduce((a, d) => a + (d.stars || 
 function renderStats() {
   $('#stats').innerHTML = (ADM.isAdmin() ? `<span class="admin-menu"><button class="admin-badge" id="admMenu" aria-expanded="false" aria-haspopup="true">Admin ▾</button>
     <span class="admin-drop" id="admDrop" hidden role="menu">
-      <a role="menuitem" href="admin/">Choose voices for Leo, Mia, Mom and the narrator</a>
+      <a role="menuitem" href="admin/">Choose voices for the characters and the narrator</a>
       <a role="menuitem" href="#plan">Course plan</a>
       <a role="menuitem" href="#record">Record characters</a>
       <a role="menuitem" href="#badges-admin">Manage badges</a>
@@ -403,10 +409,11 @@ const stepHead = (states, tag, title, sub) => todayBar() + `<div class="stephead
 const MIC_SAY = '我们去看看吧', MIC_KEY = 'mia|我们去看看吧！';      // the same line from lesson 1-2, a real recording
 /* ---------- Meet the family (course/DESIGN.md 人物设定): before the very first lesson, and any time from All lessons.
    Each character introduces itself; the child listens (the lines are not for reading yet). ---------- */
-function people(then) {
-  const P = Object.entries(C.people || {}).filter(([k, v]) => !v.later && AVATAR[k]);
+function people(then, only) {
+  const P = Object.entries(C.people || {}).filter(([k, v]) => AVATAR[k] && (only ? only.includes(k) : !v.later));
   let run = 0;
-  view.innerHTML = `<h1>Meet the family</h1><p class="sub">Leo, Mia and Mom are in every story. Listen to them say hello.</p>
+  view.innerHTML = (only ? `<h1>Meet ${esc(P.map(([, v]) => v.name).join(' and '))}</h1><p class="sub">${esc(P.map(([, v]) => v.name).join(' and '))} ${P.length > 1 ? 'are' : 'is'} in today's story. Listen to the hello.</p>`
+    : `<h1>Meet the family</h1><p class="sub">Leo, Mia and Mom are in every story. Listen to them say hello.</p>`) + `
     <div class="ppl">${P.map(([k, v], i) => `<button class="card ppl-card" data-i="${i}">
       <span class="ppl-av">${AVATAR[k]}</span><span class="ppl-t"><b>${esc(v.name)}</b><small>${esc(v.role)}${v.age ? ' · ' + v.age : ''}</small>
       <span class="zh ppl-zh">${esc(v.intro.zh)}</span>${S.settings.pinyin ? `<small class="ppl-py">${esc(v.intro.py)}</small>` : ''}<small class="ppl-en">${esc(v.intro.en)}</small></span>
@@ -416,7 +423,7 @@ function people(then) {
   const say = async i => { const [k, v] = P[i]; cards.forEach(c => c.classList.toggle('now', c === cards[i])); await speakKey(`${k}|${v.intro.zh}`, v.intro.zh); cards[i]?.classList.remove('now'); };
   cards.forEach((c, i) => c.onclick = () => { run++; stopSound(); say(i); });
   (async () => { const my = ++run; for (let i = 0; i < P.length && run === my && view.contains(cards[i]); i++) { await say(i); await new Promise(r => setTimeout(r, 350)); } })();
-  $('#pplGo').onclick = () => { run++; stopSound(); S.met = true; save(); then ? location.replace('#' + then) : go('#home'); };
+  $('#pplGo').onclick = () => { run++; stopSound(); if (only) { S.metP ||= {}; only.forEach(k => S.metP[k] = true); } else S.met = true; save(); then ? location.replace('#' + then) : go('#home'); };
 }
 function micCheck({ first = false } = {}) {
   if ($('.mcheck')) return;
@@ -758,7 +765,8 @@ function lesson(id, stepArg, subArg) {
     const NC = L.newChars.map(x => [x[0], x[1], HUMAN[x[0]]?.cue || x[2]]), n = NC.length;
     const G = Math.max(1, Math.floor(n / 4)), groups = [];
     for (let g = 0, at = 0; g < G; g++) { const len = Math.floor(n / G) + (g < n % G ? 1 : 0); groups.push(NC.slice(at, at + len)); at += len; }
-    const P = [];                                                       // the pages: each character, then "Find it" after each group
+    const W = (L.warm || []).filter(c => charPy[c]);                  // warm-up (course/DESIGN.md 复现规则): old characters to bring back
+    const P = W.map((c, wi) => ({ warm: wi }));                          // the pages: warm-up, each character, then "Find it" after each group
     // After each group: "Find it" once for every character of the group (each right first try = 1 star).
     groups.forEach((g, gi) => { g.forEach((_, ci) => P.push({ gi, ci })); if (g.length > 1) g.forEach((_, fi) => P.push({ gi, find: true, fi })); });
     P.push({ all: true });
@@ -858,8 +866,28 @@ function lesson(id, stepArg, subArg) {
       $('#hearAll').onclick = async () => { const my = ++run; for (const b of btns) { if (run !== my || !b.isConnected) return; await one(b, my); await new Promise(r => setTimeout(r, 250)); } if (run === my) nudge($('#nx')); };
       nudge($('#hearAll'));
     };
+    // Warm-up page: a character met before; hear it, say it. Saying it right counts as a review.
+    const warmUp = p => {
+      const c = W[p.warm], h = HUMAN[c]?.cue || C.chars.find(x => x.c === c)?.cue || c;
+      frame(`<p class="mc-tag">Warm-up · ${p.warm + 1} of ${W.length} · you know this one</p><div class="mc-big">${tzg(c, 'xl')}<small>${esc(charPy[c] || '')}</small></div>
+        <p class="mc-cue"><span class="zh">${esc(h)}</span></p>`,
+        `<div class="controls"><button class="round listen" id="say" aria-label="Hear it">${ICON.speaker}<small>Hear</small></button>${micHtml()}
+          <button class="round go" id="go" aria-label="Next">${ICON.chev}<small>Next</small></button></div><div class="progress" id="pg" hidden><i></i></div>`);
+      const card = $('#mc');
+      $('#say').onclick = () => speak(h);
+      $('#mic').onclick = async () => {
+        const r = await listenOnce({ mic: $('#mic'), hint: { set textContent(t) { if (/blocked|No microphone|could not|failed/.test(t)) toast(t); } }, pg: $('#pg'), maxSecs: 4, prompt: '' });
+        if (!r) { nudge($('#mic')); return; }
+        const ok = saidChar(c, r.text);
+        m.warmed ||= {}; if (!(c in m.warmed)) { m.warmed[c] = ok; if (S.srs[c]) srsMark(c, ok); save(); }
+        chime(ok); card.classList.toggle('good', ok);
+        if (ok) setTimeout(() => { if ($('#go')) $('#go').click(); }, 900); else { await speak(h); nudge($('#mic')); }
+      };
+      $('#go').onclick = () => { if (recording) recording.stop(); ahead(); };
+      speak(h).then(() => nudge($('#mic')));
+    };
     const p = P[m.pos];
-    if (p.all) finished(); else if (p.find) findIt(p); else show(p);
+    if (p.all) finished(); else if (p.warm != null) warmUp(p); else if (p.find) findIt(p); else show(p);
   }
 
   function lineHtml(ln, i) {
@@ -976,7 +1004,9 @@ function lesson(id, stepArg, subArg) {
       if (res.stars && (st.takes[i] || 0) < 3) { st.takes[i] = (st.takes[i] || 0) + 1; setTimeout(() => award($('#sc').querySelectorAll('.stars .on')), 450); }
       chime(res.stars >= 2);
       const missed = ln.tokens.filter(t => t.py).filter((t, k) => res.marks[k] === 'miss').map(t => t.c);
-      missed.forEach(c => S.misses[c] = (S.misses[c] || 0) + 1); save();
+      missed.forEach(c => S.misses[c] = (S.misses[c] || 0) + 1);
+      ln.tokens.filter(t => t.py).forEach((t, k) => { if (res.marks[k] !== 'miss' && S.srs[t.c] && S.srs[t.c].due <= today()) srsMark(t.c, true); });
+      save();
       unlock($('#nx'));
       if (res.stars < 3) nudge($('#say'));
     };
@@ -1440,6 +1470,10 @@ function route() {
   $('#famBtn').hidden = h !== 'home';
   if (h.startsWith('lesson-') && needReview()) { history.replaceState(history.state, '', '#review/' + h.split('/')[0]); review(h.split('/')[0]); }   // today's review comes first
   else if (h.startsWith('lesson-') && !S.met && !Object.keys(S.done).length && !S.cur && C.people) { history.replaceState(history.state, '', '#people/' + h); people(h); }
+  else if (h.startsWith('lesson-') && S.cur?.id !== h.slice(7).split('/')[0] && (lessonById[h.slice(7).split('/')[0]]?.newPeople || []).some(k => !S.metP?.[k] && C.people?.[k])) {
+    const L = lessonById[h.slice(7).split('/')[0]]; history.replaceState(history.state, '', '#meet/' + h); people(h, L.newPeople.filter(k => !S.metP?.[k] && C.people?.[k]));
+  }
+  else if (h.startsWith('meet/')) { const t = h.slice(5), L = lessonById[t.slice(7).split('/')[0]]; people(t, L?.newPeople || []); }
   else if (h.startsWith('people')) people(h.split('/').slice(1).join('/') || '');
   else if (h.startsWith('lesson-')) { const [id, step, sub] = h.slice(7).split('/'); lesson(id, step == null ? null : +step, sub == null ? null : +sub); }
   else if (h.startsWith('review')) { const [, t, sub] = h.split('/'); review(t, sub == null || sub === '' ? null : +sub); }

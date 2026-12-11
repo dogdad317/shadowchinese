@@ -13,6 +13,12 @@ on:
       mom:
         description: 'Mom voice number — blank keeps the current one'
         required: false
+      dad:
+        description: 'Dad voice number — blank keeps the current one'
+        required: false
+      teacher:
+        description: 'Teacher voice number — blank keeps the current one'
+        required: false
       narrator:
         description: 'Narrator voice (characters and hints) — blank keeps the current one'
         required: false
@@ -30,11 +36,13 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240
     env:
       LEO: ${{ inputs.leo }}
       MIA: ${{ inputs.mia }}
       MOM: ${{ inputs.mom }}
+      DAD: ${{ inputs.dad }}
+      TEACHER: ${{ inputs.teacher }}
       NARRATOR: ${{ inputs.narrator }}
       LESSON: ${{ inputs.lesson }}
     steps:
@@ -57,7 +65,7 @@ jobs:
       - name: Generate clips
         run: |
           if [ -n "$LESSON" ] && ! [[ "$LESSON" =~ ^([0-9]+-[0-9]+|people)$ ]]; then echo "Lesson must look like 1-2 (or people)"; exit 1; fi
-          V="leo=${LEO// /},mia=${MIA// /},mom=${MOM// /},narrator=${NARRATOR// /}"
+          V="leo=${LEO// /},mia=${MIA// /},mom=${MOM// /},dad=${DAD// /},teacher=${TEACHER// /},narrator=${NARRATOR// /}"
           python scripts/make_tts.py tts-model --voices "$V" --lesson "$LESSON"
       - name: Save to the repository
         run: |

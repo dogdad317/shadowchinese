@@ -1,11 +1,57 @@
 {
  "_note": "Story characters (course/DESIGN.md 人物设定). intro = what each says on the Meet the family page and on a new-character card (heard, not read). Dad appears first in the course plan when a text first gives him a line.",
- "leo": {"name": "Leo", "role": "big brother", "age": 10, "about": "Mia's big brother, 10. Sporty, loves ball games, quick to act, looks after his sister, owns up when he gets things wrong.",
-  "intro": {"zh": "你好！我是哥哥，我十岁。我爱玩球！", "py": "nǐ hǎo! wǒ shì gē ge, wǒ shí suì. wǒ ài wán qiú", "en": "Hi! I'm the big brother. I'm ten. I love playing ball!"}},
- "mia": {"name": "Mia", "role": "little sister", "age": 8, "about": "Leo's little sister, 8. Curious, cheerful and polite; loves asking questions, drawing and small animals.",
-  "intro": {"zh": "你好！我是妹妹，我八岁。我爱问问题！", "py": "nǐ hǎo! wǒ shì mèi mei, wǒ bā suì. wǒ ài wèn wèn tí", "en": "Hi! I'm the little sister. I'm eight. I love asking questions!"}},
- "mom": {"name": "Mom", "role": "mother", "about": "Leo and Mia's mother. Warm and patient, encourages them, keeps the house rules (wash your hands, eat together).",
-  "intro": {"zh": "你好！我是他们的妈妈。欢迎你来我们家！", "py": "nǐ hǎo! wǒ shì tā men de mā ma. huān yíng nǐ lái wǒ men jiā", "en": "Hi! I'm their mom. Welcome to our home!"}},
- "dad": {"name": "Dad", "role": "father", "later": true, "about": "Leo and Mia's father. Loves cooking and jokes; takes the family out at weekends.",
-  "intro": {"zh": "你好！我是爸爸。我爱做饭！", "py": "nǐ hǎo! wǒ shì bà ba. wǒ ài zuò fàn", "en": "Hi! I'm Dad. I love cooking!"}}
+ "leo": {
+  "name": "Leo",
+  "role": "big brother",
+  "age": 10,
+  "about": "Mia's big brother, 10. Sporty, loves ball games, quick to act, looks after his sister, owns up when he gets things wrong.",
+  "intro": {
+   "zh": "你好！我是哥哥，我十岁。我爱玩球！",
+   "py": "nǐ hǎo! wǒ shì gē ge, wǒ shí suì. wǒ ài wán qiú",
+   "en": "Hi! I'm the big brother. I'm ten. I love playing ball!"
+  }
+ },
+ "mia": {
+  "name": "Mia",
+  "role": "little sister",
+  "age": 8,
+  "about": "Leo's little sister, 8. Curious, cheerful and polite; loves asking questions, drawing and small animals.",
+  "intro": {
+   "zh": "你好！我是妹妹，我八岁。我爱问问题！",
+   "py": "nǐ hǎo! wǒ shì mèi mei, wǒ bā suì. wǒ ài wèn wèn tí",
+   "en": "Hi! I'm the little sister. I'm eight. I love asking questions!"
+  }
+ },
+ "mom": {
+  "name": "Mom",
+  "role": "mother",
+  "about": "Leo and Mia's mother. Warm and patient, encourages them, keeps the house rules (wash your hands, eat together).",
+  "intro": {
+   "zh": "你好！我是他们的妈妈。欢迎你来我们家！",
+   "py": "nǐ hǎo! wǒ shì tā men de mā ma. huān yíng nǐ lái wǒ men jiā",
+   "en": "Hi! I'm their mom. Welcome to our home!"
+  }
+ },
+ "dad": {
+  "name": "Dad",
+  "role": "father",
+  "about": "Leo and Mia's father. Loves cooking and jokes; takes the family out at weekends.",
+  "intro": {
+   "zh": "你好！我是爸爸。我爱做饭！",
+   "py": "nǐ hǎo! wǒ shì bà ba. wǒ ài zuò fàn",
+   "en": "Hi! I'm Dad. I love cooking!"
+  },
+  "later": true
+ },
+ "teacher": {
+  "name": "Teacher",
+  "role": "Chinese school teacher",
+  "later": true,
+  "about": "Leo and Mia's teacher at the weekend Chinese school. Kind and lively; asks the children questions and praises effort.",
+  "intro": {
+   "zh": "你好！我是你们的中文老师。",
+   "py": "nǐ hǎo! wǒ shì nǐ men de zhōng wén lǎo shī",
+   "en": "Hello! I'm your Chinese teacher."
+  }
+ }
 }

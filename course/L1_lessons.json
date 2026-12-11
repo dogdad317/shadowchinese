@@ -17,6 +17,10 @@
   "dad": {
    "name": "Dad",
    "color": "#3d6fb6"
+  },
+  "teacher": {
+   "name": "Teacher",
+   "color": "#2fa6a0"
   }
   },
   "lessons": [

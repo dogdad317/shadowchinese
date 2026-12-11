@@ -41,7 +41,7 @@ h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:4px 0 6px}
 h2{font-size:20px;margin:0 0 8px}
 .sub{color:var(--sub);margin:0}
 .panel{background:var(--paper);border-radius:18px;padding:18px;box-shadow:0 2px 0 var(--line);margin:16px 0}
-.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 10px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 10px}
 .role{background:var(--bg);border-radius:14px;padding:10px;text-align:center}
 .role b{display:block;font-size:30px;line-height:1.1}
 .role.changed b{color:var(--red)}
@@ -147,7 +147,7 @@ ul{margin:6px 0 0;padding-left:22px}
   const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
   let favs = new Set(); try { favs = new Set(JSON.parse(localStorage.getItem('sc.admin.favs') || '[]')); } catch (e) {}
   const saveFavs = () => { try { localStorage.setItem('sc.admin.favs', JSON.stringify([...favs])); } catch (e) {} };
-  const ROLES = [['leo', 'Leo', 'boy'], ['mia', 'Mia', 'girl'], ['mom', 'Mom', 'mother'], ['narrator', 'Narrator', 'characters & hints']];
+  const ROLES = [['leo', 'Leo', 'boy'], ['mia', 'Mia', 'girl'], ['mom', 'Mom', 'mother'], ['dad', 'Dad', 'father'], ['teacher', 'Teacher', 'Chinese school'], ['narrator', 'Narrator', 'characters & hints']];
   let V = [], cur = {}, plan = {}, band = 'all', favOnly = false;
   const audio = new Audio(); let playing = null;
   const bandOf = p => p >= 210 ? 'high' : p >= 150 ? 'mid' : 'low';

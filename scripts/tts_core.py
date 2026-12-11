@@ -6,7 +6,7 @@ import sherpa_onnx
 from pypinyin import lazy_pinyin
 
 FALLBACK_VOICE = 114
-ROLES = ('mia', 'leo', 'mom', 'narrator')
+ROLES = ('mia', 'leo', 'mom', 'dad', 'teacher', 'narrator')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 M = ROOT + 'docs/model/'
 HAN = re.compile(r'[\u4e00-\u9fff]')

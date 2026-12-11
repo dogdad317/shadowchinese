@@ -30,7 +30,7 @@ const qformHtml = (T, f) => `<div class="pr-qform card">${(T.fields || []).map((
   const v = f.q[k]; const val = kind === 'list' ? (v || []).join('\n') : kind === 'pairs' ? (v || []).map(p => p.join(' = ')).join('\n') : (v ?? '');
   return `<label>${esc(label)}${kind === 'list' || kind === 'pairs' ? `<textarea data-f="${k}" data-kind="${kind}" rows="4">${esc(val)}</textarea>` : `<input data-f="${k}" data-kind="${kind || 'text'}" value="${esc(val)}">`}</label>`; }).join('')}
   <div class="row"><button class="btn ghost" id="qX">Cancel</button><button class="btn" id="qOk">Apply</button></div></div>`;
-const SPEAKERS = ['mia', 'leo', 'mom', 'dad', 'narrator'];
+const SPEAKERS = ['mia', 'leo', 'mom', 'dad', 'teacher', 'narrator'];
 const textEditor = T => `<div class="pr-ted card">
   <div class="pr-tedh"><label>Title <input data-tt="title" value="${esc(T.title)}"></label><label>Pinyin <input data-tt="titlePinyin" value="${esc(T.titlePinyin)}"></label><label>English <input data-tt="en" value="${esc(T.en)}"></label><label>Preview characters (max 2) <input data-tt="preview" value="${esc((T.preview || []).join(''))}"></label></div>
   ${T.lines.map((ln, k) => `<div class="pr-tl" data-ln="${k}">
