@@ -24,6 +24,61 @@ for row in csv.DictReader(open(f'{R}/course/L1_chars.csv', encoding='utf-8-sig')
     chars.append({'c': row['char'], 'u': u, 'py': row['pinyin'].split('/')[0]})
 
 src = json.load(open(f'{R}/course/L1_lessons.json', encoding='utf-8'))
+
+# The course plan (course/plan.json, reviewed in the admin Course plan page) replaces the sample lessons once lessons
+# are published there: a lesson is published when its text's fingerprint matches the one recorded at publishing.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from text_hash import text_hash
+plan_mode = False
+if os.path.exists(f'{R}/course/plan.json'):
+    PLAN = json.load(open(f'{R}/course/plan.json', encoding='utf-8'))
+    pub = [L for L in PLAN['lessons'] if L.get('text') and (L['text'].get('published') or {}).get('hash') == text_hash(L['text'])]
+    # only a run of published lessons from the very first one: a gap would leave characters untaught
+    run = []
+    for L in PLAN['lessons']:
+        if L in pub: run.append(L)
+        else: break
+    pub = run
+    if pub:
+        plan_mode = True
+        HZ = re.compile(r'[一-鿿]')
+        # warm-up (course/DESIGN.md 复现规则): characters whose recurrence window closes and no part of the lesson brings back
+        WIN, WARM = [(1, 2), (3, 5), (6, 10)], 6
+        at_ = {}
+        for i, L in enumerate(pub):
+            for g in L['chars']: at_.setdefault(g['c'], i)
+        back = {}
+        for i, L in enumerate(pub):
+            part = ''.join(l['zh'] for l in L['text']['lines']) + ''.join(w['w'] for w in L['words']) + \
+                   ''.join(''.join(e.get('targets') or []) + json.dumps(e.get('qs') or [], ensure_ascii=False) for e in L.get('exercises') or [])
+            for c in set(HZ.findall(part)): back.setdefault(c, []).append(i)
+        warm = [[] for _ in pub]
+        for i in range(len(pub)):
+            cand = []
+            for c, f in at_.items():
+                if f >= i: continue
+                k = i - f; w = next((w for w in WIN if w[0] <= k <= w[1]), None)
+                if w and not any(f + w[0] <= j <= i for j in back.get(c, [])): cand.append((f + w[1], c))
+            for end, c in sorted(cand, key=lambda x: x[0])[:WARM]:
+                warm[i].append(c); back.setdefault(c, []).append(i)
+        seen_sp = set(); lessons = []
+        units = {}; chars = []
+        for i, L in enumerate(pub):
+            T = L['text']; u = int(L['id'].split('-')[0])
+            for g in L['chars']:
+                units.setdefault(u, []).append(g['c']); chars.append({'c': g['c'], 'u': u, 'py': g['py'].split('/')[0]})
+            def cue_word(c):
+                ws = [w['w'] for w in L['words'] if c in w['w'] and len(w['w']) > 1]
+                return ws[0] if ws else c
+            q = next((e for e in L.get('exercises') or [] if e['type'] == 'question' and e.get('qs')), None)
+            sp = [ln['s'] for ln in T['lines'] if ln['s'] not in seen_sp and ln['s'] not in ('leo', 'mia', 'mom', 'narrator')]
+            seen_sp.update(ln['s'] for ln in T['lines'])
+            lessons.append({'id': L['id'], 'unit': u, 'level': L['level'], 'title': T['title'], 'titlePinyin': T['titlePinyin'], 'en': T['en'],
+                            'lines': [{k: ln[k] for k in ('s', 'zh', 'py', 'en')} for ln in T['lines']],
+                            'newChars': [[g['c'], cue_word(g['c'])] for g in L['chars']],
+                            'question': {'type': 'choice', 'q': q['qs'][0]['q'], 'options': q['qs'][0]['options'], 'answer': q['qs'][0]['answer'] - 1} if q else None,
+                            'scene': T.get('scene'), 'preview': T.get('preview') or [], 'warm': warm[i], 'newPeople': list(dict.fromkeys(sp))})
+        src = {**src, 'lessons': lessons}
 default_py = {ch['c']: ch['py'] for ch in chars}
 TONED = set('āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ')
 def bare(p): return ''.join(ch for ch in unicodedata.normalize('NFD', p) if unicodedata.category(ch) != 'Mn').replace('ü', 'v')
@@ -41,10 +96,12 @@ taught = {}            # char -> readings taught so far (in lesson order)
 new_readings = []      # readings met in a lesson before they were taught
 errors = []
 seen = set()
+cum = set()
 for L in src['lessons']:
-    allowed = set(c for u in range(1, L['unit'] + 1) for c in units[u])
+    allowed = set(c for u in range(1, L['unit'] + 1) for c in units[u]) | set(L.get('preview') or [])
     cues = {c: w for c, w in L.get('newChars', [])}
     order = []
+    if plan_mode: cum.update(c for c, w in L['newChars'])
     for ln in L['lines']:
         hz = HAN.findall(ln['zh'])
         py = ln['py'].split()
@@ -57,8 +114,9 @@ for L in src['lessons']:
         for c in hz:
             if c not in allowed:
                 errors.append(f"{L['id']} uses {c} (not taught by unit {L['unit']})")
-            if c not in seen and c not in order:
+            if c not in seen and c not in order and c not in (L.get('preview') or []) and not plan_mode:
                 order.append(c)
+    if plan_mode: order = [c for c, w in L['newChars']]       # the plan's own new characters, in the plan's order
     seen.update(order)
     for c in order: taught.setdefault(c, set()).add(default_py.get(c, ''))
     for c, w, *rest in L.get('newChars', []):              # an explicit reading: ["还", "还书", "huán"] teaches a new reading
@@ -75,6 +133,7 @@ for L in src['lessons']:
         if len({pr[0] for pr in prs}) != len(prs) or len({pr[1] for pr in prs}) != len(prs):
             errors.append(f"{L['id']} match question has a repeated item")
     for c in order:
+        if plan_mode: continue                              # plan lessons: a character without a lesson word uses cue_words.json
         if c not in cues or cues[c] == c:
             errors.append(f"{L['id']}: new character {c} needs an example word in newChars (e.g. [\"{c}\", \"...{c}...\"])")
     readings_given = {c: rest[0] for c, w, *rest in L.get('newChars', []) if rest and rest[0]}
@@ -108,7 +167,7 @@ def word_for(c, py, lesson_word=None):    # a person's recording > the lesson's 
     return (h or {}).get('word') or lesson_word or cue_words.get(c if py == default_py.get(c) else f'{c}|{py}') or c
 items, used_in = [], {}
 for L in src['lessons']:
-    L['newChars'] = [[c, word_for(c, rest[0] if rest else default_py.get(c), w), cue(c, word_for(c, rest[0] if rest else default_py.get(c), w), rest[0] if rest else None)] + ([rest[0]] if rest else [])
+    L['newChars'] = [[c, word_for(c, rest[0] if rest else default_py.get(c), w if w != c else None), cue(c, word_for(c, rest[0] if rest else default_py.get(c), w if w != c else None), rest[0] if rest else None)] + ([rest[0]] if rest else [])
                      for c, w, *rest in L['newChars']]
     for k in [(ln['s'], f"{ln['s']}|{ln['zh']}", ln['zh']) for ln in L['lines']] + [('narrator', h, h) for c, w, h in L['newChars']]:
         items.append(k); used_in.setdefault(k[1], []).append(L['id'])
@@ -126,7 +185,7 @@ items += [('narrator', ch['c'], ch['c']) for ch in chars] + [('narrator', '你�
 # Meet the family / new-character cards: each character says its own introduction (course/characters.json)
 people = {k: v for k, v in json.load(open(f'{R}/course/characters.json', encoding='utf-8')).items() if not k.startswith('_')}
 for k, v in people.items():
-    if k in src['speakers'] and not v.get('later'):     # a later character's line is made once they have a voice
+    if k in src['speakers']:                            # every character with a voice introduces themself
         key = f"{k}|{v['intro']['zh']}"; items.append((k, key, v['intro']['zh'])); used_in.setdefault(key, []).append('people')
 items = list({k: (r, k, t) for r, k, t in items}.values())
 clip = lambda k: hashlib.sha1(k.encode('utf-8')).hexdigest()[:12] + '.mp3'
@@ -153,5 +212,5 @@ if os.path.exists(f'{R}/course/voice.json'):                 # which voice made 
     out['audioVersion'] = v['version']; out['voices'] = v.get('voices') or {r: v.get('speaker') for r in ('mia', 'leo', 'mom', 'narrator')}
 json.dump(out, open(f'{R}/docs/data/course.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 if new_readings: print('NOTE readings used before they are taught (add ["char", "word", "reading"] to newChars):\n  ' + '\n  '.join(new_readings))
-print('ok:', len(src['lessons']), 'lessons;', len(readings), 'readings;', f'{len(audio)}/{len(texts)} clips;',
+print('ok:', 'course plan' if plan_mode else 'sample lessons', len(src['lessons']), 'lessons;', len(readings), 'readings;', f'{len(audio)}/{len(texts)} clips;',
       {L['id']: ''.join(n[0] for n in L['newChars']) for L in src['lessons']})
