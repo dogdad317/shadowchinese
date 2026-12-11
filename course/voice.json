@@ -4,12 +4,12 @@
   "mia": 185,
   "leo": 183,
   "mom": 184,
-  "narrator": 185,
   "dad": 74,
-  "teacher": 96
+  "teacher": 96,
+  "narrator": 185
  },
- "version": "v1796853223",
- "avgSoundError": 0.0,
+ "version": "v1796963710",
+ "avgSoundError": 0.046,
  "fallbacks": [],
- "lastRun": "people"
+ "lastRun": "all missing"
 }
