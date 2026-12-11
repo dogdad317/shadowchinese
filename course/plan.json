@@ -3955,9 +3955,58 @@
     "en": "The fire is going!",
     "scene": {
      "bg": "night",
-     "alt": "Camping at night: Dad builds a campfire with wood and stones; Leo brings a stone, Mia points at little bugs near the fire",
-     "props": [],
-     "people": []
+     "alt": "Camping at night: Dad builds a campfire with wood and stones; Leo holds a stone; Mia points at little bugs near the fire",
+     "props": [
+      {
+       "type": "fire",
+       "x": 400,
+       "y": 452,
+       "size": 1.1
+      }
+     ],
+     "people": [
+      {
+       "who": "dad",
+       "x": 200,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 590,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 710,
+       "facing": -1,
+       "pose": "point",
+       "mood": "surprise"
+      }
+     ],
+     "front": [
+      {
+       "type": "bug",
+       "x": 470,
+       "y": 470,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 500,
+       "y": 482,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 330,
+       "y": 476,
+       "size": 1
+      }
+     ]
     },
     "lines": [
      {
@@ -4010,7 +4059,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "b3285bdf",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -4161,9 +4215,39 @@
     "en": "Let's go and see the trains",
     "scene": {
      "bg": "home",
-     "alt": "Morning at home: Mom calls by the open door; Leo is still sleepy; Mia looks for her coat, which hangs by the door",
-     "props": [],
-     "people": []
+     "alt": "Morning at home: Mom calls the children; Leo is still sleepy; Mia points at her coat hanging by the door",
+     "props": [
+      {
+       "type": "coat",
+       "x": 160,
+       "y": 120,
+       "size": 1
+      }
+     ],
+     "people": [
+      {
+       "who": "mom",
+       "x": 300,
+       "facing": 1,
+       "pose": "wave",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 470,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "think"
+      },
+      {
+       "who": "mia",
+       "x": 630,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -4204,7 +4288,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "743bccab",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -4382,7 +4471,39 @@
      "bg": "home",
      "alt": "Leo and Mia play house in the living room: two dolls, a girl and a boy; Leo marches about pretending to be Dad",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "mia",
+       "x": 220,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 560,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "doll",
+       "x": 330,
+       "y": 478,
+       "size": 1.2,
+       "color": "#ff6b8b"
+      },
+      {
+       "type": "doll",
+       "x": 400,
+       "y": 478,
+       "size": 1.2,
+       "color": "#2f6fe4",
+       "boy": true
+      }
+     ]
     },
     "lines": [
      {
@@ -4423,7 +4544,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "88dbbb41",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -4560,10 +4686,41 @@
     "titlePinyin": "xiǎo bái huí jiā",
     "en": "Little White goes home",
     "scene": {
-     "bg": "park",
-     "alt": "In the park Mia crouches by a small white bird walking on the grass; Mom gives it a little water",
+     "bg": "garden",
+     "alt": "In the park Mia reaches toward a little white bird walking on the grass; Mom holds a cup of water for it",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "mia",
+       "x": 280,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "mom",
+       "x": 560,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "bird",
+       "x": 400,
+       "y": 470,
+       "size": 1.4,
+       "facing": -1,
+       "color": "#ffffff"
+      },
+      {
+       "type": "cup",
+       "x": 470,
+       "y": 300,
+       "size": 0.9
+      }
+     ]
     },
     "lines": [
      {
@@ -4610,7 +4767,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "93c18420",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -4778,9 +4940,68 @@
     "en": "Bread for the birds",
     "scene": {
      "bg": "park",
-     "alt": "A picnic in the park: Mia and Leo feed bread to birds; some birds fly up high",
-     "props": [],
-     "people": []
+     "alt": "A picnic: Mia holds a bun for the birds; two birds peck at crumbs, two more fly up high",
+     "props": [
+      {
+       "type": "bird",
+       "x": 470,
+       "y": 120,
+       "size": 1.2,
+       "color": "#2f6fe4"
+      },
+      {
+       "type": "bird",
+       "x": 540,
+       "y": 90,
+       "size": 1.2,
+       "color": "#e8503a"
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 240,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 600,
+       "facing": -1,
+       "pose": "point",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "bread",
+       "x": 322,
+       "y": 324,
+       "size": 1
+      },
+      {
+       "type": "bird",
+       "x": 400,
+       "y": 476,
+       "size": 1.1,
+       "facing": -1,
+       "color": "#8a5530"
+      },
+      {
+       "type": "bird",
+       "x": 450,
+       "y": 482,
+       "size": 1.1,
+       "color": "#e39400"
+      },
+      {
+       "type": "bread",
+       "x": 430,
+       "y": 488,
+       "size": 0.5
+      }
+     ]
     },
     "lines": [
      {
@@ -4827,7 +5048,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "c7d972ac",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -4987,9 +5213,47 @@
     "en": "Looking for the rabbit",
     "scene": {
      "bg": "garden",
-     "alt": "In the garden: the gate is open; Mia, Leo and Mom search; the rabbit sits among the bamboo",
-     "props": [],
-     "people": []
+     "alt": "In the garden: Leo points at the bamboo; the white rabbit sits under it; Mia cheers, Mom looks on",
+     "props": [
+      {
+       "type": "bamboo",
+       "x": 600,
+       "y": 430,
+       "size": 1
+      }
+     ],
+     "people": [
+      {
+       "who": "mom",
+       "x": 150,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "think"
+      },
+      {
+       "who": "leo",
+       "x": 300,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 450,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "rabbit",
+       "x": 620,
+       "y": 470,
+       "size": 1.2,
+       "facing": -1
+      }
+     ]
     },
     "lines": [
      {
@@ -5042,7 +5306,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "599a53d5",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -5206,9 +5475,53 @@
     "en": "Dad's birthday",
     "scene": {
      "bg": "home",
-     "alt": "Dad's birthday at home: a cake on the table, Dad holds a knife, Leo and Mia stand close",
-     "props": [],
-     "people": []
+     "alt": "Dad's birthday at home: a cake on the table; Mom hands Dad the knife; Leo and Mia cheer",
+     "props": [
+      {
+       "type": "table",
+       "x": 420,
+       "y": 440,
+       "size": 1.4
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 160,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "happy"
+      },
+      {
+       "who": "dad",
+       "x": 330,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 560,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 690,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "cake",
+       "x": 420,
+       "y": 342,
+       "size": 1.1
+      }
+     ]
     },
     "lines": [
      {
@@ -5258,7 +5571,12 @@
      "蛋",
      "糕"
     ],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "c95e5028",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -5415,9 +5733,39 @@
     "en": "Who is the baby?",
     "scene": {
      "bg": "home",
-     "alt": "At home Mom shows an old photo of a baby; Leo and Mia look at it",
+     "alt": "At home Mom holds up an old photo of a baby; Leo grins; Mia points at it",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "leo",
+       "x": 190,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 400,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 600,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "photo",
+       "x": 300,
+       "y": 290,
+       "size": 0.9
+      }
+     ]
     },
     "lines": [
      {
@@ -5460,7 +5808,12 @@
     "preview": [
      "谁"
     ],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "de1f032d",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -5644,10 +5997,33 @@
     "titlePinyin": "zhōng wén xué xiào",
     "en": "Chinese school",
     "scene": {
-     "bg": "park",
-     "alt": "Outside the Chinese school before class: the door is still shut; Leo and Mia look at the characters on the sign",
+     "bg": "school",
+     "alt": "At the Chinese school: Leo points at the characters on the board; Mia waits; Mom arrives and waves",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "leo",
+       "x": 230,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 420,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mom",
+       "x": 650,
+       "facing": -1,
+       "pose": "wave",
+       "mood": "happy"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -5694,7 +6070,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "2e13cb5d",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -5841,9 +6222,69 @@
     "en": "Where are the bugs going?",
     "scene": {
      "bg": "garden",
-     "alt": "Leo and Mia crouch over a line of tiny bugs on the ground; Mom calls them from the door",
+     "alt": "Leo and Mia watch a line of tiny bugs on the ground; Mom waves from further away to call them home",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "leo",
+       "x": 220,
+       "facing": 1,
+       "pose": "point",
+       "mood": "surprise"
+      },
+      {
+       "who": "mia",
+       "x": 420,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mom",
+       "x": 580,
+       "facing": -1,
+       "pose": "wave",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "bug",
+       "x": 290,
+       "y": 486,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 312,
+       "y": 482,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 334,
+       "y": 486,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 356,
+       "y": 482,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 378,
+       "y": 486,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 400,
+       "y": 482,
+       "size": 1
+      }
+     ]
     },
     "lines": [
      {
@@ -5890,7 +6331,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "a17e183b",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -6059,9 +6505,33 @@
     "en": "The puppy at the beach",
     "scene": {
      "bg": "beach",
-     "alt": "At the beach a friendly puppy runs up; then it jumps into the sea and swims",
-     "props": [],
-     "people": []
+     "alt": "At the beach a friendly puppy plays at the edge of the sea; Leo and Mia watch",
+     "props": [
+      {
+       "type": "dog",
+       "x": 520,
+       "y": 330,
+       "size": 1.3,
+       "facing": -1
+      }
+     ],
+     "people": [
+      {
+       "who": "leo",
+       "x": 200,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 340,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -6110,7 +6580,12 @@
     "preview": [
      "边"
     ],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "da8b870d",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -6309,9 +6784,32 @@
     "en": "The door won't open",
     "scene": {
      "bg": "home",
-     "alt": "A stuck door at home: Mia and Leo can't open it; Dad comes and pushes it open",
+     "alt": "Dad pushes open the stuck door; Leo and Mia cheer",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "dad",
+       "x": 200,
+       "facing": -1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 420,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 560,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -6352,9 +6850,9 @@
      },
      {
       "s": "dad",
-      "zh": "当然！你们的爷爷是我的父亲，也这样救过我。",
-      "py": "dāng rán! nǐ men de yé ye shì wǒ de fù qīn, yě zhè yàng jiù guo wǒ",
-      "en": "Of course! Your grandpa is my father, and he used to rescue me like this too."
+      "zh": "当然！我的父亲，就是你们的爷爷，也这样救过我。",
+      "py": "dāng rán! wǒ de fù qīn, jiù shì nǐ men de yé ye, yě zhè yàng jiù guo wǒ",
+      "en": "Of course! My father, your grandpa, used to rescue me like this too."
      },
      {
       "s": "mia",
@@ -6366,7 +6864,12 @@
     "preview": [
      "亲"
     ],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "74184a2c",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -6550,9 +7053,32 @@
     "en": "Dad has an idea",
     "scene": {
      "bg": "home",
-     "alt": "Mia's toy car has stopped; Dad looks inside it while Mia rests on the sofa",
+     "alt": "Dad looks at Mia's toy car; Mia waits by the sofa",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "dad",
+       "x": 330,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "think"
+      },
+      {
+       "who": "mia",
+       "x": 600,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "toycar",
+       "x": 420,
+       "y": 320,
+       "size": 1
+      }
+     ]
     },
     "lines": [
      {
@@ -6607,7 +7133,12 @@
     "preview": [
      "息"
     ],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "81f82826",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -6790,9 +7321,39 @@
     "en": "Grandpa's phone call",
     "scene": {
      "bg": "home",
-     "alt": "Mom holds the phone on speaker; Leo and Mia lean in to talk to Grandpa",
+     "alt": "Mom holds the phone on speaker; Leo and Mia talk to Grandpa",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "leo",
+       "x": 200,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 400,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 600,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "phone",
+       "x": 495,
+       "y": 300,
+       "size": 1
+      }
+     ]
     },
     "lines": [
      {
@@ -6841,7 +7402,12 @@
     "preview": [
      "方"
     ],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "8521fe53",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -7015,9 +7581,39 @@
     "en": "My plane",
     "scene": {
      "bg": "home",
-     "alt": "Leo is holding Mia's toy plane; Mia is cross; Mom steps in",
-     "props": [],
-     "people": []
+     "alt": "Leo flies Mia's toy plane; Mia is cross; Mom steps in",
+     "props": [
+      {
+       "type": "plane",
+       "x": 372,
+       "y": 236,
+       "size": 0.9
+      }
+     ],
+     "people": [
+      {
+       "who": "leo",
+       "x": 260,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 470,
+       "facing": -1,
+       "pose": "hips",
+       "mood": "pout"
+      },
+      {
+       "who": "mom",
+       "x": 650,
+       "facing": -1,
+       "pose": "point",
+       "mood": "think"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -7058,7 +7654,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "399c0611",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -7265,9 +7866,51 @@
     "en": "What we learned last time",
     "scene": {
      "bg": "school",
-     "alt": "A Chinese school class: the teacher at the board, Leo and Mia at their desks with books",
-     "props": [],
-     "people": []
+     "alt": "A Chinese school class: the teacher points at the board; Leo raises his hand; Mia listens",
+     "props": [
+      {
+       "type": "table",
+       "x": 560,
+       "y": 440,
+       "size": 0.9
+      },
+      {
+       "type": "book",
+       "x": 520,
+       "y": 372,
+       "size": 0.8
+      },
+      {
+       "type": "book",
+       "x": 610,
+       "y": 372,
+       "size": 0.8
+      }
+     ],
+     "people": [
+      {
+       "who": "teacher",
+       "x": 250,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 500,
+       "facing": -1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 650,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -7314,7 +7957,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "19a02942",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -7497,9 +8145,51 @@
     "en": "Bringing the little blanket",
     "scene": {
      "bg": "home",
-     "alt": "Packing for a family trip: Mia hugs her little blanket, Dad folds it small, Leo holds his ball",
+     "alt": "Packing for the seaside: Mia holds her little blanket, Leo holds his ball, Dad stands by the bag",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "leo",
+       "x": 160,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "grin"
+      },
+      {
+       "who": "dad",
+       "x": 380,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 590,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "ball",
+       "x": 236,
+       "y": 330,
+       "size": 1
+      },
+      {
+       "type": "blanket",
+       "x": 514,
+       "y": 336,
+       "size": 1
+      },
+      {
+       "type": "bag",
+       "x": 450,
+       "y": 480,
+       "size": 1.1
+      }
+     ]
     },
     "lines": [
      {
@@ -7554,7 +8244,12 @@
     "preview": [
      "边"
     ],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "8e440202",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -7736,9 +8431,51 @@
     "en": "Little princess",
     "scene": {
      "bg": "kitchen",
-     "alt": "Mia dressed as a princess with a flower in her hair; Mom cooking in the kitchen; Leo watching",
+     "alt": "Mia in a paper crown gives Mom a flower; Mom is cooking rice; Leo watches",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "leo",
+       "x": 180,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 380,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 600,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "crown",
+       "x": 380,
+       "y": 182,
+       "size": 0.9
+      },
+      {
+       "type": "flower",
+       "x": 462,
+       "y": 330,
+       "size": 0.7
+      },
+      {
+       "type": "bowl",
+       "x": 507,
+       "y": 300,
+       "size": 1
+      }
+     ]
     },
     "lines": [
      {
@@ -7797,7 +8534,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "44a1f938",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -8003,9 +8745,32 @@
     "en": "Stargazing",
     "scene": {
      "bg": "night",
-     "alt": "Night in the garden: Leo and Mia sit on a blanket with snacks looking at lots of stars",
+     "alt": "Night in the garden: Leo reaches toward the stars; Mia stands close to him by a blanket",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "mia",
+       "x": 280,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "think"
+      },
+      {
+       "who": "leo",
+       "x": 430,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "blanket",
+       "x": 380,
+       "y": 486,
+       "size": 1.6
+      }
+     ]
     },
     "lines": [
      {
@@ -8064,7 +8829,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "ec84f68a",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -8235,9 +9005,32 @@
     "en": "A race",
     "scene": {
      "bg": "park",
-     "alt": "A race in the park: Mia runs ahead of Leo; Dad stands in the middle",
+     "alt": "A race in the park: Mia gets there first; Leo is close behind; Dad cheers",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "dad",
+       "x": 120,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 330,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "surprise"
+      },
+      {
+       "who": "mia",
+       "x": 540,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -8298,7 +9091,12 @@
     "preview": [
      "件"
     ],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "6607e65d",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -8481,9 +9279,46 @@
     "en": "The caterpillar on the path",
     "scene": {
      "bg": "farm",
-     "alt": "A country path: Mia lifts a fuzzy caterpillar into the soil; lambs jump in a field nearby",
-     "props": [],
-     "people": []
+     "alt": "A country path: Mia reaches toward a fuzzy caterpillar; lambs graze nearby",
+     "props": [
+      {
+       "type": "sheep",
+       "x": 600,
+       "y": 410,
+       "size": 0.9
+      },
+      {
+       "type": "sheep",
+       "x": 720,
+       "y": 400,
+       "size": 0.7,
+       "facing": -1
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 230,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 420,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "caterpillar",
+       "x": 340,
+       "y": 478,
+       "size": 1.3
+      }
+     ]
     },
     "lines": [
      {
@@ -8536,7 +9371,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "e2fd8121",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -8714,15 +9554,79 @@
     "en": "The New Year dragon",
     "scene": {
      "bg": "street",
-     "alt": "A New Year fair: a big dragon dance passes; stalls with food; Mia holds Dad’s hand",
-     "props": [],
-     "people": []
+     "alt": "A New Year fair: a dragon dance goes by; Mia covers her eyes; Leo points at the dark eggs on a stall",
+     "props": [
+      {
+       "type": "dragon",
+       "x": 780,
+       "y": 430,
+       "size": 0.85
+      },
+      {
+       "type": "lantern",
+       "x": 120,
+       "y": 0,
+       "size": 0.9
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 80,
+       "facing": 1,
+       "pose": "cover",
+       "mood": "surprise"
+      },
+      {
+       "who": "dad",
+       "x": 200,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 320,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "stall",
+       "x": 450,
+       "y": 480,
+       "size": 0.7
+      },
+      {
+       "type": "egg",
+       "x": 430,
+       "y": 428,
+       "size": 1,
+       "color": "#5a3a28"
+      },
+      {
+       "type": "egg",
+       "x": 452,
+       "y": 428,
+       "size": 1,
+       "color": "#5a3a28"
+      },
+      {
+       "type": "egg",
+       "x": 474,
+       "y": 428,
+       "size": 1,
+       "color": "#fff4e0"
+      }
+     ]
     },
     "lines": [
      {
       "s": "dad",
-      "zh": "新年到了，我们去集上！",
-      "py": "xīn nián dào le, wǒ men qù jí shàng",
+      "zh": "新年到了，去集上吧！",
+      "py": "xīn nián dào le, qù jí shàng ba",
       "en": "New Year's here. Let's go to the fair!"
      },
      {
@@ -8739,9 +9643,9 @@
      },
      {
       "s": "leo",
-      "zh": "那个黑色的蛋是什么？",
-      "py": "nà ge hēi sè de dàn shì shén me",
-      "en": "What's that black egg?"
+      "zh": "这里好多吃的！那个黑色的蛋是什么？",
+      "py": "zhè li hǎo duō chī de! nà ge hēi sè de dàn shì shén me",
+      "en": "There's so much food here! What's that black egg?"
      },
      {
       "s": "mom",
@@ -8775,7 +9679,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "1fe6ab70",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -8943,10 +9852,33 @@
     "titlePinyin": "tián lǐ de xiǎo yú",
     "en": "Little fish in the rice field",
     "scene": {
-     "bg": "farm",
-     "alt": "Green rice fields with water; Leo wants to wade in after little fish, Mia holds his arm, Mom calls",
+     "bg": "field",
+     "alt": "Rice fields full of water; Leo wants to go in after the little fish; Mia holds him back; Mom calls",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "mia",
+       "x": 200,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "think"
+      },
+      {
+       "who": "leo",
+       "x": 330,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 600,
+       "facing": -1,
+       "pose": "point",
+       "mood": "think"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -9005,7 +9937,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "01fac4da",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -9225,9 +10162,63 @@
     "en": "Running a stall",
     "scene": {
      "bg": "garden",
-     "alt": "Leo and Mia run a fruit stall at the gate with a toy bear on the table; Dad buys two pieces of fruit; a coin falls",
+     "alt": "Leo and Mia run a fruit stall with a teddy bear on it; Dad pays with coins",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "leo",
+       "x": 330,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 470,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "dad",
+       "x": 680,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "stall",
+       "x": 400,
+       "y": 480,
+       "size": 1
+      },
+      {
+       "type": "teddy",
+       "x": 350,
+       "y": 422,
+       "size": 0.8
+      },
+      {
+       "type": "apple",
+       "x": 430,
+       "y": 420,
+       "size": 1
+      },
+      {
+       "type": "apple",
+       "x": 455,
+       "y": 420,
+       "size": 1
+      },
+      {
+       "type": "coin",
+       "x": 588,
+       "y": 300,
+       "size": 1
+      }
+     ]
     },
     "lines": [
      {
@@ -9292,7 +10283,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "8d4008c1",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -9456,9 +10452,32 @@
     "en": "My picture",
     "scene": {
      "bg": "home",
-     "alt": "Mia shows her drawing of a boat on water, trees and sunlight; Leo and Mom look",
-     "props": [],
-     "people": []
+     "alt": "Mia shows her picture on an easel: a boat on the water, fish, trees and light; Leo cheers",
+     "props": [
+      {
+       "type": "easel",
+       "x": 420,
+       "y": 440,
+       "size": 1.2
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 220,
+       "facing": 1,
+       "pose": "point",
+       "mood": "grin"
+      },
+      {
+       "who": "leo",
+       "x": 620,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -9517,7 +10536,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "3a754ba2",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -9691,9 +10715,45 @@
     "en": "Looking for the toy pig",
     "scene": {
      "bg": "home",
-     "alt": "Evening at home: Mia searches for her toy pig, Leo helps; Mom is on the phone; the pig is behind the door",
+     "alt": "Evening at home: Mia finds her toy pig behind the door; Leo helped; Mom is on the phone",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "mia",
+       "x": 260,
+       "facing": -1,
+       "pose": "point",
+       "mood": "grin"
+      },
+      {
+       "who": "leo",
+       "x": 420,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mom",
+       "x": 640,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "pig",
+       "x": 130,
+       "y": 480,
+       "size": 1.3
+      },
+      {
+       "type": "phone",
+       "x": 548,
+       "y": 300,
+       "size": 1
+      }
+     ]
     },
     "lines": [
      {
@@ -9758,7 +10818,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "0292e7c2",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -9936,9 +11001,39 @@
     "en": "Buying a fish for Grandma",
     "scene": {
      "bg": "street",
-     "alt": "At the market fish stall: Mom points at a big fish in a tank, Mia hides her eyes, Leo laughs",
+     "alt": "At the market fish stall: Mom points at a big fish in the tank; Mia hides her eyes",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "leo",
+       "x": 130,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 270,
+       "facing": 1,
+       "pose": "cover",
+       "mood": "surprise"
+      },
+      {
+       "who": "mom",
+       "x": 600,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "tank",
+       "x": 430,
+       "y": 470,
+       "size": 1
+      }
+     ]
     },
     "lines": [
      {
@@ -9991,7 +11086,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "e4a80266",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -10157,9 +11257,39 @@
     "en": "The lost watch",
     "scene": {
      "bg": "street",
-     "alt": "Leo has lost his watch; Mom takes the children to the guard at the gate, who holds the watch",
+     "alt": "At the gate Leo holds up his watch, happy to have it back; Mom and Mia smile",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "mom",
+       "x": 200,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 400,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 600,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "watch",
+       "x": 345,
+       "y": 214,
+       "size": 1.2
+      }
+     ]
     },
     "lines": [
      {
@@ -10218,7 +11348,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "afca8f54",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -10391,10 +11526,41 @@
     "titlePinyin": "bīng shàng",
     "en": "On the ice",
     "scene": {
-     "bg": "park",
-     "alt": "Winter by a frozen pond: a worker on the ice; Dad stops the children at the edge; they blow on cold hands",
-     "props": [],
-     "people": []
+     "bg": "winter",
+     "alt": "Winter by a frozen pond; Dad keeps the children off the ice; Mia shows her cold hands",
+     "props": [
+      {
+       "type": "pond",
+       "x": 560,
+       "y": 400,
+       "size": 1,
+       "w": 440
+      }
+     ],
+     "people": [
+      {
+       "who": "dad",
+       "x": 160,
+       "facing": 1,
+       "pose": "point",
+       "mood": "think"
+      },
+      {
+       "who": "leo",
+       "x": 320,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "surprise"
+      },
+      {
+       "who": "mia",
+       "x": 460,
+       "facing": -1,
+       "pose": "show",
+       "mood": "think"
+      }
+     ],
+     "front": []
     },
     "lines": [
      {
@@ -10459,7 +11625,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "647ed370",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {
@@ -10624,9 +11795,39 @@
     "en": "The egg race",
     "scene": {
      "bg": "school",
-     "alt": "Sports time at Chinese school: pairs walk carrying an egg on a spoon; Leo and Mia are a team",
+     "alt": "A race with eggs at Chinese school: Leo carries the egg, Mia beside him; the teacher cheers",
      "props": [],
-     "people": []
+     "people": [
+      {
+       "who": "teacher",
+       "x": 160,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 420,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 600,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "egg",
+       "x": 502,
+       "y": 324,
+       "size": 1.2
+      }
+     ]
     },
     "lines": [
      {
@@ -10703,7 +11904,12 @@
      }
     ],
     "preview": [],
-    "by": "claude"
+    "by": "claude",
+    "reviewed": {
+     "hash": "0fc43621",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
    }
   },
   {

@@ -3823,24 +3823,10 @@
      "tb": "一上"
     },
     {
-     "c": "羊",
-     "py": "yáng",
-     "en": "sheep; goat",
-     "hsk": "3",
-     "tb": "一下"
-    },
-    {
      "c": "虫",
      "py": "chóng",
      "en": "lower form of animal life, including insects, insect larvae, worms and similar c",
      "hsk": "4",
-     "tb": "一上"
-    },
-    {
-     "c": "车",
-     "py": "chē",
-     "en": "car; vehicle; machine",
-     "hsk": "1",
      "tb": "一上"
     },
     {
@@ -3849,13 +3835,6 @@
      "en": "to hold; to grasp; to hold a baby in position to help it urinate or defecate; ha",
      "hsk": "3",
      "tb": "一上"
-    },
-    {
-     "c": "道",
-     "py": "dào",
-     "en": "road; path; (bound form) way; reason; principle; (bound form) a skill; an art; a",
-     "hsk": "1",
-     "tb": "一下"
     },
     {
      "c": "出",
@@ -3888,57 +3867,19 @@
    ],
    "words": [
     {
-     "w": "火车",
-     "py": "huǒ chē",
-     "en": "train",
-     "hsk": "1"
-    },
-    {
      "w": "出来",
      "py": "chū lái",
-     "en": "to come out; to appear; to arise",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "太太",
-     "py": "tài tai",
-     "en": "married woman; Mrs.; Madam",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "人家",
-     "py": "rén jiā",
-     "en": "household; dwelling; family",
-     "hsk": "4",
-     "tb": "二下"
+     "en": "to come out"
     },
     {
      "w": "石头",
      "py": "shí tou",
-     "en": "stone",
-     "hsk": "3",
-     "tb": "二上"
-    },
-    {
-     "w": "能不能",
-     "py": "néng bù néng",
-     "en": "can or cannot",
-     "hsk": "3"
-    },
-    {
-     "w": "哪里",
-     "py": "nǎ lǐ",
-     "en": "where?; somewhere; anywhere",
-     "hsk": "1",
-     "tb": "二上"
+     "en": "stone"
     },
     {
      "w": "木头",
      "py": "mù tou",
-     "en": "wood; log; (fig.) blockhead; dolt",
-     "hsk": "3"
+     "en": "wood"
     }
    ],
    "patterns": [
@@ -3957,11 +3898,8 @@
      "type": "meet",
      "targets": [
       "火",
-      "羊",
       "虫",
-      "车",
       "把",
-      "道",
       "出",
       "太",
       "石",
@@ -3974,11 +3912,8 @@
      "type": "check",
      "targets": [
       "火",
-      "羊",
       "虫",
-      "车",
       "把",
-      "道",
       "出",
       "太",
       "石",
@@ -4001,9 +3936,136 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why did the bugs come out?",
+       "options": [
+        "下雨了",
+        "看到火",
+        "没有木头"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "火出来了",
+    "titlePinyin": "huǒ chū lái le",
+    "en": "The fire is going!",
+    "scene": {
+     "bg": "night",
+     "alt": "Camping at night: Dad builds a campfire with wood and stones; Leo holds a stone; Mia points at little bugs near the fire",
+     "props": [
+      {
+       "type": "fire",
+       "x": 400,
+       "y": 452,
+       "size": 1.1
+      }
+     ],
+     "people": [
+      {
+       "who": "dad",
+       "x": 200,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 590,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 710,
+       "facing": -1,
+       "pose": "point",
+       "mood": "surprise"
+      }
+     ],
+     "front": [
+      {
+       "type": "bug",
+       "x": 470,
+       "y": 470,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 500,
+       "y": 482,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 330,
+       "y": 476,
+       "size": 1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "dad",
+      "zh": "大家把木头给我！",
+      "py": "dà jiā bǎ mù tou gěi wǒ",
+      "en": "Everyone, give me the wood!"
+     },
+     {
+      "s": "leo",
+      "zh": "这里有石头，要吗？",
+      "py": "zhè li yǒu shí tou, yào ma",
+      "en": "There are stones here. Do you want them?"
+     },
+     {
+      "s": "dad",
+      "zh": "太好了！把石头给我。",
+      "py": "tài hǎo le! bǎ shí tou gěi wǒ",
+      "en": "Great! Give me the stones."
+     },
+     {
+      "s": "mia",
+      "zh": "火出来了！",
+      "py": "huǒ chū lái le",
+      "en": "The fire is going!"
+     },
+     {
+      "s": "leo",
+      "zh": "火好大呀！木头都黑了！",
+      "py": "huǒ hǎo dà ya! mù tou dōu hēi le",
+      "en": "What a big fire! The wood has all gone black!"
+     },
+     {
+      "s": "mia",
+      "zh": "啊！这里有小虫！",
+      "py": "ā! zhè li yǒu xiǎo chóng",
+      "en": "Oh! There are little bugs here!"
+     },
+     {
+      "s": "dad",
+      "zh": "小虫看到火，就出来了。",
+      "py": "xiǎo chóng kàn dào huǒ, jiù chū lái le",
+      "en": "When little bugs see a fire, they come out."
+     },
+     {
+      "s": "mia",
+      "zh": "小虫也想看火呀！",
+      "py": "xiǎo chóng yě xiǎng kàn huǒ ya",
+      "en": "The little bugs want to watch the fire too!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "b3285bdf",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "5-2",
@@ -4016,13 +4078,6 @@
      "py": "mén",
      "en": "gate; door; doorway; gateway; opening; valve; switch; other door-like or gate-li",
      "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "刀",
-     "py": "dāo",
-     "en": "knife; blade; single-edged sword; cutlass; classifier for sets of one hundred sh",
-     "hsk": "3",
      "tb": "一上"
     },
     {
@@ -4059,40 +4114,40 @@
      "en": "as (in the capacity of); to take sth as; to act as",
      "hsk": "2",
      "tb": "一上"
+    },
+    {
+     "c": "车",
+     "py": "chē",
+     "en": "car; vehicle; machine",
+     "hsk": "1",
+     "tb": "一上"
     }
    ],
    "words": [
     {
+     "w": "起来",
+     "py": "qǐ lái",
+     "en": "to get up"
+    },
+    {
      "w": "门口",
      "py": "mén kǒu",
-     "en": "doorway; gate",
-     "hsk": "1"
+     "en": "doorway"
     },
     {
      "w": "大衣",
      "py": "dà yī",
-     "en": "overcoat; topcoat; cloak",
-     "hsk": "2"
-    },
-    {
-     "w": "起来",
-     "py": "qǐ lai",
-     "en": "to stand up; to get up; also pr. [qi3lai2]",
-     "hsk": "1",
-     "tb": "二上"
+     "en": "coat"
     },
     {
      "w": "一点儿",
-     "py": "yī diǎn r",
-     "en": "erhua variant of 一點|一点[yi1 dian3]",
-     "hsk": "1"
+     "py": "yì diǎnr",
+     "en": "a little"
     },
     {
-     "w": "好事",
-     "py": "hǎo shì",
-     "en": "good action, deed, thing or work (also sarcastic, \"a fine thing indeed\"); charit",
-     "hsk": "2",
-     "tb": "二上"
+     "w": "火车",
+     "py": "huǒ chē",
+     "en": "train"
     }
    ],
    "patterns": [],
@@ -4103,12 +4158,12 @@
      "type": "meet",
      "targets": [
       "门",
-      "刀",
       "衣",
       "起",
       "点",
       "事",
-      "为"
+      "为",
+      "车"
      ],
      "built": true,
      "qs": []
@@ -4117,12 +4172,12 @@
      "type": "check",
      "targets": [
       "门",
-      "刀",
       "衣",
       "起",
       "点",
       "事",
-      "为"
+      "为",
+      "车"
      ],
      "built": true,
      "qs": []
@@ -4141,9 +4196,105 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why do the children have to get up?",
+       "options": [
+        "去看火车",
+        "下雨了",
+        "要洗手"
+       ],
+       "answer": 1
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "去看火车",
+    "titlePinyin": "qù kàn huǒ chē",
+    "en": "Let's go and see the trains",
+    "scene": {
+     "bg": "home",
+     "alt": "Morning at home: Mom calls the children; Leo is still sleepy; Mia points at her coat hanging by the door",
+     "props": [
+      {
+       "type": "coat",
+       "x": 160,
+       "y": 120,
+       "size": 1
+      }
+     ],
+     "people": [
+      {
+       "who": "mom",
+       "x": 300,
+       "facing": 1,
+       "pose": "wave",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 470,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "think"
+      },
+      {
+       "who": "mia",
+       "x": 630,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": []
+    },
+    "lines": [
+     {
+      "s": "mom",
+      "zh": "九点了！起来，起来！",
+      "py": "jiǔ diǎn le! qǐ lái, qǐ lái",
+      "en": "It's nine o'clock! Get up, get up!"
+     },
+     {
+      "s": "leo",
+      "zh": "什么事？为什么要起来？",
+      "py": "shén me shì? wèi shén me yào qǐ lái",
+      "en": "What is it? Why do we have to get up?"
+     },
+     {
+      "s": "mom",
+      "zh": "爸爸的车在门口，我们去看火车！",
+      "py": "bà ba de chē zài mén kǒu, wǒ men qù kàn huǒ chē",
+      "en": "Dad's car is out front. We're going to see the trains!"
+     },
+     {
+      "s": "mia",
+      "zh": "太好了！我的大衣呢？",
+      "py": "tài hǎo le! wǒ de dà yī ne",
+      "en": "Great! Where is my coat?"
+     },
+     {
+      "s": "leo",
+      "zh": "在门那儿！快一点儿！",
+      "py": "zài mén nàr! kuài yì diǎnr",
+      "en": "By the door! Hurry up!"
+     },
+     {
+      "s": "mom",
+      "zh": "好了，我们上车吧！",
+      "py": "hǎo le, wǒ men shàng chē ba",
+      "en": "OK, let's get in the car!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "743bccab",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "5-3",
@@ -4216,48 +4367,29 @@
    ],
    "words": [
     {
-     "w": "样子",
-     "py": "yàng zi",
-     "en": "appearance; manner; pattern",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
      "w": "女儿",
      "py": "nǚ ér",
-     "en": "daughter",
-     "hsk": "1"
+     "en": "daughter"
     },
     {
-     "w": "男人",
-     "py": "nán rén",
-     "en": "a man; a male; men",
-     "hsk": "1"
+     "w": "儿子",
+     "py": "ér zi",
+     "en": "son"
     },
     {
-     "w": "多么",
-     "py": "duō me",
-     "en": "how (wonderful etc); what (a great idea etc); however (difficult it may be etc)",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "w": "走过",
-     "py": "zǒu guò",
-     "en": "to walk past; to pass by",
-     "hsk": "2"
-    },
-    {
-     "w": "得到",
-     "py": "dé dào",
-     "en": "to get; to obtain; to receive",
-     "hsk": "1"
+     "w": "现在",
+     "py": "xiàn zài",
+     "en": "now"
     },
     {
      "w": "这样",
      "py": "zhè yàng",
-     "en": "this way; like this; so; (before a noun) this kind of; such",
-     "hsk": "2"
+     "en": "like this"
+    },
+    {
+     "w": "做饭",
+     "py": "zuò fàn",
+     "en": "to cook"
     }
    ],
    "patterns": [
@@ -4318,9 +4450,107 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What does \"Dad\" have to do now in the game?",
+       "options": [
+        "去看火车",
+        "去做饭",
+        "去洗手"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "过家家",
+    "titlePinyin": "guò jiā jia",
+    "en": "Playing house",
+    "scene": {
+     "bg": "home",
+     "alt": "Leo and Mia play house in the living room: two dolls, a girl and a boy; Leo marches about pretending to be Dad",
+     "props": [],
+     "people": [
+      {
+       "who": "mia",
+       "x": 220,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 560,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "doll",
+       "x": 330,
+       "y": 478,
+       "size": 1.2,
+       "color": "#ff6b8b"
+      },
+      {
+       "type": "doll",
+       "x": 400,
+       "y": 478,
+       "size": 1.2,
+       "color": "#2f6fe4",
+       "boy": true
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "我们来过家家吧！我做妈妈。",
+      "py": "wǒ men lái guò jiā jia ba! wǒ zuò mā ma",
+      "en": "Let's play house! I'll be Mom."
+     },
+     {
+      "s": "leo",
+      "zh": "好！我是男的，我做爸爸。",
+      "py": "hǎo! wǒ shì nán de, wǒ zuò bà ba",
+      "en": "OK! I'm a boy, I'll be Dad."
+     },
+     {
+      "s": "mia",
+      "zh": "这是女儿，那是儿子。现在，爸爸要去做饭了！",
+      "py": "zhè shì nǚ ér, nà shì ér zi. xiàn zài, bà ba yào qù zuò fàn le",
+      "en": "This is our daughter, and that's our son. Now Dad has to go and cook!"
+     },
+     {
+      "s": "leo",
+      "zh": "好！你看，我走得多快！",
+      "py": "hǎo! nǐ kàn, wǒ zǒu de duō kuài",
+      "en": "OK! Look how fast I walk!"
+     },
+     {
+      "s": "mia",
+      "zh": "爸爸不是这样走的！",
+      "py": "bà ba bú shì zhè yàng zǒu de",
+      "en": "That's not how Dad walks!"
+     },
+     {
+      "s": "leo",
+      "zh": "好，我去做饭了！",
+      "py": "hǎo, wǒ qù zuò fàn le",
+      "en": "OK, I'm off to cook!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "88dbbb41",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "5-4",
@@ -4329,30 +4559,9 @@
    "t": 0.119,
    "chars": [
     {
-     "c": "父",
-     "py": "fù",
-     "en": "(bound form) father; (bound form) male relative of father's generation (as in 伯父",
-     "hsk": "3",
-     "tb": "三上"
-    },
-    {
-     "c": "王",
-     "py": "wáng",
-     "en": "king or monarch; best or strongest of its type; grand",
-     "hsk": "2",
-     "tb": "一下"
-    },
-    {
      "c": "白",
      "py": "bái",
      "en": "white; in vain; free of charge",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
-     "c": "中",
-     "py": "zhōng",
-     "en": "within; among; in; middle; center; while (doing sth); during",
      "hsk": "1",
      "tb": "一上"
     },
@@ -4378,46 +4587,28 @@
      "tb": "一上"
     },
     {
-     "c": "图",
-     "py": "tú",
-     "en": "diagram; picture; drawing",
+     "c": "道",
+     "py": "dào",
+     "en": "road; path; (bound form) way; reason; principle; (bound form) a skill; an art; a",
      "hsk": "1",
-     "tb": "二下"
+     "tb": "一下"
     }
    ],
    "words": [
     {
-     "w": "小王",
-     "py": "xiǎo wáng",
-     "en": "",
-     "hsk": "2"
-    },
-    {
-     "w": "明白",
-     "py": "míng bai",
-     "en": "clear; obvious; unequivocal; sensible; reasonable; to understand; to realize",
-     "hsk": "1",
-     "tb": "二下"
-    },
-    {
-     "w": "中年",
-     "py": "zhōng nián",
-     "en": "middle age",
-     "hsk": "2"
-    },
-    {
      "w": "知道",
      "py": "zhī dào",
-     "en": "to know; to become aware of; also pr. [zhi1dao5]",
-     "hsk": "1",
-     "tb": "二上"
+     "en": "to know"
     },
     {
-     "w": "只要",
-     "py": "zhǐ yào",
-     "en": "so long as; provided; if",
-     "hsk": "2",
-     "tb": "二上"
+     "w": "回家",
+     "py": "huí jiā",
+     "en": "to go home"
+    },
+    {
+     "w": "小白",
+     "py": "xiǎo bái",
+     "en": "Little White (a pet name)"
     }
    ],
    "patterns": [
@@ -4442,14 +4633,11 @@
     {
      "type": "meet",
      "targets": [
-      "父",
-      "王",
       "白",
-      "中",
       "知",
       "只",
       "回",
-      "图"
+      "道"
      ],
      "built": true,
      "qs": []
@@ -4457,14 +4645,11 @@
     {
      "type": "check",
      "targets": [
-      "父",
-      "王",
       "白",
-      "中",
       "知",
       "只",
       "回",
-      "图"
+      "道"
      ],
      "built": true,
      "qs": []
@@ -4483,9 +4668,112 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "How does Mia know the bird cannot get home?",
+       "options": [
+        "天黑了",
+        "小鸟只走来走去",
+        "下雨了"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "小白回家",
+    "titlePinyin": "xiǎo bái huí jiā",
+    "en": "Little White goes home",
+    "scene": {
+     "bg": "garden",
+     "alt": "In the park Mia reaches toward a little white bird walking on the grass; Mom holds a cup of water for it",
+     "props": [],
+     "people": [
+      {
+       "who": "mia",
+       "x": 280,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "mom",
+       "x": 560,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "bird",
+       "x": 400,
+       "y": 470,
+       "size": 1.4,
+       "facing": -1,
+       "color": "#ffffff"
+      },
+      {
+       "type": "cup",
+       "x": 470,
+       "y": 300,
+       "size": 0.9
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "妈妈，这里有一只小白鸟！",
+      "py": "mā ma, zhè li yǒu yì zhī xiǎo bái niǎo",
+      "en": "Mom, there's a little white bird here!"
+     },
+     {
+      "s": "mom",
+      "zh": "小鸟在做什么？",
+      "py": "xiǎo niǎo zài zuò shén me",
+      "en": "What is the little bird doing?"
+     },
+     {
+      "s": "mia",
+      "zh": "我知道！小鸟回不了家了。",
+      "py": "wǒ zhī dào! xiǎo niǎo huí bu liǎo jiā le",
+      "en": "I know! The little bird can't get home."
+     },
+     {
+      "s": "mom",
+      "zh": "你怎么知道的？",
+      "py": "nǐ zěn me zhī dào de",
+      "en": "How do you know?"
+     },
+     {
+      "s": "mia",
+      "zh": "小鸟只在这里走来走去。",
+      "py": "xiǎo niǎo zhǐ zài zhè li zǒu lái zǒu qù",
+      "en": "The little bird just walks around here."
+     },
+     {
+      "s": "mom",
+      "zh": "小鸟要水。给小鸟水，小鸟就能回家了。",
+      "py": "xiǎo niǎo yào shuǐ. gěi xiǎo niǎo shuǐ, xiǎo niǎo jiù néng huí jiā le",
+      "en": "The bird needs water. Give it some, and it can go home."
+     },
+     {
+      "s": "mia",
+      "zh": "小白，回家吧！",
+      "py": "xiǎo bái, huí jiā ba",
+      "en": "Little White, go home!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "93c18420",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "6-1",
@@ -4552,35 +4840,29 @@
    ],
    "words": [
     {
-     "w": "高中",
-     "py": "gāo zhōng",
-     "en": "senior high school (abbr. for 高級中學|高级中学[gao1 ji2 zhong1 xue2])",
-     "hsk": "2"
-    },
-    {
-     "w": "里面",
-     "py": "lǐ miàn",
-     "en": "inside; interior; also pr. [li3 mian5]",
-     "hsk": "3"
-    },
-    {
      "w": "面包",
      "py": "miàn bāo",
-     "en": "bread",
-     "hsk": "1",
-     "tb": "三下"
+     "en": "bread"
     },
     {
-     "w": "飞快",
-     "py": "fēi kuài",
-     "en": "very fast; at lightning speed; (coll.) razor-sharp",
-     "tb": "二上"
+     "w": "哥哥",
+     "py": "gē ge",
+     "en": "big brother"
+    },
+    {
+     "w": "妹妹",
+     "py": "mèi mei",
+     "en": "little sister"
     },
     {
      "w": "姐姐",
      "py": "jiě jie",
-     "en": "older sister",
-     "hsk": "1"
+     "en": "big sister"
+    },
+    {
+     "w": "弟弟",
+     "py": "dì di",
+     "en": "little brother"
     }
    ],
    "patterns": [
@@ -4639,9 +4921,140 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What happens after the birds eat?",
+       "options": [
+        "飞走了",
+        "回不了家",
+        "不吃面包"
+       ],
+       "answer": 1
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "给小鸟面包",
+    "titlePinyin": "gěi xiǎo niǎo miàn bāo",
+    "en": "Bread for the birds",
+    "scene": {
+     "bg": "park",
+     "alt": "A picnic: Mia holds a bun for the birds; two birds peck at crumbs, two more fly up high",
+     "props": [
+      {
+       "type": "bird",
+       "x": 470,
+       "y": 120,
+       "size": 1.2,
+       "color": "#2f6fe4"
+      },
+      {
+       "type": "bird",
+       "x": 540,
+       "y": 90,
+       "size": 1.2,
+       "color": "#e8503a"
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 240,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 600,
+       "facing": -1,
+       "pose": "point",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "bread",
+       "x": 322,
+       "y": 324,
+       "size": 1
+      },
+      {
+       "type": "bird",
+       "x": 400,
+       "y": 476,
+       "size": 1.1,
+       "facing": -1,
+       "color": "#8a5530"
+      },
+      {
+       "type": "bird",
+       "x": 450,
+       "y": 482,
+       "size": 1.1,
+       "color": "#e39400"
+      },
+      {
+       "type": "bread",
+       "x": 430,
+       "y": 488,
+       "size": 0.5
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "哥哥，我们给小鸟吃面包吧！",
+      "py": "gē ge, wǒ men gěi xiǎo niǎo chī miàn bāo ba",
+      "en": "Big brother, let's give the birds some bread to eat!"
+     },
+     {
+      "s": "leo",
+      "zh": "好，妹妹，给你一个面包。",
+      "py": "hǎo, mèi mei, gěi nǐ yí gè miàn bāo",
+      "en": "OK, little sister, here is a bun for you."
+     },
+     {
+      "s": "mia",
+      "zh": "小鸟，来吃面包！",
+      "py": "xiǎo niǎo, lái chī miàn bāo",
+      "en": "Little birds, come and eat some bread!"
+     },
+     {
+      "s": "leo",
+      "zh": "你看，小鸟飞来了！",
+      "py": "nǐ kàn, xiǎo niǎo fēi lái le",
+      "en": "Look, the birds are flying over!"
+     },
+     {
+      "s": "leo",
+      "zh": "小鸟吃了就飞走了，飞得好高！",
+      "py": "xiǎo niǎo chī le jiù fēi zǒu le, fēi de hǎo gāo",
+      "en": "The birds eat and then fly away, up so high!"
+     },
+     {
+      "s": "mia",
+      "zh": "飞走的小鸟是姐姐弟弟吗？",
+      "py": "fēi zǒu de xiǎo niǎo shì jiě jie dì di ma",
+      "en": "Are the birds flying away a big sister and a little brother?"
+     },
+     {
+      "s": "leo",
+      "zh": "不，是哥哥妹妹！",
+      "py": "bù, shì gē ge mèi mei",
+      "en": "No, a big brother and a little sister!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "c7d972ac",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "6-2",
@@ -4649,13 +5062,6 @@
    "unit": 6,
    "t": 0.131,
    "chars": [
-    {
-     "c": "电",
-     "py": "diàn",
-     "en": "lightning; electricity; electric (bound form)",
-     "hsk": "1",
-     "tb": "二上"
-    },
     {
      "c": "兔",
      "py": "tù",
@@ -4709,34 +5115,22 @@
     {
      "w": "兔子",
      "py": "tù zi",
-     "en": "hare; rabbit",
-     "tb": "二下"
+     "en": "rabbit"
     },
     {
      "w": "竹子",
      "py": "zhú zi",
-     "en": "bamboo",
-     "hsk": "5",
-     "tb": "二下"
+     "en": "bamboo"
     },
     {
      "w": "小心",
      "py": "xiǎo xīn",
-     "en": "to be careful; to take care",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "别人",
-     "py": "bié ren",
-     "en": "other people; others; other person",
-     "hsk": "1"
+     "en": "careful"
     },
     {
      "w": "找到",
      "py": "zhǎo dào",
-     "en": "to find",
-     "hsk": "1"
+     "en": "to find"
     }
    ],
    "patterns": [
@@ -4761,7 +5155,6 @@
     {
      "type": "meet",
      "targets": [
-      "电",
       "兔",
       "竹",
       "心",
@@ -4776,7 +5169,6 @@
     {
      "type": "check",
      "targets": [
-      "电",
       "兔",
       "竹",
       "心",
@@ -4802,9 +5194,125 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why did the rabbit get out?",
+       "options": [
+        "下雨了",
+        "门开了",
+        "没有吃的"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "找兔子",
+    "titlePinyin": "zhǎo tù zi",
+    "en": "Looking for the rabbit",
+    "scene": {
+     "bg": "garden",
+     "alt": "In the garden: Leo points at the bamboo; the white rabbit sits under it; Mia cheers, Mom looks on",
+     "props": [
+      {
+       "type": "bamboo",
+       "x": 600,
+       "y": 430,
+       "size": 1
+      }
+     ],
+     "people": [
+      {
+       "who": "mom",
+       "x": 150,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "think"
+      },
+      {
+       "who": "leo",
+       "x": 300,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 450,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "rabbit",
+       "x": 620,
+       "y": 470,
+       "size": 1.2,
+       "facing": -1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "妈妈，门开了，我的兔子呢？",
+      "py": "mā ma, mén kāi le, wǒ de tù zi ne",
+      "en": "Mom, the gate is open! Where's my rabbit?"
+     },
+     {
+      "s": "mom",
+      "zh": "我们一起找！",
+      "py": "wǒ men yì qǐ zhǎo",
+      "en": "Let's look for it together!"
+     },
+     {
+      "s": "leo",
+      "zh": "我帮你找！",
+      "py": "wǒ bāng nǐ zhǎo",
+      "en": "I'll help you look!"
+     },
+     {
+      "s": "mia",
+      "zh": "谢谢哥哥！兔子在哪儿？",
+      "py": "xiè xie gē ge! tù zi zài nǎr",
+      "en": "Thanks, big brother! Where is the rabbit?"
+     },
+     {
+      "s": "leo",
+      "zh": "你看，在竹子那里！",
+      "py": "nǐ kàn, zài zhú zi nà li",
+      "en": "Look, over by the bamboo!"
+     },
+     {
+      "s": "mom",
+      "zh": "小心，别走太快！",
+      "py": "xiǎo xīn, bié zǒu tài kuài",
+      "en": "Careful, don't walk too fast!"
+     },
+     {
+      "s": "mia",
+      "zh": "找到了！兔子在竹子下面！谢谢你们帮我！",
+      "py": "zhǎo dào le! tù zi zài zhú zi xià miàn! xiè xie nǐ men bāng wǒ",
+      "en": "Found it! The rabbit is under the bamboo! Thank you for helping me!"
+     },
+     {
+      "s": "mom",
+      "zh": "找到就好！我们回家吧。",
+      "py": "zhǎo dào jiù hǎo! wǒ men huí jiā ba",
+      "en": "Glad we found it! Let's go home."
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "599a53d5",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "6-3",
@@ -4841,13 +5349,6 @@
      "tb": "一上"
     },
     {
-     "c": "时",
-     "py": "shí",
-     "en": "(bound form) time; hour; period; season; (after a numeral) o'clock; hour(s); (af",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
      "c": "生",
      "py": "shēng",
      "en": "to grow; to give birth; to produce; to be born; to arise; to occur; to light (a ",
@@ -4862,51 +5363,35 @@
      "tb": "一下"
     },
     {
-     "c": "着",
-     "py": "zháo",
-     "en": "a move in chess (Taiwan pr. [zhuo2]); trick; tactic; (dialect) okay; all right",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
      "c": "日",
      "py": "rì",
      "en": "(bound form) sun; day; day of the month",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "刀",
+     "py": "dāo",
+     "en": "knife; blade; single-edged sword; cutlass; classifier for sets of one hundred sh",
+     "hsk": "3",
+     "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "没用",
-     "py": "méi yòng",
-     "en": "useless",
-     "hsk": "3"
-    },
-    {
-     "w": "老人",
-     "py": "lǎo rén",
-     "en": "old man or woman; the elderly; one's aged parents or grandparents",
-     "hsk": "1"
-    },
-    {
-     "w": "这时",
-     "py": "zhè shí",
-     "en": "at this time; at this moment",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
      "w": "生日",
      "py": "shēng rì",
-     "en": "birthday",
-     "hsk": "1"
+     "en": "birthday"
     },
     {
      "w": "一定",
-     "py": "yī dìng",
-     "en": "surely; certainly; definitely; fixed; settled; a certain ...; a given ...",
-     "hsk": "2"
+     "py": "yí dìng",
+     "en": "definitely"
+    },
+    {
+     "w": "一起",
+     "py": "yì qǐ",
+     "en": "together"
     }
    ],
    "patterns": [
@@ -4935,11 +5420,10 @@
       "再",
       "用",
       "老",
-      "时",
       "生",
       "定",
-      "着",
-      "日"
+      "日",
+      "刀"
      ],
      "built": true,
      "qs": []
@@ -4951,11 +5435,10 @@
       "再",
       "用",
       "老",
-      "时",
       "生",
       "定",
-      "着",
-      "日"
+      "日",
+      "刀"
      ],
      "built": true,
      "qs": []
@@ -4974,9 +5457,127 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "How do they eat the cake?",
+       "options": [
+        "一个人吃",
+        "大家一起吃"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "爸爸过生日",
+    "titlePinyin": "bà ba guò shēng rì",
+    "en": "Dad's birthday",
+    "scene": {
+     "bg": "home",
+     "alt": "Dad's birthday at home: a cake on the table; Mom hands Dad the knife; Leo and Mia cheer",
+     "props": [
+      {
+       "type": "table",
+       "x": 420,
+       "y": 440,
+       "size": 1.4
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 160,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "happy"
+      },
+      {
+       "who": "dad",
+       "x": 330,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 560,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 690,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "cake",
+       "x": 420,
+       "y": 342,
+       "size": 1.1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "爸爸过生日了！生日蛋糕来了！",
+      "py": "bà ba guò shēng rì le! shēng rì dàn gāo lái le",
+      "en": "It's Dad's birthday! Here comes the birthday cake!"
+     },
+     {
+      "s": "dad",
+      "zh": "谢谢！蛋糕让我一个人吃吧！",
+      "py": "xiè xie! dàn gāo ràng wǒ yí gè rén chī ba",
+      "en": "Thank you! Let me eat the whole cake by myself!"
+     },
+     {
+      "s": "leo",
+      "zh": "不可以！大家一起吃！",
+      "py": "bù kě yǐ! dà jiā yì qǐ chī",
+      "en": "No way! We all eat it together!"
+     },
+     {
+      "s": "mom",
+      "zh": "刀给你，小心用！",
+      "py": "dāo gěi nǐ, xiǎo xīn yòng",
+      "en": "Here is the knife. Use it carefully!"
+     },
+     {
+      "s": "dad",
+      "zh": "好。过了生日，爸爸老了一点儿。",
+      "py": "hǎo. guò le shēng rì, bà ba lǎo le yì diǎnr",
+      "en": "OK. After a birthday, Dad is a little older."
+     },
+     {
+      "s": "mia",
+      "zh": "爸爸，你不老！",
+      "py": "bà ba, nǐ bù lǎo",
+      "en": "Dad, you're not old!"
+     },
+     {
+      "s": "leo",
+      "zh": "对！你一定要再过很多很多生日！",
+      "py": "duì! nǐ yí dìng yào zài guò hěn duō hěn duō shēng rì",
+      "en": "Yes! You have to have lots and lots more birthdays!"
+     }
+    ],
+    "preview": [
+     "蛋",
+     "糕"
+    ],
+    "by": "claude",
+    "reviewed": {
+     "hash": "c95e5028",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "7-1",
@@ -4997,13 +5598,6 @@
      "en": "(before an adjective or verb) to the highest degree; (the) most ...; -est; (afte",
      "hsk": "1",
      "tb": "一上"
-    },
-    {
-     "c": "然",
-     "py": "rán",
-     "en": "correct; right; so",
-     "hsk": "2",
-     "tb": "一下"
     },
     {
      "c": "长",
@@ -5039,40 +5633,30 @@
      "en": "to see; to meet; to appear (to be sth)",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "时",
+     "py": "shí",
+     "en": "(bound form) time; hour; period; season; (after a numeral) o'clock; hour(s); (af",
+     "hsk": "1",
+     "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "和好",
-     "py": "hé hǎo",
-     "en": "to become reconciled; (literary) to be on good terms with each other",
-     "tb": "二上"
-    },
-    {
-     "w": "最好",
-     "py": "zuì hǎo",
-     "en": "best; had better ...; it would be best to ...",
-     "hsk": "1"
-    },
-    {
-     "w": "果然",
-     "py": "guǒ rán",
-     "en": "really; sure enough; as expected",
-     "hsk": "3",
-     "tb": "二上"
-    },
-    {
      "w": "长大",
      "py": "zhǎng dà",
-     "en": "to grow up",
-     "hsk": "2",
-     "tb": "二上"
+     "en": "to grow up"
     },
     {
      "w": "队长",
      "py": "duì zhǎng",
-     "en": "captain; team leader",
-     "hsk": "2"
+     "en": "team captain"
+    },
+    {
+     "w": "宝宝",
+     "py": "bǎo bao",
+     "en": "baby"
     }
    ],
    "patterns": [
@@ -5091,12 +5675,12 @@
      "targets": [
       "和",
       "最",
-      "然",
       "长",
       "跟",
       "宝",
       "队",
-      "见"
+      "见",
+      "时"
      ],
      "built": true,
      "qs": []
@@ -5106,12 +5690,12 @@
      "targets": [
       "和",
       "最",
-      "然",
       "长",
       "跟",
       "宝",
       "队",
-      "见"
+      "见",
+      "时"
      ],
      "built": true,
      "qs": []
@@ -5130,9 +5714,107 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Who is the baby in the photo?",
+       "options": [
+        "妹妹",
+        "哥哥",
+        "妈妈"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "小宝宝是谁",
+    "titlePinyin": "xiǎo bǎo bao shì shéi",
+    "en": "Who is the baby?",
+    "scene": {
+     "bg": "home",
+     "alt": "At home Mom holds up an old photo of a baby; Leo grins; Mia points at it",
+     "props": [],
+     "people": [
+      {
+       "who": "leo",
+       "x": 190,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 400,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 600,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "photo",
+       "x": 300,
+       "y": 290,
+       "size": 0.9
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mom",
+      "zh": "看，这个小宝宝是谁？",
+      "py": "kàn, zhè ge xiǎo bǎo bao shì shéi",
+      "en": "Look, who is this little baby?"
+     },
+     {
+      "s": "mia",
+      "zh": "是哥哥！哥哥好小啊！",
+      "py": "shì gē ge! gē ge hǎo xiǎo a",
+      "en": "It is Leo! He was so tiny!"
+     },
+     {
+      "s": "mom",
+      "zh": "对。哥哥那时一见我，就要跟我在一起。",
+      "py": "duì. gē ge nà shí yí jiàn wǒ, jiù yào gēn wǒ zài yì qǐ",
+      "en": "Yes. Back then, as soon as Leo saw me, he wanted to be with me."
+     },
+     {
+      "s": "leo",
+      "zh": "我长大了！我要做球队最好的队长！",
+      "py": "wǒ zhǎng dà le! wǒ yào zuò qiú duì zuì hǎo de duì zhǎng",
+      "en": "I'm big now! I'm going to be the best captain of my team!"
+     },
+     {
+      "s": "mia",
+      "zh": "我也长大了！我要和哥哥一个队！",
+      "py": "wǒ yě zhǎng dà le! wǒ yào hé gē ge yí gè duì",
+      "en": "I'm big too! I want to be on my brother's team!"
+     },
+     {
+      "s": "mom",
+      "zh": "好！你们真的都长大了！",
+      "py": "hǎo! nǐ men zhēn de dōu zhǎng dà le",
+      "en": "Good! You really have both grown up!"
+     }
+    ],
+    "preview": [
+     "谁"
+    ],
+    "by": "claude",
+    "reviewed": {
+     "hash": "de1f032d",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "7-2",
@@ -5195,38 +5877,47 @@
      "en": "hundred; numerous; all kinds of",
      "hsk": "1",
      "tb": "一下"
+    },
+    {
+     "c": "中",
+     "py": "zhōng",
+     "en": "within; among; in; middle; center; while (doing sth); during",
+     "hsk": "1",
+     "tb": "一上"
+    },
+    {
+     "c": "着",
+     "py": "zháo",
+     "en": "a move in chess (Taiwan pr. [zhuo2]); trick; tactic; (dialect) okay; all right",
+     "hsk": "1",
+     "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "飞行",
-     "py": "fēi xíng",
-     "en": "to fly; flight",
-     "hsk": "3"
-    },
-    {
-     "w": "等到",
-     "py": "děng dào",
-     "en": "to wait until; by the time when (sth is ready etc)",
-     "hsk": "2"
-    },
-    {
-     "w": "玩儿",
-     "py": "wán r",
-     "en": "to play; to have fun; to hang out",
-     "hsk": "1"
+     "w": "中文",
+     "py": "zhōng wén",
+     "en": "Chinese (language)"
     },
     {
      "w": "学校",
      "py": "xué xiào",
-     "en": "school",
-     "hsk": "1"
+     "en": "school"
     },
     {
-     "w": "校长",
-     "py": "xiào zhǎng",
-     "en": "(college, university) president; headmaster",
-     "hsk": "2"
+     "w": "不行",
+     "py": "bù xíng",
+     "en": "no, not allowed"
+    },
+    {
+     "w": "一百",
+     "py": "yì bǎi",
+     "en": "one hundred"
+    },
+    {
+     "w": "等着",
+     "py": "děng zhe",
+     "en": "to wait"
     }
    ],
    "patterns": [
@@ -5250,7 +5941,9 @@
       "校",
       "文",
       "字",
-      "百"
+      "百",
+      "中",
+      "着"
      ],
      "built": true,
      "qs": []
@@ -5265,7 +5958,9 @@
       "校",
       "文",
       "字",
-      "百"
+      "百",
+      "中",
+      "着"
      ],
      "built": true,
      "qs": []
@@ -5284,9 +5979,104 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why can't they go in yet?",
+       "options": [
+        "下雨了",
+        "还没开门",
+        "没有字"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "中文学校",
+    "titlePinyin": "zhōng wén xué xiào",
+    "en": "Chinese school",
+    "scene": {
+     "bg": "school",
+     "alt": "At the Chinese school: Leo points at the characters on the board; Mia waits; Mom arrives and waves",
+     "props": [],
+     "people": [
+      {
+       "who": "leo",
+       "x": 230,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 420,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mom",
+       "x": 650,
+       "facing": -1,
+       "pose": "wave",
+       "mood": "happy"
+      }
+     ],
+     "front": []
+    },
+    "lines": [
+     {
+      "s": "leo",
+      "zh": "中文学校还没开门，我们玩吧！",
+      "py": "zhōng wén xué xiào hái méi kāi mén, wǒ men wán ba",
+      "en": "Chinese school isn't open yet. Let's play!"
+     },
+     {
+      "s": "mia",
+      "zh": "不行，妈妈说要在这儿等着。",
+      "py": "bù xíng, mā ma shuō yào zài zhèr děng zhe",
+      "en": "No, Mom said to wait here."
+     },
+     {
+      "s": "leo",
+      "zh": "那我们看门上的字吧！",
+      "py": "nà wǒ men kàn mén shàng de zì ba",
+      "en": "Then let's look at the characters over the door!"
+     },
+     {
+      "s": "mia",
+      "zh": "门上有校字，学校的校！",
+      "py": "mén shàng yǒu xiào zì, xué xiào de xiào",
+      "en": "There is 校 over the door, the 校 in 学校 (school)!"
+     },
+     {
+      "s": "leo",
+      "zh": "对！你会一百个字了吗？",
+      "py": "duì! nǐ huì yì bǎi gè zì le ma",
+      "en": "Right! Do you know a hundred characters yet?"
+     },
+     {
+      "s": "mia",
+      "zh": "还没有。我想学会一百个字！",
+      "py": "hái méi yǒu. wǒ xiǎng xué huì yì bǎi gè zì",
+      "en": "Not yet. I want to learn a hundred!"
+     },
+     {
+      "s": "mom",
+      "zh": "来了！门开了，去学字吧！",
+      "py": "lái le! mén kāi le, qù xué zì ba",
+      "en": "Here I am! The door's open. Off you go to learn characters!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "2e13cb5d",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "7-3",
@@ -5316,25 +6106,11 @@
      "tb": "一上"
     },
     {
-     "c": "西",
-     "py": "xī",
-     "en": "west",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
      "c": "后",
      "py": "hòu",
      "en": "empress; queen; (archaic) monarch",
      "hsk": "1",
      "tb": "一上"
-    },
-    {
-     "c": "意",
-     "py": "yì",
-     "en": "(bound form) idea; thought; meaning; sense; (bound form) intention; feeling; inc",
-     "hsk": "2",
-     "tb": "一下"
     },
     {
      "c": "地",
@@ -5353,36 +6129,19 @@
    ],
    "words": [
     {
-     "w": "行动",
-     "py": "xíng dòng",
-     "en": "operation; action; to move about",
-     "hsk": "2"
+     "w": "地上",
+     "py": "dì shàng",
+     "en": "on the ground"
     },
     {
-     "w": "那些",
-     "py": "nà xiē",
-     "en": "those",
-     "hsk": "1",
-     "tb": "二上"
+     "w": "一些",
+     "py": "yì xiē",
+     "en": "some"
     },
     {
-     "w": "人才",
-     "py": "rén cái",
-     "en": "talent; talented person; looks",
-     "hsk": "3"
-    },
-    {
-     "w": "然后",
-     "py": "rán hòu",
-     "en": "then; after that; afterwards",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "生意",
-     "py": "shēng yì",
-     "en": "life force; vitality",
-     "hsk": "3"
+     "w": "后面",
+     "py": "hòu miàn",
+     "en": "behind"
     }
    ],
    "patterns": [
@@ -5410,9 +6169,7 @@
       "动",
       "些",
       "才",
-      "西",
       "后",
-      "意",
       "地",
       "该"
      ],
@@ -5425,9 +6182,7 @@
       "动",
       "些",
       "才",
-      "西",
       "后",
-      "意",
       "地",
       "该"
      ],
@@ -5448,9 +6203,141 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why does Mia want to wait?",
+       "options": [
+        "不想吃饭",
+        "下雨了",
+        "小虫才走了一点儿"
+       ],
+       "answer": 3
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "小虫去哪里",
+    "titlePinyin": "xiǎo chóng qù nǎ li",
+    "en": "Where are the bugs going?",
+    "scene": {
+     "bg": "garden",
+     "alt": "Leo and Mia watch a line of tiny bugs on the ground; Mom waves from further away to call them home",
+     "props": [],
+     "people": [
+      {
+       "who": "leo",
+       "x": 220,
+       "facing": 1,
+       "pose": "point",
+       "mood": "surprise"
+      },
+      {
+       "who": "mia",
+       "x": 420,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mom",
+       "x": 580,
+       "facing": -1,
+       "pose": "wave",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "bug",
+       "x": 290,
+       "y": 486,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 312,
+       "y": 482,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 334,
+       "y": 486,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 356,
+       "y": 482,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 378,
+       "y": 486,
+       "size": 1
+      },
+      {
+       "type": "bug",
+       "x": 400,
+       "y": 482,
+       "size": 1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "你看，地上有一些小虫！",
+      "py": "nǐ kàn, dì shàng yǒu yì xiē xiǎo chóng",
+      "en": "Look, there are some little bugs on the ground!"
+     },
+     {
+      "s": "leo",
+      "zh": "小虫都在动，要去哪里？",
+      "py": "xiǎo chóng dōu zài dòng, yào qù nǎ li",
+      "en": "The bugs are all moving. Where are they going?"
+     },
+     {
+      "s": "mia",
+      "zh": "后面还有一些！",
+      "py": "hòu miàn hái yǒu yì xiē",
+      "en": "There are more behind!"
+     },
+     {
+      "s": "leo",
+      "zh": "别动，我们看看小虫要去哪里。",
+      "py": "bié dòng, wǒ men kàn kan xiǎo chóng yào qù nǎ li",
+      "en": "Keep still. Let's see where the bugs are going."
+     },
+     {
+      "s": "mom",
+      "zh": "吃饭了！该回家了！",
+      "py": "chī fàn le! gāi huí jiā le",
+      "en": "Dinner's ready! Time to come home!"
+     },
+     {
+      "s": "mia",
+      "zh": "等一下！小虫才走了一点儿。",
+      "py": "děng yí xià! xiǎo chóng cái zǒu le yì diǎnr",
+      "en": "Wait a moment! The bugs have only gone a little way."
+     },
+     {
+      "s": "mom",
+      "zh": "好，再看一下，就该回家了。",
+      "py": "hǎo, zài kàn yí xià, jiù gāi huí jiā le",
+      "en": "OK, look a little longer, then it is time to come home."
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "a17e183b",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "7-4",
@@ -5519,35 +6406,22 @@
     {
      "w": "友好",
      "py": "yǒu hǎo",
-     "en": "friendly; amicable; close friend",
-     "hsk": "2"
-    },
-    {
-     "w": "成为",
-     "py": "chéng wéi",
-     "en": "to become; to turn into",
-     "hsk": "2"
-    },
-    {
-     "w": "欢快",
-     "py": "huān kuài",
-     "en": "cheerful and lighthearted; lively",
-     "hsk": "7-9",
-     "tb": "三上"
-    },
-    {
-     "w": "听见",
-     "py": "tīng jiàn",
-     "en": "to hear",
-     "hsk": "1",
-     "tb": "二下"
+     "en": "friendly"
     },
     {
      "w": "发现",
      "py": "fā xiàn",
-     "en": "to notice; to become aware of; to discover; to find; to detect; a discovery",
-     "hsk": "2",
-     "tb": "二下"
+     "en": "to discover"
+    },
+    {
+     "w": "好像",
+     "py": "hǎo xiàng",
+     "en": "to seem"
+    },
+    {
+     "w": "欢快",
+     "py": "huān kuài",
+     "en": "cheerful"
     }
    ],
    "patterns": [
@@ -5612,9 +6486,107 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Where does the puppy go?",
+       "options": [
+        "回家了",
+        "下水了",
+        "上山了"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "海边的小狗",
+    "titlePinyin": "hǎi biān de xiǎo gǒu",
+    "en": "The puppy at the beach",
+    "scene": {
+     "bg": "beach",
+     "alt": "At the beach a friendly puppy plays at the edge of the sea; Leo and Mia watch",
+     "props": [
+      {
+       "type": "dog",
+       "x": 520,
+       "y": 330,
+       "size": 1.3,
+       "facing": -1
+      }
+     ],
+     "people": [
+      {
+       "who": "leo",
+       "x": 200,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 340,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": []
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "哥哥，你听，那是什么？",
+      "py": "gē ge, nǐ tīng, nà shì shén me",
+      "en": "Listen, what is that?"
+     },
+     {
+      "s": "leo",
+      "zh": "是一只小狗，好像要过来！",
+      "py": "shì yì zhī xiǎo gǒu, hǎo xiàng yào guò lái",
+      "en": "It's a puppy. It looks like it's coming over!"
+     },
+     {
+      "s": "mia",
+      "zh": "小狗过来了！这只小狗很友好！",
+      "py": "xiǎo gǒu guò lái le! zhè zhī xiǎo gǒu hěn yǒu hǎo",
+      "en": "The puppy's here! It's very friendly!"
+     },
+     {
+      "s": "leo",
+      "zh": "你看，我发现小狗想去海里！",
+      "py": "nǐ kàn, wǒ fā xiàn xiǎo gǒu xiǎng qù hǎi lǐ",
+      "en": "Look, the puppy wants to go into the sea!"
+     },
+     {
+      "s": "mia",
+      "zh": "小狗下水了，像鱼一样！",
+      "py": "xiǎo gǒu xià shuǐ le, xiàng yú yí yàng",
+      "en": "The puppy is in the water, like a fish!"
+     },
+     {
+      "s": "leo",
+      "zh": "小狗玩得好欢快，现在回来了！",
+      "py": "xiǎo gǒu wán de hǎo huān kuài, xiàn zài huí lái le",
+      "en": "The puppy had so much fun, and now it's back!"
+     },
+     {
+      "s": "mia",
+      "zh": "小狗成了我们的好友！",
+      "py": "xiǎo gǒu chéng le wǒ men de hǎo yǒu",
+      "en": "The puppy has become our good friend!"
+     }
+    ],
+    "preview": [
+     "边"
+    ],
+    "by": "claude",
+    "reviewed": {
+     "hash": "da8b870d",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "8-1",
@@ -5684,48 +6656,52 @@
      "en": "to take care of (a matter); to deal with (a task, procedure etc); to organize (a",
      "hsk": "2",
      "tb": "一上"
-    }
-   ],
-   "words": [
-    {
-     "w": "爷爷",
-     "py": "yé ye",
-     "en": "(coll.) paternal grandfather; grandpa",
-     "hsk": "1",
-     "tb": "二下"
     },
     {
-     "w": "能力",
-     "py": "néng lì",
-     "en": "capability; ability",
-     "hsk": "3",
-     "tb": "三下"
-    },
-    {
-     "w": "打开",
-     "py": "dǎ kāi",
-     "en": "to open; to show (a ticket); to turn on",
-     "hsk": "1"
-    },
-    {
-     "w": "朋友",
-     "py": "péng you",
-     "en": "friend",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "当然",
-     "py": "dāng rán",
-     "en": "only natural; as it should be; certainly",
+     "c": "父",
+     "py": "fù",
+     "en": "(bound form) father; (bound form) male relative of father's generation (as in 伯父",
      "hsk": "3",
      "tb": "三上"
     },
     {
+     "c": "然",
+     "py": "rán",
+     "en": "correct; right; so",
+     "hsk": "2",
+     "tb": "一下"
+    }
+   ],
+   "words": [
+    {
+     "w": "打开",
+     "py": "dǎ kāi",
+     "en": "to open"
+    },
+    {
      "w": "怎么办",
      "py": "zěn me bàn",
-     "en": "what's to be done",
-     "hsk": "2"
+     "en": "what to do"
+    },
+    {
+     "w": "当然",
+     "py": "dāng rán",
+     "en": "of course"
+    },
+    {
+     "w": "爷爷",
+     "py": "yé ye",
+     "en": "grandpa"
+    },
+    {
+     "w": "朋友",
+     "py": "péng you",
+     "en": "friend"
+    },
+    {
+     "w": "用力",
+     "py": "yòng lì",
+     "en": "to push hard"
     }
    ],
    "patterns": [
@@ -5750,7 +6726,9 @@
       "当",
       "救",
       "叫",
-      "办"
+      "办",
+      "父",
+      "然"
      ],
      "built": true,
      "qs": []
@@ -5766,7 +6744,9 @@
       "当",
       "救",
       "叫",
-      "办"
+      "办",
+      "父",
+      "然"
      ],
      "built": true,
      "qs": []
@@ -5785,9 +6765,112 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Who opens the door?",
+       "options": [
+        "爸爸",
+        "哥哥",
+        "爷爷"
+       ],
+       "answer": 1
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "门打不开了",
+    "titlePinyin": "mén dǎ bu kāi le",
+    "en": "The door won't open",
+    "scene": {
+     "bg": "home",
+     "alt": "Dad pushes open the stuck door; Leo and Mia cheer",
+     "props": [],
+     "people": [
+      {
+       "who": "dad",
+       "x": 200,
+       "facing": -1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 420,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 560,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "front": []
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "门打不开了！出不去了！怎么办？",
+      "py": "mén dǎ bu kāi le! chū bu qù le! zěn me bàn",
+      "en": "The door won't open! We can't get out! What do we do?"
+     },
+     {
+      "s": "leo",
+      "zh": "我来！一，二，三！",
+      "py": "wǒ lái! yī, èr, sān",
+      "en": "Let me! One, two, three!"
+     },
+     {
+      "s": "mia",
+      "zh": "又打不开！",
+      "py": "yòu dǎ bu kāi",
+      "en": "It still won't open!"
+     },
+     {
+      "s": "leo",
+      "zh": "我们叫爸爸来救我们吧！",
+      "py": "wǒ men jiào bà ba lái jiù wǒ men ba",
+      "en": "Let's call Dad to rescue us!"
+     },
+     {
+      "s": "dad",
+      "zh": "来了！我一用力，门就打开了！",
+      "py": "lái le! wǒ yí yòng lì, mén jiù dǎ kāi le",
+      "en": "Coming! One big push and the door opens!"
+     },
+     {
+      "s": "mia",
+      "zh": "爸爸真有力！",
+      "py": "bà ba zhēn yǒu lì",
+      "en": "Dad, you are so strong!"
+     },
+     {
+      "s": "dad",
+      "zh": "当然！我的父亲，就是你们的爷爷，也这样救过我。",
+      "py": "dāng rán! wǒ de fù qīn, jiù shì nǐ men de yé ye, yě zhè yàng jiù guo wǒ",
+      "en": "Of course! My father, your grandpa, used to rescue me like this too."
+     },
+     {
+      "s": "mia",
+      "zh": "爸爸是我们的好朋友！",
+      "py": "bà ba shì wǒ men de hǎo péng you",
+      "en": "Dad is our good friend!"
+     }
+    ],
+    "preview": [
+     "亲"
+    ],
+    "by": "claude",
+    "reviewed": {
+     "hash": "74184a2c",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "8-2",
@@ -5815,13 +6898,6 @@
      "en": "beforehand; first; earlier; at first; originally; for the time being; for now",
      "hsk": "1",
      "tb": "二上"
-    },
-    {
-     "c": "自",
-     "py": "zì",
-     "en": "(bound form) self; oneself; from; since; naturally; as a matter of course",
-     "hsk": "2",
-     "tb": "一上"
     },
     {
      "c": "休",
@@ -5857,49 +6933,40 @@
      "en": "mistake; wrong; bad",
      "hsk": "1",
      "tb": "二上"
+    },
+    {
+     "c": "西",
+     "py": "xī",
+     "en": "west",
+     "hsk": "1",
+     "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "好奇",
-     "py": "hào qí",
-     "en": "inquisitive; curious; inquisitiveness",
-     "hsk": "3",
-     "tb": "三上"
-    },
-    {
      "w": "办法",
      "py": "bàn fǎ",
-     "en": "way of handling sth; means; measure; (practical) solution to a problem",
-     "hsk": "2",
-     "tb": "二上"
+     "en": "way, idea"
     },
     {
-     "w": "先生",
-     "py": "xiān sheng",
-     "en": "teacher; gentleman; sir; mister (Mr.); husband",
-     "hsk": "1",
-     "tb": "二下"
+     "w": "好奇",
+     "py": "hào qí",
+     "en": "curious"
     },
     {
-     "w": "自然",
-     "py": "zì rán",
-     "en": "nature; natural; naturally",
-     "hsk": "3",
-     "tb": "三上"
+     "w": "东西",
+     "py": "dōng xi",
+     "en": "thing"
     },
     {
      "w": "如果",
      "py": "rú guǒ",
-     "en": "if; in case; in the event that",
-     "hsk": "2",
-     "tb": "二上"
+     "en": "if"
     },
     {
-     "w": "东西",
-     "py": "dōng xī",
-     "en": "east and west",
-     "hsk": "1"
+     "w": "所以",
+     "py": "suǒ yǐ",
+     "en": "so"
     }
    ],
    "patterns": [
@@ -5927,12 +6994,12 @@
       "奇",
       "法",
       "先",
-      "自",
       "休",
       "如",
       "东",
       "所",
-      "错"
+      "错",
+      "西"
      ],
      "built": true,
      "qs": []
@@ -5943,12 +7010,12 @@
       "奇",
       "法",
       "先",
-      "自",
       "休",
       "如",
       "东",
       "所",
-      "错"
+      "错",
+      "西"
      ],
      "built": true,
      "qs": []
@@ -5967,9 +7034,112 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What does Dad do while Mia rests?",
+       "options": [
+        "吃饭",
+        "想办法",
+        "看书"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "爸爸有办法",
+    "titlePinyin": "bà ba yǒu bàn fǎ",
+    "en": "Dad has an idea",
+    "scene": {
+     "bg": "home",
+     "alt": "Dad looks at Mia's toy car; Mia waits by the sofa",
+     "props": [],
+     "people": [
+      {
+       "who": "dad",
+       "x": 330,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "think"
+      },
+      {
+       "who": "mia",
+       "x": 600,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "toycar",
+       "x": 420,
+       "y": 320,
+       "size": 1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "我的小车不走了。",
+      "py": "wǒ de xiǎo chē bù zǒu le",
+      "en": "My toy car won't go."
+     },
+     {
+      "s": "dad",
+      "zh": "我看看，哪里不对了？",
+      "py": "wǒ kàn kan, nǎ li bú duì le",
+      "en": "Let me see. What's wrong?"
+     },
+     {
+      "s": "mia",
+      "zh": "我很好奇，里面有什么东西？",
+      "py": "wǒ hěn hào qí, lǐ miàn yǒu shén me dōng xi",
+      "en": "I'm curious. What's inside?"
+     },
+     {
+      "s": "dad",
+      "zh": "你先去休息一下，我来想办法。",
+      "py": "nǐ xiān qù xiū xi yí xià, wǒ lái xiǎng bàn fǎ",
+      "en": "Go and have a rest first; I'll think of a way."
+     },
+     {
+      "s": "mia",
+      "zh": "如果爸爸也没有办法呢？",
+      "py": "rú guǒ bà ba yě méi yǒu bàn fǎ ne",
+      "en": "What if you can't think of a way either?"
+     },
+     {
+      "s": "dad",
+      "zh": "那我们就一起想！",
+      "py": "nà wǒ men jiù yì qǐ xiǎng",
+      "en": "Then we'll think about it together!"
+     },
+     {
+      "s": "dad",
+      "zh": "好了！你看，车又能走了！",
+      "py": "hǎo le! nǐ kàn, chē yòu néng zǒu le",
+      "en": "Done! Look, the car goes again!"
+     },
+     {
+      "s": "mia",
+      "zh": "爸爸真不错，所以我要跟爸爸学！",
+      "py": "bà ba zhēn bú cuò, suǒ yǐ wǒ yào gēn bà ba xué",
+      "en": "Dad is great, so I want to learn from him!"
+     }
+    ],
+    "preview": [
+     "息"
+    ],
+    "by": "claude",
+    "reviewed": {
+     "hash": "81f82826",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "8-3",
@@ -6006,13 +7176,6 @@
      "tb": "一下"
     },
     {
-     "c": "经",
-     "py": "jīng",
-     "en": "classics; sacred book; scripture",
-     "hsk": "2",
-     "tb": "一下"
-    },
-    {
      "c": "爱",
      "py": "ài",
      "en": "to love; to be fond of; to like; affection; to be inclined (to do sth); to tend ",
@@ -6039,49 +7202,40 @@
      "en": "to live; to reside; to stay; to stop; to cease; (result complement indicating fi",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "电",
+     "py": "diàn",
+     "en": "lightning; electricity; electric (bound form)",
+     "hsk": "1",
+     "tb": "二上"
     }
    ],
    "words": [
     {
+     "w": "电话",
+     "py": "diàn huà",
+     "en": "telephone"
+    },
+    {
      "w": "说话",
      "py": "shuō huà",
-     "en": "to speak; to say; to talk",
-     "hsk": "1",
-     "tb": "二下"
+     "en": "to talk"
     },
     {
      "w": "喜欢",
      "py": "xǐ huan",
-     "en": "to like; to be fond of; to be happy; to be pleased; to tend to",
-     "hsk": "1"
+     "en": "to like"
     },
     {
      "w": "今天",
      "py": "jīn tiān",
-     "en": "today; the present time; now",
-     "hsk": "1",
-     "tb": "二上"
+     "en": "today"
     },
     {
      "w": "快乐",
      "py": "kuài lè",
-     "en": "happy; joyful",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "经过",
-     "py": "jīng guò",
-     "en": "to pass; to go through; process",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "可爱",
-     "py": "kě ài",
-     "en": "adorable; cute; lovely",
-     "hsk": "2",
-     "tb": "二上"
+     "en": "happy"
     }
    ],
    "patterns": [
@@ -6109,11 +7263,11 @@
       "喜",
       "今",
       "乐",
-      "经",
       "爱",
       "谁",
       "放",
-      "住"
+      "住",
+      "电"
      ],
      "built": true,
      "qs": []
@@ -6125,11 +7279,11 @@
       "喜",
       "今",
       "乐",
-      "经",
       "爱",
       "谁",
       "放",
-      "住"
+      "住",
+      "电"
      ],
      "built": true,
      "qs": []
@@ -6148,9 +7302,113 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Who is on the phone?",
+       "options": [
+        "爸爸",
+        "哥哥",
+        "爷爷"
+       ],
+       "answer": 3
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "爷爷的电话",
+    "titlePinyin": "yé ye de diàn huà",
+    "en": "Grandpa's phone call",
+    "scene": {
+     "bg": "home",
+     "alt": "Mom holds the phone on speaker; Leo and Mia talk to Grandpa",
+     "props": [],
+     "people": [
+      {
+       "who": "leo",
+       "x": 200,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 400,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 600,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "phone",
+       "x": 495,
+       "y": 300,
+       "size": 1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "电话来了！是谁？",
+      "py": "diàn huà lái le! shì shéi",
+      "en": "The phone's ringing! Who is it?"
+     },
+     {
+      "s": "mom",
+      "zh": "是爷爷！他想跟你们说话。",
+      "py": "shì yé ye! tā xiǎng gēn nǐ men shuō huà",
+      "en": "It's Grandpa! He wants to talk to you."
+     },
+     {
+      "s": "leo",
+      "zh": "爷爷好！我们很想你！",
+      "py": "yé ye hǎo! wǒ men hěn xiǎng nǐ",
+      "en": "Hello, Grandpa! We miss you!"
+     },
+     {
+      "s": "mom",
+      "zh": "爷爷说，他住的地方有很多花，很好看。",
+      "py": "yé ye shuō, tā zhù de dì fang yǒu hěn duō huā, hěn hǎo kàn",
+      "en": "Grandpa says there are lots of flowers where he lives, and they look lovely."
+     },
+     {
+      "s": "mia",
+      "zh": "我也喜欢花！爷爷，我爱你！",
+      "py": "wǒ yě xǐ huan huā! yé ye, wǒ ài nǐ",
+      "en": "I like flowers too! Grandpa, I love you!"
+     },
+     {
+      "s": "leo",
+      "zh": "妈妈，别放下电话！我还要说！",
+      "py": "mā ma, bié fàng xià diàn huà! wǒ hái yào shuō",
+      "en": "Mom, don't hang up! I want to say more!"
+     },
+     {
+      "s": "mom",
+      "zh": "好，你们说吧。爷爷今天很快乐！",
+      "py": "hǎo, nǐ men shuō ba. yé ye jīn tiān hěn kuài lè",
+      "en": "OK, keep talking. Grandpa is very happy today!"
+     }
+    ],
+    "preview": [
+     "方"
+    ],
+    "by": "claude",
+    "reviewed": {
+     "hash": "8521fe53",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "8-4",
@@ -6201,13 +7459,6 @@
      "tb": "一上"
     },
     {
-     "c": "师",
-     "py": "shī",
-     "en": "teacher; master; expert",
-     "hsk": "1",
-     "tb": "一上"
-    },
-    {
      "c": "机",
      "py": "jī",
      "en": "(bound form) machine; mechanism; (bound form) aircraft; (bound form) an opportun",
@@ -6224,45 +7475,29 @@
    ],
    "words": [
     {
-     "w": "干什么",
-     "py": "gàn shén me",
-     "en": "what are you doing?; what's he up to?",
-     "hsk": "1"
+     "w": "飞机",
+     "py": "fēi jī",
+     "en": "plane"
     },
     {
      "w": "生气",
      "py": "shēng qì",
-     "en": "to get angry; to be furious; vitality; liveliness",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
-     "w": "它们",
-     "py": "tā men",
-     "en": "they; them",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "w": "比如",
-     "py": "bǐ rú",
-     "en": "for example; for instance; such as",
-     "hsk": "2",
-     "tb": "二下"
+     "en": "cross, angry"
     },
     {
      "w": "孩子",
      "py": "hái zi",
-     "en": "child",
-     "hsk": "1",
-     "tb": "二上"
+     "en": "child"
     },
     {
-     "w": "老师",
-     "py": "lǎo shī",
-     "en": "teacher",
-     "hsk": "1",
-     "tb": "二下"
+     "w": "应该",
+     "py": "yīng gāi",
+     "en": "should"
+    },
+    {
+     "w": "干什么",
+     "py": "gàn shén me",
+     "en": "what are you doing"
     }
    ],
    "patterns": [
@@ -6292,7 +7527,6 @@
       "比",
       "问",
       "孩",
-      "师",
       "机",
       "应"
      ],
@@ -6308,7 +7542,6 @@
       "比",
       "问",
       "孩",
-      "师",
       "机",
       "应"
      ],
@@ -6329,9 +7562,105 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why is Mia cross?",
+       "options": [
+        "飞机飞了",
+        "哥哥没问",
+        "下雨了"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "我的飞机",
+    "titlePinyin": "wǒ de fēi jī",
+    "en": "My plane",
+    "scene": {
+     "bg": "home",
+     "alt": "Leo flies Mia's toy plane; Mia is cross; Mom steps in",
+     "props": [
+      {
+       "type": "plane",
+       "x": 372,
+       "y": 236,
+       "size": 0.9
+      }
+     ],
+     "people": [
+      {
+       "who": "leo",
+       "x": 260,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 470,
+       "facing": -1,
+       "pose": "hips",
+       "mood": "pout"
+      },
+      {
+       "who": "mom",
+       "x": 650,
+       "facing": -1,
+       "pose": "point",
+       "mood": "think"
+      }
+     ],
+     "front": []
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "哥哥，你干什么？那是我的飞机！",
+      "py": "gē ge, nǐ gàn shén me? nà shì wǒ de fēi jī",
+      "en": "What are you doing? That's my plane!"
+     },
+     {
+      "s": "leo",
+      "zh": "我想看看它能不能飞。",
+      "py": "wǒ xiǎng kàn kan tā néng bu néng fēi",
+      "en": "I wanted to see if it can fly."
+     },
+     {
+      "s": "mia",
+      "zh": "我生气了！你没问我！",
+      "py": "wǒ shēng qì le! nǐ méi wèn wǒ",
+      "en": "I'm cross! You didn't ask me!"
+     },
+     {
+      "s": "mom",
+      "zh": "孩子们，别生气。哥哥，你应该先问妹妹。",
+      "py": "hái zi men, bié shēng qì. gē ge, nǐ yīng gāi xiān wèn mèi mei",
+      "en": "Children, don't be cross. Leo, you should ask your sister first."
+     },
+     {
+      "s": "leo",
+      "zh": "对不起，我应该先问你。我可以玩你的飞机吗？",
+      "py": "duì bu qǐ, wǒ yīng gāi xiān wèn nǐ. wǒ kě yǐ wán nǐ de fēi jī ma",
+      "en": "Sorry, I should have asked you first. May I play with your plane?"
+     },
+     {
+      "s": "mia",
+      "zh": "可以！我们比一比，看谁让飞机飞得高！",
+      "py": "kě yǐ! wǒ men bǐ yi bǐ, kàn shéi ràng fēi jī fēi de gāo",
+      "en": "Yes! Let's see who can make it fly higher!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "399c0611",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "9-1",
@@ -6396,53 +7725,60 @@
      "tb": "一下"
     },
     {
-     "c": "主",
-     "py": "zhǔ",
-     "en": "owner; master; host",
+     "c": "经",
+     "py": "jīng",
+     "en": "classics; sacred book; scripture",
      "hsk": "2",
      "tb": "一下"
+    },
+    {
+     "c": "师",
+     "py": "shī",
+     "en": "teacher; master; expert",
+     "hsk": "1",
+     "tb": "一上"
     }
    ],
    "words": [
     {
+     "w": "上次",
+     "py": "shàng cì",
+     "en": "last time"
+    },
+    {
+     "w": "动物",
+     "py": "dòng wù",
+     "en": "animal"
+    },
+    {
      "w": "觉得",
      "py": "jué de",
-     "en": "to think that ...; to feel that ...; to feel (uncomfortable etc)",
-     "hsk": "1",
-     "tb": "二下"
+     "en": "to think, feel"
     },
     {
      "w": "但是",
      "py": "dàn shì",
-     "en": "but; however",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "w": "已经",
-     "py": "yǐ jīng",
-     "en": "already",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "上次",
-     "py": "shàng cì",
-     "en": "last time",
-     "hsk": "1"
-    },
-    {
-     "w": "以前",
-     "py": "yǐ qián",
-     "en": "before; formerly; previous",
-     "hsk": "2",
-     "tb": "二上"
+     "en": "but"
     },
     {
      "w": "请问",
      "py": "qǐng wèn",
-     "en": "Excuse me, may I ask...?",
-     "hsk": "1"
+     "en": "may I ask"
+    },
+    {
+     "w": "以前",
+     "py": "yǐ qián",
+     "en": "before"
+    },
+    {
+     "w": "已经",
+     "py": "yǐ jīng",
+     "en": "already"
+    },
+    {
+     "w": "老师",
+     "py": "lǎo shī",
+     "en": "teacher"
     }
    ],
    "patterns": [
@@ -6474,7 +7810,8 @@
       "请",
       "物",
       "拿",
-      "主"
+      "经",
+      "师"
      ],
      "built": true,
      "qs": []
@@ -6490,7 +7827,8 @@
       "请",
       "物",
       "拿",
-      "主"
+      "经",
+      "师"
      ],
      "built": true,
      "qs": []
@@ -6509,9 +7847,123 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What did they learn last time?",
+       "options": [
+        "动物的字",
+        "花草的字",
+        "家里的字"
+       ],
+       "answer": 1
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "上次学的字",
+    "titlePinyin": "shàng cì xué de zì",
+    "en": "What we learned last time",
+    "scene": {
+     "bg": "school",
+     "alt": "A Chinese school class: the teacher points at the board; Leo raises his hand; Mia listens",
+     "props": [
+      {
+       "type": "table",
+       "x": 560,
+       "y": 440,
+       "size": 0.9
+      },
+      {
+       "type": "book",
+       "x": 520,
+       "y": 372,
+       "size": 0.8
+      },
+      {
+       "type": "book",
+       "x": 610,
+       "y": 372,
+       "size": 0.8
+      }
+     ],
+     "people": [
+      {
+       "who": "teacher",
+       "x": 250,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 500,
+       "facing": -1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 650,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      }
+     ],
+     "front": []
+    },
+    "lines": [
+     {
+      "s": "teacher",
+      "zh": "孩子们，上次我们学了什么？",
+      "py": "hái zi men, shàng cì wǒ men xué le shén me",
+      "en": "Children, what did we learn last time?"
+     },
+     {
+      "s": "leo",
+      "zh": "上次我们学了动物的字！",
+      "py": "shàng cì wǒ men xué le dòng wù de zì",
+      "en": "Last time we learned the characters for animals!"
+     },
+     {
+      "s": "teacher",
+      "zh": "对！你们觉得哪个字最好看？",
+      "py": "duì! nǐ men jué de nǎ ge zì zuì hǎo kàn",
+      "en": "Right! Which character do you think looks the nicest?"
+     },
+     {
+      "s": "mia",
+      "zh": "我觉得马字最好看，但是鸟字也好看！",
+      "py": "wǒ jué de mǎ zì zuì hǎo kàn, dàn shì niǎo zì yě hǎo kàn",
+      "en": "I think 马 looks the nicest, but 鸟 looks nice too!"
+     },
+     {
+      "s": "teacher",
+      "zh": "好！请你们拿出书来。",
+      "py": "hǎo! qǐng nǐ men ná chū shū lái",
+      "en": "Good! Please take out your books."
+     },
+     {
+      "s": "leo",
+      "zh": "老师，请问我们以前学过鱼字吗？",
+      "py": "lǎo shī, qǐng wèn wǒ men yǐ qián xué guo yú zì ma",
+      "en": "Teacher, may I ask: have we learned 鱼 before?"
+     },
+     {
+      "s": "teacher",
+      "zh": "学过！你们已经会很多字了。",
+      "py": "xué guo! nǐ men yǐ jīng huì hěn duō zì le",
+      "en": "Yes, we have! You already know lots of characters."
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "19a02942",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "9-2",
@@ -6585,43 +8037,29 @@
    ],
    "words": [
     {
-     "w": "带来",
-     "py": "dài lái",
-     "en": "to bring; (fig.) to bring about; to produce",
-     "hsk": "2"
-    },
-    {
      "w": "全家",
      "py": "quán jiā",
-     "en": "whole family",
-     "hsk": "2"
+     "en": "the whole family"
     },
     {
-     "w": "变成",
-     "py": "biàn chéng",
-     "en": "to change into; to turn into; to become",
-     "hsk": "2",
-     "tb": "三上"
-    },
-    {
-     "w": "地方",
-     "py": "dì fāng",
-     "en": "region; regional (away from the central administration); local",
-     "hsk": "1",
-     "tb": "二上"
+     "w": "时候",
+     "py": "shí hou",
+     "en": "time, when"
     },
     {
      "w": "被子",
      "py": "bèi zi",
-     "en": "blanket; quilt",
-     "hsk": "3"
+     "en": "quilt, blanket"
     },
     {
      "w": "从来",
      "py": "cóng lái",
-     "en": "always; at all times; never (if used in negative sentence)",
-     "hsk": "3",
-     "tb": "二下"
+     "en": "always, ever"
+    },
+    {
+     "w": "地方",
+     "py": "dì fang",
+     "en": "place"
     }
    ],
    "patterns": [
@@ -6688,9 +8126,131 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "How can they take the blanket?",
+       "options": [
+        "不带了",
+        "变小放在包里",
+        "给爷爷"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "带上小被子",
+    "titlePinyin": "dài shàng xiǎo bèi zi",
+    "en": "Bringing the little blanket",
+    "scene": {
+     "bg": "home",
+     "alt": "Packing for the seaside: Mia holds her little blanket, Leo holds his ball, Dad stands by the bag",
+     "props": [],
+     "people": [
+      {
+       "who": "leo",
+       "x": 160,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "grin"
+      },
+      {
+       "who": "dad",
+       "x": 380,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 590,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "ball",
+       "x": 236,
+       "y": 330,
+       "size": 1
+      },
+      {
+       "type": "blanket",
+       "x": 514,
+       "y": 336,
+       "size": 1
+      },
+      {
+       "type": "bag",
+       "x": 450,
+       "y": 480,
+       "size": 1.1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "我们全家什么时候去海边？",
+      "py": "wǒ men quán jiā shén me shí hou qù hǎi biān",
+      "en": "When is our whole family going to the seaside?"
+     },
+     {
+      "s": "mom",
+      "zh": "明天！你们想带什么？",
+      "py": "míng tiān! nǐ men xiǎng dài shén me",
+      "en": "Tomorrow! What do you want to bring?"
+     },
+     {
+      "s": "mia",
+      "zh": "我要带我的小被子！",
+      "py": "wǒ yào dài wǒ de xiǎo bèi zi",
+      "en": "I want to bring my little blanket!"
+     },
+     {
+      "s": "leo",
+      "zh": "被子太大了，带不了！",
+      "py": "bèi zi tài dà le, dài bu liǎo",
+      "en": "The blanket's too big. You can't bring it!"
+     },
+     {
+      "s": "mia",
+      "zh": "我从来都带小被子！",
+      "py": "wǒ cóng lái dōu dài xiǎo bèi zi",
+      "en": "I always bring my little blanket!"
+     },
+     {
+      "s": "dad",
+      "zh": "我们把被子变小，放在包里，就能带了！",
+      "py": "wǒ men bǎ bèi zi biàn xiǎo, fàng zài bāo lǐ, jiù néng dài le",
+      "en": "Let's make the blanket small and put it in the bag. Then we can bring it!"
+     },
+     {
+      "s": "leo",
+      "zh": "爸爸真棒！我去拿我的球！",
+      "py": "bà ba zhēn bàng! wǒ qù ná wǒ de qiú",
+      "en": "Dad, you're great! I'll go and get my ball!"
+     },
+     {
+      "s": "mom",
+      "zh": "海边那个地方很大，你们可以跑来跑去！",
+      "py": "hǎi biān nà ge dì fang hěn dà, nǐ men kě yǐ pǎo lái pǎo qù",
+      "en": "The seaside is a big place. You can run all around!"
+     }
+    ],
+    "preview": [
+     "边"
+    ],
+    "by": "claude",
+    "reviewed": {
+     "hash": "8e440202",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "9-3",
@@ -6698,13 +8258,6 @@
    "unit": 9,
    "t": 0.206,
    "chars": [
-    {
-     "c": "准",
-     "py": "zhǔn",
-     "en": "to allow; to grant; in accordance with",
-     "hsk": "1",
-     "tb": "一下"
-    },
     {
      "c": "怪",
      "py": "guài",
@@ -6760,48 +8313,45 @@
      "en": "first month of the lunar year",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "主",
+     "py": "zhǔ",
+     "en": "owner; master; host",
+     "hsk": "2",
+     "tb": "一下"
     }
    ],
    "words": [
     {
-     "w": "奇怪",
-     "py": "qí guài",
-     "en": "strange; odd; to marvel",
-     "hsk": "3",
-     "tb": "二上"
-    },
-    {
-     "w": "加快",
-     "py": "jiā kuài",
-     "en": "to accelerate; to speed up; to hasten",
-     "hsk": "3"
-    },
-    {
      "w": "公主",
      "py": "gōng zhǔ",
-     "en": "princess",
-     "hsk": "6",
-     "tb": "二下"
+     "en": "princess"
     },
     {
-     "w": "难道",
-     "py": "nán dào",
-     "en": "don't tell me ...; could it be that...?",
-     "hsk": "3",
-     "tb": "二下"
+     "w": "奇怪",
+     "py": "qí guài",
+     "en": "strange"
     },
     {
-     "w": "进去",
-     "py": "jìn qù",
-     "en": "to go in",
-     "hsk": "1"
+     "w": "送给",
+     "py": "sòng gěi",
+     "en": "to give"
+    },
+    {
+     "w": "正在",
+     "py": "zhèng zài",
+     "en": "in the middle of"
+    },
+    {
+     "w": "进来",
+     "py": "jìn lái",
+     "en": "to come in"
     },
     {
      "w": "那边",
-     "py": "nà bian",
-     "en": "over there; yonder",
-     "hsk": "1",
-     "tb": "二上"
+     "py": "nà biān",
+     "en": "over there"
     }
    ],
    "patterns": [
@@ -6819,7 +8369,6 @@
     {
      "type": "meet",
      "targets": [
-      "准",
       "怪",
       "加",
       "公",
@@ -6827,7 +8376,8 @@
       "进",
       "边",
       "送",
-      "正"
+      "正",
+      "主"
      ],
      "built": true,
      "qs": []
@@ -6835,7 +8385,6 @@
     {
      "type": "check",
      "targets": [
-      "准",
       "怪",
       "加",
       "公",
@@ -6843,7 +8392,8 @@
       "进",
       "边",
       "送",
-      "正"
+      "正",
+      "主"
      ],
      "built": true,
      "qs": []
@@ -6862,9 +8412,135 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What does Mom ask Mia to do?",
+       "options": [
+        "做公主",
+        "加一点儿水",
+        "去那边"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "小公主",
+    "titlePinyin": "xiǎo gōng zhǔ",
+    "en": "Little princess",
+    "scene": {
+     "bg": "kitchen",
+     "alt": "Mia in a paper crown gives Mom a flower; Mom is cooking rice; Leo watches",
+     "props": [],
+     "people": [
+      {
+       "who": "leo",
+       "x": 180,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mia",
+       "x": 380,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 600,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "crown",
+       "x": 380,
+       "y": 182,
+       "size": 0.9
+      },
+      {
+       "type": "flower",
+       "x": 462,
+       "y": 330,
+       "size": 0.7
+      },
+      {
+       "type": "bowl",
+       "x": 507,
+       "y": 300,
+       "size": 1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "哥哥，你看，我是公主！",
+      "py": "gē ge, nǐ kàn, wǒ shì gōng zhǔ",
+      "en": "Leo, look, I'm a princess!"
+     },
+     {
+      "s": "leo",
+      "zh": "公主？好奇怪，你的头上是什么？",
+      "py": "gōng zhǔ? hǎo qí guài, nǐ de tóu shàng shì shén me",
+      "en": "A princess? How funny, what's on your head?"
+     },
+     {
+      "s": "mia",
+      "zh": "是花！我要送给妈妈。",
+      "py": "shì huā! wǒ yào sòng gěi mā ma",
+      "en": "It's a flower! I'm giving it to Mom."
+     },
+     {
+      "s": "leo",
+      "zh": "妈妈正在那边做饭。",
+      "py": "mā ma zhèng zài nà biān zuò fàn",
+      "en": "Mom is cooking over there."
+     },
+     {
+      "s": "mia",
+      "zh": "妈妈，我可以进来吗？",
+      "py": "mā ma, wǒ kě yǐ jìn lái ma",
+      "en": "Mom, may I come in?"
+     },
+     {
+      "s": "mom",
+      "zh": "进来吧！小公主要做什么？",
+      "py": "jìn lái ba! xiǎo gōng zhǔ yào zuò shén me",
+      "en": "Come in! What would the little princess like?"
+     },
+     {
+      "s": "mia",
+      "zh": "这花送给你！",
+      "py": "zhè huā sòng gěi nǐ",
+      "en": "This flower is for you!"
+     },
+     {
+      "s": "mom",
+      "zh": "谢谢！你来得正好！帮我在米里加一点儿水。",
+      "py": "xiè xie! nǐ lái de zhèng hǎo! bāng wǒ zài mǐ lǐ jiā yì diǎnr shuǐ",
+      "en": "Thank you! You came just at the right time! Add a little water to the rice for me."
+     },
+     {
+      "s": "mia",
+      "zh": "加水不难，我会！",
+      "py": "jiā shuǐ bù nán, wǒ huì",
+      "en": "Adding water isn't hard. I can do it!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "44a1f938",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "9-4",
@@ -6922,13 +8598,6 @@
      "tb": "二上"
     },
     {
-     "c": "总",
-     "py": "zǒng",
-     "en": "(bound form) general; overall; to sum up; in every case; always; invariably",
-     "hsk": "3",
-     "tb": "一下"
-    },
-    {
      "c": "底",
      "py": "dǐ",
      "en": "bottom; base; background; foundation; copy (of a manuscript or receipt etc) kept",
@@ -6941,48 +8610,52 @@
      "en": "star; heavenly body; satellite",
      "hsk": "1",
      "tb": "一上"
+    },
+    {
+     "c": "自",
+     "py": "zì",
+     "en": "(bound form) self; oneself; from; since; naturally; as a matter of course",
+     "hsk": "2",
+     "tb": "一上"
+    },
+    {
+     "c": "准",
+     "py": "zhǔn",
+     "en": "to allow; to grant; in accordance with",
+     "hsk": "1",
+     "tb": "一下"
     }
    ],
    "words": [
     {
-     "w": "准备",
-     "py": "zhǔn bèi",
-     "en": "preparation; to prepare; to intend",
-     "hsk": "1",
-     "tb": "三上"
+     "w": "星星",
+     "py": "xīng xing",
+     "en": "star"
     },
     {
      "w": "自己",
      "py": "zì jǐ",
-     "en": "oneself; (attributive) one's own",
-     "hsk": "2",
-     "tb": "二下"
+     "en": "oneself"
     },
     {
-     "w": "可怕",
-     "py": "kě pà",
-     "en": "awful; dreadful; fearful",
-     "hsk": "2"
-    },
-    {
-     "w": "特别",
-     "py": "tè bié",
-     "en": "unusual; special; very; especially; particularly; expressly; for a specific purp",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "刚刚",
-     "py": "gāng gang",
-     "en": "just recently; just a moment ago",
-     "hsk": "2",
-     "tb": "三上"
+     "w": "准备",
+     "py": "zhǔn bèi",
+     "en": "to get ready"
     },
     {
      "w": "需要",
      "py": "xū yào",
-     "en": "to need; to want; to demand; to require; needs",
-     "hsk": "3"
+     "en": "to need"
+    },
+    {
+     "w": "刚刚",
+     "py": "gāng gāng",
+     "en": "just now"
+    },
+    {
+     "w": "特别",
+     "py": "tè bié",
+     "en": "especially"
     }
    ],
    "patterns": [
@@ -7013,9 +8686,10 @@
       "刚",
       "需",
       "完",
-      "总",
       "底",
-      "星"
+      "星",
+      "自",
+      "准"
      ],
      "built": true,
      "qs": []
@@ -7030,9 +8704,10 @@
       "刚",
       "需",
       "完",
-      "总",
       "底",
-      "星"
+      "星",
+      "自",
+      "准"
      ],
      "built": true,
      "qs": []
@@ -7051,9 +8726,116 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why is Mia a little scared?",
+       "options": [
+        "星星太多了",
+        "天太黑了",
+        "没有被子"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "看星星",
+    "titlePinyin": "kàn xīng xing",
+    "en": "Stargazing",
+    "scene": {
+     "bg": "night",
+     "alt": "Night in the garden: Leo reaches toward the stars; Mia stands close to him by a blanket",
+     "props": [],
+     "people": [
+      {
+       "who": "mia",
+       "x": 280,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "think"
+      },
+      {
+       "who": "leo",
+       "x": 430,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "blanket",
+       "x": 380,
+       "y": 486,
+       "size": 1.6
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "leo",
+      "zh": "天黑了，我们去看星星吧！",
+      "py": "tiān hēi le, wǒ men qù kàn xīng xing ba",
+      "en": "It's dark. Let's go and look at the stars!"
+     },
+     {
+      "s": "mia",
+      "zh": "好！我们自己准备吧！",
+      "py": "hǎo! wǒ men zì jǐ zhǔn bèi ba",
+      "en": "OK! Let's get ready by ourselves!"
+     },
+     {
+      "s": "leo",
+      "zh": "我们需要被子和吃的。",
+      "py": "wǒ men xū yào bèi zi hé chī de",
+      "en": "We need a blanket and some food."
+     },
+     {
+      "s": "mia",
+      "zh": "我刚刚准备好了！",
+      "py": "wǒ gāng gāng zhǔn bèi hǎo le",
+      "en": "I've just got it all ready!"
+     },
+     {
+      "s": "leo",
+      "zh": "你看，星星特别多！",
+      "py": "nǐ kàn, xīng xing tè bié duō",
+      "en": "Look, there are so many stars!"
+     },
+     {
+      "s": "mia",
+      "zh": "哥哥，天这么黑，我有一点儿怕。",
+      "py": "gē ge, tiān zhè me hēi, wǒ yǒu yì diǎnr pà",
+      "en": "It's so dark, I'm a little scared."
+     },
+     {
+      "s": "leo",
+      "zh": "别怕，哥哥跟你在一起。",
+      "py": "bié pà, gē ge gēn nǐ zài yì qǐ",
+      "en": "Don't be scared. I'm right here with you."
+     },
+     {
+      "s": "mia",
+      "zh": "星星到底有多大？",
+      "py": "xīng xing dào dǐ yǒu duō dà",
+      "en": "How big are the stars really?"
+     },
+     {
+      "s": "leo",
+      "zh": "我不知道。看完星星，我们明天问老师！",
+      "py": "wǒ bù zhī dào. kàn wán xīng xing, wǒ men míng tiān wèn lǎo shī",
+      "en": "I don't know. After stargazing, let's ask our teacher tomorrow!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "ec84f68a",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "10-1",
@@ -7061,13 +8843,6 @@
    "unit": 10,
    "t": 0.219,
    "chars": [
-    {
-     "c": "作",
-     "py": "zuō",
-     "en": "(bound form) worker; (bound form) workshop",
-     "hsk": "1",
-     "tb": "一上"
-    },
     {
      "c": "两",
      "py": "liǎng",
@@ -7090,13 +8865,6 @@
      "tb": "一下"
     },
     {
-     "c": "告",
-     "py": "gào",
-     "en": "(bound form) to say; to tell; to announce; to report; to denounce",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
      "c": "常",
      "py": "cháng",
      "en": "always; ever; often",
@@ -7109,13 +8877,6 @@
      "en": "real; true; honest",
      "hsk": "2",
      "tb": "二下"
-    },
-    {
-     "c": "之",
-     "py": "zhī",
-     "en": "(possessive particle, literary equivalent of 的[de5]); him; her",
-     "hsk": "4",
-     "tb": "一下"
     },
     {
      "c": "间",
@@ -7134,42 +8895,34 @@
    ],
    "words": [
     {
-     "w": "动作",
-     "py": "dòng zuò",
-     "en": "movement; motion; action; to act; to move",
-     "hsk": "1"
-    },
-    {
      "w": "超过",
      "py": "chāo guò",
-     "en": "to surpass; to exceed; to outstrip",
-     "hsk": "2"
+     "en": "to overtake"
+    },
+    {
+     "w": "常常",
+     "py": "cháng cháng",
+     "en": "often"
+    },
+    {
+     "w": "中间",
+     "py": "zhōng jiān",
+     "en": "middle"
+    },
+    {
+     "w": "因为",
+     "py": "yīn wèi",
+     "en": "because"
     },
     {
      "w": "事情",
      "py": "shì qing",
-     "en": "affair; matter; thing; business",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "w": "告别",
-     "py": "gào bié",
-     "en": "to leave; to part from; to bid farewell to; to say goodbye to",
-     "hsk": "3"
-    },
-    {
-     "w": "正常",
-     "py": "zhèng cháng",
-     "en": "normal; regular",
-     "hsk": "2"
+     "en": "matter, thing"
     },
     {
      "w": "实在",
      "py": "shí zài",
-     "en": "really; actually; indeed",
-     "hsk": "2",
-     "tb": "三下"
+     "en": "really"
     }
    ],
    "patterns": [
@@ -7194,14 +8947,11 @@
     {
      "type": "meet",
      "targets": [
-      "作",
       "两",
       "超",
       "情",
-      "告",
       "常",
       "实",
-      "之",
       "间",
       "因"
      ],
@@ -7211,14 +8961,11 @@
     {
      "type": "check",
      "targets": [
-      "作",
       "两",
       "超",
       "情",
-      "告",
       "常",
       "实",
-      "之",
       "间",
       "因"
      ],
@@ -7239,9 +8986,118 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Who wins the race?",
+       "options": [
+        "哥哥",
+        "爸爸",
+        "妹妹"
+       ],
+       "answer": 3
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "比一比",
+    "titlePinyin": "bǐ yi bǐ",
+    "en": "A race",
+    "scene": {
+     "bg": "park",
+     "alt": "A race in the park: Mia gets there first; Leo is close behind; Dad cheers",
+     "props": [],
+     "people": [
+      {
+       "who": "dad",
+       "x": 120,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 330,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "surprise"
+      },
+      {
+       "who": "mia",
+       "x": 540,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": []
+    },
+    "lines": [
+     {
+      "s": "leo",
+      "zh": "我们两个比一比，看谁跑得快！",
+      "py": "wǒ men liǎng gè bǐ yi bǐ, kàn shéi pǎo de kuài",
+      "en": "Let's race and see who's faster!"
+     },
+     {
+      "s": "mia",
+      "zh": "好！你常常超过我，这次我要超过你！",
+      "py": "hǎo! nǐ cháng cháng chāo guò wǒ, zhè cì wǒ yào chāo guò nǐ",
+      "en": "OK! You often beat me. This time I'm going to beat you!"
+     },
+     {
+      "s": "dad",
+      "zh": "我在你们中间看。一，二，三，跑！",
+      "py": "wǒ zài nǐ men zhōng jiān kàn. yī, èr, sān, pǎo",
+      "en": "I'll watch from between you. One, two, three, go!"
+     },
+     {
+      "s": "mia",
+      "zh": "我先到了！我超过哥哥了！",
+      "py": "wǒ xiān dào le! wǒ chāo guò gē ge le",
+      "en": "I got there first! I beat Leo!"
+     },
+     {
+      "s": "leo",
+      "zh": "你真快！是因为你天天跑吗？",
+      "py": "nǐ zhēn kuài! shì yīn wèi nǐ tiān tiān pǎo ma",
+      "en": "You are so fast! Is it because you run every day?"
+     },
+     {
+      "s": "mia",
+      "zh": "我想问你一件事情。",
+      "py": "wǒ xiǎng wèn nǐ yí jiàn shì qing",
+      "en": "I want to ask you something."
+     },
+     {
+      "s": "leo",
+      "zh": "什么事情？",
+      "py": "shén me shì qing",
+      "en": "What is it?"
+     },
+     {
+      "s": "mia",
+      "zh": "刚才你是不是让我了？",
+      "py": "gāng cái nǐ shì bu shì ràng wǒ le",
+      "en": "Did you let me win just now?"
+     },
+     {
+      "s": "leo",
+      "zh": "没有！你实在跑得太快了！",
+      "py": "méi yǒu! nǐ shí zài pǎo de tài kuài le",
+      "en": "No! You really are too fast!"
+     }
+    ],
+    "preview": [
+     "件"
+    ],
+    "by": "claude",
+    "reviewed": {
+     "hash": "6607e65d",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "10-2",
@@ -7249,13 +9105,6 @@
    "unit": 10,
    "t": 0.225,
    "chars": [
-    {
-     "c": "龙",
-     "py": "lóng",
-     "en": "Chinese dragon; loong; (fig.) emperor; dragon",
-     "hsk": "3",
-     "tb": "二上"
-    },
     {
      "c": "毛",
      "py": "máo",
@@ -7292,13 +9141,6 @@
      "tb": "一上"
     },
     {
-     "c": "而",
-     "py": "ér",
-     "en": "and; as well as; and so",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
      "c": "原",
      "py": "yuán",
      "en": "former; original; primary",
@@ -7318,47 +9160,40 @@
      "en": "earth; dust; clay",
      "hsk": "3",
      "tb": "一上"
+    },
+    {
+     "c": "羊",
+     "py": "yáng",
+     "en": "sheep; goat",
+     "hsk": "3",
+     "tb": "一下"
     }
    ],
    "words": [
     {
      "w": "毛虫",
      "py": "máo chóng",
-     "en": "caterpillar",
-     "tb": "二下"
+     "en": "caterpillar"
     },
     {
      "w": "安全",
      "py": "ān quán",
-     "en": "safe; secure; safety; security",
-     "hsk": "2"
-    },
-    {
-     "w": "身边",
-     "py": "shēn biān",
-     "en": "at one's side; on hand",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "w": "走路",
-     "py": "zǒu lù",
-     "en": "to walk; to go on foot; to leave; to depart; (informal) to clear off; to beat it",
-     "hsk": "1"
-    },
-    {
-     "w": "美好",
-     "py": "měi hǎo",
-     "en": "beautiful; fine",
-     "hsk": "3",
-     "tb": "二下"
+     "en": "safe"
     },
     {
      "w": "原来",
      "py": "yuán lái",
-     "en": "original; former; originally; formerly; at first; so, actually, as it turns out",
-     "hsk": "2",
-     "tb": "二下"
+     "en": "so it turns out"
+    },
+    {
+     "w": "身上",
+     "py": "shēn shàng",
+     "en": "on the body"
+    },
+    {
+     "w": "走路",
+     "py": "zǒu lù",
+     "en": "to walk"
     }
    ],
    "patterns": [
@@ -7382,16 +9217,15 @@
     {
      "type": "meet",
      "targets": [
-      "龙",
       "毛",
       "安",
       "身",
       "路",
       "美",
-      "而",
       "原",
       "跳",
-      "土"
+      "土",
+      "羊"
      ],
      "built": true,
      "qs": []
@@ -7399,16 +9233,15 @@
     {
      "type": "check",
      "targets": [
-      "龙",
       "毛",
       "安",
       "身",
       "路",
       "美",
-      "而",
       "原",
       "跳",
-      "土"
+      "土",
+      "羊"
      ],
      "built": true,
      "qs": []
@@ -7427,9 +9260,124 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why does Mia put the caterpillar in the soil?",
+       "options": [
+        "路上不安全",
+        "毛虫要吃土",
+        "下雨了"
+       ],
+       "answer": 1
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "路上的毛虫",
+    "titlePinyin": "lù shàng de máo chóng",
+    "en": "The caterpillar on the path",
+    "scene": {
+     "bg": "farm",
+     "alt": "A country path: Mia reaches toward a fuzzy caterpillar; lambs graze nearby",
+     "props": [
+      {
+       "type": "sheep",
+       "x": 600,
+       "y": 410,
+       "size": 0.9
+      },
+      {
+       "type": "sheep",
+       "x": 720,
+       "y": 400,
+       "size": 0.7,
+       "facing": -1
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 230,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 420,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "caterpillar",
+       "x": 340,
+       "y": 478,
+       "size": 1.3
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "你看，路上有一只毛虫！",
+      "py": "nǐ kàn, lù shàng yǒu yì zhī máo chóng",
+      "en": "Look, there's a caterpillar on the path!"
+     },
+     {
+      "s": "leo",
+      "zh": "它在路上不安全，会有人走过来！",
+      "py": "tā zài lù shàng bù ān quán, huì yǒu rén zǒu guò lái",
+      "en": "It isn't safe on the path. People walk by here!"
+     },
+     {
+      "s": "mia",
+      "zh": "我把它放在土里吧。",
+      "py": "wǒ bǎ tā fàng zài tǔ lǐ ba",
+      "en": "I'll put it in the soil."
+     },
+     {
+      "s": "leo",
+      "zh": "原来毛虫身上的毛这么长！",
+      "py": "yuán lái máo chóng shēn shang de máo zhè me cháng",
+      "en": "So that's how long a caterpillar's fuzz is!"
+     },
+     {
+      "s": "mia",
+      "zh": "那边有羊！羊身上也有毛！",
+      "py": "nà biān yǒu yáng! yáng shēn shang yě yǒu máo",
+      "en": "There are sheep over there! Sheep have wool too!"
+     },
+     {
+      "s": "leo",
+      "zh": "小羊在跳来跳去！",
+      "py": "xiǎo yáng zài tiào lái tiào qù",
+      "en": "The lambs are jumping about!"
+     },
+     {
+      "s": "mia",
+      "zh": "这里真美！我们以前都不知道！",
+      "py": "zhè li zhēn měi! wǒ men yǐ qián dōu bù zhī dào",
+      "en": "It's so beautiful here! We never knew!"
+     },
+     {
+      "s": "leo",
+      "zh": "我们走路回家吧，小心看路，别走到毛虫上！",
+      "py": "wǒ men zǒu lù huí jiā ba, xiǎo xīn kàn lù, bié zǒu dào máo chóng shàng",
+      "en": "Let's walk home. Watch the path and don't step on any caterpillars!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "e2fd8121",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "10-3",
@@ -7473,13 +9421,6 @@
      "tb": "二下"
     },
     {
-     "c": "忙",
-     "py": "máng",
-     "en": "busy; hurriedly; to hurry",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
      "c": "您",
      "py": "ní",
      "en": "you (courteous, as opposed to informal 你[ni3])",
@@ -7501,52 +9442,33 @@
      "tb": "一下"
     },
     {
-     "c": "位",
-     "py": "wèi",
-     "en": "position; location; place",
-     "hsk": "2",
+     "c": "龙",
+     "py": "lóng",
+     "en": "Chinese dragon; loong; (fig.) emperor; dragon",
+     "hsk": "3",
      "tb": "二上"
     }
    ],
    "words": [
     {
-     "w": "害怕",
-     "py": "hài pà",
-     "en": "to be afraid; to be scared",
-     "hsk": "3",
-     "tb": "二下"
-    },
-    {
-     "w": "集中",
-     "py": "jí zhōng",
-     "en": "to concentrate; to centralize; to focus",
-     "hsk": "3"
-    },
-    {
      "w": "新年",
      "py": "xīn nián",
-     "en": "New Year",
-     "hsk": "1"
+     "en": "New Year"
+    },
+    {
+     "w": "害怕",
+     "py": "hài pà",
+     "en": "to be scared"
     },
     {
      "w": "问题",
      "py": "wèn tí",
-     "en": "question; problem; issue",
-     "hsk": "2"
+     "en": "question"
     },
     {
-     "w": "帮忙",
-     "py": "bāng máng",
-     "en": "to help; to lend a hand; to do a favor",
-     "hsk": "1",
-     "tb": "二下"
-    },
-    {
-     "w": "出色",
-     "py": "chū sè",
-     "en": "remarkable; outstanding",
-     "hsk": "4",
-     "tb": "二下"
+     "w": "黑色",
+     "py": "hēi sè",
+     "en": "black"
     }
    ],
    "patterns": [
@@ -7575,11 +9497,10 @@
       "集",
       "新",
       "题",
-      "忙",
       "您",
       "色",
       "种",
-      "位"
+      "龙"
      ],
      "built": true,
      "qs": []
@@ -7592,11 +9513,10 @@
       "集",
       "新",
       "题",
-      "忙",
       "您",
       "色",
       "种",
-      "位"
+      "龙"
      ],
      "built": true,
      "qs": []
@@ -7615,9 +9535,157 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why is Mia a little scared?",
+       "options": [
+        "人很多",
+        "龙好大",
+        "下雨了"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "新年的龙",
+    "titlePinyin": "xīn nián de lóng",
+    "en": "The New Year dragon",
+    "scene": {
+     "bg": "street",
+     "alt": "A New Year fair: a dragon dance goes by; Mia covers her eyes; Leo points at the dark eggs on a stall",
+     "props": [
+      {
+       "type": "dragon",
+       "x": 780,
+       "y": 430,
+       "size": 0.85
+      },
+      {
+       "type": "lantern",
+       "x": 120,
+       "y": 0,
+       "size": 0.9
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 80,
+       "facing": 1,
+       "pose": "cover",
+       "mood": "surprise"
+      },
+      {
+       "who": "dad",
+       "x": 200,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 320,
+       "facing": 1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "stall",
+       "x": 450,
+       "y": 480,
+       "size": 0.7
+      },
+      {
+       "type": "egg",
+       "x": 430,
+       "y": 428,
+       "size": 1,
+       "color": "#5a3a28"
+      },
+      {
+       "type": "egg",
+       "x": 452,
+       "y": 428,
+       "size": 1,
+       "color": "#5a3a28"
+      },
+      {
+       "type": "egg",
+       "x": 474,
+       "y": 428,
+       "size": 1,
+       "color": "#fff4e0"
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "dad",
+      "zh": "新年到了，去集上吧！",
+      "py": "xīn nián dào le, qù jí shàng ba",
+      "en": "New Year's here. Let's go to the fair!"
+     },
+     {
+      "s": "mia",
+      "zh": "好大的龙！我有一点儿害怕。",
+      "py": "hǎo dà de lóng! wǒ yǒu yì diǎnr hài pà",
+      "en": "What a big dragon! I'm a little scared."
+     },
+     {
+      "s": "dad",
+      "zh": "别怕，新年的龙会带来好事！",
+      "py": "bié pà, xīn nián de lóng huì dài lái hǎo shì",
+      "en": "Don't be scared. The New Year dragon brings good luck!"
+     },
+     {
+      "s": "leo",
+      "zh": "这里好多吃的！那个黑色的蛋是什么？",
+      "py": "zhè li hǎo duō chī de! nà ge hēi sè de dàn shì shén me",
+      "en": "There's so much food here! What's that black egg?"
+     },
+     {
+      "s": "mom",
+      "zh": "是一种很好吃的蛋，你想吃吗？",
+      "py": "shì yì zhǒng hěn hǎo chī de dàn, nǐ xiǎng chī ma",
+      "en": "It is a very tasty kind of egg. Do you want one?"
+     },
+     {
+      "s": "leo",
+      "zh": "想！",
+      "py": "xiǎng",
+      "en": "Yes!"
+     },
+     {
+      "s": "mom",
+      "zh": "请问您，可以要两个吗？",
+      "py": "qǐng wèn nín, kě yǐ yào liǎng gè ma",
+      "en": "Excuse me, could we have two, please?"
+     },
+     {
+      "s": "mia",
+      "zh": "妈妈，我有一个问题，龙也吃蛋吗？",
+      "py": "mā ma, wǒ yǒu yí gè wèn tí, lóng yě chī dàn ma",
+      "en": "Mom, I have a question. Do dragons eat eggs too?"
+     },
+     {
+      "s": "mom",
+      "zh": "这个问题真好！回家一起找找吧。",
+      "py": "zhè ge wèn tí zhēn hǎo! huí jiā yì qǐ zhǎo zhao ba",
+      "en": "What a good question! Let's look it up together at home."
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "1fe6ab70",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "10-4",
@@ -7625,13 +9693,6 @@
    "unit": 10,
    "t": 0.237,
    "chars": [
-    {
-     "c": "无",
-     "py": "wú",
-     "en": "not to have; no; none",
-     "hsk": "4",
-     "tb": "一上"
-    },
     {
      "c": "丽",
      "py": "lì",
@@ -7682,13 +9743,6 @@
      "tb": "二上"
     },
     {
-     "c": "关",
-     "py": "guān",
-     "en": "mountain pass; to close; to shut; to turn off; to confine; to lock (sb) up; to s",
-     "hsk": "1",
-     "tb": "二上"
-    },
-    {
      "c": "田",
      "py": "tián",
      "en": "field; farm",
@@ -7700,48 +9754,22 @@
     {
      "w": "美丽",
      "py": "měi lì",
-     "en": "beautiful",
-     "hsk": "3",
-     "tb": "二上"
-    },
-    {
-     "w": "本来",
-     "py": "běn lái",
-     "en": "original; originally; at first",
-     "hsk": "3",
-     "tb": "三上"
+     "en": "beautiful"
     },
     {
      "w": "非常",
      "py": "fēi cháng",
-     "en": "very; really; unusual; extraordinary",
-     "hsk": "1",
-     "tb": "二下"
+     "en": "very"
     },
     {
-     "w": "她们",
-     "py": "tā men",
-     "en": "they; them (females)",
-     "hsk": "1"
+     "w": "拉住",
+     "py": "lā zhù",
+     "en": "to hold on to"
     },
     {
-     "w": "抓住",
-     "py": "zhuā zhù",
-     "en": "to grab hold of; to capture",
-     "hsk": "3"
-    },
-    {
-     "w": "信心",
-     "py": "xìn xīn",
-     "en": "confidence; faith (in sb or sth)",
-     "hsk": "2"
-    },
-    {
-     "w": "有关",
-     "py": "yǒu guān",
-     "en": "to have sth to do with; to relate to; related to",
-     "hsk": "6",
-     "tb": "二下"
+     "w": "本来",
+     "py": "běn lái",
+     "en": "originally"
     }
    ],
    "patterns": [
@@ -7765,7 +9793,6 @@
     {
      "type": "meet",
      "targets": [
-      "无",
       "丽",
       "本",
       "非",
@@ -7773,7 +9800,6 @@
       "抓",
       "信",
       "拉",
-      "关",
       "田"
      ],
      "built": true,
@@ -7782,7 +9808,6 @@
     {
      "type": "check",
      "targets": [
-      "无",
       "丽",
       "本",
       "非",
@@ -7790,7 +9815,6 @@
       "抓",
       "信",
       "拉",
-      "关",
       "田"
      ],
      "built": true,
@@ -7810,9 +9834,116 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why does Mia say not to catch the fish?",
+       "options": [
+        "抓不住",
+        "鱼不好吃",
+        "下雨了"
+       ],
+       "answer": 1
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "田里的小鱼",
+    "titlePinyin": "tián lǐ de xiǎo yú",
+    "en": "Little fish in the rice field",
+    "scene": {
+     "bg": "field",
+     "alt": "Rice fields full of water; Leo wants to go in after the little fish; Mia holds him back; Mom calls",
+     "props": [],
+     "people": [
+      {
+       "who": "mia",
+       "x": 200,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "think"
+      },
+      {
+       "who": "leo",
+       "x": 330,
+       "facing": 1,
+       "pose": "reach",
+       "mood": "grin"
+      },
+      {
+       "who": "mom",
+       "x": 600,
+       "facing": -1,
+       "pose": "point",
+       "mood": "think"
+      }
+     ],
+     "front": []
+    },
+    "lines": [
+     {
+      "s": "mom",
+      "zh": "你们看，这里的田非常美丽！",
+      "py": "nǐ men kàn, zhè li de tián fēi cháng měi lì",
+      "en": "Look, the fields here are very beautiful!"
+     },
+     {
+      "s": "mia",
+      "zh": "田里有什么？",
+      "py": "tián lǐ yǒu shén me",
+      "en": "What's in the field?"
+     },
+     {
+      "s": "mom",
+      "zh": "田里有水，也有小鱼。",
+      "py": "tián lǐ yǒu shuǐ, yě yǒu xiǎo yú",
+      "en": "There is water in the field, and little fish too."
+     },
+     {
+      "s": "leo",
+      "zh": "我来抓小鱼！",
+      "py": "wǒ lái zhuā xiǎo yú",
+      "en": "I'm going to catch a fish!"
+     },
+     {
+      "s": "mia",
+      "zh": "哥哥，别抓！小鱼非常小，你抓不住的。",
+      "py": "gē ge, bié zhuā! xiǎo yú fēi cháng xiǎo, nǐ zhuā bu zhù de",
+      "en": "Don't! The fish are very small, you won't catch them."
+     },
+     {
+      "s": "leo",
+      "zh": "我不信！你拉住我，我下去。",
+      "py": "wǒ bú xìn! nǐ lā zhù wǒ, wǒ xià qù",
+      "en": "I don't believe it! Hold on to me, I'm going in."
+     },
+     {
+      "s": "mia",
+      "zh": "我拉不住你！",
+      "py": "wǒ lā bu zhù nǐ",
+      "en": "I can't hold you!"
+     },
+     {
+      "s": "mom",
+      "zh": "别下去！水里不安全，她也拉不住你。我们本来是来看田的。",
+      "py": "bié xià qù! shuǐ lǐ bù ān quán, tā yě lā bu zhù nǐ. wǒ men běn lái shì lái kàn tián de",
+      "en": "Don't go in! The water isn't safe, and she can't hold you either. We only came to look at the fields."
+     },
+     {
+      "s": "leo",
+      "zh": "好吧，对不起，我不下去了。",
+      "py": "hǎo ba, duì bu qǐ, wǒ bú xià qù le",
+      "en": "All right, sorry. I won't go in."
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "01fac4da",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "11-1",
@@ -7889,54 +10020,57 @@
      "en": "to record; to note; to memorize",
      "hsk": "1",
      "tb": "二下"
+    },
+    {
+     "c": "王",
+     "py": "wáng",
+     "en": "king or monarch; best or strongest of its type; grand",
+     "hsk": "2",
+     "tb": "一下"
+    },
+    {
+     "c": "意",
+     "py": "yì",
+     "en": "(bound form) idea; thought; meaning; sense; (bound form) intention; feeling; inc",
+     "hsk": "2",
+     "tb": "一下"
     }
    ],
    "words": [
     {
      "w": "早上",
      "py": "zǎo shang",
-     "en": "early morning",
-     "hsk": "1"
-    },
-    {
-     "w": "国王",
-     "py": "guó wáng",
-     "en": "king",
-     "hsk": "6",
-     "tb": "三下"
-    },
-    {
-     "w": "赶快",
-     "py": "gǎn kuài",
-     "en": "quickly; at once",
-     "hsk": "3",
-     "tb": "二上"
-    },
-    {
-     "w": "钱包",
-     "py": "qián bāo",
-     "en": "purse; wallet",
-     "hsk": "1"
-    },
-    {
-     "w": "打算",
-     "py": "dǎ suàn",
-     "en": "to plan; to intend; to calculate",
-     "hsk": "2"
+     "en": "morning"
     },
     {
      "w": "开始",
      "py": "kāi shǐ",
-     "en": "to begin; to start; beginning; start",
-     "hsk": "3",
-     "tb": "二上"
+     "en": "to start"
     },
     {
-     "w": "每当",
-     "py": "měi dāng",
-     "en": "whenever; every time",
-     "hsk": "7-9",
-     "tb": "二上"
+     "w": "生意",
+     "py": "shēng yi",
+     "en": "business"
+    },
+    {
+     "w": "记住",
+     "py": "jì zhù",
+     "en": "to remember"
+    },
+    {
+     "w": "赶快",
+     "py": "gǎn kuài",
+     "en": "quickly"
+    },
+    {
+     "w": "国王",
+     "py": "guó wáng",
+     "en": "king"
+    },
+    {
+     "w": "打算",
+     "py": "dǎ suan",
+     "en": "to plan"
     }
    ],
    "patterns": [
@@ -7969,7 +10103,9 @@
       "始",
       "每",
       "熊",
-      "记"
+      "记",
+      "王",
+      "意"
      ],
      "built": true,
      "qs": []
@@ -7986,7 +10122,9 @@
       "始",
       "每",
       "熊",
-      "记"
+      "记",
+      "王",
+      "意"
      ],
      "built": true,
      "qs": []
@@ -8005,9 +10143,153 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "What happened to the money?",
+       "options": [
+        "太多了",
+        "掉了",
+        "给狗了"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "做生意",
+    "titlePinyin": "zuò shēng yi",
+    "en": "Running a stall",
+    "scene": {
+     "bg": "garden",
+     "alt": "Leo and Mia run a fruit stall with a teddy bear on it; Dad pays with coins",
+     "props": [],
+     "people": [
+      {
+       "who": "leo",
+       "x": 330,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 470,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "dad",
+       "x": 680,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "stall",
+       "x": 400,
+       "y": 480,
+       "size": 1
+      },
+      {
+       "type": "teddy",
+       "x": 350,
+       "y": 422,
+       "size": 0.8
+      },
+      {
+       "type": "apple",
+       "x": 430,
+       "y": 420,
+       "size": 1
+      },
+      {
+       "type": "apple",
+       "x": 455,
+       "y": 420,
+       "size": 1
+      },
+      {
+       "type": "coin",
+       "x": 588,
+       "y": 300,
+       "size": 1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "leo",
+      "zh": "早上好！我们开始做生意了！",
+      "py": "zǎo shang hǎo! wǒ men kāi shǐ zuò shēng yi le",
+      "en": "Good morning! We're open for business!"
+     },
+     {
+      "s": "mia",
+      "zh": "一个水果两毛钱！",
+      "py": "yí gè shuǐ guǒ liǎng máo qián",
+      "en": "Twenty cents for one fruit!"
+     },
+     {
+      "s": "dad",
+      "zh": "我要两个。",
+      "py": "wǒ yào liǎng gè",
+      "en": "I'll take two."
+     },
+     {
+      "s": "leo",
+      "zh": "我来算算！四毛钱！",
+      "py": "wǒ lái suàn suan! sì máo qián",
+      "en": "Let me work it out! Forty cents!"
+     },
+     {
+      "s": "dad",
+      "zh": "给你。你们两个都要记住，钱要放好。",
+      "py": "gěi nǐ. nǐ men liǎng gè dōu yào jì zhù, qián yào fàng hǎo",
+      "en": "Here you are. Remember, both of you: keep the money safe."
+     },
+     {
+      "s": "mia",
+      "zh": "啊，钱掉了！",
+      "py": "ā, qián diào le",
+      "en": "Oh, the money fell!"
+     },
+     {
+      "s": "leo",
+      "zh": "赶快找！在那里！",
+      "py": "gǎn kuài zhǎo! zài nà li",
+      "en": "Quick, find it! There it is!"
+     },
+     {
+      "s": "mia",
+      "zh": "我的小熊是国王，它来看钱！",
+      "py": "wǒ de xiǎo xióng shì guó wáng, tā lái kān qián",
+      "en": "My teddy bear is the king. He will guard the money!"
+     },
+     {
+      "s": "dad",
+      "zh": "你们的生意真好！",
+      "py": "nǐ men de shēng yi zhēn hǎo",
+      "en": "Your business is going really well!"
+     },
+     {
+      "s": "leo",
+      "zh": "我们打算每天早上都做！",
+      "py": "wǒ men dǎ suan měi tiān zǎo shang dōu zuò",
+      "en": "We're planning to do it every morning!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "8d4008c1",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "11-2",
@@ -8015,20 +10297,6 @@
    "unit": 11,
    "t": 0.25,
    "chars": [
-    {
-     "c": "分",
-     "py": "fēn",
-     "en": "to divide; to separate; to distribute; to allocate; to distinguish (good and bad",
-     "hsk": "1",
-     "tb": "一下"
-    },
-    {
-     "c": "命",
-     "py": "mìng",
-     "en": "life; fate; order or command",
-     "hsk": "3",
-     "tb": "一下"
-    },
     {
      "c": "将",
      "py": "jiāng",
@@ -8042,13 +10310,6 @@
      "en": "god; deity; supernatural; magical; mysterious; spirit; mind; energy",
      "hsk": "3",
      "tb": "二上"
-    },
-    {
-     "c": "死",
-     "py": "sǐ",
-     "en": "to die; impassable; uncrossable",
-     "hsk": "3",
-     "tb": "一下"
     },
     {
      "c": "船",
@@ -8084,55 +10345,30 @@
      "en": "light; ray; bright; shiny; only; merely",
      "hsk": "3",
      "tb": "一下"
+    },
+    {
+     "c": "图",
+     "py": "tú",
+     "en": "diagram; picture; drawing",
+     "hsk": "1",
+     "tb": "二下"
     }
    ],
    "words": [
     {
-     "w": "十分",
-     "py": "shí fēn",
-     "en": "very; completely; utterly",
-     "hsk": "2"
-    },
-    {
-     "w": "救命",
-     "py": "jiù mìng",
-     "en": "to save sb's life; (interj.) Help!; Save me!",
-     "hsk": "6",
-     "tb": "三上"
+     "w": "画家",
+     "py": "huà jiā",
+     "en": "painter"
     },
     {
      "w": "将来",
      "py": "jiāng lái",
-     "en": "in the future; future; the future",
-     "hsk": "3",
-     "tb": "二上"
+     "en": "in the future"
     },
     {
      "w": "神气",
      "py": "shén qì",
-     "en": "expression; manner; vigorous",
-     "hsk": "7-9",
-     "tb": "三下"
-    },
-    {
-     "w": "船只",
-     "py": "chuán zhī",
-     "en": "ship; boat; vessel",
-     "hsk": "6",
-     "tb": "二上"
-    },
-    {
-     "w": "树木",
-     "py": "shù mù",
-     "en": "tree",
-     "hsk": "7-9",
-     "tb": "二上"
-    },
-    {
-     "w": "游动",
-     "py": "yóu dòng",
-     "en": "to move about; to go from place to place; roving",
-     "tb": "三上"
+     "en": "proud-looking"
     }
    ],
    "patterns": [
@@ -8156,16 +10392,14 @@
     {
      "type": "meet",
      "targets": [
-      "分",
-      "命",
       "将",
       "神",
-      "死",
       "船",
       "树",
       "游",
       "画",
-      "光"
+      "光",
+      "图"
      ],
      "built": true,
      "qs": []
@@ -8173,16 +10407,14 @@
     {
      "type": "check",
      "targets": [
-      "分",
-      "命",
       "将",
       "神",
-      "死",
       "船",
       "树",
       "游",
       "画",
-      "光"
+      "光",
+      "图"
      ],
      "built": true,
      "qs": []
@@ -8201,9 +10433,116 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why is there light on the trees?",
+       "options": [
+        "下雨了",
+        "天黑了",
+        "天亮了"
+       ],
+       "answer": 3
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "我的画",
+    "titlePinyin": "wǒ de huà",
+    "en": "My picture",
+    "scene": {
+     "bg": "home",
+     "alt": "Mia shows her picture on an easel: a boat on the water, fish, trees and light; Leo cheers",
+     "props": [
+      {
+       "type": "easel",
+       "x": 420,
+       "y": 440,
+       "size": 1.2
+      }
+     ],
+     "people": [
+      {
+       "who": "mia",
+       "x": 220,
+       "facing": 1,
+       "pose": "point",
+       "mood": "grin"
+      },
+      {
+       "who": "leo",
+       "x": 620,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "happy"
+      }
+     ],
+     "front": []
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "哥哥，你看，这是我画的图！",
+      "py": "gē ge, nǐ kàn, zhè shì wǒ huà de tú",
+      "en": "Look, this is a picture I drew!"
+     },
+     {
+      "s": "leo",
+      "zh": "好大的船！船在水上开。",
+      "py": "hǎo dà de chuán! chuán zài shuǐ shàng kāi",
+      "en": "What a big boat! The boat is sailing on the water."
+     },
+     {
+      "s": "mia",
+      "zh": "水里还有鱼在游呢！还有树，树上有光。",
+      "py": "shuǐ lǐ hái yǒu yú zài yóu ne! hái yǒu shù, shù shàng yǒu guāng",
+      "en": "And there are fish swimming in the water! And trees, with light on them."
+     },
+     {
+      "s": "leo",
+      "zh": "树上为什么有光？",
+      "py": "shù shàng wèi shén me yǒu guāng",
+      "en": "Why is there light on the trees?"
+     },
+     {
+      "s": "mia",
+      "zh": "因为天亮了呀！",
+      "py": "yīn wèi tiān liàng le ya",
+      "en": "Because it's daytime!"
+     },
+     {
+      "s": "leo",
+      "zh": "你画得真好！这船真神气！",
+      "py": "nǐ huà de zhēn hǎo! zhè chuán zhēn shén qì",
+      "en": "You drew it really well! The boat looks so grand!"
+     },
+     {
+      "s": "mia",
+      "zh": "将来我要做画家！",
+      "py": "jiāng lái wǒ yào zuò huà jiā",
+      "en": "When I grow up I'll be a painter!"
+     },
+     {
+      "s": "leo",
+      "zh": "好！你将来画的画，我都要看！",
+      "py": "hǎo! nǐ jiāng lái huà de huà, wǒ dōu yào kàn",
+      "en": "Great! I want to see every picture you paint!"
+     },
+     {
+      "s": "mom",
+      "zh": "画得真好！我们把画放在门上吧！",
+      "py": "huà de zhēn hǎo! wǒ men bǎ huà fàng zài mén shàng ba",
+      "en": "Beautifully drawn! Let's put it up on the door!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "3a754ba2",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "11-3",
@@ -8211,26 +10550,6 @@
    "unit": 11,
    "t": 0.256,
    "chars": [
-    {
-     "c": "其",
-     "py": "qí",
-     "en": "his; her; its",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "c": "级",
-     "py": "jí",
-     "en": "level; grade; rank",
-     "hsk": "2"
-    },
-    {
-     "c": "治",
-     "py": "zhì",
-     "en": "to rule; to govern; to manage",
-     "hsk": "4",
-     "tb": "一下"
-    },
     {
      "c": "接",
      "py": "jiē",
@@ -8279,53 +10598,40 @@
      "en": "to allow; to permit; to promise",
      "hsk": "2",
      "tb": "一上"
+    },
+    {
+     "c": "告",
+     "py": "gào",
+     "en": "(bound form) to say; to tell; to announce; to report; to denounce",
+     "hsk": "1",
+     "tb": "一下"
     }
    ],
    "words": [
     {
-     "w": "其中",
-     "py": "qí zhōng",
-     "en": "among; in; included among these",
-     "hsk": "2",
-     "tb": "三下"
+     "w": "晚上",
+     "py": "wǎn shang",
+     "en": "evening"
     },
     {
-     "w": "超级",
-     "py": "chāo jí",
-     "en": "super-; ultra-; hyper-",
-     "hsk": "3"
+     "w": "也许",
+     "py": "yě xǔ",
+     "en": "maybe"
+    },
+    {
+     "w": "告诉",
+     "py": "gào su",
+     "en": "to tell"
     },
     {
      "w": "接着",
      "py": "jiē zhe",
-     "en": "to catch and hold on; to continue; to go on to do sth",
-     "hsk": "2",
-     "tb": "三下"
+     "en": "to carry on"
     },
     {
-     "w": "大声",
-     "py": "dà shēng",
-     "en": "loud voice; in a loud voice; loudly",
-     "hsk": "2"
-    },
-    {
-     "w": "晚上",
-     "py": "wǎn shang",
-     "en": "evening; night; in the evening",
-     "hsk": "1"
-    },
-    {
-     "w": "试题",
-     "py": "shì tí",
-     "en": "exam question; test topic",
-     "hsk": "3"
-    },
-    {
-     "w": "告诉",
-     "py": "gào sù",
-     "en": "to press charges; to file a complaint",
-     "hsk": "1",
-     "tb": "三上"
+     "w": "试试",
+     "py": "shì shi",
+     "en": "to try"
     }
    ],
    "patterns": [
@@ -8349,16 +10655,14 @@
     {
      "type": "meet",
      "targets": [
-      "其",
-      "级",
-      "治",
       "接",
       "声",
       "猪",
       "晚",
       "试",
       "诉",
-      "许"
+      "许",
+      "告"
      ],
      "built": true,
      "qs": []
@@ -8366,16 +10670,14 @@
     {
      "type": "check",
      "targets": [
-      "其",
-      "级",
-      "治",
       "接",
       "声",
       "猪",
       "晚",
       "试",
       "诉",
-      "许"
+      "许",
+      "告"
      ],
      "built": true,
      "qs": []
@@ -8394,9 +10696,135 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Where was the toy pig?",
+       "options": [
+        "在哥哥那里",
+        "在门后面",
+        "在书里"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "找小猪",
+    "titlePinyin": "zhǎo xiǎo zhū",
+    "en": "Looking for the toy pig",
+    "scene": {
+     "bg": "home",
+     "alt": "Evening at home: Mia finds her toy pig behind the door; Leo helped; Mom is on the phone",
+     "props": [],
+     "people": [
+      {
+       "who": "mia",
+       "x": 260,
+       "facing": -1,
+       "pose": "point",
+       "mood": "grin"
+      },
+      {
+       "who": "leo",
+       "x": 420,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "mom",
+       "x": 640,
+       "facing": -1,
+       "pose": "hold",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "pig",
+       "x": 130,
+       "y": 480,
+       "size": 1.3
+      },
+      {
+       "type": "phone",
+       "x": 548,
+       "y": 300,
+       "size": 1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mia",
+      "zh": "晚上了，我的小猪在哪儿？",
+      "py": "wǎn shang le, wǒ de xiǎo zhū zài nǎr",
+      "en": "It's evening. Where is my toy pig?"
+     },
+     {
+      "s": "leo",
+      "zh": "小声点儿！妈妈在打电话。",
+      "py": "xiǎo shēng diǎnr! mā ma zài dǎ diàn huà",
+      "en": "Quietly! Mom's on the phone."
+     },
+     {
+      "s": "mia",
+      "zh": "也许小猪在你那里？",
+      "py": "yě xǔ xiǎo zhū zài nǐ nà li",
+      "en": "Maybe the pig is with you?"
+     },
+     {
+      "s": "leo",
+      "zh": "我告诉你，我没有拿。我帮你找吧！",
+      "py": "wǒ gào su nǐ, wǒ méi yǒu ná. wǒ bāng nǐ zhǎo ba",
+      "en": "I'm telling you, I didn't take it. I'll help you look!"
+     },
+     {
+      "s": "mia",
+      "zh": "好，那我们接着找。",
+      "py": "hǎo, nà wǒ men jiē zhe zhǎo",
+      "en": "OK, then let's keep looking."
+     },
+     {
+      "s": "leo",
+      "zh": "门后面找过吗？我们试试！",
+      "py": "mén hòu miàn zhǎo guo ma? wǒ men shì shi",
+      "en": "Have you looked behind the door? Let's try there!"
+     },
+     {
+      "s": "mia",
+      "zh": "找到了！小猪在门后面！",
+      "py": "zhǎo dào le! xiǎo zhū zài mén hòu miàn",
+      "en": "Found it! The pig is behind the door!"
+     },
+     {
+      "s": "leo",
+      "zh": "你看，你的书也在这里！",
+      "py": "nǐ kàn, nǐ de shū yě zài zhè li",
+      "en": "Look, your book is here too!"
+     },
+     {
+      "s": "mom",
+      "zh": "电话打完了。你们在找什么？",
+      "py": "diàn huà dǎ wán le. nǐ men zài zhǎo shén me",
+      "en": "I'm off the phone. What are you looking for?"
+     },
+     {
+      "s": "mia",
+      "zh": "我的小猪！哥哥帮我找到了！",
+      "py": "wǒ de xiǎo zhū! gē ge bāng wǒ zhǎo dào le",
+      "en": "My toy pig! Leo helped me find it!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "0292e7c2",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "11-4",
@@ -8417,13 +10845,6 @@
      "en": "straight; to straighten; fair and reasonable",
      "hsk": "2",
      "tb": "一下"
-    },
-    {
-     "c": "军",
-     "py": "jūn",
-     "en": "(bound form) army; military",
-     "hsk": "5",
-     "tb": "二上"
     },
     {
      "c": "敢",
@@ -8454,20 +10875,6 @@
      "tb": "一上"
     },
     {
-     "c": "感",
-     "py": "gǎn",
-     "en": "to feel; to move; to touch",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "c": "思",
-     "py": "sī",
-     "en": "to think; to consider",
-     "hsk": "2",
-     "tb": "一下"
-    },
-    {
      "c": "奶",
      "py": "nǎi",
      "en": "breast; milk; to breastfeed",
@@ -8480,53 +10887,35 @@
      "en": "to buy; to purchase",
      "hsk": "1",
      "tb": "二下"
+    },
+    {
+     "c": "关",
+     "py": "guān",
+     "en": "mountain pass; to close; to shut; to turn off; to confine; to lock (sb) up; to s",
+     "hsk": "1",
+     "tb": "二上"
     }
    ],
    "words": [
     {
-     "w": "睡觉",
-     "py": "shuì jiào",
-     "en": "to go to bed; to sleep",
-     "hsk": "1",
-     "tb": "三上"
+     "w": "奶奶",
+     "py": "nǎi nai",
+     "en": "grandma"
     },
     {
      "w": "一直",
-     "py": "yī zhí",
-     "en": "straight (in a straight line); continuously; always; all the way through",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "军衣",
-     "py": "jūn yī",
-     "en": "",
-     "tb": "二上"
-    },
-    {
-     "w": "面条儿",
-     "py": "miàn tiáo r",
-     "en": "erhua variant of 麵條|面条[mian4 tiao2]",
-     "hsk": "1"
+     "py": "yì zhí",
+     "en": "all the time"
     },
     {
      "w": "老板",
      "py": "lǎo bǎn",
-     "en": "boss; proprietor",
-     "hsk": "3"
+     "en": "shop owner"
     },
     {
-     "w": "更加",
-     "py": "gèng jiā",
-     "en": "more (than sth else); even more",
-     "hsk": "3"
-    },
-    {
-     "w": "感动",
-     "py": "gǎn dòng",
-     "en": "to move (sb); to touch (sb emotionally); moving",
-     "hsk": "2",
-     "tb": "三下"
+     "w": "睡觉",
+     "py": "shuì jiào",
+     "en": "to sleep"
     }
    ],
    "patterns": [
@@ -8552,15 +10941,13 @@
      "targets": [
       "睡",
       "直",
-      "军",
       "敢",
       "条",
       "板",
       "更",
-      "感",
-      "思",
       "奶",
-      "买"
+      "买",
+      "关"
      ],
      "built": true,
      "qs": []
@@ -8570,15 +10957,13 @@
      "targets": [
       "睡",
       "直",
-      "军",
       "敢",
       "条",
       "板",
       "更",
-      "感",
-      "思",
       "奶",
-      "买"
+      "买",
+      "关"
      ],
      "built": true,
      "qs": []
@@ -8597,9 +10982,117 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why are they buying a fish?",
+       "options": [
+        "鱼会说话",
+        "奶奶要来了",
+        "鱼不动了"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "给奶奶买鱼",
+    "titlePinyin": "gěi nǎi nai mǎi yú",
+    "en": "Buying a fish for Grandma",
+    "scene": {
+     "bg": "street",
+     "alt": "At the market fish stall: Mom points at a big fish in the tank; Mia hides her eyes",
+     "props": [],
+     "people": [
+      {
+       "who": "leo",
+       "x": 130,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 270,
+       "facing": 1,
+       "pose": "cover",
+       "mood": "surprise"
+      },
+      {
+       "who": "mom",
+       "x": 600,
+       "facing": -1,
+       "pose": "point",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "tank",
+       "x": 430,
+       "y": 470,
+       "size": 1
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "mom",
+      "zh": "奶奶明天来，我们买一条大鱼吧！",
+      "py": "nǎi nai míng tiān lái, wǒ men mǎi yì tiáo dà yú ba",
+      "en": "Grandma's coming tomorrow. Let's buy a big fish!"
+     },
+     {
+      "s": "leo",
+      "zh": "好！奶奶最喜欢吃鱼！",
+      "py": "hǎo! nǎi nai zuì xǐ huan chī yú",
+      "en": "Yes! Grandma loves fish most of all!"
+     },
+     {
+      "s": "mia",
+      "zh": "妈妈，这条鱼好小。",
+      "py": "mā ma, zhè tiáo yú hǎo xiǎo",
+      "en": "Mom, this fish is really small."
+     },
+     {
+      "s": "mom",
+      "zh": "那条更大，一直在动，就要那条！老板，我买那条鱼。",
+      "py": "nà tiáo gèng dà, yì zhí zài dòng, jiù yào nà tiáo! lǎo bǎn, wǒ mǎi nà tiáo yú",
+      "en": "That one is bigger and full of life. We'll have that one! Excuse me, I'll buy that fish."
+     },
+     {
+      "s": "mia",
+      "zh": "它的口一开一关，我不敢看！",
+      "py": "tā de kǒu yì kāi yì guān, wǒ bù gǎn kàn",
+      "en": "Its mouth keeps opening and shutting. I don't dare look!"
+     },
+     {
+      "s": "leo",
+      "zh": "它想跟你说话吗？",
+      "py": "tā xiǎng gēn nǐ shuō huà ma",
+      "en": "Does it want to talk to you?"
+     },
+     {
+      "s": "mom",
+      "zh": "鱼不会说话。鱼买好了，我们回家吧！",
+      "py": "yú bú huì shuō huà. yú mǎi hǎo le, wǒ men huí jiā ba",
+      "en": "Fish can't talk. We've got our fish. Let's go home!"
+     },
+     {
+      "s": "mia",
+      "zh": "今天我要早点儿睡觉，明天奶奶就来了！",
+      "py": "jīn tiān wǒ yào zǎo diǎnr shuì jiào, míng tiān nǎi nai jiù lái le",
+      "en": "I'm going to bed early tonight. Grandma comes tomorrow!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "e4a80266",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "12-1",
@@ -8620,20 +11113,6 @@
      "en": "exterior surface; family relationship via females; to show (one's opinion)",
      "hsk": "2",
      "tb": "二上"
-    },
-    {
-     "c": "理",
-     "py": "lǐ",
-     "en": "texture; grain (of wood); inner essence",
-     "hsk": "2",
-     "tb": "三下"
-    },
-    {
-     "c": "通",
-     "py": "tōng",
-     "en": "to go through; to know well; (suffix) expert",
-     "hsk": "2",
-     "tb": "一下"
     },
     {
      "c": "远",
@@ -8657,20 +11136,6 @@
      "tb": "一下"
     },
     {
-     "c": "任",
-     "py": "rèn",
-     "en": "to assign; to appoint; to take up a post",
-     "hsk": "3",
-     "tb": "二下"
-    },
-    {
-     "c": "件",
-     "py": "jiàn",
-     "en": "item; component; classifier for events, things, clothes etc",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
      "c": "皮",
      "py": "pí",
      "en": "skin; peel; rind; outer layer; leather; hide; fur; cover; wrapping; outer coveri",
@@ -8687,47 +11152,29 @@
    ],
    "words": [
     {
+     "w": "手表",
+     "py": "shǒu biǎo",
+     "en": "watch"
+    },
+    {
      "w": "外面",
      "py": "wài miàn",
-     "en": "outside (also pr. [wai4 mian5] for this sense); surface; exterior",
-     "hsk": "3"
-    },
-    {
-     "w": "表现",
-     "py": "biǎo xiàn",
-     "en": "to show; to show off; to display",
-     "hsk": "3"
-    },
-    {
-     "w": "道理",
-     "py": "dào li",
-     "en": "reason; argument; sense",
-     "hsk": "2",
-     "tb": "三下"
-    },
-    {
-     "w": "通过",
-     "py": "tōng guò",
-     "en": "to pass through; to get through; to adopt (a resolution); to pass (legislation);",
-     "hsk": "2"
-    },
-    {
-     "w": "跳远",
-     "py": "tiào yuǎn",
-     "en": "long jump (athletics)",
-     "hsk": "3"
+     "en": "outside"
     },
     {
      "w": "重要",
      "py": "zhòng yào",
-     "en": "important; significant; major",
-     "hsk": "1"
+     "en": "important"
     },
     {
      "w": "保安",
      "py": "bǎo ān",
-     "en": "to ensure public security; to ensure safety (for workers engaged in production);",
-     "hsk": "3"
+     "en": "security guard"
+    },
+    {
+     "w": "相信",
+     "py": "xiāng xìn",
+     "en": "to believe"
     }
    ],
    "patterns": [
@@ -8754,13 +11201,9 @@
      "targets": [
       "外",
       "表",
-      "理",
-      "通",
       "远",
       "重",
       "保",
-      "任",
-      "件",
       "皮",
       "相"
      ],
@@ -8772,13 +11215,9 @@
      "targets": [
       "外",
       "表",
-      "理",
-      "通",
       "远",
       "重",
       "保",
-      "任",
-      "件",
       "皮",
       "相"
      ],
@@ -8799,9 +11238,123 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Who had Leo's watch?",
+       "options": [
+        "保安",
+        "妹妹",
+        "妈妈"
+       ],
+       "answer": 1
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "手表不见了",
+    "titlePinyin": "shǒu biǎo bú jiàn le",
+    "en": "The lost watch",
+    "scene": {
+     "bg": "street",
+     "alt": "At the gate Leo holds up his watch, happy to have it back; Mom and Mia smile",
+     "props": [],
+     "people": [
+      {
+       "who": "mom",
+       "x": 200,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 400,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 600,
+       "facing": -1,
+       "pose": "idle",
+       "mood": "happy"
+      }
+     ],
+     "front": [
+      {
+       "type": "watch",
+       "x": 345,
+       "y": 214,
+       "size": 1.2
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "leo",
+      "zh": "妈妈，我的手表不见了！",
+      "py": "mā ma, wǒ de shǒu biǎo bú jiàn le",
+      "en": "Mom, my watch is gone!"
+     },
+     {
+      "s": "mom",
+      "zh": "你在外面的时候还有吗？",
+      "py": "nǐ zài wài miàn de shí hou hái yǒu ma",
+      "en": "Did you still have it when you were outside?"
+     },
+     {
+      "s": "leo",
+      "zh": "有！我在外面跟朋友玩皮球。",
+      "py": "yǒu! wǒ zài wài miàn gēn péng you wán pí qiú",
+      "en": "Yes! I was playing ball with my friends outside."
+     },
+     {
+      "s": "mia",
+      "zh": "那个地方很远吗？",
+      "py": "nà ge dì fang hěn yuǎn ma",
+      "en": "Is that place far?"
+     },
+     {
+      "s": "mom",
+      "zh": "不远。手表很重要，去问问保安吧。",
+      "py": "bù yuǎn. shǒu biǎo hěn zhòng yào, qù wèn wen bǎo ān ba",
+      "en": "Not far. A watch matters. Let's ask the guard."
+     },
+     {
+      "s": "mia",
+      "zh": "保安说，有人把一个手表给了他！",
+      "py": "bǎo ān shuō, yǒu rén bǎ yí gè shǒu biǎo gěi le tā",
+      "en": "The guard says someone gave him a watch!"
+     },
+     {
+      "s": "leo",
+      "zh": "是我的手表！谢谢您！",
+      "py": "shì wǒ de shǒu biǎo! xiè xie nín",
+      "en": "It's my watch! Thank you!"
+     },
+     {
+      "s": "mom",
+      "zh": "有人看到你的手表，把它给了保安。你要相信，好人很多！",
+      "py": "yǒu rén kàn dào nǐ de shǒu biǎo, bǎ tā gěi le bǎo ān. nǐ yào xiāng xìn, hǎo rén hěn duō",
+      "en": "Someone saw your watch and gave it to the guard. Remember, there are lots of good people!"
+     },
+     {
+      "s": "leo",
+      "zh": "我相信！我也要做好人。",
+      "py": "wǒ xiāng xìn! wǒ yě yào zuò hǎo rén",
+      "en": "I believe it! I want to be a good person too."
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "afca8f54",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "12-2",
@@ -8851,13 +11404,6 @@
      "tb": "二下"
     },
     {
-     "c": "望",
-     "py": "wàng",
-     "en": "full moon; to hope; to expect",
-     "hsk": "3",
-     "tb": "一下"
-    },
-    {
      "c": "服",
      "py": "fú",
      "en": "clothes; dress; garment",
@@ -8865,73 +11411,33 @@
      "tb": "一上"
     },
     {
-     "c": "肯",
-     "py": "kěn",
-     "en": "to agree; to consent; to be willing to",
-     "hsk": "5",
-     "tb": "二上"
-    },
-    {
-     "c": "亲",
-     "py": "qīn",
-     "en": "parent; one's own (flesh and blood); relative",
-     "hsk": "3",
-     "tb": "一下"
-    },
-    {
-     "c": "坏",
-     "py": "huài",
-     "en": "bad; spoiled; broken",
+     "c": "作",
+     "py": "zuō",
+     "en": "(bound form) worker; (bound form) workshop",
      "hsk": "1",
-     "tb": "二上"
+     "tb": "一上"
     }
    ],
    "words": [
     {
-     "w": "主张",
-     "py": "zhǔ zhāng",
-     "en": "to advocate; to stand for; view",
-     "hsk": "3"
-    },
-    {
-     "w": "强大",
-     "py": "qiáng dà",
-     "en": "big and strong; formidable; powerful",
-     "hsk": "3"
+     "w": "叔叔",
+     "py": "shū shu",
+     "en": "uncle, man"
     },
     {
      "w": "工作",
      "py": "gōng zuò",
-     "en": "to work; (of a machine) to operate; job",
-     "hsk": "1",
-     "tb": "二上"
+     "en": "to work"
     },
     {
      "w": "天空",
      "py": "tiān kōng",
-     "en": "sky",
-     "hsk": "3",
-     "tb": "二上"
-    },
-    {
-     "w": "叔叔",
-     "py": "shū shu",
-     "en": "father's younger brother; paternal uncle; form of address used by children for a",
-     "hsk": "4",
-     "tb": "二下"
+     "en": "sky"
     },
     {
      "w": "衣服",
      "py": "yī fu",
-     "en": "clothes",
-     "hsk": "1"
-    },
-    {
-     "w": "肯定",
-     "py": "kěn dìng",
-     "en": "to be certain; to be positive; assuredly; definitely; to give recognition; to af",
-     "hsk": "5",
-     "tb": "三上"
+     "en": "clothes"
     }
    ],
    "patterns": [
@@ -8967,11 +11473,8 @@
       "工",
       "空",
       "叔",
-      "望",
       "服",
-      "肯",
-      "亲",
-      "坏"
+      "作"
      ],
      "built": true,
      "qs": []
@@ -8985,11 +11488,8 @@
       "工",
       "空",
       "叔",
-      "望",
       "服",
-      "肯",
-      "亲",
-      "坏"
+      "作"
      ],
      "built": true,
      "qs": []
@@ -9008,9 +11508,130 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why can't the children walk on the ice?",
+       "options": [
+        "叔叔在工作",
+        "冰下面是水",
+        "天空很白"
+       ],
+       "answer": 2
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "冰上",
+    "titlePinyin": "bīng shàng",
+    "en": "On the ice",
+    "scene": {
+     "bg": "winter",
+     "alt": "Winter by a frozen pond; Dad keeps the children off the ice; Mia shows her cold hands",
+     "props": [
+      {
+       "type": "pond",
+       "x": 560,
+       "y": 400,
+       "size": 1,
+       "w": 440
+      }
+     ],
+     "people": [
+      {
+       "who": "dad",
+       "x": 160,
+       "facing": 1,
+       "pose": "point",
+       "mood": "think"
+      },
+      {
+       "who": "leo",
+       "x": 320,
+       "facing": 1,
+       "pose": "idle",
+       "mood": "surprise"
+      },
+      {
+       "who": "mia",
+       "x": 460,
+       "facing": -1,
+       "pose": "show",
+       "mood": "think"
+      }
+     ],
+     "front": []
+    },
+    "lines": [
+     {
+      "s": "leo",
+      "zh": "爸爸，你看，水上有冰了！",
+      "py": "bà ba, nǐ kàn, shuǐ shàng yǒu bīng le",
+      "en": "Dad, look, there's ice on the water!"
+     },
+     {
+      "s": "mia",
+      "zh": "我们可以在冰上走吗？",
+      "py": "wǒ men kě yǐ zài bīng shàng zǒu ma",
+      "en": "Can we walk on the ice?"
+     },
+     {
+      "s": "dad",
+      "zh": "冰下面是水，不安全。",
+      "py": "bīng xià miàn shì shuǐ, bù ān quán",
+      "en": "There's water under the ice. It isn't safe."
+     },
+     {
+      "s": "mia",
+      "zh": "那个叔叔在冰上做什么？",
+      "py": "nà ge shū shu zài bīng shàng zuò shén me",
+      "en": "What is that man doing on the ice?"
+     },
+     {
+      "s": "dad",
+      "zh": "叔叔在工作，他知道哪里可以走。",
+      "py": "shū shu zài gōng zuò, tā zhī dào nǎ li kě yǐ zǒu",
+      "en": "He's working. He knows where it is safe to walk."
+     },
+     {
+      "s": "leo",
+      "zh": "叔叔真强！他在冰上一点儿也不怕！",
+      "py": "shū shu zhēn qiáng! tā zài bīng shàng yì diǎnr yě bú pà",
+      "en": "He's so tough! He isn't scared on the ice at all!"
+     },
+     {
+      "s": "mia",
+      "zh": "天空也好白呀！",
+      "py": "tiān kōng yě hǎo bái ya",
+      "en": "The sky is so white too!"
+     },
+     {
+      "s": "dad",
+      "zh": "张开手，我看看。你们的手都冰了！衣服也冰了！",
+      "py": "zhāng kāi shǒu, wǒ kàn kan. nǐ men de shǒu dōu bīng le! yī fu yě bīng le",
+      "en": "Open your hands, let me see. Your hands are freezing! Your clothes are icy too!"
+     },
+     {
+      "s": "mia",
+      "zh": "我的手冰冰的！回家吧。",
+      "py": "wǒ de shǒu bīng bīng de! huí jiā ba",
+      "en": "My hands are icy! Let's go home."
+     },
+     {
+      "s": "dad",
+      "zh": "好！回家给你们拿大衣！",
+      "py": "hǎo! huí jiā gěi nǐ men ná dà yī",
+      "en": "OK! At home I'll get you your coats!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "647ed370",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "12-3",
@@ -9040,13 +11661,6 @@
      "tb": "一上"
     },
     {
-     "c": "向",
-     "py": "xiàng",
-     "en": "towards; to face; to turn towards",
-     "hsk": "2",
-     "tb": "一上"
-    },
-    {
      "c": "名",
      "py": "míng",
      "en": "name; noun (part of speech); place (e.g. among winners)",
@@ -9073,74 +11687,33 @@
      "en": "to compete; competition; match",
      "hsk": "3",
      "tb": "二上"
-    },
-    {
-     "c": "巴",
-     "py": "bā",
-     "en": "to long for; to wish; to cling to",
-     "hsk": "4",
-     "tb": "一上"
-    },
-    {
-     "c": "于",
-     "py": "yú",
-     "en": "to go; to take; sentence-final interrogative particle",
-     "hsk": "2",
-     "tb": "二上"
-    },
-    {
-     "c": "何",
-     "py": "hé",
-     "en": "what; how; why",
-     "hsk": "3",
-     "tb": "二下"
     }
    ],
    "words": [
     {
-     "w": "笑话",
-     "py": "xiào hua",
-     "en": "joke; jest; to laugh at; to mock; ridiculous; absurd",
-     "hsk": "2",
-     "tb": "三下"
+     "w": "同学",
+     "py": "tóng xué",
+     "en": "classmate"
     },
     {
-     "w": "管理",
-     "py": "guǎn lǐ",
-     "en": "to supervise; to manage; to administer",
-     "hsk": "3"
+     "w": "比赛",
+     "py": "bǐ sài",
+     "en": "race, contest"
     },
     {
      "w": "鸡蛋",
      "py": "jī dàn",
-     "en": "(chicken) egg; hen's egg",
-     "hsk": "1"
-    },
-    {
-     "w": "方向",
-     "py": "fāng xiàng",
-     "en": "direction; orientation",
-     "hsk": "2",
-     "tb": "二下"
-    },
-    {
-     "w": "名字",
-     "py": "míng zi",
-     "en": "name (of a person or thing)",
-     "hsk": "1"
-    },
-    {
-     "w": "同学",
-     "py": "tóng xué",
-     "en": "to study at the same school; fellow student; classmate",
-     "hsk": "1",
-     "tb": "二下"
+     "en": "egg"
     },
     {
      "w": "合作",
      "py": "hé zuò",
-     "en": "to cooperate; to collaborate; to work together",
-     "hsk": "3"
+     "en": "to work together"
+    },
+    {
+     "w": "名字",
+     "py": "míng zi",
+     "en": "name"
     }
    ],
    "patterns": [
@@ -9167,14 +11740,10 @@
       "笑",
       "管",
       "鸡",
-      "向",
       "名",
       "同",
       "合",
-      "赛",
-      "巴",
-      "于",
-      "何"
+      "赛"
      ],
      "built": true,
      "qs": []
@@ -9185,14 +11754,10 @@
       "笑",
       "管",
       "鸡",
-      "向",
       "名",
       "同",
       "合",
-      "赛",
-      "巴",
-      "于",
-      "何"
+      "赛"
      ],
      "built": true,
      "qs": []
@@ -9211,9 +11776,141 @@
       "课文"
      ],
      "built": true,
-     "qs": []
+     "qs": [
+      {
+       "q": "Why are Leo and Mia laughing?",
+       "options": [
+        "鸡蛋掉了",
+        "没有比赛",
+        "鸡蛋还在"
+       ],
+       "answer": 3
+      }
+     ]
     }
-   ]
+   ],
+   "text": {
+    "title": "拿鸡蛋比赛",
+    "titlePinyin": "ná jī dàn bǐ sài",
+    "en": "The egg race",
+    "scene": {
+     "bg": "school",
+     "alt": "A race with eggs at Chinese school: Leo carries the egg, Mia beside him; the teacher cheers",
+     "props": [],
+     "people": [
+      {
+       "who": "teacher",
+       "x": 160,
+       "facing": 1,
+       "pose": "cheer",
+       "mood": "happy"
+      },
+      {
+       "who": "leo",
+       "x": 420,
+       "facing": 1,
+       "pose": "hold",
+       "mood": "grin"
+      },
+      {
+       "who": "mia",
+       "x": 600,
+       "facing": -1,
+       "pose": "cheer",
+       "mood": "grin"
+      }
+     ],
+     "front": [
+      {
+       "type": "egg",
+       "x": 502,
+       "y": 324,
+       "size": 1.2
+      }
+     ]
+    },
+    "lines": [
+     {
+      "s": "teacher",
+      "zh": "同学们，今天我们有一个比赛！",
+      "py": "tóng xué men, jīn tiān wǒ men yǒu yí gè bǐ sài",
+      "en": "Everyone, today we're having a race!"
+     },
+     {
+      "s": "leo",
+      "zh": "什么比赛？",
+      "py": "shén me bǐ sài",
+      "en": "What race?"
+     },
+     {
+      "s": "teacher",
+      "zh": "拿着鸡蛋走路。两个人一个队，要合作！",
+      "py": "ná zhe jī dàn zǒu lù. liǎng gè rén yí gè duì, yào hé zuò",
+      "en": "You walk carrying an egg. Two people per team. You have to work together!"
+     },
+     {
+      "s": "mia",
+      "zh": "哥哥，我们一个队吧！",
+      "py": "gē ge, wǒ men yí gè duì ba",
+      "en": "Leo, let's be a team!"
+     },
+     {
+      "s": "teacher",
+      "zh": "你们队叫什么名字？",
+      "py": "nǐ men duì jiào shén me míng zi",
+      "en": "What's your team called?"
+     },
+     {
+      "s": "mia",
+      "zh": "我们叫快快队！",
+      "py": "wǒ men jiào kuài kuài duì",
+      "en": "We're the Speedy Team!"
+     },
+     {
+      "s": "leo",
+      "zh": "好！我拿鸡蛋，你在前面看路！",
+      "py": "hǎo! wǒ ná jī dàn, nǐ zài qián miàn kàn lù",
+      "en": "OK! I'll carry the egg, you watch the way ahead!"
+     },
+     {
+      "s": "teacher",
+      "zh": "开始！",
+      "py": "kāi shǐ",
+      "en": "Go!"
+     },
+     {
+      "s": "leo",
+      "zh": "啊！鸡蛋要掉了！",
+      "py": "ā! jī dàn yào diào le",
+      "en": "Oh! The egg is going to fall!"
+     },
+     {
+      "s": "mia",
+      "zh": "等一下！不管别人，我们一点儿一点儿走！",
+      "py": "děng yí xià! bù guǎn bié rén, wǒ men yì diǎnr yì diǎnr zǒu",
+      "en": "Wait! Never mind the others, let's go step by step!"
+     },
+     {
+      "s": "teacher",
+      "zh": "快快队到了！你们为什么笑呀？",
+      "py": "kuài kuài duì dào le! nǐ men wèi shén me xiào ya",
+      "en": "The Speedy Team has made it! Why are you laughing?"
+     },
+     {
+      "s": "leo",
+      "zh": "因为鸡蛋还在！",
+      "py": "yīn wèi jī dàn hái zài",
+      "en": "Because the egg is still there!"
+     }
+    ],
+    "preview": [],
+    "by": "claude",
+    "reviewed": {
+     "hash": "0fc43621",
+     "at": "2026-12-11T02:00:10+00:00",
+     "by": "text-reviewer"
+    }
+   }
   },
   {
    "id": "13-1",
@@ -9314,6 +12011,41 @@
      "en": "eye; (literary) to look; to regard; eye (of a net); mesh",
      "hsk": "2",
      "tb": "一上"
+    },
+    {
+     "c": "之",
+     "py": "zhī",
+     "en": "(possessive particle, literary equivalent of 的[de5]); him; her",
+     "hsk": "4",
+     "tb": "一下"
+    },
+    {
+     "c": "而",
+     "py": "ér",
+     "en": "and; as well as; and so",
+     "hsk": "2",
+     "tb": "二下"
+    },
+    {
+     "c": "位",
+     "py": "wèi",
+     "en": "position; location; place",
+     "hsk": "2",
+     "tb": "二上"
+    },
+    {
+     "c": "总",
+     "py": "zǒng",
+     "en": "(bound form) general; overall; to sum up; in every case; always; invariably",
+     "hsk": "3",
+     "tb": "一下"
+    },
+    {
+     "c": "分",
+     "py": "fēn",
+     "en": "to divide; to separate; to distribute; to allocate; to distinguish (good and bad",
+     "hsk": "1",
+     "tb": "一下"
     }
    ],
    "words": [
@@ -9397,7 +12129,12 @@
       "必",
       "急",
       "眼",
-      "目"
+      "目",
+      "之",
+      "而",
+      "位",
+      "总",
+      "分"
      ],
      "built": true,
      "qs": []
@@ -9417,7 +12154,12 @@
       "必",
       "急",
       "眼",
-      "目"
+      "目",
+      "之",
+      "而",
+      "位",
+      "总",
+      "分"
      ],
      "built": true,
      "qs": []
@@ -9561,6 +12303,41 @@
      "en": "I or me; we (including both the speaker and the person spoken to)",
      "hsk": "2",
      "tb": "三上"
+    },
+    {
+     "c": "忙",
+     "py": "máng",
+     "en": "busy; hurriedly; to hurry",
+     "hsk": "1",
+     "tb": "一下"
+    },
+    {
+     "c": "无",
+     "py": "wú",
+     "en": "not to have; no; none",
+     "hsk": "4",
+     "tb": "一上"
+    },
+    {
+     "c": "命",
+     "py": "mìng",
+     "en": "life; fate; order or command",
+     "hsk": "3",
+     "tb": "一下"
+    },
+    {
+     "c": "其",
+     "py": "qí",
+     "en": "his; her; its",
+     "hsk": "2",
+     "tb": "二上"
+    },
+    {
+     "c": "思",
+     "py": "sī",
+     "en": "to think; to consider",
+     "hsk": "2",
+     "tb": "一下"
     }
    ],
    "words": [
@@ -9642,7 +12419,12 @@
       "往",
       "烦",
       "解",
-      "咱"
+      "咱",
+      "忙",
+      "无",
+      "命",
+      "其",
+      "思"
      ],
      "built": true,
      "qs": []
@@ -9661,7 +12443,12 @@
       "往",
       "烦",
       "解",
-      "咱"
+      "咱",
+      "忙",
+      "无",
+      "命",
+      "其",
+      "思"
      ],
      "built": true,
      "qs": []
@@ -9806,6 +12593,40 @@
      "en": "(bound form) meals (as in 伙食[huo3 shi2])",
      "hsk": "4",
      "tb": "一下"
+    },
+    {
+     "c": "死",
+     "py": "sǐ",
+     "en": "to die; impassable; uncrossable",
+     "hsk": "3",
+     "tb": "一下"
+    },
+    {
+     "c": "治",
+     "py": "zhì",
+     "en": "to rule; to govern; to manage",
+     "hsk": "4",
+     "tb": "一下"
+    },
+    {
+     "c": "级",
+     "py": "jí",
+     "en": "level; grade; rank",
+     "hsk": "2"
+    },
+    {
+     "c": "通",
+     "py": "tōng",
+     "en": "to go through; to know well; (suffix) expert",
+     "hsk": "2",
+     "tb": "一下"
+    },
+    {
+     "c": "件",
+     "py": "jiàn",
+     "en": "item; component; classifier for events, things, clothes etc",
+     "hsk": "2",
+     "tb": "二下"
     }
    ],
    "words": [
@@ -9891,7 +12712,12 @@
       "世",
       "万",
       "且",
-      "伙"
+      "伙",
+      "死",
+      "治",
+      "级",
+      "通",
+      "件"
      ],
      "built": true,
      "qs": []
@@ -9910,7 +12736,12 @@
       "世",
       "万",
       "且",
-      "伙"
+      "伙",
+      "死",
+      "治",
+      "级",
+      "通",
+      "件"
      ],
      "built": true,
      "qs": []
@@ -10054,6 +12885,41 @@
      "en": "to hand over; to deliver; to pay (money); to turn over; to make friends; (of lin",
      "hsk": "2",
      "tb": "二下"
+    },
+    {
+     "c": "军",
+     "py": "jūn",
+     "en": "(bound form) army; military",
+     "hsk": "5",
+     "tb": "二上"
+    },
+    {
+     "c": "感",
+     "py": "gǎn",
+     "en": "to feel; to move; to touch",
+     "hsk": "2",
+     "tb": "二上"
+    },
+    {
+     "c": "理",
+     "py": "lǐ",
+     "en": "texture; grain (of wood); inner essence",
+     "hsk": "2",
+     "tb": "三下"
+    },
+    {
+     "c": "望",
+     "py": "wàng",
+     "en": "full moon; to hope; to expect",
+     "hsk": "3",
+     "tb": "一下"
+    },
+    {
+     "c": "向",
+     "py": "xiàng",
+     "en": "towards; to face; to turn towards",
+     "hsk": "2",
+     "tb": "一上"
     }
    ],
    "words": [
@@ -10144,7 +13010,12 @@
       "战",
       "麻",
       "穿",
-      "交"
+      "交",
+      "军",
+      "感",
+      "理",
+      "望",
+      "向"
      ],
      "built": true,
      "qs": []
@@ -10163,7 +13034,12 @@
       "战",
       "麻",
       "穿",
-      "交"
+      "交",
+      "军",
+      "感",
+      "理",
+      "望",
+      "向"
      ],
      "built": true,
      "qs": []
@@ -10300,6 +13176,27 @@
      "en": "yellow; pornographic; to fall through",
      "hsk": "2",
      "tb": "一上"
+    },
+    {
+     "c": "任",
+     "py": "rèn",
+     "en": "to assign; to appoint; to take up a post",
+     "hsk": "3",
+     "tb": "二下"
+    },
+    {
+     "c": "肯",
+     "py": "kěn",
+     "en": "to agree; to consent; to be willing to",
+     "hsk": "5",
+     "tb": "二上"
+    },
+    {
+     "c": "亲",
+     "py": "qīn",
+     "en": "parent; one's own (flesh and blood); relative",
+     "hsk": "3",
+     "tb": "一下"
     }
    ],
    "words": [
@@ -10393,7 +13290,10 @@
       "香",
       "各",
       "警",
-      "黄"
+      "黄",
+      "任",
+      "肯",
+      "亲"
      ],
      "built": true,
      "qs": []
@@ -10411,7 +13311,10 @@
       "香",
       "各",
       "警",
-      "黄"
+      "黄",
+      "任",
+      "肯",
+      "亲"
      ],
      "built": true,
      "qs": []
@@ -10558,6 +13461,27 @@
      "en": "(literary) tributary; branch of a river; clique; school; group; faction; (bound ",
      "hsk": "3",
      "tb": "二上"
+    },
+    {
+     "c": "坏",
+     "py": "huài",
+     "en": "bad; spoiled; broken",
+     "hsk": "1",
+     "tb": "二上"
+    },
+    {
+     "c": "巴",
+     "py": "bā",
+     "en": "to long for; to wish; to cling to",
+     "hsk": "4",
+     "tb": "一上"
+    },
+    {
+     "c": "于",
+     "py": "yú",
+     "en": "to go; to take; sentence-final interrogative particle",
+     "hsk": "2",
+     "tb": "二上"
     }
    ],
    "words": [
@@ -10643,7 +13567,10 @@
       "须",
       "助",
       "勇",
-      "派"
+      "派",
+      "坏",
+      "巴",
+      "于"
      ],
      "built": true,
      "qs": []
@@ -10662,7 +13589,10 @@
       "须",
       "助",
       "勇",
-      "派"
+      "派",
+      "坏",
+      "巴",
+      "于"
      ],
      "built": true,
      "qs": []
@@ -10807,6 +13737,13 @@
      "en": "threshing floor; classifier for events and happenings: spell, episode, bout",
      "hsk": "1",
      "tb": "一下"
+    },
+    {
+     "c": "何",
+     "py": "hé",
+     "en": "what; how; why",
+     "hsk": "3",
+     "tb": "二下"
     }
    ],
    "words": [
@@ -10892,13 +13829,13 @@
       "系",
       "夫",
       "失",
-      "黑",
       "越",
       "困",
       "客",
       "布",
       "讲",
-      "场"
+      "场",
+      "何"
      ],
      "built": true,
      "qs": []
@@ -10912,13 +13849,13 @@
       "系",
       "夫",
       "失",
-      "黑",
       "越",
       "困",
       "客",
       "布",
       "讲",
-      "场"
+      "场",
+      "何"
      ],
      "built": true,
      "qs": []

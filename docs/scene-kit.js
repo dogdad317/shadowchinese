@@ -11,6 +11,7 @@ const PEOPLE = {
   leo: { hair: '#6b3b1e', cap: '#ffc21a', brim: '#e39400', top: '#17946a', bottom: '#2f6fe4', legs: SKIN, sock: '#ffffff', shoe: '#e8503a', h: 1 },
   mom: { hair: '#5a2e1a', top: '#8a4fd8', bottom: '#8a4fd8', dress: true, long: true, legs: SKIN, shoe: '#5a2e1a', ear: '#ffc21a', h: 1.22, adult: true },
   dad: { hair: INK, top: '#3d6fb6', bottom: '#4a4a68', legs: '#4a4a68', shoe: INK, h: 1.3, adult: true, glasses: true },
+  teacher: { hair: '#3b2a20', top: '#2fa6a0', bottom: '#2fa6a0', dress: true, long: true, legs: SKIN, shoe: '#3b2a20', h: 1.22, adult: true },
 };
 
 // arm end points relative to the shoulder, for a character facing right (+x); mirrored when facing left
@@ -158,7 +159,7 @@ function bgFarm(P, spec) {                 // a red barn, hills and a path
     P.detail(`<path d="M615 ${GROUND - 190}l60 80M675 ${GROUND - 190}l-60 80" stroke="#fff" stroke-width="5" opacity=".8"/>`) +
     P.shape('rect', `x="0" y="${GROUND - 110}" width="800" height="${500 - GROUND + 110}"`, '#8fd16a');
 }
-const BACKGROUNDS = { park: bgPark, home: bgHome, school: bgSchool, kitchen: bgKitchen, street: bgStreet, mountain: bgMountain, night: bgNight, farm: bgFarm, garden: bgGarden };
+const BACKGROUNDS = { park: bgPark, home: bgHome, school: bgSchool, kitchen: bgKitchen, street: bgStreet, mountain: bgMountain, night: bgNight, farm: bgFarm, garden: bgGarden, beach: bgBeach, field: bgField, winter: bgWinter };
 
 /* ---------- props ---------- */
 function watermelon(P, { x, y, size = 1 }) {
@@ -308,12 +309,12 @@ function cow(P, { x, y, size = 1, facing = 1 }) {     // a black-and-white cow (
   s += P.detail(`<path d="M${X(76)} ${y - 150 * k}q-6 -14 -16 -16M${X(100)} ${y - 152 * k}q4 -14 14 -16" stroke="#e6d3a8" stroke-width="${6 * k}" fill="none" stroke-linecap="round"/>`);
   return s + P.detail(`<circle cx="${X(86)}" cy="${y - 136 * k}" r="${3.5 * k}" fill="${INK}"/><circle cx="${X(104)}" cy="${y - 116 * k}" r="${2 * k}" fill="${INK}"/><circle cx="${X(114)}" cy="${y - 116 * k}" r="${2 * k}" fill="${INK}"/>`);
 }
-function bird(P, { x, y, size = 1, facing = 1 }) {    // a small bird sitting at (x, y)
+function bird(P, { x, y, size = 1, facing = 1, color = '#2f6fe4' }) {    // a small bird sitting at (x, y)
   const k = size, f = facing >= 0 ? 1 : -1;
-  return P.shape('ellipse', `cx="${x}" cy="${y - 10 * k}" rx="${14 * k}" ry="${10 * k}"`, '#2f6fe4') +
-    P.shape('circle', `cx="${x + 11 * k * f}" cy="${y - 20 * k}" r="${7 * k}"`, '#2f6fe4') +
+  return P.shape('ellipse', `cx="${x}" cy="${y - 10 * k}" rx="${14 * k}" ry="${10 * k}"`, color) +
+    P.shape('circle', `cx="${x + 11 * k * f}" cy="${y - 20 * k}" r="${7 * k}"`, color) +
     P.shape('path', `d="M${x + 17 * k * f} ${y - 21 * k}l${8 * k * f} ${2 * k}l${-8 * k * f} ${3 * k}z"`, '#ffc21a') +
-    P.shape('path', `d="M${x - 4 * k * f} ${y - 12 * k}q${-10 * k * f} ${-8 * k} ${-18 * k * f} ${2 * k}q${10 * k * f} ${6 * k} ${18 * k * f} ${-2 * k}z"`, '#1f4fb0') +
+    P.shape('path', `d="M${x - 4 * k * f} ${y - 12 * k}q${-10 * k * f} ${-8 * k} ${-18 * k * f} ${2 * k}q${10 * k * f} ${6 * k} ${18 * k * f} ${-2 * k}z"`, shade(color, -0.25)) +
     P.detail(`<circle cx="${x + 13 * k * f}" cy="${y - 22 * k}" r="${1.8 * k}" fill="${INK}"/>`);
 }
 function darkcloud(P, { x, y, size = 1 }) {  // a heavy grey cloud
@@ -325,7 +326,205 @@ function wind(P, { x, y, size = 1 }) {       // three gusts of wind
   const k = size;
   return P.detail(`<g stroke="#ffffff" stroke-width="${5 * k}" fill="none" stroke-linecap="round" opacity=".9"><path d="M${x} ${y}h${90 * k}q24 0 20 -18q-6 -14 -20 -4"/><path d="M${x + 30 * k} ${y + 26 * k}h${110 * k}q20 2 16 18q-6 12 -18 4"/><path d="M${x - 20 * k} ${y + 52 * k}h${70 * k}"/></g>`);
 }
-const PROPS = { watermelon, apple, phone, heart, ball, book, cake, flower, table, cat, cup, snack, candy, bush, rain, bowl, fish, lantern, grass, can, fence, horse, cow, bird, darkcloud, wind };
+
+const K = (k, d) => d * k;
+function fire(P, { x, y, size = 1 }) {        // a campfire: logs, stones and flames (y = ground)
+  const k = size;
+  return [-46, -24, 0, 24, 46].map(d => P.shape('ellipse', `cx="${x + d * k}" cy="${y - 6 * k}" rx="${13 * k}" ry="${9 * k}"`, '#9aa5b1')).join('') +
+    P.limb(`M${x - 40 * k} ${y - 14 * k}L${x + 40 * k} ${y - 30 * k}`, '#8a5530', 12 * k) + P.limb(`M${x - 40 * k} ${y - 30 * k}L${x + 40 * k} ${y - 14 * k}`, '#7a4b2a', 12 * k) +
+    P.shape('path', `d="M${x - 34 * k} ${y - 24 * k}Q${x - 30 * k} ${y - 80 * k} ${x - 6 * k} ${y - 120 * k}Q${x} ${y - 80 * k} ${x + 10 * k} ${y - 96 * k}Q${x + 36 * k} ${y - 60 * k} ${x + 34 * k} ${y - 24 * k}z"`, '#ff7a1a') +
+    P.shape('path', `d="M${x - 18 * k} ${y - 24 * k}Q${x - 14 * k} ${y - 60 * k} ${x} ${y - 78 * k}Q${x + 20 * k} ${y - 50 * k} ${x + 18 * k} ${y - 24 * k}z"`, '#ffd34d');
+}
+function coat(P, { x, y, size = 1, color = '#e8503a' }) {   // a coat on a hook (y = hook)
+  const k = size;
+  return P.detail(`<circle cx="${x}" cy="${y}" r="${5 * k}" fill="#7a4b2a"/>`) +
+    P.shape('path', `d="M${x - 20 * k} ${y + 8 * k}H${x + 20 * k}L${x + 34 * k} ${y + 110 * k}H${x - 34 * k}z"`, color) +
+    P.detail(`<path d="M${x} ${y + 10 * k}V${y + 108 * k}" stroke="${INK}" stroke-width="${2 * k}" opacity=".35"/><circle cx="${x - 6 * k}" cy="${y + 40 * k}" r="${3 * k}" fill="#fff"/><circle cx="${x - 6 * k}" cy="${y + 66 * k}" r="${3 * k}" fill="#fff"/>`);
+}
+function doll(P, { x, y, size = 1, color = '#ff6b8b', boy = false }) {   // a small doll (y = bottom)
+  const k = size;
+  return P.shape('path', `d="M${x - 14 * k} ${y}L${x - 10 * k} ${y - 34 * k}H${x + 10 * k}L${x + 14 * k} ${y}z"`, color) +
+    P.shape('circle', `cx="${x}" cy="${y - 46 * k}" r="${13 * k}"`, SKIN) +
+    P.shape('path', boy ? `d="M${x - 13 * k} ${y - 48 * k}a13 13 0 0 1 ${26 * k} 0z"` : `d="M${x - 15 * k} ${y - 40 * k}V${y - 50 * k}a15 15 0 0 1 ${30 * k} 0V${y - 40 * k}z"`, boy ? '#6b3b1e' : INK) +
+    P.detail(`<circle cx="${x - 4 * k}" cy="${y - 44 * k}" r="${1.6 * k}" fill="${INK}"/><circle cx="${x + 4 * k}" cy="${y - 44 * k}" r="${1.6 * k}" fill="${INK}"/>`);
+}
+function photo(P, { x, y, size = 1 }) {      // a framed photo of a baby (x, y = centre)
+  const k = size;
+  return P.shape('rect', `x="${x - 52 * k}" y="${y - 40 * k}" width="${104 * k}" height="${80 * k}" rx="${6 * k}"`, '#c98d5c') +
+    P.shape('rect', `x="${x - 42 * k}" y="${y - 30 * k}" width="${84 * k}" height="${60 * k}"`, '#dff1ff') +
+    P.shape('circle', `cx="${x}" cy="${y - 2 * k}" r="${18 * k}"`, SKIN) +
+    P.detail(`<path d="M${x - 10 * k} ${y - 14 * k}q10 -10 20 0" stroke="#6b3b1e" stroke-width="${3 * k}" fill="none"/><circle cx="${x - 6 * k}" cy="${y - 2 * k}" r="${2 * k}" fill="${INK}"/><circle cx="${x + 6 * k}" cy="${y - 2 * k}" r="${2 * k}" fill="${INK}"/><path d="M${x - 5 * k} ${y + 7 * k}q5 4 10 0" stroke="${INK}" stroke-width="${2 * k}" fill="none"/>`);
+}
+function toycar(P, { x, y, size = 1, color = '#e8503a' }) {   // a toy car (y = bottom)
+  const k = size;
+  return P.shape('rect', `x="${x - 40 * k}" y="${y - 30 * k}" width="${80 * k}" height="${22 * k}" rx="${8 * k}"`, color) +
+    P.shape('path', `d="M${x - 22 * k} ${y - 30 * k}l${8 * k} ${-16 * k}h${26 * k}l${10 * k} ${16 * k}z"`, color) +
+    P.shape('path', `d="M${x - 16 * k} ${y - 30 * k}l${5 * k} ${-11 * k}h${9 * k}v${11 * k}zM${x + 4 * k} ${y - 30 * k}v${-11 * k}h${9 * k}l${7 * k} ${11 * k}z"`, '#cfeaff') +
+    [-24, 24].map(d => P.shape('circle', `cx="${x + d * k}" cy="${y - 8 * k}" r="${9 * k}"`, INK)).join('');
+}
+function plane(P, { x, y, size = 1 }) {      // a toy plane (x, y = centre)
+  const k = size;
+  return P.shape('path', `d="M${x - 50 * k} ${y}Q${x - 40 * k} ${y - 10 * k} ${x + 40 * k} ${y - 6 * k}Q${x + 54 * k} ${y} ${x + 40 * k} ${y + 6 * k}Q${x - 40 * k} ${y + 10 * k} ${x - 50 * k} ${y}z"`, '#ffffff') +
+    P.shape('path', `d="M${x - 6 * k} ${y - 2 * k}l${-14 * k} ${-34 * k}h${14 * k}l${22 * k} ${34 * k}zM${x - 6 * k} ${y + 2 * k}l${-14 * k} ${30 * k}h${14 * k}l${22 * k} ${-30 * k}z"`, '#2f6fe4') +
+    P.shape('path', `d="M${x - 46 * k} ${y - 2 * k}l${-6 * k} ${-18 * k}h${10 * k}l${10 * k} ${16 * k}z"`, '#e8503a');
+}
+function blanket(P, { x, y, size = 1 }) {    // a small folded blanket (y = bottom)
+  const k = size;
+  return P.shape('rect', `x="${x - 34 * k}" y="${y - 40 * k}" width="${68 * k}" height="${40 * k}" rx="${10 * k}"`, '#ff9ab0') +
+    P.detail(`<path d="M${x - 34 * k} ${y - 20 * k}H${x + 34 * k}" stroke="#fff" stroke-width="${3 * k}" opacity=".7"/><circle cx="${x - 14 * k}" cy="${y - 30 * k}" r="${3 * k}" fill="#fff"/><circle cx="${x + 14 * k}" cy="${y - 10 * k}" r="${3 * k}" fill="#fff"/>`);
+}
+function bag(P, { x, y, size = 1, color = '#2fa6a0' }) {  // a bag (y = bottom)
+  const k = size;
+  return P.detail(`<path d="M${x - 16 * k} ${y - 50 * k}q16 -26 32 0" stroke="${shade(color, -0.25)}" stroke-width="${6 * k}" fill="none"/>`) +
+    P.shape('rect', `x="${x - 32 * k}" y="${y - 52 * k}" width="${64 * k}" height="${52 * k}" rx="${10 * k}"`, color) +
+    P.shape('rect', `x="${x - 22 * k}" y="${y - 34 * k}" width="${44 * k}" height="${18 * k}" rx="${5 * k}"`, shade(color, -0.15));
+}
+function crown(P, { x, y, size = 1 }) {      // a paper crown (y = bottom)
+  const k = size;
+  return P.shape('path', `d="M${x - 30 * k} ${y}V${y - 22 * k}l${15 * k} ${12 * k}l${15 * k} ${-22 * k}l${15 * k} ${22 * k}l${15 * k} ${-12 * k}V${y}z"`, '#ffc21a') +
+    P.detail(`<circle cx="${x}" cy="${y - 10 * k}" r="${4 * k}" fill="#e8503a"/>`);
+}
+function egg(P, { x, y, size = 1, color = '#fff4e0' }) {   // an egg (y = bottom)
+  const k = size;
+  return P.shape('ellipse', `cx="${x}" cy="${y - 13 * k}" rx="${10 * k}" ry="${13 * k}"`, color) +
+    P.detail(`<ellipse cx="${x - 3 * k}" cy="${y - 17 * k}" rx="${2.5 * k}" ry="${4 * k}" fill="#fff" opacity=".6"/>`);
+}
+function dragon(P, { x, y, size = 1 }) {     // a New Year dragon dance: a long body on poles (x = head, y = ground)
+  const k = size; let s = '';
+  for (let i = 5; i >= 0; i--) {
+    const cx = x - (40 + i * 64) * k, cy = y - (150 + (i % 2 ? 26 : -6)) * k;
+    s += P.limb(`M${cx} ${cy + 26 * k}V${y - 10 * k}`, '#8a5530', 5 * k);
+    s += P.shape('ellipse', `cx="${cx}" cy="${cy}" rx="${40 * k}" ry="${30 * k}"`, i % 2 ? '#e8302a' : '#d8242a');
+    s += P.detail(`<path d="M${cx - 20 * k} ${cy - 20 * k}l8 -14 8 14 8 -14 8 14" stroke="#ffc21a" stroke-width="${4 * k}" fill="none"/>`);
+  }
+  s += P.shape('ellipse', `cx="${x}" cy="${y - 158 * k}" rx="${48 * k}" ry="${36 * k}"`, '#e8302a');
+  s += P.detail(`<circle cx="${x + 10 * k}" cy="${y - 170 * k}" r="${10 * k}" fill="#fff"/><circle cx="${x + 13 * k}" cy="${y - 170 * k}" r="${5 * k}" fill="${INK}"/><path d="M${x + 20 * k} ${y - 140 * k}q20 4 30 -8M${x - 20 * k} ${y - 192 * k}q-6 -26 14 -34M${x + 4 * k} ${y - 194 * k}q4 -24 24 -26" stroke="#ffc21a" stroke-width="${5 * k}" fill="none" stroke-linecap="round"/>`);
+  return s + P.limb(`M${x} ${y - 126 * k}V${y - 10 * k}`, '#8a5530', 5 * k);
+}
+function caterpillar(P, { x, y, size = 1 }) {   // a fuzzy caterpillar (y = ground)
+  const k = size; let s = '';
+  for (let i = 4; i >= 0; i--) s += P.shape('circle', `cx="${x - i * 12 * k}" cy="${y - 9 * k - (i % 2 ? 4 * k : 0)}" r="${9 * k}"`, '#57b947');
+  return s + P.detail(`<circle cx="${x + 3 * k}" cy="${y - 12 * k}" r="${1.8 * k}" fill="${INK}"/><path d="M${x - 50 * k} ${y - 20 * k}h52" stroke="#2f8a45" stroke-width="${1.5 * k}" stroke-dasharray="2 4"/>`);
+}
+function sheep(P, { x, y, size = 1, facing = 1 }) {   // a woolly sheep (y = ground)
+  const k = size, f = facing >= 0 ? 1 : -1;
+  let s = [-26, 26].map(d => P.shape('rect', `x="${x + d * k - 5 * k}" y="${y - 36 * k}" width="${10 * k}" height="${36 * k}" rx="4"`, INK)).join('');
+  s += [[-30, -50, 22], [0, -58, 26], [30, -50, 22], [-16, -40, 22], [16, -40, 22]].map(([dx, dy, r]) => P.shape('circle', `cx="${x + dx * k}" cy="${y + dy * k}" r="${r * k}"`, '#ffffff')).join('');
+  return s + P.shape('ellipse', `cx="${x + 50 * k * f}" cy="${y - 58 * k}" rx="${14 * k}" ry="${18 * k}"`, '#3a3a48') +
+    P.detail(`<circle cx="${x + 54 * k * f}" cy="${y - 62 * k}" r="${2.5 * k}" fill="#fff"/>`);
+}
+function stall(P, { x, y, size = 1 }) {      // a little fruit stall with a sign (y = ground)
+  const k = size;
+  return P.shape('rect', `x="${x - 90 * k}" y="${y - 74 * k}" width="${180 * k}" height="${16 * k}" rx="5"`, '#c98d5c') +
+    P.shape('rect', `x="${x - 80 * k}" y="${y - 58 * k}" width="${12 * k}" height="${58 * k}"`, '#8a5a3c') + P.shape('rect', `x="${x + 68 * k}" y="${y - 58 * k}" width="${12 * k}" height="${58 * k}"`, '#8a5a3c') +
+    P.shape('rect', `x="${x - 70 * k}" y="${y - 58 * k}" width="${140 * k}" height="${40 * k}"`, '#ffe9a8') +
+    P.detail(`<path d="M${x - 70 * k} ${y - 38 * k}H${x + 70 * k}" stroke="#e8b84a" stroke-width="3"/>`);
+}
+function coin(P, { x, y, size = 1 }) {
+  const k = size;
+  return P.shape('circle', `cx="${x}" cy="${y - 8 * k}" r="${8 * k}"`, '#ffc21a') + P.detail(`<circle cx="${x}" cy="${y - 8 * k}" r="${5 * k}" fill="none" stroke="#e39400" stroke-width="1.5"/>`);
+}
+function teddy(P, { x, y, size = 1 }) {      // a teddy bear (y = bottom)
+  const k = size, B = '#b8733f';
+  return P.shape('ellipse', `cx="${x}" cy="${y - 20 * k}" rx="${20 * k}" ry="${20 * k}"`, B) +
+    [-14, 14].map(d => P.shape('circle', `cx="${x + d * k}" cy="${y - 64 * k}" r="${8 * k}"`, B)).join('') +
+    P.shape('circle', `cx="${x}" cy="${y - 50 * k}" r="${16 * k}"`, B) +
+    P.shape('ellipse', `cx="${x}" cy="${y - 44 * k}" rx="${7 * k}" ry="${5 * k}"`, '#f1d1a8') +
+    P.detail(`<circle cx="${x - 6 * k}" cy="${y - 54 * k}" r="${2 * k}" fill="${INK}"/><circle cx="${x + 6 * k}" cy="${y - 54 * k}" r="${2 * k}" fill="${INK}"/><circle cx="${x}" cy="${y - 46 * k}" r="${2 * k}" fill="${INK}"/>`);
+}
+function easel(P, { x, y, size = 1 }) {      // a picture on an easel: a boat on water, trees and light (y = ground)
+  const k = size;
+  return P.limb(`M${x - 50 * k} ${y}L${x - 30 * k} ${y - 150 * k}M${x + 50 * k} ${y}L${x + 30 * k} ${y - 150 * k}`, '#8a5530', 8 * k) +
+    P.shape('rect', `x="${x - 70 * k}" y="${y - 200 * k}" width="${140 * k}" height="${110 * k}" rx="4"`, '#ffffff') +
+    P.shape('rect', `x="${x - 64 * k}" y="${y - 140 * k}" width="${128 * k}" height="${44 * k}"`, '#7cc8f2') +
+    P.shape('path', `d="M${x - 30 * k} ${y - 140 * k}h${56 * k}l${-10 * k} ${14 * k}h${-36 * k}z"`, '#e8503a') +
+    P.shape('path', `d="M${x - 2 * k} ${y - 140 * k}v${-34 * k}l${22 * k} ${30 * k}z"`, '#ffc21a') +
+    P.shape('circle', `cx="${x + 44 * k}" cy="${y - 166 * k}" r="${16 * k}"`, '#4cb866') +
+    P.detail(`<path d="M${x + 44 * k} ${y - 150 * k}v10M${x + 30 * k} ${y - 192 * k}l-6 -6M${x + 58 * k} ${y - 192 * k}l6 -6" stroke="#8a5530" stroke-width="3"/><path d="M${x - 50 * k} ${y - 118 * k}q6 -4 12 0" stroke="#fff" stroke-width="3" fill="none"/>`);
+}
+function pig(P, { x, y, size = 1 }) {        // a toy pig (y = bottom)
+  const k = size, C = '#ffb3c6';
+  return [-14, 14].map(d => P.shape('rect', `x="${x + d * k - 4 * k}" y="${y - 12 * k}" width="${8 * k}" height="${12 * k}" rx="3"`, C)).join('') +
+    P.shape('ellipse', `cx="${x}" cy="${y - 22 * k}" rx="${26 * k}" ry="${18 * k}"`, C) +
+    P.shape('ellipse', `cx="${x + 26 * k}" cy="${y - 24 * k}" rx="${7 * k}" ry="${8 * k}"`, '#ff8fab') +
+    P.detail(`<circle cx="${x + 12 * k}" cy="${y - 30 * k}" r="${2 * k}" fill="${INK}"/><path d="M${x - 10 * k} ${y - 40 * k}l4 -8 5 8M${x - 26 * k} ${y - 24 * k}q-8 -2 -6 -8" stroke="#ff8fab" stroke-width="${3 * k}" fill="none"/>`);
+}
+function tank(P, { x, y, size = 1 }) {       // a fish tank at the market (y = bottom)
+  const k = size;
+  return P.shape('rect', `x="${x - 90 * k}" y="${y - 90 * k}" width="${180 * k}" height="${90 * k}" rx="6"`, '#bfe7ff') +
+    P.shape('rect', `x="${x - 90 * k}" y="${y - 70 * k}" width="${180 * k}" height="${70 * k}"`, '#7cc8f2') +
+    [[-40, -40, 0.6], [30, -26, 0.9]].map(([dx, dy, s2]) => P.shape('ellipse', `cx="${x + dx * k}" cy="${y + dy * k}" rx="${30 * s2 * k}" ry="${12 * s2 * k}"`, '#8a9bb0') +
+      P.shape('path', `d="M${x + (dx + 28 * s2) * k} ${y + dy * k}l${14 * s2 * k} ${-10 * s2 * k}v${20 * s2 * k}z"`, '#8a9bb0')).join('') +
+    P.detail(`<rect x="${x - 90 * k}" y="${y - 90 * k}" width="${180 * k}" height="${90 * k}" rx="6" fill="none" stroke="#5aa9d6" stroke-width="4"/>`);
+}
+function watch(P, { x, y, size = 1 }) {      // a wrist watch (x, y = centre)
+  const k = size;
+  return P.shape('rect', `x="${x - 6 * k}" y="${y - 22 * k}" width="${12 * k}" height="${44 * k}" rx="4"`, '#2f6fe4') +
+    P.shape('circle', `cx="${x}" cy="${y}" r="${12 * k}"`, '#ffffff') +
+    P.detail(`<circle cx="${x}" cy="${y}" r="${12 * k}" fill="none" stroke="${INK}" stroke-width="2"/><path d="M${x} ${y}v-7M${x} ${y}h5" stroke="${INK}" stroke-width="2"/>`);
+}
+function pond(P, { x, y, size = 1, w = 400 }) {   // a frozen pond (x, y = centre)
+  const k = size;
+  return P.shape('ellipse', `cx="${x}" cy="${y}" rx="${w / 2}" ry="${50 * k}"`, '#cfeeff') +
+    P.detail(`<path d="M${x - 120} ${y - 10}l40 14 30 -10M${x + 40} ${y + 6}l50 -12 40 16" stroke="#ffffff" stroke-width="4" fill="none"/>`);
+}
+function dog(P, { x, y, size = 1, facing = 1 }) {   // a puppy (y = ground)
+  const k = size, f = facing >= 0 ? 1 : -1, C = '#f0b66a';
+  return [-20, -8, 10, 22].map(d => P.shape('rect', `x="${x + d * k * f - 4 * k}" y="${y - 26 * k}" width="${9 * k}" height="${26 * k}" rx="4"`, C)).join('') +
+    P.limb(`M${x - 30 * k * f} ${y - 36 * k}q${-14 * k * f} ${-10 * k} ${-10 * k * f} ${-24 * k}`, C, 6 * k) +
+    P.shape('ellipse', `cx="${x}" cy="${y - 34 * k}" rx="${32 * k}" ry="${15 * k}"`, C) +
+    P.shape('circle', `cx="${x + 32 * k * f}" cy="${y - 50 * k}" r="${16 * k}"`, C) +
+    P.shape('ellipse', `cx="${x + 24 * k * f}" cy="${y - 52 * k}" rx="${7 * k}" ry="${13 * k}"`, '#b8733f') +
+    P.detail(`<circle cx="${x + 38 * k * f}" cy="${y - 54 * k}" r="${2.5 * k}" fill="${INK}"/><circle cx="${x + 47 * k * f}" cy="${y - 46 * k}" r="${3 * k}" fill="${INK}"/>`);
+}
+function bgBeach(P, spec) {                 // sand, sea and sky
+  return sky(P, spec, '#bfe7ff', '#e3f6ff') + P.shape('circle', 'cx="680" cy="70" r="34"', '#ffd34d') +
+    P.shape('rect', 'x="0" y="200" width="800" height="140"', '#4fb3e8') +
+    P.detail('<path d="M0 240q40 -10 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>') +
+    P.shape('path', `d="M0 330Q400 300 800 330V500H0z"`, '#f4d99a');
+}
+function bgField(P, spec) {                 // rice fields with water
+  return sky(P, spec, '#bfe7ff', '#e3f6ff') + P.shape('circle', 'cx="120" cy="70" r="34"', '#ffd34d') +
+    P.shape('path', `d="M0 ${GROUND - 170}C240 ${GROUND - 200} 520 ${GROUND - 150} 800 ${GROUND - 180}V500H0z"`, '#8fcf6a') +
+    [0, 1, 2].map(r => P.shape('rect', `x="0" y="${GROUND - 140 + r * 40}" width="800" height="28"`, '#9fd8f2') +
+      P.detail(`<path d="${Array.from({ length: 20 }, (_, i) => `M${20 + i * 40} ${GROUND - 136 + r * 40}v20`).join('')}" stroke="#3f9a45" stroke-width="4"/>`)).join('') +
+    P.shape('rect', `x="0" y="${GROUND - 20}" width="800" height="${500 - GROUND + 20}"`, '#b9925f');
+}
+function bgWinter(P, spec) {                // a snowy park
+  return P.shape('rect', 'width="800" height="500"', '#e7eef6') +
+    P.shape('path', `d="M0 ${GROUND - 110}C200 ${GROUND - 140} 420 ${GROUND - 90} 800 ${GROUND - 120}V500H0z"`, '#ffffff') +
+    P.shape('rect', `x="680" y="${GROUND - 220}" width="22" height="140" rx="8"`, '#6b4a33') +
+    P.detail(`<path d="M691 ${GROUND - 200}l-40 -40M691 ${GROUND - 180}l44 -44" stroke="#6b4a33" stroke-width="8" stroke-linecap="round"/>`) +
+    [[90, 60], [260, 120], [420, 40], [560, 150], [740, 90]].map(([x, y]) => P.detail(`<circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`)).join('');
+}
+
+function bug(P, { x, y, size = 1 }) {        // a tiny beetle (y = ground)
+  const k = size;
+  return P.shape('ellipse', `cx="${x}" cy="${y - 5 * k}" rx="${7 * k}" ry="${5 * k}"`, '#3a3a48') + P.shape('circle', `cx="${x + 7 * k}" cy="${y - 6 * k}" r="${3 * k}"`, INK) +
+    P.detail(`<path d="M${x - 4 * k} ${y}l-3 3M${x} ${y}v3M${x + 4 * k} ${y}l3 3" stroke="${INK}" stroke-width="1.5"/>`);
+}
+function bread(P, { x, y, size = 1 }) {      // a bun (y = bottom)
+  const k = size;
+  return P.shape('ellipse', `cx="${x}" cy="${y - 12 * k}" rx="${22 * k}" ry="${13 * k}"`, '#e6a25a') +
+    P.detail(`<path d="M${x - 10 * k} ${y - 20 * k}l4 6M${x} ${y - 22 * k}l4 6M${x + 10 * k} ${y - 20 * k}l4 6" stroke="#c97c34" stroke-width="2"/>`);
+}
+function bamboo(P, { x, y, size = 1 }) {     // a clump of bamboo (y = ground)
+  const k = size; let s = '';
+  for (const [dx, h] of [[-30, 260], [0, 300], [30, 240], [56, 280]]) {
+    s += P.shape('rect', `x="${x + dx * k - 7 * k}" y="${y - h * k}" width="${14 * k}" height="${h * k}" rx="5"`, '#58b04a');
+    for (let j = 60; j < h; j += 60) s += P.detail(`<path d="M${x + dx * k - 7 * k} ${y - j * k}h${14 * k}" stroke="#3f8a35" stroke-width="3"/><path d="M${x + dx * k + 7 * k} ${y - j * k}q20 -10 34 -4q-16 10 -34 4z" fill="#6cc45a"/>`);
+  }
+  return s;
+}
+function rabbit(P, { x, y, size = 1, facing = 1 }) {   // a white rabbit (y = ground)
+  const k = size, f = facing >= 0 ? 1 : -1;
+  return P.shape('ellipse', `cx="${x}" cy="${y - 18 * k}" rx="${24 * k}" ry="${18 * k}"`, '#ffffff') +
+    P.shape('circle', `cx="${x + 20 * k * f}" cy="${y - 34 * k}" r="${13 * k}"`, '#ffffff') +
+    P.shape('ellipse', `cx="${x + 16 * k * f}" cy="${y - 62 * k}" rx="${5 * k}" ry="${16 * k}"`, '#ffffff') + P.shape('ellipse', `cx="${x + 26 * k * f}" cy="${y - 60 * k}" rx="${5 * k}" ry="${16 * k}"`, '#ffffff') +
+    P.detail(`<ellipse cx="${x + 16 * k * f}" cy="${y - 62 * k}" rx="${2 * k}" ry="${10 * k}" fill="#ffc0cb"/><circle cx="${x + 25 * k * f}" cy="${y - 36 * k}" r="${2 * k}" fill="${INK}"/><circle cx="${x - 22 * k * f}" cy="${y - 20 * k}" r="${6 * k}" fill="#f2f2f2"/>`);
+}
+
+const PROPS = { bug, bread, bamboo, rabbit, fire, coat, doll, photo, toycar, plane, blanket, bag, crown, egg, dragon, caterpillar, sheep, stall, coin, teddy, easel, pig, tank, watch, pond, dog, watermelon, apple, phone, heart, ball, book, cake, flower, table, cat, cup, snack, candy, bush, rain, bowl, fish, lantern, grass, can, fence, horse, cow, bird, darkcloud, wind };
 
 /* ---------- people ---------- */
 function mouth(mood, cx, cy, f) {
@@ -391,6 +590,8 @@ function person(P, { who, x, y = GROUND, facing = 1, pose = 'idle', mood = 'happ
     s += P.shape('circle', `cx="${x - 40}" cy="${hy - 34}" r="20"`, c.hair) + P.shape('circle', `cx="${x + 40}" cy="${hy - 34}" r="20"`, c.hair);
     s += P.limb(`M${x - 50} ${hy - 50}l12 10`, c.tie, 6) + P.limb(`M${x + 50} ${hy - 50}l-12 10`, c.tie, 6);
     s += P.shape('circle', `cx="${x}" cy="${hy - 4}" r="${R + 3}"`, c.hair);
+  } else if (who === 'teacher') {             // a short bob
+    s += P.shape('path', `d="M${x - R - 6} ${hy + 26}V${hy - 6}a${R + 6} ${R + 6} 0 0 1 ${2 * R + 12} 0V${hy + 26}z"`, c.hair);
   } else if (who === 'mom') {
     s += P.shape('circle', `cx="${x}" cy="${hy - R - 6}" r="16"`, c.hair);
     s += P.shape('path', `d="M${x - R - 6} ${hy + 46}V${hy - 6}a${R + 6} ${R + 6} 0 0 1 ${2 * R + 12} 0V${hy + 46}z"`, c.hair);
@@ -405,6 +606,8 @@ function person(P, { who, x, y = GROUND, facing = 1, pose = 'idle', mood = 'happ
   } else if (who === 'mom') {
     s += P.shape('path', `d="M${x - R + 2} ${hy + 2}c4-22 18-32 ${R} -32 18 0 30 8 ${R - 6} 26-14-1-28-6-36-14-5 9-14 16-${R - 18} 20z"`, c.hair);
     s += P.shape('circle', `cx="${x - R + 3}" cy="${hy + 22}" r="4.5"`, c.ear) + P.shape('circle', `cx="${x + R - 3}" cy="${hy + 22}" r="4.5"`, c.ear);
+  } else if (who === 'teacher') {
+    s += P.shape('path', `d="M${x - R + 2} ${hy + 4}c2-24 18-34 ${R} -34s${R - 4} 10 ${R - 2} 34c-12-10-24-14-${R - 2}-14s-${R - 14} 4-${R} 14z"`, c.hair);
   } else if (who === 'dad') {
     s += P.shape('path', `d="M${x - R + 1} ${hy - 2}c2-20 16-30 ${R - 1} -30s${R - 3} 10 ${R - 1} 30c-10-8-22-12-${R - 1}-12s-${R - 11} 4-${R - 1} 12z"`, c.hair);
   } else {
